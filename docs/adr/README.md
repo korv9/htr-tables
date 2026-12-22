@@ -1,0 +1,17 @@
+# Architecture Decision Records
+
+For decisions that outlive a sprint. Small or reversible choices belong in the sprint record.
+
+| ADR | Decision | Status |
+|---|---|---|
+| [0001](0001-external-htrflow-extension.md) | External HTRflow extension, not upstream changes | Accepted |
+| [0002](0002-retrieval-not-clusters.md) | Retrieval, not fixed clusters | Accepted |
+| [0003](0003-cpu-first.md) | CPU first | Accepted |
+| [0004](0004-column-representation.md) | Canonical column representation | Accepted |
+| [0005](0005-automatic-localisation-is-principal.md) | Automatic localisation is the principal setting | Accepted |
+| [0006](0006-unseen-volumes-by-exclusion.md) | Unseen reference volumes by exclusion | Accepted |
+| [0007](0007-public-and-restricted-data.md) | Public and restricted data | Accepted |
+
+Each ADR has the seven fields that `scripts/check_docs_workflow.py` checks. To replace one, write a new ADR and mark the old one as superseded.
+
+Expected in Sprint 1.5: the rule for confidence and fallback, once there is evidence for one.

@@ -1,0 +1,51 @@
+# Repository Instructions
+
+Canonical instructions for all coding agents. `CLAUDE.md` and `GEMINI.md` import this file; edit only this one.
+
+`htr-tables` studies whether automatically retrieved reference pages improve column reconstruction in historical forms from unseen archival volumes. It is an independent project, not part of Riksarkivet. Design: [docs/architecture.md](docs/architecture.md). Protocol: [docs/experiments/protocol-v1.md](docs/experiments/protocol-v1.md).
+
+## Work Modes (Choose Before Reading Extra Context)
+
+| Mode | Examples | Required context | Sprint docs? |
+|---|---|---|---|
+| **EXPLORE** | Questions, debugging, literature or architecture reviews | This file + directly relevant files | Never (read-only unless asked) |
+| **TASK** | Bug fixes, small refactors, targeted tests, generic `/goal` fixes | This file + relevant code/docs | Never (unless tied to an active sprint) |
+| **SPRINT** | Explicit requests: `Plan/Start/Continue/Review/Verify/Close Sprint X`, `What should we do next?`, or the same in Swedish | This file + `docs/agents/CONTINUITY.md` + `.claude/skills/sprint/SKILL.md` + target sprint file | Milestone updates only |
+
+Explicit user instructions override automatic mode selection. A mention of a past sprint is not `SPRINT` mode.
+
+## Engineering Rules
+
+- Reuse existing code and the standard library; make the smallest clear change that fixes the cause. No speculative modules, abstractions or dependencies.
+- Python 3.12+ with `uv`. Add dependencies with `uv add` so `uv.lock` stays the source of resolved versions.
+- Type-annotate `src/` and `scripts/`. Raise specific exceptions with context; never swallow errors.
+- UTF-8 with LF line endings. Docs and code comments in English; talk to the owner in Swedish.
+- No runtime dependency on the owner's other local repositories. HTRflow stays an optional external dependency. Record copied code in [docs/engineering.md](docs/engineering.md#provenance-of-reused-code).
+- Upstream repositories are read-only: no branches, forks, issues or pull requests.
+- Do not commit, push, create remotes, merge or publish without explicit authorization. Preserve unrelated uncommitted work.
+
+## Research and Data Rules
+
+- Never fabricate, round away or cherry-pick results. Keep negative and inconclusive ones.
+- Automatic methods receive an image and a reference index. Never give them true table boxes, form identities, column counts or layout labels. Oracle runs are separate and labelled.
+- The test split is sealed. Never tune on it or look at it; open it once per frozen protocol, with the owner's approval.
+- Retrieval from annotated references is not unsupervised. Do not call it that.
+- Consensus templates, template matching and column correction from a known form are prior work ([docs/research/related-work.md](docs/research/related-work.md)). Do not claim them.
+- The images may not be redistributed. Images, crops, thumbnails, overlays and features stay in ignored folders. Never upload them; whether cloud processing is allowed is unknown.
+- GPU runs, pretrained weights and M4 need separate approval.
+
+## Verification
+
+- While developing: `uv run python scripts/verify.py quick`.
+- Before handing over a sprint or changing dependencies: `uv run python scripts/verify.py full`.
+- Report results as run, not as expected. Logs land in ignored `tmp/checks/`.
+
+## Conditional Skills
+
+Catalog: `.claude/skills/README.md`. Load a skill only when it applies:
+
+- Sprint work: `.claude/skills/sprint/SKILL.md`
+- Handover or resuming: `.claude/skills/project-memory/SKILL.md`
+- Literature, related work, feasibility: `.claude/skills/research/SKILL.md`
+- Any run whose result will be reported: `.claude/skills/experiment/SKILL.md`
+- A new or changed dataset: `.claude/skills/dataset-audit/SKILL.md`

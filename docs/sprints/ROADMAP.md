@@ -1,0 +1,32 @@
+# Roadmap
+
+Only the owner marks work `APPROVED`. The order was accepted with Sprint 1.0; each sprint still needs its own approval to start.
+
+| Sprint | Title | Gate before the next | Status |
+|---|---|---|---|
+| 1.0 | Repository foundation and research protocol | `verify.py full` passes | `APPROVED` |
+| 1.1 | Dataset contracts and evaluation benchmark | Metrics match hand-computed values; protocol frozen | `PROPOSED` |
+| 1.2 | Table localisation, M0 and M0+ | On printed pages, M1 loses at most 0.05 F1 with the automatic box against the true box | `PROPOSED` |
+| 1.3 | Representation, retrieval and alignment (M1) | Nearest page beats random and most common reference | `PROPOSED` |
+| 1.4 | Template consensus (M2, setting U) | Number of neighbours chosen, or consensus dropped | `PROPOSED` |
+| 1.5 | Hybrid and confidence (M3) | Method frozen | `PROPOSED` |
+| 1.6 | Generalisation and statistical evaluation | One of the four interpretations, reported | `PROPOSED` |
+| 1.7 | HTRflow integration | A pipeline runs on a page that may be shown | `PROPOSED` |
+| 1.8 | Annotation sampling and data gaps | Optional | `PROPOSED` |
+| 1.9 | Demonstration, report and release preparation | Owner's review | `PROPOSED` |
+
+The gate for 1.2 needs a minimal nearest-page copy, used as a measuring tool only.
+
+If time is short, drop 1.8 first, then setting U in 1.4. Keep 1.6 and a thin 1.7.
+
+## Uncommitted candidates
+
+M4 with learnt embeddings, trainable detectors, graph-based records, cell-level active learning, Workbench integration, Lance storage, Rask, a second dataset (READ ABP Table), Swedish birth registers.
+
+## Open decisions for the owner
+
+| Question | Needed by |
+|---|---|
+| First local commit | Before Sprint 1.1 reports any result |
+| Public repository, and when | 1.9 |
+| May the images be processed in a cloud? The rights holder must answer | Only if GPU work is proposed |

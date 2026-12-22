@@ -1,0 +1,51 @@
+# htr-tables
+
+Can automatically retrieved reference documents improve column reconstruction in historical forms from previously unseen archival volumes?
+
+Many archive forms were printed centrally and used in hundreds of parishes. If the system can find annotated pages that use the same form, it can borrow their columns. The open question is whether that helps on volumes it has never seen, and whether it knows when not to.
+
+**Status:** foundation only (Sprint 1.0). The package can download, read and check the dataset. No method or evaluation is implemented, and there are no benchmark results. Early exploratory numbers are in [prior findings](docs/research/prior-findings.md).
+
+| Read | For |
+|---|---|
+| [Architecture](docs/architecture.md) | Planned methods M0 to M3 and what is and is not unsupervised |
+| [Protocol](docs/experiments/protocol-v1.md) | How success, failure and doubt are defined |
+| [Related work](docs/research/related-work.md) | What others did first |
+| [Dataset](docs/datasets/finnish-migration.md) | Rights, leakage and limits |
+| [Sprints](docs/sprints/README.md) | History and roadmap |
+
+## Set up
+
+Needs [uv](https://docs.astral.sh/uv/) and Git.
+
+```sh
+uv sync
+uv run python scripts/verify.py quick
+```
+
+If `uv` is not on `PATH`, use `python -m uv`.
+
+## Get the data
+
+Not needed for tests or verification.
+
+```sh
+uv run python -m htr_tables.dataset sample   # 24 images, about 31 MB
+uv run python -m htr_tables.dataset full     # 2.55 GB; needs a valid sample
+uv run python -m htr_tables.dataset verify   # check what is on disk
+uv run python -m htr_tables.quality          # rewrite the quality report
+```
+
+Downloads resume, and stop if less than 6 GB would remain free. The full run needs about 5.2 GB at its peak and 2.8 GB afterwards.
+
+**The images may not be redistributed.** They and everything that shows them stay in `data/`, which Git ignores.
+
+## Licence and sources
+
+Project code: [Apache-2.0](LICENSE). The licence does not cover the dataset or third-party software.
+
+- Annotations: [TurkuNLP](https://github.com/TurkuNLP/htr-annotations), CC BY.
+- Images: Finland's Family History Association, through [Zenodo](https://zenodo.org/records/15836012).
+- HTRflow is EUPL-1.2 and is not included; see [ADR 0001](docs/adr/0001-external-htrflow-extension.md).
+
+This is an independent project. It is not made or endorsed by Riksarkivet.
