@@ -28,6 +28,7 @@ Explicit user instructions override automatic mode selection. A mention of a pas
 
 - Never fabricate, round away or cherry-pick results. Keep negative and inconclusive ones.
 - Automatic methods receive an image and a reference index. Never give them true table boxes, form identities, column counts or layout labels. Oracle runs are separate and labelled.
+- Protocol v1 and [docs/evaluation.md](docs/evaluation.md) are frozen. Never edit them; log deviations in `docs/experiments/README.md` or make a new version.
 - The test split is sealed. Never tune on it or look at it; open it once per frozen protocol, with the owner's approval.
 - Retrieval from annotated references is not unsupervised. Do not call it that.
 - Consensus templates, template matching and column correction from a known form are prior work ([docs/research/related-work.md](docs/research/related-work.md)). Do not claim them.

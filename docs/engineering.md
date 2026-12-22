@@ -29,7 +29,9 @@ Not added yet: CI, pre-commit hooks, OpenCV, HTRflow. The sprint that first need
 - The publication check needs a Git repository, because Git decides what is tracked. It cannot tell what a figure shows, so list each figure in [docs/figures/README.md](figures/README.md) after looking at it.
 - Real-data experiments have their own commands and never run inside `verify.py`.
 
-**Not covered yet.** Tests today cover the page reader, the annotation checks, the downloader and the checkers. Tests for coordinate transforms, metrics, repeatability and method inputs arrive with that code in Sprint 1.1 and later. HTRflow integration tests arrive in Sprint 1.7.
+**Covered.** Page reader, annotation checks, downloader, checkers, transforms, ground truth, scoring against hand-computed values, attempts to cheat the score, splits, intervals, and that the frozen protocol is unchanged.
+
+**Not covered yet.** Tests that a method cannot reach annotations arrive with the first method in Sprint 1.2. HTRflow integration tests arrive in Sprint 1.7.
 
 ## Code and tests
 
@@ -48,7 +50,10 @@ Write output to a log and keep the exit code. Do not pipe a check into `tail` or
 |---|---|---|
 | `scripts/verify.py`, `scripts/check_docs_workflow.py`, their tests, the `sprint` and `project-memory` skills, `docs/sprints/METHODOLOGY.md` and `TEMPLATE.md` | `korv9/swedish-historical-htr` at `b791713`, adapted | Written in the owner's repository; every commit to them is by the owner. Released here under Apache-2.0 by the owner's decision of 2026-12-22 |
 
-Approved for later, not copied yet: grouped and paired bootstrap, calibration and selective prediction, ruling masks and line fitting. Check history and third-party notices again when copying. Code, data and text from others cannot be relicensed here.
+| `src/htr_tables/bootstrap.py` | `year_metrics.py` in the same repository, adapted: draw counts instead of indices, equal group weights, one-sided limit, verdicts | As above |
+| Volume names and form notes in `catalogue.py`, `splits.py` | Written for the exploratory Sprint 0.2 of this project | Own work |
+
+Approved for later, not copied yet: calibration and selective prediction, ruling masks and line fitting. Check history and third-party notices again when copying. Code, data and text from others cannot be relicensed here.
 
 ## Git
 

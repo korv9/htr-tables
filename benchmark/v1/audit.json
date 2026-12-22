@@ -1,0 +1,256 @@
+{
+ "rephotographed pairs in the catalogue": 731,
+ "of these across two parishes": 0,
+ "all official pages": {
+  "pages": 1632,
+  "printed": 1044,
+  "hand-drawn": 588,
+  "volumes": 943,
+  "parishes": 377,
+  "groups": 370,
+  "effective groups": 118.3,
+  "largest group": 82
+ },
+ "splits": {
+  "train": {
+   "pages": 1252,
+   "printed": 855,
+   "hand-drawn": 397,
+   "volumes": 781,
+   "parishes": 347,
+   "groups": 340,
+   "effective groups": 125.3,
+   "largest group": 52
+  },
+  "dev": {
+   "pages": 188,
+   "printed": 93,
+   "hand-drawn": 95,
+   "volumes": 175,
+   "parishes": 131,
+   "groups": 127,
+   "effective groups": 64.5,
+   "largest group": 14
+  },
+  "test": {
+   "pages": 192,
+   "printed": 96,
+   "hand-drawn": 96,
+   "volumes": 174,
+   "parishes": 128,
+   "groups": 125,
+   "effective groups": 58.7,
+   "largest group": 16
+  }
+ },
+ "folds": {
+  "0": {
+   "pages": 251,
+   "printed": 171,
+   "hand-drawn": 80,
+   "volumes": 153,
+   "parishes": 69,
+   "groups": 67,
+   "effective groups": 17.2,
+   "largest group": 52,
+   "reference pages": 1001,
+   "printed reference pages": 684,
+   "queries with one catalogued form": 166,
+   "of these, form absent from the pool": 7,
+   "of these, 1 to 4 reference pages": 8
+  },
+  "1": {
+   "pages": 251,
+   "printed": 171,
+   "hand-drawn": 80,
+   "volumes": 159,
+   "parishes": 69,
+   "groups": 67,
+   "effective groups": 27.0,
+   "largest group": 34,
+   "reference pages": 1001,
+   "printed reference pages": 684,
+   "queries with one catalogued form": 167,
+   "of these, form absent from the pool": 10,
+   "of these, 1 to 4 reference pages": 0
+  },
+  "2": {
+   "pages": 250,
+   "printed": 171,
+   "hand-drawn": 79,
+   "volumes": 148,
+   "parishes": 70,
+   "groups": 69,
+   "effective groups": 28.0,
+   "largest group": 32,
+   "reference pages": 1002,
+   "printed reference pages": 684,
+   "queries with one catalogued form": 163,
+   "of these, form absent from the pool": 32,
+   "of these, 1 to 4 reference pages": 2
+  },
+  "3": {
+   "pages": 250,
+   "printed": 171,
+   "hand-drawn": 79,
+   "volumes": 157,
+   "parishes": 69,
+   "groups": 68,
+   "effective groups": 28.6,
+   "largest group": 31,
+   "reference pages": 1002,
+   "printed reference pages": 684,
+   "queries with one catalogued form": 169,
+   "of these, form absent from the pool": 38,
+   "of these, 1 to 4 reference pages": 3
+  },
+  "4": {
+   "pages": 250,
+   "printed": 171,
+   "hand-drawn": 79,
+   "volumes": 164,
+   "parishes": 70,
+   "groups": 69,
+   "effective groups": 29.9,
+   "largest group": 26,
+   "reference pages": 1002,
+   "printed reference pages": 684,
+   "queries with one catalogued form": 170,
+   "of these, form absent from the pool": 5,
+   "of these, 1 to 4 reference pages": 0
+  }
+ },
+ "cohorts": {
+  "all": {
+   "pages": 192,
+   "printed": 96,
+   "hand-drawn": 96,
+   "volumes": 174,
+   "parishes": 128,
+   "groups": 125,
+   "effective groups": 58.7,
+   "largest group": 16
+  },
+  "no_training_volume": {
+   "pages": 74,
+   "printed": 23,
+   "hand-drawn": 51,
+   "volumes": 71,
+   "parishes": 65,
+   "groups": 64,
+   "effective groups": 57.0,
+   "largest group": 3
+  },
+  "no_training_or_dev_volume": {
+   "pages": 64,
+   "printed": 22,
+   "hand-drawn": 42,
+   "volumes": 62,
+   "parishes": 57,
+   "groups": 56,
+   "effective groups": 50.0,
+   "largest group": 3
+  },
+  "no_training_parish": {
+   "pages": 19,
+   "printed": 4,
+   "hand-drawn": 15,
+   "volumes": 19,
+   "parishes": 17,
+   "groups": 17,
+   "effective groups": 15.7,
+   "largest group": 2
+  },
+  "no_training_group": {
+   "pages": 19,
+   "printed": 4,
+   "hand-drawn": 15,
+   "volumes": 19,
+   "parishes": 17,
+   "groups": 17,
+   "effective groups": 15.7,
+   "largest group": 2
+  },
+  "no_training_or_dev_group": {
+   "pages": 15,
+   "printed": 2,
+   "hand-drawn": 13,
+   "volumes": 15,
+   "parishes": 13,
+   "groups": 13,
+   "effective groups": 11.8,
+   "largest group": 2
+  },
+  "all, printed": {
+   "pages": 96,
+   "printed": 96,
+   "hand-drawn": 0,
+   "volumes": 86,
+   "parishes": 65,
+   "groups": 64,
+   "effective groups": 44.3,
+   "largest group": 5
+  },
+  "all, hand-drawn": {
+   "pages": 96,
+   "printed": 0,
+   "hand-drawn": 96,
+   "volumes": 88,
+   "parishes": 75,
+   "groups": 73,
+   "effective groups": 37.5,
+   "largest group": 11
+  },
+  "no_training_volume, printed": {
+   "pages": 23,
+   "printed": 23,
+   "hand-drawn": 0,
+   "volumes": 23,
+   "parishes": 22,
+   "groups": 22,
+   "effective groups": 21.2,
+   "largest group": 2
+  },
+  "no_training_volume, hand-drawn": {
+   "pages": 51,
+   "printed": 0,
+   "hand-drawn": 51,
+   "volumes": 48,
+   "parishes": 46,
+   "groups": 45,
+   "effective groups": 40.0,
+   "largest group": 3
+  },
+  "no_training_or_dev_volume, printed": {
+   "pages": 22,
+   "printed": 22,
+   "hand-drawn": 0,
+   "volumes": 22,
+   "parishes": 21,
+   "groups": 21,
+   "effective groups": 20.2,
+   "largest group": 2
+  },
+  "no_training_or_dev_volume, hand-drawn": {
+   "pages": 42,
+   "printed": 0,
+   "hand-drawn": 42,
+   "volumes": 40,
+   "parishes": 39,
+   "groups": 38,
+   "effective groups": 33.9,
+   "largest group": 3
+  }
+ },
+ "forms in training": {
+  "pages with one catalogued form": 835,
+  "forms": 37,
+  "forms with one page": 5,
+  "forms with fewer than 5 pages": 19,
+  "forms found in one source group only": 22
+ },
+ "reference pages per test query": [
+  1200,
+  1252
+ ]
+}

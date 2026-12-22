@@ -1,0 +1,61 @@
+{
+ "protocol": "v1",
+ "date": "2026-12-22",
+ "enforced sha256": {
+  "docs/experiments/protocol-v1.md": "062c2532aec5d6db206fd44251d77448985ee98bf73cff11a2f2f3a8511294e0",
+  "docs/evaluation.md": "d71690bce5ff68f72755313aea8eaadca54cf55e46ff4cbd2652914e4fb64799",
+  "benchmark/v1/pages.csv": "bfb3207aa7e1869bf8237e9e46e9075c57a71fb9e561b56e6b889931547a6724"
+ },
+ "settings": {
+  "tolerances": [
+   0.01,
+   0.02,
+   0.03
+  ],
+  "primary tolerance": 0.02,
+  "table detection IoU": 0.5,
+  "target difference": 0.03,
+  "bootstrap draws": 10000,
+  "folds": 5,
+  "fold seed": 0,
+  "places joined": [
+   [
+    "helsingin_pitaja",
+    "helsinki"
+   ],
+   [
+    "iisalmen_kaupunkiseurakunta",
+    "iisalmen_maaseurakunta"
+   ],
+   [
+    "kuopio",
+    "kuopion_tuomiokirkkosrk"
+   ],
+   [
+    "lappee",
+    "lappeenranta"
+   ],
+   [
+    "oulu",
+    "oulujoki"
+   ],
+   [
+    "turun_ruotsalainen",
+    "turun_suomalainen",
+    "turun_tuomiokirkkosrk"
+   ]
+  ]
+ },
+ "truth sha256": {
+  "train": "3dcdd6ad416bec4fffb75d5b4add907bebf4328dd5bb816c89fd49237e58faac",
+  "dev": "813f01f2e547eb570348e3dc50aa62090cb016270888336b8adaa98a2040619f"
+ },
+ "code sha256 at the freeze, for information": {
+  "src/htr_tables/contracts.py": "57a00c4d0f7f8640ee0d095780d89a6eb3ad69abf05925ab5fb300a8fd139d88",
+  "src/htr_tables/geometry.py": "723a5dfd5f7911490ddb2bcbe53cc89a62e47ec448c6854791406112b808afc0",
+  "src/htr_tables/truth.py": "2c4744353b5f61dd1efb3201f2baba1a3c8008da3bc3b5a945270d90250eab43",
+  "src/htr_tables/metrics.py": "b5823aee5f627ec064b247b83a247f8ee1a6edfd529663d79914a63a15b0b35e",
+  "src/htr_tables/bootstrap.py": "5c25b6851d050f04d684e643c8d0ff5987aaf95a9029a6f6170ebf2e5bc407de",
+  "src/htr_tables/splits.py": "8b18f3d799a38a98ad79a93b6a153e3a4221567c469afb07dea4ef734affc46b"
+ }
+}

@@ -4,12 +4,13 @@ Can automatically retrieved reference documents improve column reconstruction in
 
 Many archive forms were printed centrally and used in hundreds of parishes. If the system can find annotated pages that use the same form, it can borrow their columns. The open question is whether that helps on volumes it has never seen, and whether it knows when not to.
 
-**Status:** foundation only (Sprint 1.0). The package can download, read and check the dataset. No method or evaluation is implemented, and there are no benchmark results. Early exploratory numbers are in [prior findings](docs/research/prior-findings.md).
+**Status:** the benchmark is ready (Sprint 1.1): scoring, splits, statistics and a frozen protocol. No method is implemented, and there are no results. Early exploratory numbers are in [prior findings](docs/research/prior-findings.md).
 
 | Read | For |
 |---|---|
 | [Architecture](docs/architecture.md) | Planned methods M0 to M3 and what is and is not unsupervised |
 | [Protocol](docs/experiments/protocol-v1.md) | How success, failure and doubt are defined |
+| [Evaluation](docs/evaluation.md) | Coordinates, matching, metrics and what they can tell |
 | [Related work](docs/research/related-work.md) | What others did first |
 | [Dataset](docs/datasets/finnish-migration.md) | Rights, leakage and limits |
 | [Sprints](docs/sprints/README.md) | History and roadmap |
@@ -34,6 +35,7 @@ uv run python -m htr_tables.dataset sample   # 24 images, about 31 MB
 uv run python -m htr_tables.dataset full     # 2.55 GB; needs a valid sample
 uv run python -m htr_tables.dataset verify   # check what is on disk
 uv run python -m htr_tables.quality          # rewrite the quality report
+uv run python -m htr_tables.benchmark check  # rebuild folds and cohorts, compare with the manifest
 ```
 
 Downloads resume, and stop if less than 6 GB would remain free. The full run needs about 5.2 GB at its peak and 2.8 GB afterwards.

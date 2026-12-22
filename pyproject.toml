@@ -6,7 +6,11 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-dependencies = ["matplotlib>=3.10", "pillow>=11"]
+dependencies = [
+    "matplotlib>=3.10",
+    "numpy>=2",
+    "pillow>=11",
+]
 
 [dependency-groups]
 dev = ["mypy>=1.13", "pytest>=8", "ruff>=0.8"]
@@ -20,7 +24,7 @@ packages = ["src/htr_tables"]
 
 # Name what goes in: the source archive must never pick up local data.
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "tests", "docs", "scripts", "README.md", "LICENSE", "AGENTS.md"]
+only-include = ["src", "tests", "docs", "benchmark", "scripts", "README.md", "LICENSE", "AGENTS.md"]
 
 [tool.ruff]
 line-length = 100

@@ -1,6 +1,6 @@
 # Architecture
 
-**Planned.** Only the dataset reader and checks exist. Numbers quoted here are exploratory; see [prior findings](research/prior-findings.md).
+**Planned.** No method exists yet. Built so far: dataset reader, records, coordinate transforms, scoring, splits and statistics. Numbers quoted here are exploratory; see [prior findings](research/prior-findings.md).
 
 ```mermaid
 flowchart LR
@@ -49,11 +49,18 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 ## Interfaces
 
 - A method takes an image and an index. It never receives a form name, a true box, a column count or the page's own source.
-- The evaluation code, not the method, removes the query's own parish from the index before the search.
-- Reference record: `page_id`, `volume_group`, `vector`, `boundaries`, `feature_version`.
-- Prediction record: `page_id`, image size, table boxes, boundaries, `method`, `confidence`, `decision`, `reason`, neighbours with distances, `code_version`.
+- The evaluation code, not the method, removes the query's own source group and fold from the index before the search, and afterwards checks which references were used.
+- Predictions, ground truth and their coordinates are defined in [evaluation](evaluation.md).
+- Reference record, for Sprint 1.3: `page_id`, `group_id`, `vector`, `boundaries`, `feature_version`.
 
-These records become code in Sprints 1.1 to 1.3, when something uses them.
+| Module | Holds |
+|---|---|
+| `dataset`, `catalogue` | Pinned downloads and checks |
+| `page2013`, `truth` | PAGE XML to cells; cells to straight boundaries |
+| `contracts`, `geometry` | Typed records; frames and transforms |
+| `metrics`, `bootstrap` | Scores; grouped, paired intervals |
+| `splits`, `benchmark` | Source groups, folds, pools, cohorts; manifest, study and freeze |
+| `quality` | Dataset quality report |
 
 ## HTRflow
 

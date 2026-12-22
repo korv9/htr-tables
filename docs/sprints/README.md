@@ -14,3 +14,4 @@ Process: [METHODOLOGY.md](METHODOLOGY.md). Record format: [TEMPLATE.md](TEMPLATE
 | Sprint | Title | Status | Delivery target | Confidence | Summary |
 |---|---|---|---|---|---|
 | [1.0](tables/1.0-repository-foundation.md) | Repository Foundation and Research Protocol | `VERIFIED` | `local` | `VERIFIED` | Agent instructions, five skills, verification, seven ADRs, draft protocol |
+| [1.1](tables/1.1-evaluation-benchmark.md) | Data Contracts, Evaluation Benchmark and Protocol | `VERIFIED` | `local` | `VERIFIED` | Scoring, source groups, folds, statistics, frozen protocol v1 |

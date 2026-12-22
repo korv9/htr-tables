@@ -11,6 +11,8 @@ For decisions that outlive a sprint. Small or reversible choices belong in the s
 | [0005](0005-automatic-localisation-is-principal.md) | Automatic localisation is the principal setting | Accepted |
 | [0006](0006-unseen-volumes-by-exclusion.md) | Unseen reference volumes by exclusion | Accepted |
 | [0007](0007-public-and-restricted-data.md) | Public and restricted data | Accepted |
+| [0008](0008-boundary-scoring.md) | How column boundaries are scored | Accepted |
+| [0009](0009-source-groups.md) | Source groups are connected components | Accepted |
 
 Each ADR has the seven fields that `scripts/check_docs_workflow.py` checks. To replace one, write a new ADR and mark the old one as superseded.
 

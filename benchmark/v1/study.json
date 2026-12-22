@@ -1,0 +1,372 @@
+{
+ "note": "Properties of the metric and the interval. No method has been run.",
+ "training truth sha256": "3dcdd6ad416bec4fffb75d5b4add907bebf4328dd5bb816c89fd49237e58faac",
+ "metric": {
+  "pages": 1252,
+  "pages without a data table": 1,
+  "tables": 2242,
+  "boundaries": 22439,
+  "share slanting more than": {
+   "1%": 0.321,
+   "2%": 0.229,
+   "3%": 0.042
+  },
+  "share of columns narrower than": {
+   "1%": 0.0,
+   "2%": 0.031,
+   "3%": 0.101,
+   "4%": 0.208,
+   "6%": 0.501
+  },
+  "median column width": 0.06,
+  "probes": {
+   "truth": {
+    "boundary F1 @1%": 1.0,
+    "boundary F1 @2%": 1.0,
+    "boundary F1 @3%": 1.0,
+    "column counts right": 1.0,
+    "structure right": 1.0
+   },
+   "truth, every line upright": {
+    "boundary F1 @1%": 0.783,
+    "boundary F1 @2%": 0.975,
+    "boundary F1 @3%": 0.998,
+    "column counts right": 1.0,
+    "structure right": 0.889
+   },
+   "truth + 1 random line per table": {
+    "boundary F1 @1%": 0.951,
+    "boundary F1 @2%": 0.951,
+    "boundary F1 @3%": 0.951,
+    "column counts right": 0.001,
+    "structure right": 0.001
+   },
+   "truth + 2 random lines per table": {
+    "boundary F1 @1%": 0.907,
+    "boundary F1 @2%": 0.907,
+    "boundary F1 @3%": 0.907,
+    "column counts right": 0.001,
+    "structure right": 0.001
+   },
+   "truth + 5 random lines per table": {
+    "boundary F1 @1%": 0.798,
+    "boundary F1 @2%": 0.798,
+    "boundary F1 @3%": 0.798,
+    "column counts right": 0.001,
+    "structure right": 0.001
+   },
+   "truth + 10 random lines per table": {
+    "boundary F1 @1%": 0.666,
+    "boundary F1 @2%": 0.666,
+    "boundary F1 @3%": 0.666,
+    "column counts right": 0.001,
+    "structure right": 0.001
+   },
+   "truth + 40 random lines per table": {
+    "boundary F1 @1%": 0.338,
+    "boundary F1 @2%": 0.338,
+    "boundary F1 @3%": 0.338,
+    "column counts right": 0.001,
+    "structure right": 0.001
+   },
+   "outline only": {
+    "boundary F1 @1%": 0.338,
+    "boundary F1 @2%": 0.338,
+    "boundary F1 @3%": 0.338,
+    "column counts right": 0.002,
+    "structure right": 0.002
+   },
+   "even columns, right number": {
+    "boundary F1 @1%": 0.306,
+    "boundary F1 @2%": 0.436,
+    "boundary F1 @3%": 0.528,
+    "column counts right": 1.0,
+    "structure right": 0.002
+   },
+   "even grid of 25 columns": {
+    "boundary F1 @1%": 0.281,
+    "boundary F1 @2%": 0.473,
+    "boundary F1 @3%": 0.542,
+    "column counts right": 0.001,
+    "structure right": 0.001
+   },
+   "even grid of 50 columns": {
+    "boundary F1 @1%": 0.259,
+    "boundary F1 @2%": 0.33,
+    "boundary F1 @3%": 0.336,
+    "column counts right": 0.001,
+    "structure right": 0.001
+   },
+   "even grid of 100 columns": {
+    "boundary F1 @1%": 0.166,
+    "boundary F1 @2%": 0.185,
+    "boundary F1 @3%": 0.187,
+    "column counts right": 0.001,
+    "structure right": 0.001
+   },
+   "inner lines moved, sd 0.5% of width": {
+    "boundary F1 @1%": 0.964,
+    "boundary F1 @2%": 1.0,
+    "boundary F1 @3%": 1.0,
+    "column counts right": 1.0,
+    "structure right": 0.999
+   },
+   "inner lines moved, sd 1% of width": {
+    "boundary F1 @1%": 0.754,
+    "boundary F1 @2%": 0.966,
+    "boundary F1 @3%": 0.998,
+    "column counts right": 1.0,
+    "structure right": 0.522
+   },
+   "inner lines moved, sd 2% of width": {
+    "boundary F1 @1%": 0.541,
+    "boundary F1 @2%": 0.783,
+    "boundary F1 @3%": 0.916,
+    "column counts right": 1.0,
+    "structure right": 0.023
+   }
+  }
+ },
+ "intervals": {
+  "training folds, printed": {
+   "pages": 855,
+   "groups": 252,
+   "normal, rho 0.0": {
+    "coverage": 0.949,
+    "finds +0.03": 1.0,
+    "80% power at": 0.015,
+    "standard error": 0.0054
+   },
+   "normal, rho 0.3": {
+    "coverage": 0.943,
+    "finds +0.03": 0.82,
+    "80% power at": 0.029,
+    "standard error": 0.0105
+   },
+   "normal, rho 0.6": {
+    "coverage": 0.93,
+    "finds +0.03": 0.65,
+    "80% power at": 0.037,
+    "standard error": 0.014
+   },
+   "skewed, rho 0.0": {
+    "coverage": 0.946,
+    "finds +0.03": 1.0,
+    "80% power at": 0.014,
+    "standard error": 0.0055
+   },
+   "skewed, rho 0.3": {
+    "coverage": 0.91,
+    "finds +0.03": 0.98,
+    "80% power at": 0.022,
+    "standard error": 0.0104
+   },
+   "skewed, rho 0.6": {
+    "coverage": 0.881,
+    "finds +0.03": 0.9,
+    "80% power at": 0.027,
+    "standard error": 0.014
+   }
+  },
+  "training folds, hand-drawn": {
+   "pages": 397,
+   "groups": 198,
+   "normal, rho 0.0": {
+    "coverage": 0.947,
+    "finds +0.03": 0.96,
+    "80% power at": 0.022,
+    "standard error": 0.008
+   },
+   "normal, rho 0.3": {
+    "coverage": 0.95,
+    "finds +0.03": 0.83,
+    "80% power at": 0.029,
+    "standard error": 0.0104
+   },
+   "normal, rho 0.6": {
+    "coverage": 0.947,
+    "finds +0.03": 0.68,
+    "80% power at": 0.034,
+    "standard error": 0.0123
+   },
+   "skewed, rho 0.0": {
+    "coverage": 0.947,
+    "finds +0.03": 1.0,
+    "80% power at": 0.02,
+    "standard error": 0.0079
+   },
+   "skewed, rho 0.3": {
+    "coverage": 0.934,
+    "finds +0.03": 0.93,
+    "80% power at": 0.025,
+    "standard error": 0.0105
+   },
+   "skewed, rho 0.6": {
+    "coverage": 0.933,
+    "finds +0.03": 0.86,
+    "80% power at": 0.028,
+    "standard error": 0.0122
+   }
+  },
+  "test, printed": {
+   "pages": 96,
+   "groups": 64,
+   "normal, rho 0.0": {
+    "coverage": 0.939,
+    "finds +0.03": 0.47,
+    "80% power at": 0.046,
+    "standard error": 0.0166
+   },
+   "normal, rho 0.3": {
+    "coverage": 0.947,
+    "finds +0.03": 0.37,
+    "80% power at": 0.051,
+    "standard error": 0.0183
+   },
+   "normal, rho 0.6": {
+    "coverage": 0.939,
+    "finds +0.03": 0.32,
+    "80% power at": 0.059,
+    "standard error": 0.0211
+   },
+   "skewed, rho 0.0": {
+    "coverage": 0.919,
+    "finds +0.03": 0.55,
+    "80% power at": 0.037,
+    "standard error": 0.0164
+   },
+   "skewed, rho 0.3": {
+    "coverage": 0.927,
+    "finds +0.03": 0.41,
+    "80% power at": 0.043,
+    "standard error": 0.0188
+   },
+   "skewed, rho 0.6": {
+    "coverage": 0.887,
+    "finds +0.03": 0.34,
+    "80% power at": 0.045,
+    "standard error": 0.0225
+   }
+  },
+  "test without training volume, printed": {
+   "pages": 23,
+   "groups": 22,
+   "normal, rho 0.0": {
+    "coverage": 0.923,
+    "finds +0.03": 0.17,
+    "80% power at": 0.092,
+    "standard error": 0.0333
+   },
+   "normal, rho 0.3": {
+    "coverage": 0.931,
+    "finds +0.03": 0.17,
+    "80% power at": 0.093,
+    "standard error": 0.0332
+   },
+   "normal, rho 0.6": {
+    "coverage": 0.919,
+    "finds +0.03": 0.19,
+    "80% power at": 0.095,
+    "standard error": 0.0354
+   },
+   "skewed, rho 0.0": {
+    "coverage": 0.793,
+    "finds +0.03": 0.08,
+    "80% power at": 0.051,
+    "standard error": 0.0335
+   },
+   "skewed, rho 0.3": {
+    "coverage": 0.863,
+    "finds +0.03": 0.12,
+    "80% power at": 0.063,
+    "standard error": 0.034
+   },
+   "skewed, rho 0.6": {
+    "coverage": 0.869,
+    "finds +0.03": 0.1,
+    "80% power at": 0.064,
+    "standard error": 0.034
+   }
+  },
+  "test without training or development volume, printed": {
+   "pages": 22,
+   "groups": 21,
+   "normal, rho 0.0": {
+    "coverage": 0.926,
+    "finds +0.03": 0.17,
+    "80% power at": 0.093,
+    "standard error": 0.0343
+   },
+   "normal, rho 0.3": {
+    "coverage": 0.932,
+    "finds +0.03": 0.16,
+    "80% power at": 0.094,
+    "standard error": 0.0334
+   },
+   "normal, rho 0.6": {
+    "coverage": 0.926,
+    "finds +0.03": 0.17,
+    "80% power at": 0.097,
+    "standard error": 0.0355
+   },
+   "skewed, rho 0.0": {
+    "coverage": 0.782,
+    "finds +0.03": 0.08,
+    "80% power at": 0.052,
+    "standard error": 0.0358
+   },
+   "skewed, rho 0.3": {
+    "coverage": 0.855,
+    "finds +0.03": 0.1,
+    "80% power at": 0.063,
+    "standard error": 0.0346
+   },
+   "skewed, rho 0.6": {
+    "coverage": 0.868,
+    "finds +0.03": 0.09,
+    "80% power at": 0.065,
+    "standard error": 0.0349
+   }
+  },
+  "test, unseen parish, all pages": {
+   "pages": 19,
+   "groups": 17,
+   "normal, rho 0.0": {
+    "coverage": 0.915,
+    "finds +0.03": 0.16,
+    "80% power at": 0.102,
+    "standard error": 0.0372
+   },
+   "normal, rho 0.3": {
+    "coverage": 0.919,
+    "finds +0.03": 0.16,
+    "80% power at": 0.103,
+    "standard error": 0.0379
+   },
+   "normal, rho 0.6": {
+    "coverage": 0.91,
+    "finds +0.03": 0.16,
+    "80% power at": 0.106,
+    "standard error": 0.0392
+   },
+   "skewed, rho 0.0": {
+    "coverage": 0.742,
+    "finds +0.03": 0.06,
+    "80% power at": 0.053,
+    "standard error": 0.0369
+   },
+   "skewed, rho 0.3": {
+    "coverage": 0.846,
+    "finds +0.03": 0.08,
+    "80% power at": 0.066,
+    "standard error": 0.0383
+   },
+   "skewed, rho 0.6": {
+    "coverage": 0.836,
+    "finds +0.03": 0.08,
+    "80% power at": 0.067,
+    "standard error": 0.0385
+   }
+  }
+ }
+}

@@ -41,11 +41,29 @@ Counted from file names and the public catalogue.
 
 Of the 74 test pages, which come from 71 books in 65 parishes:
 
+- **Only 23 are printed**, and 51 are hand-drawn.
 - 64 also share no book with the development split.
 - 19 are from a parish outside training, and 15 from a parish outside both training and development.
 - 24 have one catalogued form.
 
 Across the whole test split, 96 pages have one catalogued form, and every one of those forms occurs in training.
+
+## Source groups
+
+The catalogue lists 731 pairs of volumes photographed twice. **None crosses a parish border**, so grouping by parish already keeps second scans together. As a precaution, parishes of one place are joined as well: Helsinki, Iisalmi, Kuopio, Lappee, Oulu and Turku. That was judged from names; no shared volume is known.
+
+| | Pages | Parishes | Groups | Effective groups | Largest group |
+|---|---:|---:|---:|---:|---:|
+| Training | 1,252 | 347 | 340 | 125 | 52 pages |
+| Development | 188 | 131 | 127 | 65 | 14 |
+| Test | 192 | 128 | 125 | 59 | 16 |
+| All three | 1,632 | 377 | 370 | 118 | 82 |
+
+Each of the five training folds has 250 or 251 pages, of which 171 are printed, and leaves about 1,000 pages as references, 684 of them printed. Of 37 catalogued forms in training, 22 occur in one source group only. For 92 of 835 catalogued queries the form is therefore absent from the allowed references, with 5 to 38 such queries per fold. All counts: `benchmark/v1/audit.json`.
+
+The catalogue comes from [htr-table-pipeline](https://github.com/TurkuNLP/htr-table-pipeline) (Apache-2.0) at `1a200e7`. `python -m htr_tables.catalogue` downloads it to `data/`.
+
+## Near duplicates
 
 A perceptual hash gave no confirmed duplicates in training. It flagged six train–test pairs, which were not viewed because the test split is sealed.
 
