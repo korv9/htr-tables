@@ -262,6 +262,14 @@ def test_booking_stops_at_each_limit(tmp_path: Path) -> None:
         cloud.book("x", 0.1, 0.2, cloud.Use(24.9, 0.0), tmp_path)
 
 
+def test_a_changed_program_does_not_start_a_new_limit(tmp_path: Path) -> None:
+    confirm(tmp_path)
+    cloud.book("maps-modal-gpu-f6dc32fa", 0.7, 1.4, NONE, tmp_path)
+    with pytest.raises(Refused, match="owner's approval"):
+        cloud.book("maps-modal-gpu-0968c3b1", 0.4, 0.8, NONE, tmp_path)
+    cloud.book("other-modal-gpu-0968c3b1", 0.4, 0.8, NONE, tmp_path)
+
+
 def test_experiments_of_the_sprint_share_six_dollars(tmp_path: Path) -> None:
     confirm(tmp_path)
     cloud.book("folds-modal-gpu-a", 2, 4.5, NONE, tmp_path)

@@ -1,0 +1,296 @@
+"""Tables and figures of `docs/models`, written from the stored results. No number is typed here
+except costs, which no result file holds in one place; each names the record it comes from.
+
+write   put the generated parts into the documents and draw the figures
+check   fail if a generated part differs from the stored results
+"""
+
+import argparse
+import json
+import re
+import sys
+from collections.abc import Mapping
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+BENCH, DOCS, FIGURES = Path("benchmark"), Path("docs/models"), Path("docs/figures")
+PRINTED, DRAWN = "printed", "hand-drawn"
+F1, WHOLE = "boundary F1 @2%", "structure right"
+COUNT, COLUMNS = "table count right", "column counts right"
+METERED, HOUR = 1.6, 0.0473 + 0.008  # as in `cloud.py`: one core and 1 GiB, dollars per hour
+UNKNOWN = "not measured"
+
+
+@dataclass(frozen=True)
+class Model:
+    name: str
+    card: str
+    idea: str
+    sprint: str
+    commit: str
+    status: str
+    training: str  # dollars or time, with its record
+    seconds: float | None  # per page on a processor, median
+    cores: int = 1
+    record: str = ""  # of the seconds
+    label: str = "nested folds"
+
+
+MODELS = (
+    Model("M0", "m0", "Connected rulings are tables", "1.2", "8262ea1", "Superseded by M0+",
+          "None", 0.046, 1, "0002"),
+    Model("M0+", "m0-plus", "Slanted lines over 32 bands, with rules", "1.2", "8262ea1",
+          "Baseline", "None", 0.063, 1, "0010"),
+    Model("M1", "m1", "Copy the best annotated reference", "1.3", "1e97775",
+          "Superseded by M2-5", "None", 0.182, 1, "0004"),
+    Model("M2", "m2", "Let the best references vote", "1.4", "87108d2", "Superseded by M2-5",
+          "None", None),
+    Model("M2-5", "m2", "Five equal votes", "1.4", "87108d2", "Part of M3 and M6b-P4", "None",
+          0.171, 1, "0010"),
+    Model("M3", "m3", "Choose M0+ or M2-5 per page", "1.5", "7a2948e",
+          "Best method without a network", "Under 1 s", 0.237, 1, "0010"),
+    Model("M4a", "m4", "Union of lines", "1.5.1", "35d05e5", "Rejected", "None", None),
+    Model("M4b", "m4", "Each line judged alone", "1.5.1", "35d05e5", "Rejected", "None", None),
+    Model("M4c", "m4", "Best path through the lines", "1.5.1", "35d05e5",
+          "Gate missed; its search is used by M6", "None", 0.26, 1, "0014"),
+    Model("M5", "m5", "Learned values for the lines of M4", "1.5.2", "b30af5e", "Rejected",
+          "Under 4 min, processor", None),
+    Model("M6a", "m6a", "U-Net from scratch", "1.5.2", "b30af5e", "Pilot only",
+          "About $0.35 per network", None, label="one fold"),
+    Model("M6b", "m6b", "U-Net on a pretrained encoder", "1.5.3", "2f48893",
+          "Network of the incumbent", "$0.32 per network", 1.6, 2, "0017"),
+    Model("M6b-P1", "m6b-p1", "Rule for dividing tables", "1.5.4", "uncommitted", "Rejected",
+          "None", 1.6, 2, "0021"),
+    Model("M6b-P2", "m6b-p2", "Whole hypotheses, geometry", "1.5.4", "uncommitted",
+          "Fallback without references", "None", 1.6, 2, "0021"),
+    Model("M6b-P3", "m6b-p3", "P2 with votes of references", "1.5.4", "uncommitted",
+          "Alternative, level with P4", "None", 1.77, 2, "0021"),
+    Model("M6b-P4", "m6b-p4", "Regression: one table or two", "1.5.4", "uncommitted",
+          "**Incumbent** (experimental)", "Under 1 s, processor", 1.77, 2, "0021"),
+    Model("M6b-bands", "m6b-bands", "Second look in 8 to 64 bands", "1.5.4", "uncommitted",
+          "Rejected", "None", 1.63, 2, "0023"),
+)  # fmt: skip
+
+
+def read(sprint: str) -> dict[str, Any]:
+    result: dict[str, Any] = json.loads((BENCH / f"results-{sprint}.json").read_text("utf-8"))
+    return result
+
+
+def scores() -> dict[str, dict[str, Any]]:
+    """Means per method and material, five outer folds. M6a has one fold and is kept apart."""
+    result: dict[str, dict[str, Any]] = dict(read("1.5.4")["every method, all five folds"])
+    first = read("1.2")["out of fold"]["M0-oof"]
+    names = {"mean table IoU": "table IoU", "missing boundaries per page": "missing boundaries",
+             "additional boundaries per page": "additional boundaries"}  # fmt: skip
+    result["M0"] = {m: {names.get(k, k): v for k, v in first[m].items()} for m in (PRINTED, DRAWN)}
+    return result
+
+
+def shown(row: Mapping[str, Any], key: str, percent: bool = False) -> str:
+    if key not in row:
+        return "–"
+    return f"{100 * row[key]:.1f}%" if percent else f"{row[key]:.3f}"
+
+
+def both(row: Mapping[str, Any], key: str, percent: bool = False) -> str:
+    return f"{shown(row[PRINTED], key, percent)} / {shown(row[DRAWN], key, percent)}"
+
+
+def cost(m: Model) -> str:
+    if m.seconds is None:
+        return UNKNOWN
+    return f"${METERED * m.seconds * m.cores * HOUR / 3.6:.3f}"
+
+
+def table_of_methods() -> str:
+    found = scores()
+    lines = ["| Method | F1 at 0.5% | F1 at 1% | F1 at 2% | F1 at 3% | Whole pages | "
+             "Column counts | Number of tables |", "|---|---|---|---|---|---|---|---|"]  # fmt: skip
+    for m in MODELS:
+        if m.name not in found:
+            continue
+        row = found[m.name]
+        cells = [both(row, f"boundary F1 @{t}%") for t in ("0.5", "1", "2", "3")]
+        cells += [both(row, k, True) for k in (WHOLE, COLUMNS, COUNT)]
+        lines.append(f"| [{m.name}](cards/{m.card}.md) | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def table_of_errors() -> str:
+    found = scores()
+    lines = ["| Method | Table overlap | Missing lines per page | Extra lines per page | "
+             "Pages with tables merged | Pages with tables split |",
+             "|---|---|---|---|---|---|"]  # fmt: skip
+    for m in MODELS:
+        if m.name in found:
+            row = found[m.name]
+            cells = [both(row, k) for k in ("table IoU", "missing boundaries",
+                                            "additional boundaries")]  # fmt: skip
+            cells += [both(row, k, True) for k in ("merged", "split")]
+            lines.append(f"| {m.name} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def table_of_costs() -> str:
+    lines = ["| Method | Training | Seconds per page | Cores | Per 1,000 pages, estimated | "
+             "Time from |", "|---|---|---:|---:|---:|---|"]  # fmt: skip
+    for m in MODELS:
+        time = UNKNOWN if m.seconds is None else f"{m.seconds:g}"
+        lines.append(f"| {m.name} | {m.training} | {time} | {m.cores if m.seconds else '–'} | "
+                     f"{cost(m)} | {m.record or '–'} |")  # fmt: skip
+    return "\n".join(lines)
+
+
+def registry() -> str:
+    found = scores()
+    lines = ["| Model | Idea | Sprint, commit | Evidence | F1, printed / hand-drawn | "
+             "Whole pages | Status |", "|---|---|---|---|---|---|---|"]  # fmt: skip
+    for m in MODELS:
+        row = found.get(m.name) or pilot(m.name)
+        cells = [f"[{m.name}](cards/{m.card}.md)", m.idea, f"{m.sprint}, {m.commit}", m.label,
+                 both(row, F1), both(row, WHOLE, True), m.status]  # fmt: skip
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def pilot(name: str) -> dict[str, Any]:
+    result: dict[str, Any] = read("1.5.2")["means on fold 3"][name]
+    return result
+
+
+def results_of(card: str) -> str:
+    """The numbers of one card: its own rows, and M6b or M0+ beside them."""
+    own = [m for m in MODELS if m.card == card]
+    if own[0].name == "M6a":
+        names, found = ["M6a", "M6b"], {n: pilot(n) for n in ("M6a", "M6b")}
+        where = "Pilot: outer fold 3 only, 171 printed and 79 hand-drawn pages, one seed"
+    else:
+        found = scores()
+        rival = "M6b" if card.startswith("m6b-") else "M0+"
+        names = [m.name for m in own] + ([rival] if rival not in [m.name for m in own] else [])
+        where = "Five outer folds of the training split, 855 printed and 397 hand-drawn pages"
+    lines = [f"{where}. Printed / hand-drawn.", "",
+             "| | F1 at 1% | F1 at 2% | F1 at 3% | Whole pages | Number of tables |",
+             "|---|---|---|---|---|---|"]  # fmt: skip
+    for n in names:
+        cells = [both(found[n], f"boundary F1 @{t}%") for t in (1, 2, 3)]
+        cells += [both(found[n], WHOLE, True), both(found[n], COUNT, True)]
+        lines.append(f"| {n} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def parts() -> dict[Path, dict[str, str]]:
+    result = {
+        DOCS / "model-registry.md": {"registry": registry()},
+        DOCS / "model-comparison.md": {"methods": table_of_methods(), "errors": table_of_errors(),
+                                       "costs": table_of_costs()},
+    }  # fmt: skip
+    for card in dict.fromkeys(m.card for m in MODELS):
+        result[DOCS / "cards" / f"{card}.md"] = {"results": results_of(card)}
+    return result
+
+
+def filled(text: str, name: str, body: str) -> str:
+    pattern = rf"(<!-- generated: {name} -->\n).*?(<!-- end -->)"
+    new, count = re.subn(pattern, lambda m: f"{m[1]}{body}\n{m[2]}", text, flags=re.S)
+    if count != 1:
+        raise ValueError(f"expected one part named {name}, found {count}")
+    return new
+
+
+def stale() -> list[str]:
+    errors = []
+    for path, blocks in parts().items():
+        text = path.read_text("utf-8")
+        for name, body in blocks.items():
+            if filled(text, name, body) != text:
+                errors.append(f"{path.as_posix()}: '{name}' differs from benchmark/results-*.json")
+    return errors
+
+
+def draw() -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from htr_tables.baseline_report import BLUE, ORANGE
+    from htr_tables.partition_report import finish, plain
+    from htr_tables.quality import MUTED
+
+    found = scores()
+    order = ("M0", "M0+", "M1", "M2-5", "M3", "M4c", "M5", "M6b", "M6b-P4")
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
+    for ax, key, title, by in zip(axes, (F1, WHOLE), ("Boundary F1 at 2%", "Whole pages right, %"),
+                                  (1, 100), strict=True):  # fmt: skip
+        for m, colour in ((PRINTED, BLUE), (DRAWN, ORANGE)):
+            y = [by * found[n][m][key] for n in order]
+            ax.plot(range(len(order)), y, "-o", color=colour, lw=2, ms=7, mec="white", label=m)
+        ax.set_xticks(range(len(order)), order)
+        ax.set_ylim(0, by)
+        ax.set_title(title, loc="left", fontsize=10)
+        plain(ax)
+        ax.grid(axis="x", visible=False)
+        ax.grid(axis="y", color="#e6e8eb", lw=0.8)
+    axes[1].legend(frameon=False, fontsize=9, loc="upper left")
+    finish(fig, FIGURES / "models_evolution.png")
+
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=False)
+    beside = {"M1": (-22, -12), "M2-5": (-32, 4), "M3": (-8, -15), "M4c": (7, 3), "M5": (7, -11),
+              "M6b": (-28, 3)}  # fmt: skip
+    for ax, m in zip(axes, (PRINTED, DRAWN), strict=True):
+        for n in order:
+            new = n.startswith("M6")
+            x, y = found[n][m][F1], 100 * found[n][m][WHOLE]
+            ax.plot(x, y, "o", color=BLUE if new else MUTED, ms=9, mec="white")
+            if m == DRAWN and n in ("M3", "M4c", "M5", "M2-5"):
+                continue  # on top of M0+ or M1
+            text = {"M0+": "M0+, M3, M4c, M5", "M1": "M1, M2-5"}.get(n, n) if m == DRAWN else n
+            near = beside.get(n, (6, 5)) if m == PRINTED or n == "M6b" else (6, 5)
+            ax.annotate(text, (x, y), xytext=near, textcoords="offset points", fontsize=9)
+        ax.set_xlim(0.45, 1.05)
+        ax.set_ylim(-3, 75)
+        ax.set_xlabel("Boundary F1 at 2%")
+        ax.set_title(f"{m.capitalize()}: whole pages right, %", loc="left", fontsize=10)
+        plain(ax)
+    finish(fig, FIGURES / "models_f1_structure.png")
+
+    fig, own = plt.subplots(figsize=(7, 3.6))
+    places = {"M0": (8, -3), "M0+": (8, 4), "M2-5": (-32, -3), "M3": (-24, 6), "M4c": (8, -10),
+              "M6b": (-30, -9), "M6b-P2": (-50, 3), "M6b-P4": (8, 2)}  # fmt: skip
+    for spec in (s for s in MODELS if s.name in places and s.seconds):
+        x = METERED * (spec.seconds or 0) * spec.cores * HOUR / 3.6
+        whole = 50 * sum(found[spec.name][m][WHOLE] for m in (PRINTED, DRAWN))
+        own.plot(
+            x, whole, "o", color=BLUE if spec.name.startswith("M6") else MUTED, ms=9, mec="white"
+        )
+        own.annotate(spec.name, (x, whole), xytext=places[spec.name], textcoords="offset points",
+                    fontsize=9)  # fmt: skip
+    own.set_xscale("log")
+    own.set_xlabel("Dollars per 1,000 pages on rented processors, estimated (log scale)")
+    own.set_title("Whole pages right, %, mean of printed and hand-drawn", loc="left", fontsize=10)
+    own.set_ylim(-3, 60)
+    plain(own)
+    finish(fig, FIGURES / "models_cost.png")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
+    parser.add_argument("step", choices=("write", "check"))
+    if parser.parse_args().step == "write":
+        for path, blocks in parts().items():
+            text = path.read_text("utf-8")
+            for name, body in blocks.items():
+                text = filled(text, name, body)
+            path.write_text(text, encoding="utf-8", newline="\n")
+        draw()
+        return 0
+    wrong = stale()
+    print("\n".join(wrong) or "model_docs: PASS")
+    return int(bool(wrong))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

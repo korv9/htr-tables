@@ -133,3 +133,29 @@ def test_continuity_stays_short_and_complete(repo):
     found = _errors(repo)
     assert "missing field 'Blockers'" in found
     assert "longer than" in found
+
+
+def test_model_card_without_a_field(repo):
+    _edit(repo / "docs/models/cards/m0.md", "- **Ablations:** ", "- **Ablations:**\n")
+    assert "cards/m0.md: missing or empty field 'Ablations'" in _errors(repo)
+
+
+def test_model_card_outside_the_registry(repo):
+    shutil.copy(repo / "docs/models/cards/m0.md", repo / "docs/models/cards/m9.md")
+    assert "model-registry.md does not link m9.md" in _errors(repo)
+
+
+def test_model_documents_are_required(repo):
+    (repo / "docs/models/failure-taxonomy.md").unlink()
+    assert "Missing docs/models/failure-taxonomy.md" in _errors(repo)
+
+
+def test_numbers_of_the_model_documents_are_those_of_the_results():
+    from htr_tables import model_docs
+
+    assert model_docs.stale() == []
+    assert {m.card for m in model_docs.MODELS} == {
+        p.stem for p in (ROOT / "docs/models/cards").glob("*.md")
+    }
+    with pytest.raises(ValueError, match="expected one part"):
+        model_docs.filled("no marks", "results", "x")

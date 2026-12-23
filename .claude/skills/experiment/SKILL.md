@@ -13,11 +13,24 @@ Fill in: identifier, question, hypothesis, baseline, candidate, dataset and vers
 
 Then freeze: record the SHA-256 of the protocol and config. A later change needs a new version and a line under Deviations.
 
-Run where it is fastest and cheapest, which has so far been the owner's computer. In the cloud: estimate first, stay within `docs/cloud.md#budget`, and measure GPU types with the real workload before choosing one.
+**Modal first for heavy work:** training, and anything over ten minutes here that splits into parts and may leave this computer. Shorter work runs locally, since starting costs more than it saves. In the cloud: estimate first, try one small job, stay within `docs/cloud.md#budget`, and measure GPU types with the real workload before choosing one.
 
 ## After the run
 
 Record: actual config, commit or source snapshot, `uv.lock` hash, hardware, runtime, memory if measured, results with intervals, failure cases, deviations, limitations, interpretation, follow-up questions.
+
+## When a model or variant was made or changed
+
+In the same sprint, also when it was rejected:
+
+1. **Card** from `docs/models/model-card-template.md`, all fields. Write **not measured** rather than leave out or guess.
+2. **Registry and comparison:** add it to `MODELS` in `src/htr_tables/model_docs.py`, then run `uv run --extra neural python -m htr_tables.model_docs write`. Never type generated numbers.
+3. **Cost** of training and of use, measured or marked as an estimate.
+4. **Failures** by the names in `docs/models/failure-taxonomy.md`, with pages corrected and broken.
+5. **Decision** in `docs/models/model-selection.md`, with the rule that was frozen.
+6. **Reproducibility:** what was run again, and whether bits, a stated tolerance or scores were equal.
+
+`scripts/check_docs_workflow.py` checks cards and registry; a test compares the numbers with the results.
 
 ## Label every result
 

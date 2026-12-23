@@ -391,7 +391,8 @@ def limit_of(what: str) -> tuple[float, tuple[str, ...]]:
     """The limit for an experiment, and the starts of the names that share it."""
     if what.split("-")[0] in SPRINT:
         return SPRINT_LIMIT, tuple(f"{n}-" for n in SPRINT)
-    return EXPERIMENT_LIMIT, (what,)
+    # A changed program gives a new id, so the id alone would let a retry start a new $2.
+    return EXPERIMENT_LIMIT, (re.sub(r"-modal-(cpu|gpu)-[0-9a-f]{8}$", "-modal-", what),)
 
 
 def book(what: str, guess: float, cap: float, use: Use, here: Path = HERE) -> float:

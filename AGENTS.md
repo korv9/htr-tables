@@ -26,6 +26,7 @@ Explicit user instructions override automatic mode selection. A mention of a pas
 
 ## Research and Data Rules
 
+- Every new or changed model gets a card, a row in the registry and generated comparisons in [docs/models](docs/models/README.md), rejected ones too, in the same sprint.
 - Never fabricate, round away or cherry-pick results. Keep negative and inconclusive ones.
 - Automatic methods receive an image and a reference index. Never give them true table boxes, form identities, column counts or layout labels. Oracle runs are separate and labelled.
 - Protocol v1 and [docs/evaluation.md](docs/evaluation.md) are frozen. Never edit them; log deviations in `docs/experiments/README.md` or make a new version.
@@ -34,6 +35,7 @@ Explicit user instructions override automatic mode selection. A mention of a pas
 - Consensus templates, template matching and column correction from a known form are prior work ([docs/research/related-work.md](docs/research/related-work.md)). Do not claim them.
 - The images may not be redistributed. Images, crops, thumbnails, overlays and features stay in ignored folders. Training and development images, and what is computed from them, may go to the private Modal volumes, on European machines, by an approved list ([ADR 0016](docs/adr/0016-images-in-private-cloud.md)). Never the test set, SwedPop or ARDIS. No public endpoint, no other service.
 - Approved: `timm/resnet18.a1_in1k` for M6, M5, and M6 (pilot and five folds, done). Other weights, more training of M6 and M7 ([design](docs/experiments/m7-design.md)) need separate approval. Never commit weights or checkpoints. GPU runs are allowed on Modal within the owner's [budget](docs/cloud.md#budget), for approved experiments only.
+- Heavy work goes to Modal first; work of a few minutes stays local.
 - Use Modal only through `htr_tables.cloud`, which checks rights and cost ([docs/cloud.md](docs/cloud.md)). Never type in the owner's spending confirmation.
 
 ## Verification

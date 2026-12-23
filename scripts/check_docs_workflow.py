@@ -64,6 +64,41 @@ CONTINUITY_FIELDS = (
     "Data restrictions",
 )
 CONTINUITY_MAX_LINES = 40
+MODEL_DOCS = (
+    "README.md",
+    "model-registry.md",
+    "model-comparison.md",
+    "evaluation-methodology.md",
+    "failure-taxonomy.md",
+    "model-selection.md",
+    "model-card-template.md",
+)
+CARD_FIELDS = (
+    "Research hypothesis",
+    "Problem addressed",
+    "Architecture or algorithm",
+    "Design rationale",
+    "Inputs and outputs",
+    "Dataset and splits",
+    "Training procedure",
+    "Hyperparameters",
+    "Preprocessing and postprocessing",
+    "Evaluation methodology",
+    "Quantitative results",
+    "Statistical uncertainty",
+    "Baseline comparisons",
+    "Ablations",
+    "Failure analysis",
+    "Known limitations",
+    "Generalization evidence",
+    "Training and inference cost",
+    "Hardware requirements",
+    "Reproducibility",
+    "Licensing",
+    "Experiment and commit references",
+    "Model-selection decision",
+    "Lessons learned",
+)
 
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#\s]+)(?:#[^)]*)?\)")
 FIELD_RE = re.compile(
@@ -211,7 +246,29 @@ def check(root: Path) -> tuple[list[str], dict[str, int]]:
         if len(text.splitlines()) > CONTINUITY_MAX_LINES:
             errors.append(f"CONTINUITY.md: longer than {CONTINUITY_MAX_LINES} lines")
 
-    # 6. Line endings and links across all workflow docs.
+    # 6. Models: the fixed documents, and one complete card for every row of the registry.
+    models = root / "docs" / "models"
+    for name_ in MODEL_DOCS:
+        if not (models / name_).is_file():
+            errors.append(f"Missing docs/models/{name_}")
+    registry = models / "model-registry.md"
+    registry_text = registry.read_text(encoding="utf-8") if registry.is_file() else ""
+    cards = sorted((models / "cards").glob("*.md"))
+    for card in cards:
+        rel = _rel(card, root)
+        if f"(cards/{card.name})" not in registry_text:
+            errors.append(f"docs/models/model-registry.md does not link {card.name}")
+        text = card.read_text(encoding="utf-8")
+        for field in CARD_FIELDS:
+            if not re.search(rf"^- \*\*{re.escape(field)}:\*\* \S", text, re.M):
+                errors.append(f"{rel}: missing or empty field '{field}'")
+        for part in ("**Evidence:**", "Held-out test:", "<!-- generated: results -->"):
+            if part not in text:
+                errors.append(f"{rel}: missing '{part}'")
+        if "<!-- generated: results -->\n<!-- end -->" in text:
+            errors.append(f"{rel}: results are not generated")
+
+    # 7. Line endings and links across all workflow docs.
     doc_files = [
         root / "README.md",
         continuity,
@@ -221,7 +278,8 @@ def check(root: Path) -> tuple[list[str], dict[str, int]]:
         if df.is_file() and df != agents_md:
             _check_file(df, root, errors)
 
-    return errors, {"skills": len(skill_files), "sprints": sprint_count}
+    counts = {"skills": len(skill_files), "sprints": sprint_count, "cards": len(cards)}
+    return errors, counts
 
 
 def main() -> int:
@@ -232,7 +290,9 @@ def main() -> int:
             print(f"  - {err}")
         return 1
     print(
-        f"check_docs_workflow: PASS ({counts['skills']} skills, {counts['sprints']} sprint records)"
+        f"check_docs_workflow: PASS ({counts['skills']} skills, "
+        f"{counts['sprints']} sprint records, "
+        f"{counts['cards']} model cards)"
     )
     return 0
 

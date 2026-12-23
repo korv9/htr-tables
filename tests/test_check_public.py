@@ -22,6 +22,9 @@ def errors(root, name, content=b"x"):
         ("docs/figures/new.png", "not listed"),
         ("data/x.txt", "must stay local"),
         ("results/restricted/x.csv", "must stay local"),
+        ("models/notes.md", "must stay local"),
+        ("docs/models/weights.bin", "must stay local"),
+        ("docs/models/data/x.md", "must stay local"),
         ("features.npz", "data or model file"),
         ("tests/page.xml", "data or model file"),
     ],
@@ -62,3 +65,7 @@ def test_ignored_files_are_left_out_and_untracked_ones_are_not(tmp_path):
     (tmp_path / "data/secret.jpg").write_bytes(b"x")
     (tmp_path / "new.jpg").write_bytes(b"x")
     assert check_public.candidates(tmp_path) == [".gitignore", "new.jpg"]
+
+
+def test_text_about_models_may_be_published(tmp_path):
+    assert errors(tmp_path, "docs/models/cards/m0.md", "Plain text.\n") == ""

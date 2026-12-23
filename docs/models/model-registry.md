@@ -1,0 +1,31 @@
+# Model registry
+
+One row per model. The table is written by `python -m htr_tables.model_docs write` from `MODELS` in that module and the stored results. Do not edit it by hand.
+
+"Nested folds" are five outer folds of the training split, 855 printed and 397 hand-drawn pages. "One fold" is a pilot and cannot be compared with the others. No model has been scored on the sealed test split.
+
+<!-- generated: registry -->
+| Model | Idea | Sprint, commit | Evidence | F1, printed / hand-drawn | Whole pages | Status |
+|---|---|---|---|---|---|---|
+| [M0](cards/m0.md) | Connected rulings are tables | 1.2, 8262ea1 | nested folds | 0.470 / 0.504 | 0.0% / 1.3% | Superseded by M0+ |
+| [M0+](cards/m0-plus.md) | Slanted lines over 32 bands, with rules | 1.2, 8262ea1 | nested folds | 0.825 / 0.793 | 8.8% / 11.1% | Baseline |
+| [M1](cards/m1.md) | Copy the best annotated reference | 1.3, 1e97775 | nested folds | 0.882 / 0.591 | 45.6% / 0.0% | Superseded by M2-5 |
+| [M2](cards/m2.md) | Let the best references vote | 1.4, 87108d2 | nested folds | 0.890 / 0.594 | 48.8% / 0.0% | Superseded by M2-5 |
+| [M2-5](cards/m2.md) | Five equal votes | 1.4, 87108d2 | nested folds | 0.892 / 0.588 | 50.2% / 0.0% | Part of M3 and M6b-P4 |
+| [M3](cards/m3.md) | Choose M0+ or M2-5 per page | 1.5, 7a2948e | nested folds | 0.901 / 0.792 | 47.9% / 11.1% | Best method without a network |
+| [M4a](cards/m4.md) | Union of lines | 1.5.1, 35d05e5 | nested folds | 0.895 / 0.685 | 36.0% / 0.0% | Rejected |
+| [M4b](cards/m4.md) | Each line judged alone | 1.5.1, 35d05e5 | nested folds | 0.910 / 0.794 | 34.6% / 11.6% | Rejected |
+| [M4c](cards/m4.md) | Best path through the lines | 1.5.1, 35d05e5 | nested folds | 0.920 / 0.795 | 49.6% / 10.6% | Gate missed; its search is used by M6 |
+| [M5](cards/m5.md) | Learned values for the lines of M4 | 1.5.2, b30af5e | nested folds | 0.922 / 0.799 | 46.2% / 11.6% | Rejected |
+| [M6a](cards/m6a.md) | U-Net from scratch | 1.5.2, b30af5e | one fold | 0.965 / 0.894 | 58.5% / 36.7% | Pilot only |
+| [M6b](cards/m6b.md) | U-Net on a pretrained encoder | 1.5.3, 2f48893 | nested folds | 0.941 / 0.882 | 59.5% / 37.8% | Network of the incumbent |
+| [M6b-P1](cards/m6b-p1.md) | Rule for dividing tables | 1.5.4, uncommitted | nested folds | 0.911 / 0.893 | 55.9% / 39.6% | Rejected |
+| [M6b-P2](cards/m6b-p2.md) | Whole hypotheses, geometry | 1.5.4, uncommitted | nested folds | 0.956 / 0.904 | 61.8% / 39.0% | Fallback without references |
+| [M6b-P3](cards/m6b-p3.md) | P2 with votes of references | 1.5.4, uncommitted | nested folds | 0.963 / 0.918 | 62.6% / 39.6% | Alternative, level with P4 |
+| [M6b-P4](cards/m6b-p4.md) | Regression: one table or two | 1.5.4, uncommitted | nested folds | 0.960 / 0.925 | 62.2% / 40.3% | **Incumbent** (experimental) |
+| [M6b-bands](cards/m6b-bands.md) | Second look in 8 to 64 bands | 1.5.4, uncommitted | nested folds | 0.941 / 0.883 | 59.5% / 37.5% | Rejected |
+<!-- end -->
+
+**In use:** M6b-P4, the experimental incumbent by the owner's decision ([ADR 0020](../adr/0020-divide-by-whole-hypotheses.md)). Without references: M6b-P2. M6b-P3 is an alternative that is level with P4.
+
+Planned, not built: M7, references as input to the network ([design](../experiments/m7-design.md)). It gets a card when it exists.

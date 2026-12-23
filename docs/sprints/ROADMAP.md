@@ -14,7 +14,7 @@ Only the owner marks work `APPROVED`. The order was accepted with Sprint 1.0; ea
 | 1.5.1 | Lines combined within a page, by rules (M4) | Printed structure at least 3 points over always M2-5 | Done, **gate missed** (−0.6); committed |
 | 1.5.2 | Learned lines (M5) and a pilot of neural segmentation (M6) | Pilot at least 0.02 F1 over M3, structure not lower | Done, **gate met** (+0.070, one fold); committed |
 | 1.5.3 | M6b on five folds, one seed | Six conditions on four new folds | Done, **five met** (+0.064), the sixth failed on 2 of 1,002 pages; committed. M6b is the main method by an exception ([ADR 0019](../adr/0019-m6b-replaces-m3.md)) |
-| 1.5.4 | Division into tables, with the same networks | At least 3 points of structure, chosen on inner folds | `PROPOSED`, no GPU |
+| 1.5.4 | Division into tables, bands, reproducibility, model documentation | At least 3 points of structure, chosen on inner folds | Done, **gate narrowly missed** (+2.6 [1.4, 3.9]); the frozen conditions, 1 point among them, are met; committed. M6b-P4 is the incumbent ([ADR 0020](../adr/0020-divide-by-whole-hypotheses.md)) |
 | – | Segmentation with references (M7, [design](../experiments/m7-design.md)) | If 1.5.4 leaves errors on known forms that references could correct | Deferred by the owner |
 | 1.6 | Generalisation and statistical evaluation | One of the four interpretations, reported | `PROPOSED` |
 | 1.7 | HTRflow integration | A pipeline runs on a page that may be shown | `PROPOSED` |
@@ -31,17 +31,18 @@ If time is short, drop 1.8 first, then setting U. Keep 1.6 and a thin 1.7.
 
 ## What next, by evidence
 
-Ordered by scientific value, use to an archive and cost. $17.74 of $25 is left; nothing below is approved.
+Ordered by scientific value, use to an archive and cost. $15.70 of $25 is left; nothing below is approved.
 
 | | Step | Evidence for it | Cost on Modal | Judgement |
 |---|---|---|---:|---|
-| 1 | Better division into tables | 128 pages have every line right and only the division wrong: up to 10 points of structure. M2-5 knows the number of tables on 97 of 130 failing pages | $0 | **First** |
+| – | Better division into tables | Done in 1.5.4: +2.6 points. Little is left to win from the number of tables ([0022](../experiments/0022-division-errors.md)) | $0 | **Done** |
+| 1 | Rules for annotation at the fold, and a small set of pages annotated twice | Printed forms are annotated in two ways at the fold (57 of 130 pages against 73). Says how much of the remaining error is no error, and gives the ceiling for every later step | $0, some hours of the owner | **First** |
 | 2 | Annotation study, stages 0 and A | An archive must know how much to annotate. Stage 0 also gives the missing spread between seeds | About $6.4 | **Second** |
 | 3 | Rows and cells | Columns alone are not a table. Annotations exist (478,635 cells) | Not estimated | **Third**; needs its own protocol |
 | 4 | HTRflow integration, thin | Makes the work usable where Riksarkivet already works. Teaches little about methods | $0 | With 3, or before the deadline of the demonstration |
 | 5 | Handwriting recognition downstream | Shows whether better columns give better text. Needs cells first | Unknown | After 3 |
-| 6 | Higher resolution | The maps can hold the lines at this size; whether the network sees more is untested | About $1 for one fold | Only if 1 leaves lines that are not in the map (140 of 604) |
-| 7 | M7 | References know the number and ends of tables on printed forms. Votes on lines gave nothing | $1 to $4 | Wait for 1, which may take the same gain |
+| 6 | Higher resolution | The maps can hold the lines at this size; whether the network sees more is untested | About $1 for one fold | After 2. 140 of 604 missing lines are not in the map, most of them in hand-drawn books |
+| 7 | M7 | References know the number and ends of tables on printed forms. Votes on lines gave nothing | $1 to $4 | Wait. P3 and P4 took the gain in the number of tables; forms without references gain nothing from references |
 | 8 | More training of M6a | Same errors as M6b; hand-drawn F1 lower | $1.3 | Only if the origin of the weights becomes a question |
 
 ## Uncommitted candidates
@@ -53,7 +54,6 @@ Learnt embeddings, graph-based records, cell-level active learning, Workbench in
 | Question | Needed by |
 |---|---|
 | Budget for the annotation study, about $6.4 for stages 0 and A | 1.8 |
-| 1.5.4 | Division into tables, with the same networks | At least 3 points of structure, chosen on inner folds | `PROPOSED`, no GPU |
 | Which method the sealed test split is opened for, and a protocol v2 for M6b | 1.6 |
 | Public repository, and when | 1.9 |
 | Ask the Family History Association to confirm private cloud processing? [Uncertainties](../datasets/finnish-migration.md#cloud-processing) | Open; the images were uploaded in private on 2026-12-23 |

@@ -4,20 +4,22 @@ Robust reconstruction of historical tables from archival volumes that the system
 
 The project began with one question: can automatically retrieved reference documents improve column reconstruction? Many archive forms were printed centrally and used in hundreds of parishes. If the system can find annotated pages that use the same form, it can borrow their columns. The open question is whether that helps on volumes it has never seen, and whether it knows when not to.
 
-**Status:** measured on training pages from held-out volumes (Sprints 1.2 to 1.5.3). F1 is for column boundaries; *whole* is the share of pages with every column right.
+**Status:** measured on training pages from held-out volumes (Sprints 1.2 to 1.5.4). F1 is for column boundaries; *whole* is the share of pages with every column right.
 
 | Method | F1, printed / hand-drawn | Whole, printed / hand-drawn |
 |---|---|---|
 | M0+: line detection | 0.825 / 0.793 | 9% / 11% |
 | M2-5: retrieved references | 0.892 / 0.588 | 50% / 0% |
 | M3: chooses one of the two per page | 0.901 / 0.792 | 48% / 11% |
-| **M6b: small neural network, no references** | **0.941 / 0.882** | **60% / 38%** |
+| M6b: small neural network, no references | 0.941 / 0.882 | 60% / 38% |
+| **M6b-P4: the same lines, better divided into tables** | **0.960 / 0.925** | **62% / 40%** |
 
-Retrieval helps on printed forms and harms hand-drawn tables. A network trained on column lines does better on both, one training per fold. It is still wrong on four of ten printed pages and six of ten hand-drawn ones, often because two tables are read as one. Nothing has been confirmed on the sealed test pages. See [experiments](docs/experiments/README.md) and [hypotheses](docs/research/hypotheses.md).
+Retrieval helps on printed forms and harms hand-drawn tables. A network trained on column lines does better on both, one training per fold. It is still wrong on four of ten printed pages and six of ten hand-drawn ones, mostly because of single extra lines and sides of tables that are hard to place. References come back for one question: how many tables are there? Nothing has been confirmed on the sealed test pages. See [experiments](docs/experiments/README.md) and [hypotheses](docs/research/hypotheses.md).
 
 | Read | For |
 |---|---|
 | [Architecture](docs/architecture.md) | Methods M0 to M6 and what is and is not unsupervised |
+| [Models](docs/models/README.md) | Every model compared, with cards, costs and decisions |
 | [Protocol](docs/experiments/protocol-v1.md) | How success, failure and doubt are defined |
 | [Evaluation](docs/evaluation.md) | Coordinates, matching, metrics and what they can tell |
 | [Related work](docs/research/related-work.md) | What others did first |

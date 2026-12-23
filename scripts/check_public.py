@@ -53,7 +53,10 @@ def check(root: Path, names: list[str]) -> list[str]:
     for name in names:
         path = PurePosixPath(name)
         suffix = path.suffix.lower()
-        if PRIVATE_FOLDERS & set(path.parts[:-1]):
+        # docs/models/ describes models. Only text is let through; weights belong in models/.
+        described = path.parts[:2] == ("docs", "models") and suffix == ".md"
+        folders = path.parts[2:-1] if described else path.parts[:-1]
+        if PRIVATE_FOLDERS & set(folders):
             errors.append(f"{name}: in a folder that must stay local")
         if suffix in DATA:
             errors.append(f"{name}: data or model file")

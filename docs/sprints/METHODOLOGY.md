@@ -46,6 +46,8 @@ Each sprint records both an **Execution status** and an agreed **Delivery target
 
 Definition, freezing, required fields and result labels are in `.claude/skills/experiment/SKILL.md`; records live in [docs/experiments/](../experiments/README.md). A sprint record summarises results and links to them.
 
+A sprint that makes or changes a model also updates [docs/models/](../models/README.md): card, registry, comparison, training and inference cost, failures, selection decision and evidence of reproducibility, negative results included. The steps are in the experiment skill. Heavy work runs on Modal first.
+
 Results from uncommitted code are `exploratory`, whatever data they use.
 
 ## 7. Technical Decisions

@@ -1,5 +1,7 @@
 # Architecture
 
+Models side by side, with cards, costs and decisions: [docs/models](models/README.md).
+
 **Built:** dataset reader, records, transforms, scoring, splits, statistics and M0 to M6, M6 with one seed on five folds.
 
 ```mermaid
@@ -31,7 +33,8 @@ All methods share masks and output record. M0+ takes the outline from its lines;
 | [M3](experiments/0010-m3-router.md) | Runs M0+ and M2-5 (five equal votes) and copies one answer whole, chosen from the inputs of the [feature contract](feature-contract.md). Falls back to M0+ ([ADR 0013](adr/0013-router.md)) | 1.5, built |
 | [M4](experiments/0014-m4-fusion.md) | Chooses single lines from rulings, M0+ and up to ten references, as the best path through the page ([ADR 0015](adr/0015-path-over-lines.md)). Better lines, no more whole pages than M2-5 | 1.5.1, built, gate missed |
 | [M5](experiments/0016-m5-learned-lines.md) | Gives the candidates of M4 learned values; same path search. Judges lines better, no more whole pages | 1.5.2, built |
-| [M6](experiments/0017-m6-pilot.md) | A U-Net marks column lines and table sides; the path search of M4 chooses among the lines read from its maps. No references ([ADR 0017](adr/0017-neural-segmentation.md)). Better than M3 on [four new folds](experiments/0018-m6-five-folds.md); **the main method** since 2026-12-23, by an exception ([ADR 0019](adr/0019-m6b-replaces-m3.md)) | 1.5.2 and 1.5.3, built |
+| [M6](experiments/0017-m6-pilot.md) | A U-Net marks column lines and table sides; the path search of M4 chooses among the lines read from its maps. No references ([ADR 0017](adr/0017-neural-segmentation.md)). Better than M3 on [four new folds](experiments/0018-m6-five-folds.md); accepted on 2026-12-23 by an exception ([ADR 0019](adr/0019-m6b-replaces-m3.md)) | 1.5.2 and 1.5.3, built |
+| [M6b-P2, P3, P4](experiments/0021-table-division.md) | Divide the lines of M6b by comparing whole pages with one, two and three tables. P3 and P4 ask references for the number of tables | 1.5.4, built. **P4 is the incumbent**, P2 the fallback without references ([ADR 0020](adr/0020-divide-by-whole-hypotheses.md)) |
 | M7 | Segmentation with references as input ([design](experiments/m7-design.md)) | Proposed; needs separate approval |
 
 ## Which parts are unsupervised
@@ -47,6 +50,8 @@ All methods share masks and output record. M0+ takes the outline from its lines;
 | Out-of-distribution detection | Distance: no. Threshold: **yes** | Warns that no reference is close |
 | Coverage analysis | No for distances; **yes** to know which pages are annotated | Shows layouts with few references |
 | Router and quality models of M3 | **Yes** | Fitted on scores of annotated training pages |
+| Division P1, P2 | Settings only | Chosen on annotated pages |
+| Division P3, P4 | **Yes** | Number of tables of annotated references; P4 is also fitted on annotated pages |
 | M5 and M6 | **Yes** | Trained on annotated lines. M6 uses pretrained weights from photographs |
 
 The pipeline as a whole is therefore **not** unsupervised. Setting U is the only one without annotated references, and even there thresholds are tuned with labels.
@@ -83,9 +88,13 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 | `neural` | Jobs of M6: prepare pages, train, predict. Runs here or on Modal |
 | `neural_study`, `neural_report` | From maps to columns, choice on the inner fold, checks; numbers and figures |
 | `validation_study`, `validation_report` | M6b on five folds: scoring, choice per inner fold, reading from the image alone; numbers, intervals and figures |
+| `partition`, `bands` | Division into tables; second look at lines in bands. Work on stored lines and maps |
+| `partition_study`, `partition_report` | Nested evaluation of both; numbers, intervals and figures |
+| `numerics` | Precision, rounding and noise in the maps of M6b |
+| `model_docs` | Tables and figures of [docs/models](models/README.md), written from stored results |
 | `jobs` | Experiments as resumable jobs, local running, comparison of results, names for cached results. Knows nothing about Modal |
 | `cloud`, `modal_app` | Commands, allowlists, spending gate; the functions that run on Modal ([guide](cloud.md)) |
-| `oracle_study`, `retrieval_oracle`, `routing_oracle`, `fusion_oracle`, `validation_oracle` | **Oracle.** The only modules that use true outlines, forms or lines of the page being read; nothing may import them, except each other |
+| `oracle_study`, `retrieval_oracle`, `routing_oracle`, `fusion_oracle`, `validation_oracle`, `partition_oracle` | **Oracle.** The only modules that use true outlines, forms or lines of the page being read; nothing may import them, except each other |
 
 ## HTRflow
 

@@ -53,4 +53,11 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `m6_five_folds_curves.png` | `python -m htr_tables.validation_report` | Training loss, and line F1 on the inner fold, for five networks |
 | `m6_error_origin.png` | `python -m htr_tables.validation_report` | Where missing lines were lost, and what perfect choices would give (oracle) |
 | `m6_near_misses.png` | `python -m htr_tables.validation_report` | Lines 2 to 4% away: answer, annotation and visible ruling (oracle) |
+| `m6_division.png` | `python -m htr_tables.partition_report` | Variants of dividing tables minus M6b, with intervals, five folds |
+| `m6_division_counts.png` | `python -m htr_tables.partition_report` | Pages with tables merged and split, M6b and P4 |
+| `m6_bands.png` | `python -m htr_tables.partition_report` | F1 after a second look in 8 to 64 bands, minus M6b |
+| `m6_numerics.png` | `python -m htr_tables.partition_report` | The two pages where GPU and CPU disagree |
+| `models_evolution.png` | `python -m htr_tables.model_docs write` | M0 to M6b-P4, five folds of the training split |
+| `models_f1_structure.png` | `python -m htr_tables.model_docs write` | F1 against whole pages |
+| `models_cost.png` | `python -m htr_tables.model_docs write` | Whole pages against estimated cost of use |
 | `m7_design.png` | `python -m htr_tables.neural_report` | Diagram of the proposed M7 |

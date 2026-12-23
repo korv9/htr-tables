@@ -21,9 +21,10 @@ Status after Sprint 1.5.3. Success rules are those written before each test and 
 | N2 | It depends less on whether the form is known | **Supported**; few pages with absent forms | 0018 |
 | N3 | Weaker, more realistic augmentation helps | **Not supported** | [0019](../experiments/0019-weaker-augmentation.md) |
 | N4 | Resolution limits the reading of lines | **Refuted** for the maps; open for the input | [0020](../experiments/0020-where-errors-arise.md) |
-| N5 | Better division into tables, with the same network, gives at least 3 points of structure | **Open.** Ceiling about 10 points | 0020 |
-| N6 | References help M6b choose the number and the ends of tables on known printed forms | **Open.** M2-5 has the right number on 44 of 69 failing pages | 0020 |
+| N5 | Better division into tables, with the same network, gives at least 3 points of structure | **Not reached:** +2.6 points [1.4, 3.9] with P4. A real gain, below the 3 that were hoped for; the ceiling is about 3, not 10 | [0021](../experiments/0021-table-division.md), [0022](../experiments/0022-division-errors.md) |
+| N6 | References help M6b choose the number and the ends of tables on known printed forms | **Supported for the number,** +2.3 points of pages [1.0, 3.8] on top of geometry, both materials together. **Not for the ends:** their places got weight 0 | 0021 |
+| N9 | A second look in horizontal bands places lines better | **Refuted** for M6b | [0023](../experiments/0023-bands.md) |
 | N7 | Pretrained weights matter more with few annotated pages | **Open** | [Design](../experiments/annotation-efficiency-design.md) |
 | N8 | A quarter of the pages is enough for nearly the same result | **Open** | Same |
 
-N5 to N8 need their success rules frozen before they are tested.
+N7 and N8 need their success rules frozen before they are tested. The rules for N5, N6 and N9 were frozen in [extension 1.5.4](../experiments/extension-1.5.4.md); it asked for 1 point.

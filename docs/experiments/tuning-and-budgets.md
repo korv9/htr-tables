@@ -17,6 +17,8 @@ Protocol v1 allows 50 configurations per held-out fold and says that M0+ gets as
 
 **Sprint 1.5.3.** M6b: the configuration of the pilot, one training per fold, 12 ways to read, chosen on each inner fold; every outer fold was scored once. Weaker augmentation: one variant, two networks, inner fold 4 only. Nothing was chosen on outer folds. The development split was not scored.
 
+**Sprint 1.5.4.** No training. About 90 informal variants of dividing tables on 752 inner pages of folds 0 to 2, and of bands on 377; from scripts that are not kept. Formal, per fold: P1 5, P2 12, P3 48, P4 1, bands 8, chosen on the inner fold, each outer fold scored once. One ablation of P4 afterwards, which chose nothing. The development split was not scored.
+
 The informal M1 variants are logged by the script in the ignored `runs/1.3/exploration.jsonl`. The deviation for M0+ is in the [experiment index](README.md#deviations-from-a-frozen-protocol) and stands.
 
 ## What each kind can do to a result

@@ -1,0 +1,30 @@
+# Model selection
+
+## How a model replaces another
+
+1. **Write the rule first.** An extension in `docs/experiments/` lists the settings, the conditions and the order between candidates. It is hashed before any outer fold is scored.
+2. **Whole pages first,** with F1 and hand-drawn pages protected: neither may get worse.
+3. **Choose inside, judge outside.** Settings come from inner folds.
+4. **Simplest wins** unless the richer one is better by a step set beforehand.
+5. **Failed conditions stay failed.** The owner may still accept a model; that is an exception with a record of its own.
+6. The owner decides what is in use. A record can only propose.
+
+Costs count when results are level. An index of references, a GPU or foreign weights are costs too.
+
+## Decisions so far
+
+| Date | Decision | Why | Record |
+|---|---|---|---|
+| 2026-12-23 | M0+ is the baseline, not M0 | +0.35 and +0.29 F1 | [0002](../experiments/0002-m0-plus.md) |
+| 2026-12-23 | Five equal votes for new work, M2 kept as selected | Simplest and as good | [0010](../experiments/0010-m3-router.md) |
+| 2026-12-23 | M3 is the main method | Conditions of protocol v1 that can be tested without the test split | [ADR 0013](../adr/0013-router.md) |
+| 2026-12-23 | M4 and M5 do not replace M3 | No more whole pages; gate missed | [0014](../experiments/0014-m4-fusion.md), [0016](../experiments/0016-m5-learned-lines.md) |
+| 2026-12-23 | M6b is the main method | Five of six conditions; **exception by the owner** for the sixth | [ADR 0019](../adr/0019-m6b-replaces-m3.md) |
+| 2026-12-23 | Bands and P1 rejected | No gain; harm on printed pages | [0023](../experiments/0023-bands.md), [0021](../experiments/0021-table-division.md) |
+| 2026-12-23 | M6b-P4 is the incumbent, P2 the fallback without references, P3 an alternative | All five conditions. **P4 is not shown to beat P3**; the order between them had a flaw | [ADR 0020](../adr/0020-divide-by-whole-hypotheses.md) |
+
+## Lessons for the next rule
+
+- An order between candidates needs a reason that holds for all of them. In 1.5.4, P3 was put last for needing references, and P4 needs them too.
+- Check that a planned test can come out differently. The "S" rows of 1.5.4 could not.
+- "The same answer" needs a tolerance, written down before the run.

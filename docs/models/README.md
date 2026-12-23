@@ -1,0 +1,32 @@
+# Models
+
+What was built, how good it is, what it costs and why the next one was made. Start here; the evidence is in [the experiments](../experiments/README.md).
+
+| Document | Answers |
+|---|---|
+| [Registry](model-registry.md) | Which models exist, and which is in use? |
+| [Comparison](model-comparison.md) | How do they compare, on the same pages? |
+| [Evaluation methodology](evaluation-methodology.md) | What do the numbers mean, and how strong is the evidence? |
+| [Failure taxonomy](failure-taxonomy.md) | What kinds of errors are there, and how are they counted? |
+| [Model selection](model-selection.md) | How is it decided that one model replaces another? |
+| [Card template](model-card-template.md) | What must be written about a new model? |
+| [Cards](cards/) | Everything about one model |
+
+## The story in one page
+
+The task: find every column line of tables in archive books that the system has never seen. Two scores are followed. **F1** counts single lines. **Whole pages** counts pages where every table and every line is right, which is what an archive needs.
+
+![Evolution](../figures/models_evolution.png)
+
+1. **M0, M0+: read the rulings.** Classical image processing finds most lines (F1 about 0.8), but only one page in ten is whole. One false line is enough to spoil a page.
+2. **M1, M2: borrow from similar pages.** Printed forms return in hundreds of volumes. Copying the columns of an annotated page with the same form lifts whole printed pages from 9% to 50%. Hand-drawn tables have no form in common, and there it fails completely.
+3. **M3: choose per page.** A router keeps the gain and avoids the harm. It cannot be better than the better of two answers.
+4. **M4, M5: choose per line.** Combining lines from all sources by rules (M4) or learning (M5) gave better lines and **no more whole pages**. Three ways to combine the same evidence ended at the same 50%. The hypothesis that a better combination was missing was wrong. The evidence was missing.
+5. **M6: new evidence.** A small neural network reads the lines from the image. Whole pages rise to 60% printed and 38% hand-drawn, without any references. It was worse than M3 at one thing: saying how many tables there are.
+6. **M6b-P1 to P4: put the page together.** With the network frozen, whole hypotheses of one, two or three tables are compared. References come back, for the number of tables only. That gives 62% and 40%.
+
+**Ideas that did not hold:** votes of references on lines (M6b+R), weaker augmentation, a second look in horizontal bands, a fixed rule for dividing tables. Each has a record. An earlier claim, that dividing tables better could give ten points of whole pages, was also wrong; it is about three ([0022](../experiments/0022-division-errors.md)).
+
+**What limits the result now:** table sides that annotators place differently, a narrow column at the fold that is sometimes annotated and sometimes not, single extra lines, and faint lines in hand-drawn books.
+
+**What has not been shown:** nothing is confirmed on the sealed test pages, every network was trained once, and all material comes from one collection.

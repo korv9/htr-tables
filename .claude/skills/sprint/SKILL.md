@@ -59,4 +59,5 @@ Use natural language (English or Swedish) in any client, or `/sprint <op>` where
 - **No fabricated data:** Label every metric with data split, population, timestamp, environment, configuration and commit. Mark retrospective facts with `VERIFIED`, `PARTIALLY_VERIFIED`, `RECONSTRUCTED` or `UNKNOWN`.
 - **Open decisions stay open:** Do not choose a dataset, model family or evaluation protocol unless the sprint's authorized scope says the owner has decided it.
 - **Experiments:** Load `.claude/skills/experiment/SKILL.md` before any run whose result will be reported. A sprint start is not permission to open the sealed test split.
+- **Models:** a sprint that makes or changes a model closes only when card, registry, comparison, cost, failures, decision and reproducibility are in `docs/models/` (see the experiment skill). Negative results count.
 - **Delivery boundaries:** Closing a sprint never commits, pushes, merges or publishes. Respect the commit/push/merge authorization rules in `AGENTS.md`. Never weaken verification gates.

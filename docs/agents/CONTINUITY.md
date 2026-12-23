@@ -2,16 +2,16 @@
 Active handover, at most 40 lines. Replace stale lines; history is in [the sprint index](../sprints/README.md).
 
 - **Objective:** robust reconstruction of historical tables ([ADR 0018](../adr/0018-robust-reconstruction.md)); the retrieval question keeps its protocol and findings.
-- **Sprint:** [1.5.3](../sprints/tables/1.5.3-neural-validation.md), M6b on five folds, is done and verified. No sprint is active.
-- **Branch and commit:** 1.5.3 is committed on `sprint/1.5.3-neural-validation`. No remote. `[TOOL]`
-- **Completed:** Sprints 1.0 to 1.5.3 here; Sprints 0.1 and 0.2 outside this repository.
+- **Sprint:** [1.5.4](../sprints/tables/1.5.4-table-reconstruction.md), division into tables and model documentation, is done and verified. No sprint is active.
+- **Branch and commit:** `sprint/1.5.4-table-reconstruction` from `2f48893`. 1.5.4 is committed. No remote. `[TOOL]`
+- **Completed:** Sprints 1.0 to 1.5.4 here; Sprints 0.1 and 0.2 outside this repository.
 - **Running processes:** none here and no container on Modal. The app `htr-tables` is deployed and idle, at no cost.
-- **Results so far:** all folds, F1 printed / hand-drawn: M2-5 0.892 / 0.588, M3 0.901 / 0.792, M4c 0.920 / 0.795, M5 0.922 / 0.799, **M6b 0.941 / 0.882**; whole structure M3 47.9% / 11.1%, M6b 59.5% / 37.8%. On the four new folds M6b is +0.064 [0.046, 0.080] over M3. Weak point: the number of tables.
-- **Pending experiments:** none approved. Proposed: division into tables (free), then the [annotation study](../experiments/annotation-efficiency-design.md).
-- **Checkpoints:** `runs/1.5/near.pkl` and `plus.pkl` feed 1.5.1 to 1.5.3. Weights of M6 in `runs/cloud/pilot-modal-gpu-48a737e8/files/`, `runs/cloud/folds-modal-gpu-15c6cad8/files/` and the private volume.
+- **Results so far:** all folds, F1 printed / hand-drawn: M2-5 0.892 / 0.588, M3 0.901 / 0.792, M4c 0.920 / 0.795, M5 0.922 / 0.799, M6b 0.941 / 0.882, **M6b-P4 0.960 / 0.925**; whole structure M3 47.9% / 11.1%, M6b 59.5% / 37.8%, M6b-P4 62.2% / 40.3%. All models: [docs/models](../models/README.md).
+- **Pending experiments:** none approved. Proposed: rules for annotation at the fold with pages annotated twice, then the [annotation study](../experiments/annotation-efficiency-design.md).
+- **Checkpoints:** `runs/1.5/near.pkl` and `plus.pkl` feed 1.5.1 to 1.5.4; `runs/1.5.4/` holds its caches. Weights of M6 in `runs/cloud/pilot-modal-gpu-48a737e8/files/`, `runs/cloud/folds-modal-gpu-15c6cad8/files/` and the private volume.
 - **Outstanding decisions:** ask the rights holder to confirm cloud use. `[USER-PENDING]`
-- **Blockers:** none. $17.74 of $25 is left after booking.
-- **Next authorised action:** Sprint 1.5.4. M6b is the main method ([ADR 0019](../adr/0019-m6b-replaces-m3.md)).
+- **Blockers:** none. $15.70 of $25 is left after booking.
+- **Next authorised action:** Sprint 1.5.5. M6b-P4 is the incumbent ([ADR 0020](../adr/0020-divide-by-whole-hypotheses.md)).
 - **Read first:** [protocol](../experiments/protocol-v1.md) and [evaluation](../evaluation.md), both **frozen**, [experiments](../experiments/README.md), [architecture](../architecture.md).
 - **Data restrictions:** `data/` and `runs/` hold images that may not be redistributed. Only private Modal volumes, by [approved list](../cloud.md#restricted-images). The test split is sealed: read by integrity checks only, never viewed or evaluated.
 
@@ -27,4 +27,5 @@ Owner decisions `[USER]`:
 - 2026-12-23: 1.5.1 committed. M6 is the primary direction, M5 its CPU control. Licensed pretrained weights approved. Images in private cloud approved, storage in the United States included. At most $2 for the first GPU experiment. No five-fold training yet; M7 to be designed, not built.
 - 2026-12-23: 1.5.2 committed. Five folds of M6b approved, $6 for the sprint, pilots included. The aim is robust reconstruction of tables; retrieval findings are kept. M7 deferred. M3 stays until validation is complete.
 - 2026-12-23: 1.5.3 committed. M6b is the main method, as an exception: frozen condition 6 stays failed. 1.5.4 (division into tables, bands, reproducibility, model documentation) started; no retraining, no M7, no annotation study.
+- 2026-12-23: 1.5.4 committed. ADR 0020: M6b-P4 incumbent, P2 fallback, P3 alternative, no claim that P4 beats P3. 1.5.5 (cells and their use) started; no training, no test set, no Swedish validation run.
 - No remote, commit, push, M7 or opening of the test set without separate approval.

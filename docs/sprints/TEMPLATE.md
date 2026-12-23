@@ -41,6 +41,10 @@ Findings with file, line or run. Decisions with alternatives. Link lasting ones 
 
 Link each record in `docs/experiments/` with its label. Protocol version and SHA-256.
 
+## Models
+
+Cards made or changed, the decision, cost of training and use. `None` if no model changed.
+
 ## Verification and results
 
 | Check or metric | Result | Environment | Evidence |

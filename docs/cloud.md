@@ -41,6 +41,7 @@ Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.p
 - **The metering covers the whole Modal account.** Other projects of the owner count as used here. `modal billing report --start <date> --resolution h` shows each app by itself.
 - The ledger is `runs/cloud/ledger.json`, on this computer only. Do not delete it.
 - One machine for one experiment can be booked for about 1.6 hours on T4, 1.2 on L4 and 0.9 on A10, since a GPU run is booked at twice its longest time.
+- All runs of an experiment count together, also after the program has changed. Before 2026-12-23 a changed program got a new $2, since it gets a new id.
 - Do not split an experiment under several `--tag` names to pass the $2.
 
 ## Commands
@@ -117,6 +118,8 @@ Allowed in private since 2026-12-23 ([ADR 0016](adr/0016-images-in-private-cloud
 - **To end it:** `modal volume delete htr-tables-data` and `htr-tables-features`.
 
 For training M6 the **A10 is the cheapest per page** of T4, L4 and A10, and the fastest ([measured](experiments/0017-m6-pilot.md#speed-and-cost)). A training writes a line per epoch to the log, and its last validation to `progress/`, which `status` shows.
+
+**Tried without success, Sprint 1.5.4:** a job that read maps again on the GPU in full precision. Packing the maps took longer than reading them, and the second try ran out of 12 GiB of memory. Metered $0.50. Its code is not kept; a new try should write maps in small parts ([0024](experiments/0024-gpu-and-cpu.md#what-was-not-done-and-what-it-cost)).
 
 ## Rules that keep it safe
 

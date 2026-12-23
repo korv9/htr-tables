@@ -30,14 +30,19 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [Extension 1.5.3](extension-1.5.3.md) | **Frozen** before M6b was trained for the four other folds. Exploratory; does not change protocol v1 |
 | [0018: M6b on five folds](0018-m6-five-folds.md) | Done, `exploratory`, one seed. **Five of six conditions met, the sixth on 1,000 of 1,002 pages:** averaged F1 +0.064 over M3 on four new folds, structure +18.5 points. Number of tables right less often |
 | [0019: weaker augmentation](0019-weaker-augmentation.md) | Done, `exploratory`, inner fold. **No gain** (0.900 against 0.914) |
-| [0020: where errors arise](0020-where-errors-arise.md) | Done, `oracle` and `post-hoc`. The division into tables costs about ten points of structure; resolution of the maps costs nothing |
+| [0020: where errors arise](0020-where-errors-arise.md) | Done, `oracle` and `post-hoc`. Resolution of the maps costs nothing. **Corrected by 0022:** the division into tables costs about three points of structure, not ten |
+| [Extension 1.5.4](extension-1.5.4.md) | **Frozen** before any variant was scored on an outer fold. Exploratory; does not change protocol v1 |
+| [0021: dividing lines into tables](0021-table-division.md) | Done, `exploratory`. **P2, P3 and P4 meet all five conditions.** P4: whole pages +2.6 points, F1 +0.031, number of tables +7.3 points. References help with the number of tables |
+| [0022: why tables are divided wrongly](0022-division-errors.md) | Done, `oracle` and `post-hoc`. Corrects 0020. Ceiling +2.8 points with the true number of tables |
+| [0023: bands](0023-bands.md) | Done, `exploratory`. **No gain** with 8, 16, 32 or 64 bands |
+| [0024: GPU and CPU](0024-gpu-and-cpu.md) | Done, `post-hoc`. Half precision on one page, 8-bit rounding on the other. Explained, not resolved |
 | [Annotation study](annotation-efficiency-design.md) | Proposal. Nothing run |
 | [Design of M7](m7-design.md) | Proposal: references as input channels, with protection against wrong ones. Nothing built |
 | [Plan for M5 to M7](learned-methods-plan.md) | The plan before Sprint 1.5.2. M5 and the pilot of M6 are done |
 | [Summary of M3](summary-m3.md) | Performance, limits and kinds of errors, for planning. Counts are `post-hoc` |
 | [M3 proposal](m3-proposal.md) | Carried out in Sprint 1.5, with the changes in the extension |
 
-Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json`, `results-1.5.1.json`, `results-1.5.2.json` and `results-1.5.3.json`. `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
+Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json`, `results-1.5.1.json`, `results-1.5.2.json`, `results-1.5.3.json` and `results-1.5.4.json`. Models side by side: [docs/models](../models/README.md). `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
 
 ## What a label can claim
 
@@ -72,6 +77,8 @@ Records 0001 to 0009 are left as written. Reproduction does not make them confir
 
 | 2026-12-23 | v1, 4 | **M4 of Sprint 1.5.1 is not in protocol v1.** It has 48 listed settings and 79 informal variants on the 251-page sample. The sample promised +3.5 points over M2-5 in printed structure; folds 3 and 4, unseen until the formal run, gave −3.5. The exploration was too hopeful |
 | 2026-12-23 | Extension 1.5.2 | **The interval of the averaged difference** in 0017 came from a bootstrap with fixed weights. Corrected: [+0.040, +0.098] instead of [+0.039, +0.106]. The decision is the same |
+| 2026-12-23 | Extension 1.5.4 | **The order of the candidates had a flaw.** P3 was put after P4 because it needs an index, but P4 needs one too. With equal treatment P3 could have won; the two are level. Settings chosen for whole pages ("S") could not differ from the others, so that test was empty |
+| 2026-12-23 | v1, 5.5 | The variants of Sprint 1.5.4 came from errors studied on all outer folds of M6b, and stored maps were used again. About 90 informal variants on 752 inner pages of folds 0 to 2, bands on 377 |
 
 ## Scorings of the development split
 

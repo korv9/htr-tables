@@ -2,6 +2,8 @@
 
 **Label:** `oracle` and `post-hoc`. True lines are used to explain errors, never to make an answer. All five folds, 1,252 pages. Module: `validation_oracle`.
 
+> **Correction, 2026-12-23 (Sprint 1.5.4).** The number of tables is right on 73 of the "128 pages where every line is right but the division is wrong"; there a line is doubled, missing or shared. Knowing the true number of tables is worth about 3 points of whole pages, not ten: [0022](0022-division-errors.md). The text below is unchanged.
+
 ![Origin of errors](../figures/m6_error_origin.png)
 
 ## Short answers
