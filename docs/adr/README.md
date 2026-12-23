@@ -13,6 +13,7 @@ For decisions that outlive a sprint. Small or reversible choices belong in the s
 | [0007](0007-public-and-restricted-data.md) | Public and restricted data | Accepted |
 | [0008](0008-boundary-scoring.md) | How column boundaries are scored | Accepted |
 | [0009](0009-source-groups.md) | Source groups are connected components | Accepted |
+| [0010](0010-ruling-baselines.md) | Baselines from rulings, oracle kept apart | Accepted, pending review |
 
 Each ADR has the seven fields that `scripts/check_docs_workflow.py` checks. To replace one, write a new ADR and mark the old one as superseded.
 

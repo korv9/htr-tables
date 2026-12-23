@@ -15,3 +15,4 @@ Process: [METHODOLOGY.md](METHODOLOGY.md). Record format: [TEMPLATE.md](TEMPLATE
 |---|---|---|---|---|---|
 | [1.0](tables/1.0-repository-foundation.md) | Repository Foundation and Research Protocol | `VERIFIED` | `local` | `VERIFIED` | Agent instructions, five skills, verification, seven ADRs, draft protocol |
 | [1.1](tables/1.1-evaluation-benchmark.md) | Data Contracts, Evaluation Benchmark and Protocol | `VERIFIED` | `local` | `VERIFIED` | Scoring, source groups, folds, statistics, frozen protocol v1 |
+| [1.2](tables/1.2-localisation-baselines.md) | Automatic Table Localisation and Classical Baselines | `VERIFIED` | `local` | `VERIFIED` | M0+ reaches F1 0.83 printed and 0.79 hand-drawn; the outline gate was missed |

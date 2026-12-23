@@ -6,3 +6,11 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 |---|---|---|
 | `table_shapes.png` | `python -m htr_tables.quality` | Counts of rows and columns per table, training split |
 | `cell_types.png` | `python -m htr_tables.quality` | Share of cell types, training and development splits |
+| `baseline_comparison.png` | `python -m htr_tables.baseline_report` | M0 and M0+: F1, table count and column counts right, training split |
+| `baseline_f1_structure.png` | `python -m htr_tables.baseline_report` | Pages by F1, and how many have the whole structure right, training split |
+| `baseline_extra_missing.png` | `python -m htr_tables.baseline_report` | Missing and additional boundaries per page, training split |
+| `localisation_error.png` | `python -m htr_tables.baseline_report` | Error of the outer sides, training split |
+| `outline_loss.png` | `python -m htr_tables.baseline_report` | F1 lost by a copied layout with automatic outlines (oracle comparison), training split |
+| `outline_error_and_f1.png` | `python -m htr_tables.baseline_report` | F1 by error of the outer sides, printed pages, training split |
+| `baseline_time.png` | `python -m htr_tables.baseline_report` | Time per page, training split |
+| `baseline_steps_synthetic.png` | `python -m htr_tables.page_views demo` | Steps of M0+ on a drawn page. Not a measured result |

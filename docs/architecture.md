@@ -1,6 +1,6 @@
 # Architecture
 
-**Planned.** No method exists yet. Built so far: dataset reader, records, coordinate transforms, scoring, splits and statistics. Numbers quoted here are exploratory; see [prior findings](research/prior-findings.md).
+**Built:** dataset reader, records, transforms, scoring, splits, statistics, M0 and M0+. **Planned:** M1 to M3.
 
 ```mermaid
 flowchart LR
@@ -18,14 +18,14 @@ flowchart LR
   I -->|not confident| K[M0+ columns, with reason]
 ```
 
-All methods share localisation, masks and output record.
+All methods share masks and output record. M0+ takes the outline from its lines; its outer sides are often a page margin too wide, so M1 to M3 must not trust them ([experiment 0003](experiments/0003-outline-study.md)).
 
 ## Methods
 
 | Method | Does | Sprint |
 |---|---|---|
-| M0 | Finds ruling lines with OpenCV, fitted per band to handle skew | 1.2 |
-| M0+ | Removes false lines from M0 with one tuned rule. The fair baseline | 1.2 |
+| [M0](experiments/0001-m0.md) | Connected rulings are tables; peaks of vertical cover are columns | 1.2, built |
+| [M0+](experiments/0002-m0-plus.md) | Slanted line search over 32 bands, line fit, rejection rules, cut at the fold. The fair baseline | 1.2, built |
 | M1 | Copies boundaries from the nearest reference and aligns them | 1.3 |
 | M2 | Uses several neighbours: weighted vote on count, weighted median of positions | 1.4 |
 | M3 | Combines M0 lines with retrieved structure, checks the result, falls back to M0+ | 1.5 |
@@ -61,6 +61,10 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 | `metrics`, `bootstrap` | Scores; grouped, paired intervals |
 | `splits`, `benchmark` | Source groups, folds, pools, cohorts; manifest, study and freeze |
 | `quality` | Dataset quality report |
+| `rulings`, `baselines` | Masks and line evidence; M0 and M0+. May import only `contracts` from this package |
+| `baseline_study`, `baseline_report`, `page_views` | Selection and runs; numbers and figures; local page pictures |
+| `nearest_reference` | Minimal copied layout, a measuring tool |
+| `oracle_study` | **Oracle.** The only module that hands out true outlines; nothing may import it |
 
 ## HTRflow
 

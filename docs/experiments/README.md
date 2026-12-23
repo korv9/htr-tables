@@ -5,14 +5,24 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | Document | Status |
 |---|---|
 | [Protocol v1](protocol-v1.md), with [evaluation definitions](../evaluation.md) | **Frozen** in Sprint 1.1. Hashes in `benchmark/v1/freeze.json` |
+| [0001: M0](0001-m0.md) | Done, `exploratory`. F1 0.47 printed, 0.50 hand-drawn |
+| [0002: M0+](0002-m0-plus.md) | Done, `exploratory`. F1 0.83 printed, 0.79 hand-drawn; whole structure right on 9% and 11% |
+| [0003: outline study](0003-outline-study.md) | Done, `oracle`. **Gate missed:** a copied layout loses 0.30 F1 with automatic outlines, limit 0.05 |
 
-No experiment has been run in this repository. `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
+Results come from uncommitted code and are therefore `exploratory`. Numbers are in `benchmark/results-1.2.json`. `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
 
 ## Deviations from a frozen protocol
 
 | Date | Protocol | Deviation, reason and effect |
 |---|---|---|
-| None | – | – |
+| 2026-12-23 | v1, 5.3 | **M0+ got more tuning than 50 configurations.** While it was being designed, about 90 variants were scored on 251 pages of folds 0 to 2. The formal run then chose among 48 listed ones. Known at the time: the scores of that sample. Likely effect: scores on folds 0 to 2 slightly too high. They are in fact lower than on folds 3 and 4, and the development split agrees. M3 should be allowed the same exploration |
+| 2026-12-23 | v1, 5.1 | Error statistics behind the design, such as how often a true boundary has a visible line, were computed on all training folds. Inspection is allowed (5.5); it is noted because folds 3 and 4 are therefore not untouched |
+
+## Scorings of the development split
+
+| Date | Method | Led to a change? |
+|---|---|---|
+| 2026-12-23 | M0 and M0+ of Sprint 1.2, once each | No |
 
 ## Openings of the test split
 

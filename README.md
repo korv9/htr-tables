@@ -4,11 +4,11 @@ Can automatically retrieved reference documents improve column reconstruction in
 
 Many archive forms were printed centrally and used in hundreds of parishes. If the system can find annotated pages that use the same form, it can borrow their columns. The open question is whether that helps on volumes it has never seen, and whether it knows when not to.
 
-**Status:** the benchmark is ready (Sprint 1.1): scoring, splits, statistics and a frozen protocol. No method is implemented, and there are no results. Early exploratory numbers are in [prior findings](docs/research/prior-findings.md).
+**Status:** the benchmark and the baselines without references are ready (Sprint 1.2). M0+ finds columns with boundary F1 0.83 on printed and 0.79 on hand-drawn training pages, but gets the whole structure right on only 9% and 11%. A copied reference layout suffers badly from imperfect table outlines, which changes the plan for retrieval. The research question is still open. See [experiments](docs/experiments/README.md).
 
 | Read | For |
 |---|---|
-| [Architecture](docs/architecture.md) | Planned methods M0 to M3 and what is and is not unsupervised |
+| [Architecture](docs/architecture.md) | Methods M0 to M3 and what is and is not unsupervised |
 | [Protocol](docs/experiments/protocol-v1.md) | How success, failure and doubt are defined |
 | [Evaluation](docs/evaluation.md) | Coordinates, matching, metrics and what they can tell |
 | [Related work](docs/research/related-work.md) | What others did first |

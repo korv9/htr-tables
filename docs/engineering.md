@@ -12,7 +12,9 @@ The short version is in `AGENTS.md`.
 | Tests | pytest |
 | Build | hatchling |
 
-Not added yet: CI, pre-commit hooks, OpenCV, HTRflow. The sprint that first needs one adds it and gives the reason.
+OpenCV (`opencv-python-headless`, Apache-2.0) came with Sprint 1.2 for image reading and morphology.
+
+Not added yet: CI, pre-commit hooks, HTRflow. The sprint that first needs one adds it and gives the reason.
 
 ## Verification
 
@@ -29,16 +31,17 @@ Not added yet: CI, pre-commit hooks, OpenCV, HTRflow. The sprint that first need
 - The publication check needs a Git repository, because Git decides what is tracked. It cannot tell what a figure shows, so list each figure in [docs/figures/README.md](figures/README.md) after looking at it.
 - Real-data experiments have their own commands and never run inside `verify.py`.
 
-**Covered.** Page reader, annotation checks, downloader, checkers, transforms, ground truth, scoring against hand-computed values, attempts to cheat the score, splits, intervals, and that the frozen protocol is unchanged.
+**Covered.** Page reader, annotation checks, downloader, checkers, transforms, ground truth, scoring against hand-computed values, attempts to cheat the score, splits, intervals, that the frozen protocol is unchanged, M0 and M0+ on drawn pages, and that automatic code neither imports nor opens annotations.
 
-**Not covered yet.** Tests that a method cannot reach annotations arrive with the first method in Sprint 1.2. HTRflow integration tests arrive in Sprint 1.7.
+**Not covered yet.** HTRflow integration tests arrive in Sprint 1.7.
 
 ## Code and tests
 
 - Small modules named by responsibility. No empty modules.
 - Validate files, archives and configs where they enter.
 - Tests use synthetic pages and need no network. Metrics are tested against hand-computed values.
-- Experiment parameters live in config files, not in code. The format is chosen with the first experiment.
+- Experiment parameters are frozen dataclasses. Every run writes the full list of configurations and its choice to its folder.
+- Set `OPENBLAS_NUM_THREADS=1` for runs with several processes. Otherwise each one starts a thread per core.
 
 ## Long commands
 
@@ -51,9 +54,10 @@ Write output to a log and keep the exit code. Do not pipe a check into `tail` or
 | `scripts/verify.py`, `scripts/check_docs_workflow.py`, their tests, the `sprint` and `project-memory` skills, `docs/sprints/METHODOLOGY.md` and `TEMPLATE.md` | `korv9/swedish-historical-htr` at `b791713`, adapted | Written in the owner's repository; every commit to them is by the owner. Released here under Apache-2.0 by the owner's decision of 2026-12-22 |
 
 | `src/htr_tables/bootstrap.py` | `year_metrics.py` in the same repository, adapted: draw counts instead of indices, equal group weights, one-sided limit, verdicts | As above |
+| `rulings.py`, `baselines.py` | Idea of ruling masks and fitted lines from `ledger_table.py` in the same repository; code written anew. No third-party code; techniques are cited in [methods considered](research/localisation-methods.md) | Own work |
 | Volume names and form notes in `catalogue.py`, `splits.py` | Written for the exploratory Sprint 0.2 of this project | Own work |
 
-Approved for later, not copied yet: calibration and selective prediction, ruling masks and line fitting. Check history and third-party notices again when copying. Code, data and text from others cannot be relicensed here.
+Approved for later, not copied yet: calibration and selective prediction. Check history and third-party notices again when copying. Code, data and text from others cannot be relicensed here.
 
 ## Git
 

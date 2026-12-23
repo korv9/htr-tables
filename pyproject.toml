@@ -9,6 +9,7 @@ license-files = ["LICENSE"]
 dependencies = [
     "matplotlib>=3.10",
     "numpy>=2",
+    "opencv-python-headless>=4.10",
     "pillow>=11",
 ]
 
