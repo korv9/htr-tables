@@ -1,0 +1,9 @@
+# ADR 0012: Vote on structure, then copy one reference
+
+- **Status:** Accepted, 2026-12-23; pending the owner's review of Sprint 1.4
+- **Context:** Pages of one form are annotated with different numbers of columns and tables, so the nearest reference is right on fewer pages than it could be. Protocol v1 expects a consensus over several neighbours, with a weighted vote on the count and a weighted median of positions.
+- **Decision:** M2 takes the five best references of M1, already placed on the page. Each has one vote, first on the number of tables, then on the number of boundaries per table. The best-ranked reference with the winning pattern is copied whole. Positions of references with different patterns are never combined.
+- **Alternatives considered:** Votes weighted by score (no difference) or steeply (half the gain). Medoid (no gain). Median of positions within a pattern (0.009 higher F1 at 1%, no clear gain at 2% or in structure). One vote per volume or source group (no difference). Agreement on positions, halves voting separately, a limit on the score (no gain). Voting on single boundaries, which could create structures nobody annotated, was not tried.
+- **Evidence:** [Experiment 0007](../experiments/0007-m2.md) and [0008](../experiments/0008-consensus-ambiguity.md).
+- **Consequences:** Whole structure on printed pages rises by 3 points as selected under protocol v1 and by 5 with the fixed vote above. The vote takes little time beside the search, and its agreement is a signal for M3. M2 replaces M1 as the retrieving method in M3.
+- **Limitations:** No help on hand-drawn pages. Hurts when few references of the right form exist. Repeats the commonest annotation, also where the page deviates. The protocol's selection picked other settings; fixing the simple vote in M3 needs the owner's approval.

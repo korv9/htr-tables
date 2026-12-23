@@ -5,6 +5,7 @@ Adapted from `year_metrics.py` in the owner's swedish-historical-htr; see docs/e
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 
@@ -37,6 +38,12 @@ def interpret(difference: float, low: float, high: float, target: float = TARGET
     return "practical improvement" if difference >= target else "positive, below target"
 
 
+@lru_cache(maxsize=16)
+def _times(groups: int, seed: int, draws: int) -> np.ndarray:
+    """Drawing groups with replacement is the same as drawing how often each one occurs."""
+    return np.random.default_rng(seed).multinomial(groups, np.full(groups, 1 / groups), size=draws)
+
+
 def compare(
     ours: Sequence[float],
     theirs: Sequence[float],
@@ -62,10 +69,7 @@ def compare(
     sums = np.bincount(index, weights=a - b)
     means = sums / counts
     top, weight = (means, np.ones(len(names))) if equal_groups else (sums, counts)
-    # Drawing groups with replacement is the same as drawing how often each one occurs.
-    times = np.random.default_rng(seed).multinomial(
-        len(names), np.full(len(names), 1 / len(names)), size=draws
-    )
+    times = _times(len(names), seed, draws)
     statistic = (times @ top) / (times @ weight)
     low, one_sided, high = np.percentile(statistic, [2.5, 5, 97.5]).tolist()
     return Comparison(

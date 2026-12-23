@@ -1,6 +1,6 @@
 # Related work and contribution
 
-Searches on 2026-12-22, and on 2026-12-23 for [retrieval methods](retrieval-methods.md). The "Read" column says how much was read.
+Searches on 2026-12-22, and on 2026-12-23 for [retrieval methods](retrieval-methods.md) and [consensus and routing](consensus-and-routing.md). The "Read" column says how much was read.
 
 | Work | Did | Read | Relation |
 |---|---|---|---|

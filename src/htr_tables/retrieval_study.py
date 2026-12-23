@@ -231,7 +231,7 @@ def grid(out: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     text = json.dumps({n: asdict(c) for n, c in listed.items()}, indent=1)
     (out / "configurations.json").write_text(text, encoding="utf-8")
-    pages = range(len([r for r in read_manifest() if r.split == "train"]))
+    pages = range(len(load(out).records))  # also writes truths.pkl before the workers want it
     with ProcessPoolExecutor(WORKERS, initializer=quiet_worker) as pool:
         for k, name in enumerate(listed):
             target = folder / f"{k:02d}.pkl"

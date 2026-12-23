@@ -14,7 +14,8 @@ For decisions that outlive a sprint. Small or reversible choices belong in the s
 | [0008](0008-boundary-scoring.md) | How column boundaries are scored | Accepted |
 | [0009](0009-source-groups.md) | Source groups are connected components | Accepted |
 | [0010](0010-ruling-baselines.md) | Baselines from rulings, oracle kept apart | Accepted |
-| [0011](0011-joint-retrieval.md) | Reference and placement are found together | Accepted, pending review |
+| [0011](0011-joint-retrieval.md) | Reference and placement are found together | Accepted |
+| [0012](0012-consensus-by-structure.md) | Vote on structure, then copy one reference | Accepted, pending review |
 
 Each ADR has the seven fields that `scripts/check_docs_workflow.py` checks. To replace one, write a new ADR and mark the old one as superseded.
 

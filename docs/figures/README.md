@@ -20,3 +20,11 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `m1_potential.png` | `python -m htr_tables.retrieval_report` | Oracle choice between methods and true outlines, training split |
 | `m1_outline_gap.png` | `python -m htr_tables.retrieval_report` | F1 lost by not knowing the outline (oracle comparison), training split |
 | `m1_steps_synthetic.png` | `python -m htr_tables.retrieval_views demo` | Steps of M1 on drawn pages. Not a measured result |
+| `m2_comparison.png` | `python -m htr_tables.consensus_report` | M0+, M1 and M2, training split |
+| `m2_neighbours.png` | `python -m htr_tables.consensus_report` | Gain over M1 by number and kind of votes, with intervals, training split |
+| `m2_agreement.png` | `python -m htr_tables.consensus_report` | F1 and structure by votes for the winner, training split |
+| `m2_diversity.png` | `python -m htr_tables.consensus_report` | F1 and structure by number of source groups among five references, training split |
+| `m2_potential.png` | `python -m htr_tables.consensus_report` | Oracle choice between methods, training split |
+| `m2_unknown_forms.png` | `python -m htr_tables.consensus_report` | Low score as an alarm for unknown forms, training split |
+| `m2_disagreements.png` | `python -m htr_tables.consensus_report` | How pages differ from the usual annotation of their form, training split |
+| `m2_steps_synthetic.png` | `python -m htr_tables.consensus_views demo` | Steps of M2 on drawn pages. Not a measured result |
