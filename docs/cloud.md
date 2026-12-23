@@ -19,6 +19,10 @@ uv run python -m htr_tables.cloud deploy            # after every change of the 
 
 According to [Modal's documentation](https://modal.com/docs/guide/budgets), the spend limit stops work that would cost money beyond the credit. Its default is not zero. Modal shows neither credit nor limit through its programs, so `confirm` is the only check there is.
 
+## When is it worth it?
+
+When the work takes over ten minutes here, splits into independent jobs and uses data that may leave this computer. Starting takes about 15 s, and a cloud core is about as fast as one here. [Measurements and advice per kind of work](experiments/0013-modal-backend.md#where-should-work-run).
+
 ## Commands
 
 All start with `uv run python -m htr_tables.cloud`.
@@ -40,7 +44,7 @@ All start with `uv run python -m htr_tables.cloud`.
 | Speed and calculated cost | `measure <id>` |
 | Are two results equal? | `compare <id> <id>` |
 
-Experiments: `smoke` (one machine check; also `--on modal-gpu`), `pages` (M0+, M1 and M2-5 on drawn pages), `routers` (nested choice of M3 on invented inputs), `m3` (the same on real inputs, **local only**).
+Experiments: `smoke` (one machine check; also `--on modal-gpu`), `pages` (M0+, M1 and M2-5 on drawn pages), `routers` (nested choice of M3 on invented inputs), `faults` (planned failures), `m3` (the same on real inputs, **local only**).
 
 ## When the computer is off
 
@@ -54,7 +58,7 @@ Experiments: `smoke` (one machine check; also `--on modal-gpu`), `pages` (M0+, M
 4. **Usage & Billing** shows the cost so far.
 5. To stop everything: **Apps → htr-tables → Stop**. Results are kept; run `deploy` before the next start.
 
-The menu names are from Modal's site and documentation and may change. These steps have not been tried with a real run yet.
+The menu names are from Modal's site and documentation and may change. The link, the log lines and the state file exist and are right; the steps themselves have not been tried on a phone yet.
 
 ## Where things are
 
@@ -65,13 +69,15 @@ The menu names are from Modal's site and documentation and may change. These ste
 | `htr-tables-features` | Empty. Features are computed from the images and stay local |
 | `htr-tables-models` | Empty. A router is fitted in at most one second, so none is stored |
 
+Jobs go to a machine in batches, and results are saved at least every 10 s and at the end of a batch. A crash loses at most that.
+
 Local copies are in the ignored `runs/cloud/`. An experiment id ends in a hash of its jobs and of the code, so changed code never continues an old run.
 
 **Never uploaded:** images, crops, features and stored runs; the test set, annotations included; SwedPop; ARDIS. A new dataset needs an audit, an allowlist in `benchmark/cloud/` and the owner's approval.
 
 ## Rules that keep it safe
 
-- **Money:** the highest cost is every machine at its hard limit from the start until the last timeout. It is booked before the run and never taken back, against $2 in all. Memory and cores cannot grow past the request. Work that Modal itself moves to another machine is bounded by the same deadline.
+- **Money:** the highest cost is every machine at its hard limit from the start until the last timeout. It is booked before the run against $0.20 in all (`PROJECT_LIMIT` in `cloud.py`, the owner's budget). After a finished run, `download` replaces it by twice the calculated cost; Modal metered 1.6 times that calculation. Memory and cores cannot grow past the request. Work that Modal itself moves to another machine is bounded by the same deadline.
 - **Writing:** one job, one file, one writer. A file is written beside its place and then moved there.
 - **Equality:** compare with `compare` before trusting a new place. Chosen methods must be the same on every page. Positions and gains may differ by at most 1e-6: far below what is scored (2% of a table), and above the rounding that other processors and libraries cause. Larger differences must be explained.
 - **Caches:** `jobs.feature_key` names an intermediate result by everything it depends on. M0+ and the layout of a page depend on the page and fixed parameters and can be shared by all folds. M1 and M2 also depend on the reference pages, so each held-out fold has its own.

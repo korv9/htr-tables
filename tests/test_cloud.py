@@ -83,6 +83,7 @@ def test_a_plan_from_other_code_is_not_resumed(tmp_path: Path, monkeypatch) -> N
     monkeypatch.setattr(jobs, "code_hash", lambda: "changed")
     with pytest.raises(ValueError, match="other code"):
         jobs.load_plan(tmp_path)
+    assert jobs.progress(tmp_path)["of"] == 1  # reading is allowed
 
 
 def test_results_do_not_depend_on_worker_or_order(tmp_path: Path) -> None:
@@ -218,7 +219,7 @@ def test_real_inputs_may_run_here_only() -> None:
     assert cloud.experiment("smoke", "modal-gpu").gpu == "T4"
 
 
-def test_nothing_billable_without_confirmed_protection(tmp_path: Path) -> None:
+def test_nothing_billable_without_confirmed_protection(tmp_path: Path, monkeypatch) -> None:
     with pytest.raises(Refused, match="not confirmed"):
         cloud.allow(0.01, 0.0, tmp_path)
     known = {"month": time.strftime("%Y-%m"), "credit": 30.0, "spend limit": 5.0}
@@ -226,10 +227,13 @@ def test_nothing_billable_without_confirmed_protection(tmp_path: Path) -> None:
     with pytest.raises(Refused, match=r"must be \$0"):
         cloud.allow(0.01, 0.0, tmp_path)
     jobs.write_whole(tmp_path / "spending.json", known | {"spend limit": 0.0})
+    monkeypatch.setattr(cloud, "PROJECT_LIMIT", 2.0)
     cloud.allow(1.9, 0.0, tmp_path)
     cloud.book("a run", 1.9, tmp_path)
     with pytest.raises(Refused, match="passes the limit"):
         cloud.allow(0.2, 0.0, tmp_path)
+    cloud.settle("a run", 0.01, tmp_path)
+    cloud.allow(1.9, 0.0, tmp_path)
     jobs.write_whole(tmp_path / "ledger.json", [])
     with pytest.raises(Refused, match="passes the limit"):
         cloud.allow(0.2, 1.9, tmp_path)
@@ -281,8 +285,15 @@ def test_the_cloud_controller_repairs_and_stops(tmp_path: Path, monkeypatch) -> 
     modal = pytest.importorskip("modal")
     from htr_tables import modal_app
 
-    class Volume:
-        commit = reload = staticmethod(lambda: None)
+    p = replace(plan((number(1), number(2), number(3))), backend="modal-cpu", workers=3, batch=2)
+
+    class Volume:  # the plan is seen only after `reload`, as on a machine that is used again
+        commit = staticmethod(lambda: None)
+
+        @staticmethod
+        def reload() -> None:
+            if not (tmp_path / p.id).exists():
+                jobs.save_plan(tmp_path / p.id, p, {})
 
     limits: dict[str, object] = {}
 
@@ -311,8 +322,6 @@ def test_the_cloud_controller_repairs_and_stops(tmp_path: Path, monkeypatch) -> 
         local = staticmethod(real.local)
 
     monkeypatch.setattr(modal_app, "work", Cpu())
-    p = replace(plan((number(1), number(2), number(3))), backend="modal-cpu", workers=3)
-    jobs.save_plan(tmp_path / p.id, p, {})
     assert control(p.id) == "finished"
     assert limits["max_containers"] == 3 and limits["cpu"] == (1.0, 1.0)
     result = jobs.read(tmp_path / p.id / "jobs" / f"{number(1).key}.json")
@@ -325,4 +334,23 @@ def test_the_cloud_controller_repairs_and_stops(tmp_path: Path, monkeypatch) -> 
     assert jobs.progress(tmp_path / stopped.id)["done"] == 0
 
     with pytest.raises(PermissionError, match="may not be in the cloud"):
-        modal_app._work("x", {"task": "router", "args": {}, "seed": 0}, "modal-cpu", time.time())
+        modal_app._work("x", [{"task": "router", "args": {}, "seed": 0}], "modal-cpu", time.time())
+
+
+def test_a_killed_worker_does_not_lose_the_experiment(tmp_path: Path) -> None:
+    listed = tuple(Job("faulty", {"mode": m, "seconds": 0}) for m in ("none", "error", "exit"))
+    jobs.save_plan(tmp_path, plan(listed, attempts=4), {})
+    assert jobs.control(tmp_path, jobs.local_submit(tmp_path, 1)) == "finished"
+    assert jobs.progress(tmp_path)["done"] == 3
+
+
+def test_container_times_by_hand() -> None:
+    def row(box: str, began: float, seconds: float) -> dict:
+        return {"began": began, "seconds": seconds,
+                "machine": {"container": box, "container began": 100.0}}  # fmt: skip
+
+    found = cloud.containers([row("a", 105, 2), row("a", 107.5, 1), row("b", 101, 4)])
+    assert found["containers"] == 2
+    assert found["container seconds"] == 8.5 + 5
+    assert found["container start to first job s"] == [1, 5]
+    assert found["median pause between jobs s"] == 0.5

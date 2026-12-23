@@ -20,6 +20,7 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0010: M3](0010-m3-router.md) | Done, `exploratory`. F1 0.867 over all pages, hand-drawn protected. **On known printed forms worse than always M2-5.** Learning not clearly better than one threshold |
 | [0011: quality, unknown forms](0011-quality-and-unknown-forms.md) | Done, `exploratory`. 10% review finds 66% of the severe failures; wrong structures are too common to rank |
 | [0012: boundary oracle](0012-boundary-oracle.md) | Done, `oracle`. Ceiling for combining lines: structure 73% on printed pages |
+| [0013: Modal](0013-modal-backend.md) | Done, `exploratory`, synthetic. Same answers as here; slower than four local processes for work of this size |
 | [M3 proposal](m3-proposal.md) | Carried out in Sprint 1.5, with the changes in the extension |
 
 Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json` and `results-1.5.json`. `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.

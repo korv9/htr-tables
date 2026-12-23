@@ -21,6 +21,7 @@ compare    are two sets of results equal?
 import argparse
 import csv
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -39,10 +40,11 @@ from htr_tables.jobs import Job, Plan, read, write_whole
 APP = "htr-tables"
 VOLUMES = {n: f"htr-tables-{n}" for n in ("data", "features", "experiments", "models")}
 HERE = Path("runs/cloud")
-PROJECT_LIMIT = 2.00  # dollars in all, set by the owner on 2026-12-23
+PROJECT_LIMIT = 0.20  # dollars in all, set by the owner on 2026-12-23 for the validation
 FREE_STORAGE_GIB = 1024  # per month, modal.com/pricing, read 2026-12-23
+IDLE = 5  # seconds an unused machine is kept, `scaledown_window` of the app
 STARTUP = 60  # seconds per machine reserved for starting and closing it
-BUILD_RESERVE = 0.10  # dollars set aside for building the image
+BUILD_RESERVE = 0.05  # dollars set aside for building the image
 # `modal billing rates`, read 2026-12-23. Dollars per hour. Used when offline.
 RATES = {"cpu_hour_cost": 0.0473, "mem_gib_hour_cost": 0.008, "gpu_hour_cost_t4": 0.54}
 # The rights holder has not said whether the images, or features of them, may be processed in a
@@ -260,6 +262,16 @@ def book(what: str, cap: float, here: Path = HERE) -> None:
     write_whole(path, [*rows, {"what": what, "cap": cap, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}])
 
 
+def settle(what: str, cost: float, here: Path = HERE) -> None:
+    """Replace what was booked for a finished run by twice its calculated cost.
+
+    The first runs were metered at 1.6 times what our clocks saw.
+    """
+    path = here / "ledger.json"
+    rows = [r for r in read(path) if r["what"] != what] if path.exists() else []
+    write_whole(path, [*rows, {"what": what, "cap": 2 * cost, "at": "settled"}])
+
+
 def live_rates() -> dict[str, float]:
     billing = _modal().Workspace.from_context().billing
     return {k: float(v) for k, v in billing.rates().items() if k in RATES}
@@ -282,15 +294,21 @@ def experiment(name: str, backend: str, workers: int | None = None) -> Plan:
         plan = Plan(name, backend, stages, 1, timeout=60, deadline=120)
     elif name == "pages":  # 24 jobs of 5 drawn pages
         drawn = [{"start": 5 * i, "pages": 5, "references": 12} for i in range(24)]
-        plan = Plan(name, backend, (tuple(Job("synthetic-pages", a) for a in drawn),))
+        listed = tuple(Job("synthetic-pages", a) for a in drawn)
+        plan = Plan(name, backend, (listed,), timeout=60, deadline=180, batch=3)
     elif name == "routers":  # every setting of M3 on two outer folds, invented inputs
         made = [{"held": h, "name": n, "rows": 1252} for h in (0, 1) for n in settings]
-        plan = Plan(name, backend, (tuple(Job("synthetic-router", a) for a in made),))
+        listed = tuple(Job("synthetic-router", a) for a in made)
+        plan = Plan(name, backend, (listed,), timeout=60, deadline=180, batch=5)
+    elif name == "faults":  # an error, a machine that dies and a job that hangs
+        modes = ("none", "error", "exit", "hang")
+        listed = tuple(Job("faulty", {"mode": m, "seconds": 60}) for m in modes)
+        plan = Plan(name, backend, (listed,), timeout=20, deadline=120)
     elif name == "m3":  # the nested choice of Sprint 1.5 on its real inputs
         real = [{"held": h, "name": n} for h in (0, 1, 2, 3, 4, None) for n in settings]
         plan = Plan(name, backend, (tuple(Job("router", a) for a in real),))
     else:
-        raise SystemExit("experiments: smoke, pages, routers, m3")
+        raise SystemExit("experiments: smoke, pages, routers, faults, m3")
     if backend == "modal-gpu":
         if name != "smoke":
             raise Refused("no method here uses a GPU; only `smoke` may ask for one")
@@ -368,17 +386,23 @@ def start(plan: Plan, detach: bool) -> Path:
         while call_state(folder) == "running":
             print(json.dumps(remote_status(plan.id)), flush=True)
             time.sleep(10)
-        download(plan.id)
+        fetch(plan.id)
     return folder
 
 
+def fetch(name: str) -> int:
+    count, folder = download(name), folder_of(name)
+    if (folder / "jobs").exists() and read(folder / "state.json")["state"] == "finished":
+        settle(name, measure(folder)["calculated cost $"])
+    return count
+
+
 def call_state(folder: Path) -> str:
-    modal = _modal()
     try:
-        return str(modal.FunctionCall.from_id(read(folder / "call.json")["call"]).get(timeout=0))
+        return str(_modal().FunctionCall.from_id(read(folder / "call.json")["call"]).get(timeout=0))
     except TimeoutError:
         return "running"
-    except modal.exception.Error as error:
+    except Exception as error:  # whatever the controller raised is raised here again
         return f"stopped: {type(error).__name__}"
 
 
@@ -391,6 +415,8 @@ def remote_status(name: str) -> dict[str, Any]:
     state = json.loads(store.get(f"{name}/state.json")) if f"{name}/state.json" in files else {}
     count = {k: sum(f.startswith(f"{name}/{k}/") and f.endswith(".json") for f in files)
              for k in ("jobs", "failures")}  # fmt: skip
+    if state.get("state") in (None, "running") and (folder_of(name) / "call.json").exists():
+        state["state"] = call_state(folder_of(name))
     return {
         **state,
         "done": count["jobs"],
@@ -415,13 +441,35 @@ def download(name: str, store: Store | None = None) -> int:
     return fetched
 
 
+def containers(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Life of each container, and the pauses between its jobs."""
+    lives: dict[str, list[Mapping[str, Any]]] = {}
+    for r in sorted(rows, key=lambda r: r["began"]):
+        lives.setdefault(r["machine"]["container"], []).append(r)
+    born = {k: v[0]["machine"]["container began"] for k, v in lives.items()}
+    pauses = sorted(
+        b["began"] - a["began"] - a["seconds"]
+        for v in lives.values()
+        for a, b in itertools.pairwise(v)
+    )
+    alive = sum(v[-1]["began"] + v[-1]["seconds"] - born[k] for k, v in lives.items())
+    return {
+        "containers": len(lives),
+        "container seconds": round(alive, 1),
+        "container start to first job s": [
+            round(v[0]["began"] - born[k], 2) for k, v in lives.items()
+        ],
+        "median pause between jobs s": round(pauses[len(pauses) // 2], 3) if pauses else None,
+    }
+
+
 def measure(folder: Path, rates: Mapping[str, float] = RATES) -> dict[str, Any]:
     """Speed from the stored results. Cost is worked out from time, not read from a bill."""
-    plan = jobs.load_plan(folder)
+    plan = jobs.load_plan(folder, to_run=False)
     rows = [read(f) for f in sorted((folder / "jobs").glob("*.json"))]
     began, ended = min(r["began"] for r in rows), max(r["began"] + r["seconds"] for r in rows)
     work, wall = sum(r["seconds"] for r in rows), ended - began
-    report = {
+    report: dict[str, Any] = {
         "jobs": len(rows), "processes": len({r["process"] for r in rows}), "workers": plan.workers,
         "work s": round(work, 1), "from first to last job s": round(wall, 1),
         "work divided by time": round(work / wall, 2),
@@ -432,11 +480,16 @@ def measure(folder: Path, rates: Mapping[str, float] = RATES) -> dict[str, Any]:
         state = read(folder / "state.json")
         report["whole run s"] = round(state["seen"] - state["started"], 1)
     if (folder / "call.json").exists():
-        report["from request to first job s"] = round(
-            began - read(folder / "call.json")["asked"], 1
-        )
+        asked, state = read(folder / "call.json")["asked"], read(folder / "state.json")
+        report["from request to controller s"] = round(state["started"] - asked, 1)
+        report["from request to first job s"] = round(began - asked, 1)
+        report["from request to finished s"] = round(state["seen"] - asked, 1)
+        report |= containers(rows)
         hour = plan.cores * rates["cpu_hour_cost"] + plan.memory / 1024 * rates["mem_gib_hour_cost"]
-        report["cost of the jobs, calculated $"] = round(work * hour / 3600, 5)
+        alive = report["container seconds"] + IDLE * report["containers"]
+        control = 0.5 * rates["cpu_hour_cost"] + 0.5 * rates["mem_gib_hour_cost"]
+        cost = alive * hour + (state["seen"] - state["started"]) * control
+        report["calculated cost $"] = round(cost / 3600, 5)
     return report
 
 
@@ -479,6 +532,8 @@ def main() -> None:
     parser.add_argument("names", nargs="*", help="experiment, experiment id or dataset")
     parser.add_argument("--on", default="local", choices=("local", "modal-cpu", "modal-gpu"))
     parser.add_argument("--workers", type=int)
+    parser.add_argument("--cores", type=float)
+    parser.add_argument("--memory", type=int, help="MiB")
     parser.add_argument("--tag", default="", help="keeps a repeated run apart")
     parser.add_argument("--detach", action="store_true")
     parser.add_argument("--create", action="store_true")
@@ -511,15 +566,17 @@ def main() -> None:
             raise SystemExit(subprocess.run(command, check=False).returncode)
         case "start":
             plan = experiment(one, a.on, a.workers)
-            start(replace(plan, name=f"{one}-{a.tag}") if a.tag else plan, a.detach)
+            limits = {k: v for k, v in (("cores", a.cores), ("memory", a.memory)) if v}
+            name = f"{one}-{a.tag}" if a.tag else one
+            start(replace(plan, name=name, **limits), a.detach)
         case "resume":
             start(jobs.load_plan(folder_of(one)), a.detach)
         case "status":
             local = (folder_of(one) / "plan.json").exists()
-            here = local and jobs.load_plan(folder_of(one)).backend == "local"
+            here = local and jobs.load_plan(folder_of(one), to_run=False).backend == "local"
             print(json.dumps(jobs.progress(folder_of(one)) if here else remote_status(one)))
         case "download":
-            print(f"{download(one)} files")
+            print(f"{fetch(one)} files")
         case "cancel":
             ModalStore("experiments").put([(b"", f"{one}/cancelled")])
             call = read(folder_of(one) / "call.json")["call"]

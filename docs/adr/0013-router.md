@@ -1,6 +1,6 @@
 # ADR 0013: Choose a whole answer per page, by a rule unless learning clearly wins
 
-- **Status:** Accepted, 2026-12-23; pending the owner's review of Sprint 1.5
+- **Status:** Accepted, 2026-12-23; committed on the owner's instruction
 - **Context:** M2-5 is better than M0+ on printed forms and much worse on hand-drawn tables. The material of a page is not known to the system. Protocol v1 expects a method with a confidence and a fallback to M0+.
 - **Decision:** M3 runs M0+ and M2-5 and copies one answer whole. M2-5 is fixed as five equal votes, as the owner decided. The router sees only the inputs of the [feature contract](../feature-contract.md). It is chosen inside the training folds: a rule first, a linear model only if its inner score is at least 0.005 higher, trees only if they add 0.005 again. Expected quality is a separate model that orders pages for review and never changes the choice. scikit-learn is added as a dependency.
 - **Alternatives considered:** Logistic regression in every case (F1 0.005 higher afterwards, but known only from the outer folds). Ridge on the difference and two quality models (no better than classes). Forests and boosted trees (no better than logistic regression). Routing before retrieval (0.815, hardly above always M0+). Neural routing and XGBoost (not tried; the first unsuited to about 1,000 rows, the second excluded by the owner). Combining lines within a page (only its ceiling was measured).

@@ -214,6 +214,23 @@ def hardware_check(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     return {"gpu": subprocess.run(query, capture_output=True, text=True, check=True).stdout.strip()}
 
 
+def faulty(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    """Fails the first time in the way that is asked for, then works. Tests recovery."""
+    mark = Path(os.environ["HTR_EXPERIMENT"]) / "marks" / args["mode"]
+    if mark.exists() or args["mode"] == "none":
+        return {"numbers": np.random.default_rng(seed).random(3).tolist()}
+    mark.parent.mkdir(parents=True, exist_ok=True)
+    mark.touch()
+    if os.name == "posix":  # a Modal volume keeps what was written before `sync`
+        subprocess.run(["sync", str(mark.parent)], check=True)
+    if args["mode"] == "error":
+        raise OSError("planned error")
+    if args["mode"] == "exit":
+        os._exit(3)
+    time.sleep(float(args["seconds"]))  # longer than the timeout of the plan
+    return {"numbers": []}
+
+
 @dataclass(frozen=True)
 class Task:
     run: Callable[[Mapping[str, Any], int], dict[str, Any]]
@@ -224,6 +241,7 @@ TASKS = {
     "synthetic-pages": Task(synthetic_pages, frozenset()),
     "synthetic-router": Task(synthetic_router, frozenset()),
     "hardware": Task(hardware_check, frozenset()),
+    "faulty": Task(faulty, frozenset()),
     "router": Task(router, frozenset({"finnish-features"})),
     "study": Task(study, frozenset({"finnish-annotations", "finnish-images"})),
 }
@@ -242,13 +260,14 @@ def machine() -> dict[str, Any]:
     }
 
 
-def run_job(folder: Path, job: Job, backend: str) -> bool:
+def run_job(folder: Path, job: Job, backend: str, place: Mapping[str, Any] | None = None) -> bool:
     """Run and store one job. False if a result was there already."""
     target = folder / "jobs" / f"{job.key}.json"
     if target.exists():
         return False
     # The seed also covers code that draws from the global generator. No task should.
     np.random.seed(job.seed)
+    os.environ["HTR_EXPERIMENT"] = str(folder)
     began, clock, used = time.time(), time.perf_counter(), time.process_time()
     try:
         value = TASKS[job.task].run(job.args, job.seed)
@@ -266,7 +285,7 @@ def run_job(folder: Path, job: Job, backend: str) -> bool:
         "process": f"{platform.node()}:{os.getpid()}",
         "backend": backend,
         "code": code_hash(),
-        "machine": machine(),
+        "machine": {**machine(), **(place or {})},
     }
     write_whole(target, record)
     return True
@@ -283,7 +302,8 @@ class Plan:
     cores: float = 1.0
     memory: int = 1024  # MiB, a hard limit in the cloud
     gpu: str | None = None
-    timeout: int = 300  # seconds per job
+    timeout: int = 300  # seconds per batch
+    batch: int = 1  # jobs that a cloud machine takes at a time
     deadline: int = 600  # seconds from start; no job begins later
     attempts: int = 2
 
@@ -307,12 +327,13 @@ def save_plan(folder: Path, plan: Plan, provenance: Mapping[str, Any]) -> None:
     write_whole(path, {"id": plan.id, "plan": asdict(plan), "provenance": kept})
 
 
-def load_plan(folder: Path) -> Plan:
+def load_plan(folder: Path, to_run: bool = True) -> Plan:
+    """Only the code that made a plan may run it. Anyone may read it."""
     data = read(folder / "plan.json")
     fields = data["plan"]
     stages = tuple(tuple(Job(**j) for j in stage) for stage in fields.pop("stages"))
     plan = Plan(stages=stages, **fields)
-    if plan.id != data["id"]:
+    if to_run and plan.id != data["id"]:
         raise ValueError(f"{data['id']} was planned with other code; start a new experiment")
     return plan
 
@@ -322,7 +343,7 @@ def missing(folder: Path, jobs: Collection[Job]) -> list[Job]:
 
 
 def progress(folder: Path) -> dict[str, Any]:
-    jobs = load_plan(folder).jobs
+    jobs = load_plan(folder, to_run=False).jobs
     done = len(jobs) - len(missing(folder, jobs))
     state = read(folder / "state.json") if (folder / "state.json").exists() else {}
     failed = [f.stem for f in (folder / "failures").glob("*.json")]
@@ -330,7 +351,7 @@ def progress(folder: Path) -> dict[str, Any]:
     return {**state, "done": done, "of": len(jobs), "failed and not repaired": open_failures}
 
 
-Submit = Callable[[list[Job]], Iterator[object]]  # yields once per job that ended, well or not
+Submit = Callable[[list[Job]], Iterator[object]]  # yields how many jobs ended, or an error
 
 
 def control(folder: Path, submit: Submit, sync: Callable[[], None] = lambda: None) -> str:
@@ -350,8 +371,10 @@ def control(folder: Path, submit: Submit, sync: Callable[[], None] = lambda: Non
                 break
             if time.time() - start > plan.deadline:
                 return note("out of time")
-            for n, _ in enumerate(submit(left), 1):
-                print(f"stage {number}: {len(stage) - len(left) + n} of {len(stage)}", flush=True)
+            n = len(stage) - len(left)
+            for ended in submit(left):
+                n += ended if isinstance(ended, int) else 0
+                print(f"stage {number}: {n} of {len(stage)}", flush=True)
             sync()
         if missing(folder, stage):
             return note("failed")
@@ -362,7 +385,7 @@ def local_submit(folder: Path, workers: int) -> Submit:
     def submit(jobs: list[Job]) -> Iterator[object]:
         with ProcessPoolExecutor(workers, initializer=quiet_worker) as pool:
             for future in as_completed([pool.submit(run_job, folder, j, "local") for j in jobs]):
-                yield future.exception()  # the job has stored its error; `control` tries again
+                yield future.exception() or 1  # the job has stored its error; `control` tries again
 
     return submit
 
