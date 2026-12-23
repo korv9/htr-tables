@@ -16,18 +16,19 @@ from pathlib import Path
 import modal
 
 from htr_tables import jobs
-from htr_tables.cloud import APP, FORBIDDEN_REMOTE, VOLUMES
+from htr_tables.cloud import APP, FORBIDDEN_REMOTE, LONGEST, VOLUMES
 
 image = (
     modal.Image.debian_slim("3.12")
     .uv_sync(extra_options="--no-dev")
-    .env({"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"})
+    .env({"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "HTR_CACHE": "/cache"})
     .add_local_python_source("htr_tables")
 )
 app = modal.App(APP, image=image, tags={"project": "htr-tables"})
 experiments = modal.Volume.from_name(VOLUMES["experiments"], version=2)
+cache = modal.Volume.from_name(VOLUMES["features"], version=2)
 ROOT = Path("/experiments")
-LONGEST = 4 * 3600
+MOUNTS: dict = {str(ROOT): experiments, "/cache": cache}
 SAVE = 10  # seconds between commits: more often costs time, less often loses more in a crash
 BORN = time.time()  # of this container, as near as our code can see
 
@@ -38,6 +39,8 @@ def _work(name: str, batch: list[dict], backend: str, last_start: float) -> int:
         if jobs.TASKS[job["task"]].needs & FORBIDDEN_REMOTE:
             raise PermissionError(f"{job['task']} needs data that may not be in the cloud")
     experiments.reload()
+    cache.reload()
+    jobs.persist.update(checkpoint=experiments.commit, cache=cache.commit)
     if (ROOT / name / "cancelled").exists():
         raise RuntimeError("the experiment was cancelled")
     place = {
@@ -62,13 +65,13 @@ def _work(name: str, batch: list[dict], backend: str, last_start: float) -> int:
         experiments.commit()
 
 
-@app.function(volumes={str(ROOT): experiments}, cpu=(1, 1), memory=(1024, 1024), timeout=300,
+@app.function(volumes=MOUNTS, cpu=(1, 1), memory=(1024, 1024), timeout=300,
               max_containers=4, scaledown_window=5)  # fmt: skip
 def work(name: str, batch: list[dict], last_start: float) -> int:
     return _work(name, batch, "modal-cpu", last_start)
 
 
-@app.function(volumes={str(ROOT): experiments}, cpu=(1, 1), memory=(1024, 1024), timeout=120,
+@app.function(volumes=MOUNTS, cpu=(1, 1), memory=(1024, 1024), timeout=120,
               gpu="T4", max_containers=1, scaledown_window=5)  # fmt: skip
 def work_gpu(name: str, batch: list[dict], last_start: float) -> int:
     return _work(name, batch, "modal-gpu", last_start)
@@ -90,7 +93,8 @@ def control(name: str) -> str:
         kept = {"call": modal.current_function_call_id(), "last start": time.time() + plan.deadline}
         jobs.write_whole(clock, kept)
     experiments.commit()
-    chosen = (work_gpu if plan.backend == "modal-gpu" else work).with_options(
+    machine = work_gpu.with_options(gpu=plan.gpu) if plan.gpu else work
+    chosen = machine.with_options(
         cpu=(plan.cores, plan.cores), memory=(plan.memory, plan.memory),
         timeout=plan.timeout, max_containers=plan.workers,
     )  # fmt: skip

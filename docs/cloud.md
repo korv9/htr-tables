@@ -23,6 +23,24 @@ According to [Modal's documentation](https://modal.com/docs/guide/budgets), the 
 
 When the work takes over ten minutes here, splits into independent jobs and uses data that may leave this computer. Starting takes about 15 s, and a cloud core is about as fast as one here. [Measurements and advice per kind of work](experiments/0013-modal-backend.md#where-should-work-run).
 
+## Budget
+
+Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.py`; only the owner changes them.
+
+| Rule | Value |
+|---|---:|
+| All use, earlier use included | $25 |
+| One experiment, resumed runs included | $2; more needs approval |
+| Part of the credit never used | $5 |
+| Safety factor on estimates | 2 |
+
+- **Before a run** the estimate is printed. It is the time of the same jobs here × price × 1.6. Without such a time, and always for a GPU, it is the most that the run can use. The ledger books twice the estimate, and never less than the most the run can use: every machine from start to the last timeout. If that passes a limit, nothing starts.
+- **After a run**, `download` frees what was not used and prints what remains. It keeps twice the price of all machines from the request to the end. A run that failed or was cancelled stays booked in full.
+- **What counts as used** is the ledger or Modal's own metering, whichever is higher. Metering is late and may move up and down for some minutes.
+- The ledger is `runs/cloud/ledger.json`, on this computer only. Do not delete it.
+- One machine for one experiment can be booked for about 1.6 hours on T4, 1.2 on L4 and 0.9 on A10, since a GPU run is booked at twice its longest time.
+- Do not split an experiment under several `--tag` names to pass the $2.
+
 ## Commands
 
 All start with `uv run python -m htr_tables.cloud`.
@@ -30,12 +48,14 @@ All start with `uv run python -m htr_tables.cloud`.
 | Want | Command |
 |---|---|
 | Signed in? Prices, use this month | `check` |
+| What is left | `budget` |
 | Volumes and their size | `storage` (`--create` makes missing ones) |
 | Send permitted data | `upload finnish-annotations` |
 | Read it back and compare hashes | `verify finnish-annotations` |
 | Estimate cost | `plan pages --on modal-cpu --workers 4` |
 | Run here | `start pages --workers 2` |
 | Run in the cloud and wait | `start pages --on modal-cpu` |
+| Run on a GPU: T4, L4 or A10 | `start training --on modal-gpu --gpu L4 --workers 1` |
 | Run in the cloud, computer off | `start pages --on modal-cpu --detach` |
 | Progress | `status <id>` |
 | Fetch results | `download <id>` |
@@ -44,7 +64,7 @@ All start with `uv run python -m htr_tables.cloud`.
 | Speed and calculated cost | `measure <id>` |
 | Are two results equal? | `compare <id> <id>` |
 
-Experiments: `smoke` (one machine check; also `--on modal-gpu`), `pages` (M0+, M1 and M2-5 on drawn pages), `routers` (nested choice of M3 on invented inputs), `faults` (planned failures), `m3` (the same on real inputs, **local only**).
+Experiments: `smoke` (one machine check; also `--on modal-gpu`), `pages` (M0+, M1 and M2-5 on drawn pages), `routers` (nested choice of M3 on invented inputs), `faults` (planned failures), `training` (a small fit with checkpoints and a planned crash; also on a GPU, which it only looks at), `m3` (the same on real inputs, **local only**).
 
 ## When the computer is off
 
@@ -65,11 +85,13 @@ The menu names are from Modal's site and documentation and may change. The link,
 | Volume | Holds |
 |---|---|
 | `htr-tables-data` | `objects/<sha256>` and `manifests/<dataset>/<version>.json`, with attribution |
-| `htr-tables-experiments` | `<experiment id>/plan.json`, `state.json`, `jobs/`, `failures/` |
-| `htr-tables-features` | Empty. Features are computed from the images and stay local |
+| `htr-tables-experiments` | `<experiment id>/plan.json`, `state.json`, `jobs/`, `failures/`, `checkpoints/` |
+| `htr-tables-features` | Cache of intermediate results, so far from drawn pages only. Real features stay local |
 | `htr-tables-models` | Empty. A router is fitted in at most one second, so none is stored |
 
 Jobs go to a machine in batches, and results are saved at least every 10 s and at the end of a batch. A crash loses at most that.
+
+**Long jobs** save their own state: `jobs.checkpoint().save(bytes)` and `.load()`. If the machine dies, the controller starts the job again and it goes on from there. The file before the last is kept, in case the last one is damaged. A checkpoint is removed when its job is done. **Shared inputs** go through `jobs.cached(key, make)`, with a key from `jobs.feature_key` or `jobs.digest`.
 
 Local copies are in the ignored `runs/cloud/`. An experiment id ends in a hash of its jobs and of the code, so changed code never continues an old run.
 
@@ -77,7 +99,7 @@ Local copies are in the ignored `runs/cloud/`. An experiment id ends in a hash o
 
 ## Rules that keep it safe
 
-- **Money:** the highest cost is every machine at its hard limit from the start until the last timeout. It is booked before the run against $0.20 in all (`PROJECT_LIMIT` in `cloud.py`, the owner's budget). After a finished run, `download` replaces it by twice the calculated cost; Modal metered 1.6 times that calculation. Memory and cores cannot grow past the request. Work that Modal itself moves to another machine is bounded by the same deadline.
+- **Money:** see [Budget](#budget). Memory and cores cannot grow past the request. Work that Modal itself moves to another machine is bounded by the same deadline.
 - **Writing:** one job, one file, one writer. A file is written beside its place and then moved there.
 - **Equality:** compare with `compare` before trusting a new place. Chosen methods must be the same on every page. Positions and gains may differ by at most 1e-6: far below what is scored (2% of a table), and above the rounding that other processors and libraries cause. Larger differences must be explained.
 - **Caches:** `jobs.feature_key` names an intermediate result by everything it depends on. M0+ and the layout of a page depend on the page and fixed parameters and can be shared by all folds. M1 and M2 also depend on the reference pages, so each held-out fold has its own.

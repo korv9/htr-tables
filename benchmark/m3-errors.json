@@ -1,0 +1,182 @@
+{
+ "all": {
+  "pages": 1252,
+  "F1 below 0.5": 94,
+  "F1 below 0.8": 282,
+  "lines": {
+   "true": 22439,
+   "found": 23133,
+   "hits": 19906,
+   "displaced": 764,
+   "duplicate": 38,
+   "additional": 2425,
+   "missing": 1769,
+   "in tables without partner": 468
+  },
+  "pages by first fault": {
+   "none": 454,
+   "number of columns": 563,
+   "number of tables": 86,
+   "only the place of a line": 136,
+   "outline of a table": 13
+  },
+  "wrong pages with the right number of tables and one or two line errors": 264
+ },
+ "printed": {
+  "pages": 855,
+  "F1 below 0.5": 41,
+  "F1 below 0.8": 149,
+  "lines": {
+   "true": 15941,
+   "found": 16035,
+   "hits": 14562,
+   "displaced": 487,
+   "duplicate": 23,
+   "additional": 963,
+   "missing": 892,
+   "in tables without partner": 307
+  },
+  "pages by first fault": {
+   "none": 410,
+   "number of columns": 284,
+   "number of tables": 50,
+   "only the place of a line": 110,
+   "outline of a table": 1
+  },
+  "wrong pages with the right number of tables and one or two line errors": 166
+ },
+ "hand-drawn": {
+  "pages": 397,
+  "F1 below 0.5": 53,
+  "F1 below 0.8": 133,
+  "lines": {
+   "true": 6498,
+   "found": 7098,
+   "hits": 5344,
+   "displaced": 277,
+   "duplicate": 15,
+   "additional": 1462,
+   "missing": 877,
+   "in tables without partner": 161
+  },
+  "pages by first fault": {
+   "none": 44,
+   "number of columns": 279,
+   "number of tables": 36,
+   "only the place of a line": 26,
+   "outline of a table": 12
+  },
+  "wrong pages with the right number of tables and one or two line errors": 98
+ },
+ "printed, known": {
+  "pages": 701,
+  "F1 below 0.5": 28,
+  "F1 below 0.8": 109,
+  "lines": {
+   "true": 12950,
+   "found": 13124,
+   "hits": 12018,
+   "displaced": 362,
+   "duplicate": 23,
+   "additional": 721,
+   "missing": 570,
+   "in tables without partner": 293
+  },
+  "pages by first fault": {
+   "none": 380,
+   "number of columns": 189,
+   "number of tables": 40,
+   "only the place of a line": 92
+  },
+  "wrong pages with the right number of tables and one or two line errors": 142
+ },
+ "printed, rare": {
+  "pages": 42,
+  "F1 below 0.5": 1,
+  "F1 below 0.8": 7,
+  "lines": {
+   "true": 860,
+   "found": 848,
+   "hits": 800,
+   "displaced": 14,
+   "duplicate": 0,
+   "additional": 34,
+   "missing": 46,
+   "in tables without partner": 14
+  },
+  "pages by first fault": {
+   "number of columns": 17,
+   "none": 17,
+   "number of tables": 3,
+   "only the place of a line": 5
+  },
+  "wrong pages with the right number of tables and one or two line errors": 12
+ },
+ "printed, absent": {
+  "pages": 92,
+  "F1 below 0.5": 9,
+  "F1 below 0.8": 27,
+  "lines": {
+   "true": 1761,
+   "found": 1722,
+   "hits": 1452,
+   "displaced": 76,
+   "duplicate": 0,
+   "additional": 194,
+   "missing": 233,
+   "in tables without partner": 0
+  },
+  "pages by first fault": {
+   "number of columns": 72,
+   "number of tables": 6,
+   "none": 5,
+   "only the place of a line": 9
+  },
+  "wrong pages with the right number of tables and one or two line errors": 11
+ },
+ "printed, conflicting annotations": {
+  "pages": 225,
+  "F1 below 0.5": 4,
+  "F1 below 0.8": 47,
+  "lines": {
+   "true": 4777,
+   "found": 4957,
+   "hits": 4451,
+   "displaced": 104,
+   "duplicate": 0,
+   "additional": 402,
+   "missing": 222,
+   "in tables without partner": 138
+  },
+  "pages by first fault": {
+   "none": 102,
+   "number of columns": 82,
+   "number of tables": 12,
+   "only the place of a line": 29
+  },
+  "wrong pages with the right number of tables and one or two line errors": 47
+ },
+ "printed, no catalogued form": {
+  "pages": 20,
+  "F1 below 0.5": 3,
+  "F1 below 0.8": 6,
+  "lines": {
+   "true": 370,
+   "found": 341,
+   "hits": 292,
+   "displaced": 35,
+   "duplicate": 0,
+   "additional": 14,
+   "missing": 43,
+   "in tables without partner": 0
+  },
+  "pages by first fault": {
+   "none": 8,
+   "only the place of a line": 4,
+   "number of columns": 6,
+   "number of tables": 1,
+   "outline of a table": 1
+  },
+  "wrong pages with the right number of tables and one or two line errors": 1
+ }
+}

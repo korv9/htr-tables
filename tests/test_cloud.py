@@ -214,32 +214,84 @@ def test_real_inputs_may_run_here_only() -> None:
     assert len(cloud.experiment("m3", "local").jobs) == 174
     with pytest.raises(Refused, match="must stay local"):
         cloud.experiment("m3", "modal-cpu")
-    with pytest.raises(Refused, match="no method here uses a GPU"):
+    with pytest.raises(Refused, match="does not use a GPU"):
         cloud.experiment("pages", "modal-gpu")
     assert cloud.experiment("smoke", "modal-gpu").gpu == "T4"
 
 
-def test_nothing_billable_without_confirmed_protection(tmp_path: Path, monkeypatch) -> None:
+NONE = cloud.Use(0.0, 0.0)
+
+
+def confirm(folder: Path, **changes: object) -> None:
+    known = {"month": time.strftime("%Y-%m"), "credit": 30.0, "spend limit": 0.0}
+    jobs.write_whole(folder / "spending.json", known | changes)
+
+
+def test_nothing_billable_without_confirmed_protection(tmp_path: Path) -> None:
     with pytest.raises(Refused, match="not confirmed"):
-        cloud.allow(0.01, 0.0, tmp_path)
-    known = {"month": time.strftime("%Y-%m"), "credit": 30.0, "spend limit": 5.0}
-    jobs.write_whole(tmp_path / "spending.json", known)
+        cloud.book("x", 0.01, 0.01, NONE, tmp_path)
+    confirm(tmp_path, **{"spend limit": 5.0})
     with pytest.raises(Refused, match=r"must be \$0"):
-        cloud.allow(0.01, 0.0, tmp_path)
-    jobs.write_whole(tmp_path / "spending.json", known | {"spend limit": 0.0})
-    monkeypatch.setattr(cloud, "PROJECT_LIMIT", 2.0)
-    cloud.allow(1.9, 0.0, tmp_path)
-    cloud.book("a run", 1.9, tmp_path)
-    with pytest.raises(Refused, match="passes the limit"):
-        cloud.allow(0.2, 0.0, tmp_path)
-    cloud.settle("a run", 0.01, tmp_path)
-    cloud.allow(1.9, 0.0, tmp_path)
-    jobs.write_whole(tmp_path / "ledger.json", [])
-    with pytest.raises(Refused, match="passes the limit"):
-        cloud.allow(0.2, 1.9, tmp_path)
-    jobs.write_whole(tmp_path / "spending.json", known | {"spend limit": 0.0, "month": "2020-01"})
+        cloud.book("x", 0.01, 0.01, NONE, tmp_path)
+    confirm(tmp_path, month="2020-01")
     with pytest.raises(Refused, match="not confirmed"):
-        cloud.allow(0.01, 0.0, tmp_path)
+        cloud.book("x", 0.01, 0.01, NONE, tmp_path)
+    assert not (tmp_path / "ledger.json").exists()
+
+
+def test_the_budget_of_the_owner() -> None:
+    assert (cloud.PROJECT_LIMIT, cloud.EXPERIMENT_LIMIT, cloud.RESERVE) == (25, 2, 5)
+    assert cloud.SAFETY == 2
+
+
+def test_booking_stops_at_each_limit(tmp_path: Path) -> None:
+    confirm(tmp_path)
+    with pytest.raises(Refused, match="owner's approval"):
+        cloud.book("big", 1.1, 2.2, NONE, tmp_path)
+    assert cloud.book("run", 0.6, 1.5, NONE, tmp_path) == pytest.approx(23.5)
+    with pytest.raises(Refused, match="owner's approval"):  # a resumed run is the same experiment
+        cloud.book("run", 0.3, 0.6, NONE, tmp_path)
+    for n in range(11):
+        cloud.book(f"other {n}", 1, 2, NONE, tmp_path)
+    with pytest.raises(Refused, match=r"only \$1.500 is left"):
+        cloud.book("last", 1, 2, NONE, tmp_path)
+    cloud.settle("run", 0.1, tmp_path)
+    assert cloud.book("last", 1, 2, NONE, tmp_path) == pytest.approx(0.8)
+    # What Modal has metered counts when it is more than the ledger knows.
+    with pytest.raises(Refused, match="is left"):
+        cloud.book("x", 0.1, 0.2, cloud.Use(24.9, 0.0), tmp_path)
+
+
+def test_the_reserve_of_the_credit_is_kept(tmp_path: Path) -> None:
+    confirm(tmp_path, credit=6.0, **{"metered then": 3.0})
+    assert cloud.remaining([], cloud.Use(3.0, 3.0), cloud.spending(tmp_path)) == pytest.approx(1)
+    # Half a dollar metered since, and another half booked but not metered yet.
+    rows = [{"what": "a", "cap": 4.0}]
+    assert cloud.remaining(rows, cloud.Use(3.5, 3.5), cloud.spending(tmp_path)) == pytest.approx(0)
+
+
+def test_two_programs_cannot_book_at_once(tmp_path: Path, monkeypatch) -> None:
+    confirm(tmp_path)
+    (tmp_path / "ledger.lock").touch()
+    monkeypatch.setattr(cloud.time, "sleep", lambda _: None)
+    with pytest.raises(Refused, match="another program"):
+        cloud.book("x", 0.1, 0.2, NONE, tmp_path)
+
+
+def test_twice_the_estimate_is_booked(monkeypatch) -> None:
+    p = cloud.experiment("pages", "modal-cpu")
+    monkeypatch.setattr(cloud, "known_seconds", lambda _: None)
+    assert cloud.to_book(p) == pytest.approx(2 * cloud.highest_cost(p))
+    monkeypatch.setattr(cloud, "known_seconds", lambda _: 36_000.0)
+    assert cloud.to_book(p) == pytest.approx(2 * 1.6 * 10 * 0.0553)
+    monkeypatch.setattr(cloud, "known_seconds", lambda _: 1.0)
+    assert cloud.to_book(p) == cloud.highest_cost(p)  # never less than the run can use
+
+
+@pytest.mark.parametrize(("gpu", "price"), [("T4", 0.54), ("L4", 0.74), ("A10", 0.99)])
+def test_gpus_are_priced(gpu: str, price: float) -> None:
+    p = cloud.experiment("training", "modal-gpu", gpu=gpu)
+    assert p.gpu == gpu and cloud.hourly(p, cloud.RATES) == pytest.approx(0.0553 + price)
 
 
 def test_highest_cost_by_hand() -> None:
@@ -314,6 +366,8 @@ def test_the_cloud_controller_repairs_and_stops(tmp_path: Path, monkeypatch) -> 
 
     monkeypatch.setattr(modal_app, "ROOT", tmp_path)
     monkeypatch.setattr(modal_app, "experiments", Volume)
+    monkeypatch.setattr(modal_app, "cache", Volume)
+    monkeypatch.setattr(jobs, "persist", dict(jobs.persist))
     monkeypatch.setattr(modal, "current_function_call_id", lambda: "call-1")
     real = modal_app.work
     control = modal_app.control.local
@@ -354,3 +408,48 @@ def test_container_times_by_hand() -> None:
     assert found["container seconds"] == 8.5 + 5
     assert found["container start to first job s"] == [1, 5]
     assert found["median pause between jobs s"] == 0.5
+
+
+def test_training_goes_on_from_its_checkpoint(tmp_path: Path) -> None:
+    listed = cloud.experiment("training", "local").stages[0]
+    jobs.save_plan(tmp_path, plan(listed, attempts=4), {})
+    assert jobs.control(tmp_path, jobs.local_submit(tmp_path, 1)) == "finished"
+    whole, broken = (jobs.read(tmp_path / "jobs" / f"{j.key}.json")["value"] for j in listed)
+    assert (whole["began at step"], broken["began at step"]) == (0, 120)
+    assert whole["weights"] == broken["weights"]
+    assert not list((tmp_path / "checkpoints").iterdir())
+
+
+def test_a_damaged_checkpoint_is_passed_over(tmp_path: Path) -> None:
+    kept = jobs.Checkpoint(tmp_path)
+    assert kept.load() is None
+    kept.save(b"one")
+    kept.save(b"two")
+    assert kept.load() == b"two"
+    kept.last.write_bytes(kept.last.read_bytes()[:-1])
+    assert kept.load() == b"one"
+
+
+def test_cache_makes_a_thing_once(tmp_path: Path, monkeypatch) -> None:
+    made = []
+
+    def make() -> int:
+        made.append(1)
+        return len(made)
+
+    assert (jobs.cached("k", make), jobs.cached("k", make)) == (1, 2)  # no cache set up
+    monkeypatch.setenv("HTR_CACHE", str(tmp_path))
+    assert (jobs.cached("k", make), jobs.cached("k", make), jobs.cached("other", make)) == (3, 3, 4)
+
+
+def test_settling_counts_machines_from_the_request(tmp_path: Path) -> None:
+    p = replace(cloud.experiment("training", "modal-gpu"), workers=1)
+    jobs.save_plan(tmp_path, p, {})
+    jobs.write_whole(tmp_path / "call.json", {"asked": 1000.0})
+    jobs.write_whole(tmp_path / "state.json", {"started": 1003.0, "seen": 1052.0})
+    machine = {"container": "a", "container began": 1036.0}
+    record = {"began": 1037.0, "seconds": 10.0, "process": 1, "peak memory MB": 1}
+    jobs.write_whole(tmp_path / "jobs" / "x.json", record | {"machine": machine})
+    found = cloud.measure(tmp_path)
+    assert found["upper cost $"] == pytest.approx(57 * (0.5953 + 0.02765) / 3600, abs=1e-5)
+    assert found["upper cost $"] > 2 * found["calculated cost $"]

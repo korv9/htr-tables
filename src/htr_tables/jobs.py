@@ -8,11 +8,14 @@ write at once, and an interrupted experiment goes on by running the jobs that ha
 import hashlib
 import json
 import os
+import pickle
 import platform
+import shutil
 import subprocess
 import sys
 import time
 import traceback
+import uuid
 from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
@@ -45,9 +48,13 @@ def code_hash() -> str:
 
 def write_whole(path: Path, data: object) -> None:
     """A reader sees the old file or the new one, never half of it."""
+    write_bytes_whole(path, json.dumps(data, indent=1).encode())
+
+
+def write_bytes_whole(path: Path, data: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    part = path.with_name(f"{path.name}.{os.getpid()}.part")
-    part.write_text(json.dumps(data, indent=1), encoding="utf-8", newline="\n")
+    part = path.with_name(f"{path.name}.{uuid.uuid4().hex}.part")
+    part.write_bytes(data)
     part.replace(path)
 
 
@@ -64,6 +71,54 @@ class Job:
     @property
     def key(self) -> str:
         return digest(self.task, dict(self.args), self.seed)
+
+
+# --- what survives a machine ----------------------------------------------------------------------
+
+# On Modal, `modal_app` puts the commit of a volume here. On this computer, writing is enough.
+persist: dict[str, Callable[[], None]] = {"checkpoint": lambda: None, "cache": lambda: None}
+
+
+class Checkpoint:
+    """State of one long job. A job that is run again finds what the lost machine had saved.
+
+    The state is bytes, so a task may use any format. Each file begins with the hash of the rest,
+    and the one before is kept, so a file that was cut off is noticed and passed over.
+    """
+
+    def __init__(self, folder: Path) -> None:
+        self.last, self.previous = folder / "last.bin", folder / "previous.bin"
+
+    def save(self, state: bytes) -> None:
+        if self.last.exists():
+            self.last.replace(self.previous)
+        write_bytes_whole(self.last, hashlib.sha256(state).digest() + state)
+        persist["checkpoint"]()
+
+    def load(self) -> bytes | None:
+        for path in (self.last, self.previous):
+            data = path.read_bytes() if path.exists() else b""
+            if data and hashlib.sha256(data[32:]).digest() == data[:32]:
+                return data[32:]
+        return None
+
+
+def checkpoint() -> Checkpoint:
+    """Of the job that is running."""
+    return Checkpoint(Path(os.environ["HTR_EXPERIMENT"]) / "checkpoints" / os.environ["HTR_JOB"])
+
+
+def cached(key: str, make: Callable[[], Any]) -> Any:  # noqa: ANN401
+    """Result of `make`, kept under a name from `feature_key` or `digest` if a cache is set up."""
+    if "HTR_CACHE" not in os.environ:
+        return make()
+    path = Path(os.environ["HTR_CACHE"]) / f"{key}.pkl"
+    if path.exists():
+        return pickle.loads(path.read_bytes())  # own data, from a private folder or volume
+    made = make()
+    write_bytes_whole(path, pickle.dumps(made))
+    persist["cache"]()
+    return made
 
 
 # --- tasks ---------------------------------------------------------------------------------------
@@ -112,6 +167,12 @@ def _look(image: np.ndarray, name: str) -> tuple:
 @lru_cache(1)
 def _drawn_index(references: int) -> Any:  # noqa: ANN401
     from htr_tables.joint_retrieval import Index, M1Params
+
+    key = digest("drawn references", references, code_hash())
+    return Index(cached(key, lambda: _drawn_references(references)), M1Params())
+
+
+def _drawn_references(references: int) -> list:
     from htr_tables.layouts import as_reference
 
     found = []
@@ -120,7 +181,7 @@ def _drawn_index(references: int) -> Any:  # noqa: ANN401
         form = [[x + (k % 8) * 9 * (i % 3) for i, x in enumerate(part)] for part in FORM]
         image, tables = drawn_opening(rng, form)
         found.append(as_reference(_look(image, f"reference {k}")[1], tables))
-    return Index(found, M1Params())
+    return found
 
 
 def synthetic_pages(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
@@ -214,6 +275,30 @@ def hardware_check(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     return {"gpu": subprocess.run(query, capture_output=True, text=True, check=True).stdout.strip()}
 
 
+def synthetic_training(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    """Fits a line by small random steps, with checkpoints, as a network would be trained.
+
+    With `die_at`, the process ends there without warning unless it began from a checkpoint.
+    """
+    rng, kept = np.random.default_rng(seed), checkpoint().load()
+    weights, begin = np.zeros(8), 0
+    if kept:
+        state = json.loads(kept)
+        weights, begin = np.array(state["weights"]), state["step"]
+        rng.bit_generator.state = state["random"]
+    goal = np.arange(8.0)
+    for step in range(begin, args["steps"]):
+        if step == args["die_at"] and not kept:
+            os._exit(3)
+        x = rng.normal(size=(16, 8))
+        weights -= 0.05 * x.T @ (x @ (weights - goal)) / len(x)
+        if (step + 1) % args["every"] == 0:
+            now = {"weights": weights.tolist(), "step": step + 1, "random": rng.bit_generator.state}
+            checkpoint().save(json.dumps(now).encode())
+    device = hardware_check({"gpu": True}, seed)["gpu"] if args["gpu"] else "CPU"
+    return {"weights": weights.tolist(), "began at step": begin, "device": device}
+
+
 def faulty(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     """Fails the first time in the way that is asked for, then works. Tests recovery."""
     mark = Path(os.environ["HTR_EXPERIMENT"]) / "marks" / args["mode"]
@@ -242,6 +327,7 @@ TASKS = {
     "synthetic-router": Task(synthetic_router, frozenset()),
     "hardware": Task(hardware_check, frozenset()),
     "faulty": Task(faulty, frozenset()),
+    "synthetic-training": Task(synthetic_training, frozenset()),
     "router": Task(router, frozenset({"finnish-features"})),
     "study": Task(study, frozenset({"finnish-annotations", "finnish-images"})),
 }
@@ -267,7 +353,7 @@ def run_job(folder: Path, job: Job, backend: str, place: Mapping[str, Any] | Non
         return False
     # The seed also covers code that draws from the global generator. No task should.
     np.random.seed(job.seed)
-    os.environ["HTR_EXPERIMENT"] = str(folder)
+    os.environ["HTR_EXPERIMENT"], os.environ["HTR_JOB"] = str(folder), job.key
     began, clock, used = time.time(), time.perf_counter(), time.process_time()
     try:
         value = TASKS[job.task].run(job.args, job.seed)
@@ -288,6 +374,7 @@ def run_job(folder: Path, job: Job, backend: str, place: Mapping[str, Any] | Non
         "machine": {**machine(), **(place or {})},
     }
     write_whole(target, record)
+    shutil.rmtree(folder / "checkpoints" / job.key, ignore_errors=True)
     return True
 
 

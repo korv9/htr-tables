@@ -2,6 +2,7 @@
 
 check      is Modal installed and signed in? prices, use this month, spending protection
 confirm    the owner writes down credit and spend limit as read on Modal's billing page
+budget     metered, booked and remaining dollars
 storage    volumes and what they hold; `--create` makes the missing ones
 upload     send an allowlisted dataset; files that are there already are skipped
 verify     read a dataset back and compare every hash
@@ -19,6 +20,7 @@ compare    are two sets of results equal?
 """
 
 import argparse
+import contextlib
 import csv
 import hashlib
 import itertools
@@ -28,8 +30,8 @@ import re
 import subprocess
 import sys
 import time
-from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import replace
+from collections.abc import Iterable, Iterator, Mapping, Sequence
+from dataclasses import dataclass, replace
 from pathlib import Path, PurePosixPath
 from typing import Any, Protocol
 
@@ -40,13 +42,28 @@ from htr_tables.jobs import Job, Plan, read, write_whole
 APP = "htr-tables"
 VOLUMES = {n: f"htr-tables-{n}" for n in ("data", "features", "experiments", "models")}
 HERE = Path("runs/cloud")
-PROJECT_LIMIT = 0.20  # dollars in all, set by the owner on 2026-12-23 for the validation
+# Budget, set by the owner on 2026-12-23. Dollars. Only the owner changes it.
+PROJECT_LIMIT = 25.00  # in all, earlier use included
+EXPERIMENT_LIMIT = 2.00  # for one experiment without a new approval
+RESERVE = 5.00  # of the credit, never used
+SAFETY = 2.0  # times the estimate
+METERED = 1.6  # metered cost over cost calculated from our clocks (experiment 0013)
+FIRST_MONTH = (2026, 12)
+SMALL = 600  # seconds of work below which this computer is the better place
+LONGEST = 4 * 3600  # seconds that the controller may live
+GPUS = {"T4": "gpu_hour_cost_t4", "L4": "gpu_hour_cost_l4", "A10": "gpu_hour_cost_a10g"}
 FREE_STORAGE_GIB = 1024  # per month, modal.com/pricing, read 2026-12-23
 IDLE = 5  # seconds an unused machine is kept, `scaledown_window` of the app
 STARTUP = 60  # seconds per machine reserved for starting and closing it
 BUILD_RESERVE = 0.05  # dollars set aside for building the image
 # `modal billing rates`, read 2026-12-23. Dollars per hour. Used when offline.
-RATES = {"cpu_hour_cost": 0.0473, "mem_gib_hour_cost": 0.008, "gpu_hour_cost_t4": 0.54}
+RATES = {
+    "cpu_hour_cost": 0.0473,
+    "mem_gib_hour_cost": 0.008,
+    "gpu_hour_cost_t4": 0.54,
+    "gpu_hour_cost_l4": 0.74,
+    "gpu_hour_cost_a10g": 0.99,
+}
 # The rights holder has not said whether the images, or features of them, may be processed in a
 # cloud. Removing a name here needs that answer and the owner's decision.
 FORBIDDEN_REMOTE = frozenset({"finnish-images", "finnish-features", "swedpop", "ardis"})
@@ -207,16 +224,32 @@ def _modal() -> Any:  # noqa: ANN401
     return modal
 
 
+def hourly(plan: Plan, rates: Mapping[str, float]) -> float:
+    """Dollars per hour for one machine."""
+    hour = plan.cores * rates["cpu_hour_cost"] + plan.memory / 1024 * rates["mem_gib_hour_cost"]
+    return hour + (rates[GPUS[plan.gpu]] if plan.gpu else 0.0)
+
+
 def highest_cost(plan: Plan, rates: Mapping[str, float] = RATES) -> float:
     """No run can pass this: each machine at its hard limits from start to the last timeout."""
     if plan.backend == "local":
         return 0.0
-    hour = plan.cores * rates["cpu_hour_cost"] + plan.memory / 1024 * rates["mem_gib_hour_cost"]
-    if plan.gpu:
-        hour += rates[f"gpu_hour_cost_{plan.gpu.lower()}"]
     seconds = plan.deadline + plan.timeout + STARTUP
     control = 0.5 * rates["cpu_hour_cost"] + 0.5 * rates["mem_gib_hour_cost"]
-    return (plan.workers * hour + control) * seconds / 3600
+    return (plan.workers * hourly(plan, rates) + control) * seconds / 3600
+
+
+def estimate(plan: Plan, rates: Mapping[str, float] = RATES) -> float:
+    """From the time of the same jobs here. Unknown jobs are taken to use all they may."""
+    work = known_seconds(plan)
+    if work is None or plan.gpu:
+        return highest_cost(plan, rates)
+    return METERED * work * hourly(plan, rates) / 3600
+
+
+def to_book(plan: Plan, rates: Mapping[str, float] = RATES) -> float:
+    """Twice the estimate, and never less than the most that the run can use."""
+    return max(SAFETY * estimate(plan, rates), highest_cost(plan, rates))
 
 
 def known_seconds(plan: Plan, here: Path = HERE) -> float | None:
@@ -242,34 +275,82 @@ def spending(here: Path = HERE) -> dict[str, float]:
     return read(path)
 
 
-def allow(cap: float, metered: float, here: Path = HERE) -> None:
-    """Raise unless the highest possible cost fits credit, protection and the project limit."""
+@contextlib.contextmanager
+def ledger(here: Path = HERE) -> Iterator[list[dict[str, Any]]]:
+    """Rows of the ledger, written back at the end. One program at a time, or two overspend."""
+    here.mkdir(parents=True, exist_ok=True)
+    lock, path = here / "ledger.lock", here / "ledger.json"
+    for _ in range(100):
+        try:
+            lock.touch(exist_ok=False)
+            break
+        except FileExistsError:
+            time.sleep(0.1)
+    else:
+        raise Refused(f"another program uses the ledger; if none does, delete {lock}")
+    try:
+        rows = read(path) if path.exists() else []
+        yield rows
+        write_whole(path, rows)
+    finally:
+        lock.unlink()
+
+
+@dataclass(frozen=True)
+class Use:
+    """Metered by Modal, before credit. The ledger is ahead of it, since metering is late."""
+
+    total: float
+    month: float
+
+
+def remaining(rows: Sequence[Mapping[str, Any]], use: Use, known: Mapping[str, float]) -> float:
+    """What may still be booked: within the owner's budget, and with the reserve untouched."""
+    used = max(use.total, sum(row["cap"] for row in rows))
+    credit = known["credit"] - (use.month - known.get("metered then", 0.0)) - (used - use.total)
+    return min(PROJECT_LIMIT - used, credit - RESERVE)
+
+
+def book(what: str, guess: float, cap: float, use: Use, here: Path = HERE) -> float:
+    """Reserve `cap` or raise. Returns what is left."""
     known = spending(here)
     if known["spend limit"] != 0:
         raise Refused("The spend limit must be $0: free credit alone does not stop a bill")
-    ledger = read(here / "ledger.json") if (here / "ledger.json").exists() else []
-    used = max(metered, sum(row["cap"] for row in ledger))
-    if used + cap > min(PROJECT_LIMIT, known["credit"]):
-        raise Refused(
-            f"at most ${cap:.3f} more on top of ${used:.3f} counted passes the limit of "
-            f"${min(PROJECT_LIMIT, known['credit']):.2f}"
-        )
-
-
-def book(what: str, cap: float, here: Path = HERE) -> None:
-    path = here / "ledger.json"
-    rows = read(path) if path.exists() else []
-    write_whole(path, [*rows, {"what": what, "cap": cap, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}])
+    with ledger(here) as rows:
+        same = sum(row["cap"] for row in rows if row["what"] == what)
+        if same + cap > EXPERIMENT_LIMIT:
+            raise Refused(
+                f"{what} would book ${same + cap:.2f}; more than ${EXPERIMENT_LIMIT:.2f} for one "
+                "experiment needs the owner's approval"
+            )
+        left = remaining(rows, use, known)
+        if cap > left:
+            raise Refused(f"${cap:.3f} to book, but only ${left:.3f} is left of the budget")
+        now = time.strftime("%Y-%m-%dT%H:%M:%S")
+        rows.append({"what": what, "estimate": guess, "cap": cap, "status": "booked", "at": now})
+        return left - cap
 
 
 def settle(what: str, cost: float, here: Path = HERE) -> None:
-    """Replace what was booked for a finished run by twice its calculated cost.
+    """A finished run frees what it did not use. Twice its upper cost stays booked.
 
-    The first runs were metered at 1.6 times what our clocks saw.
+    Runs that failed or were cancelled stay booked in full, because their use is not known.
     """
-    path = here / "ledger.json"
-    rows = [r for r in read(path) if r["what"] != what] if path.exists() else []
-    write_whole(path, [*rows, {"what": what, "cap": 2 * cost, "at": "settled"}])
+    with ledger(here) as rows:
+        rows[:] = [r for r in rows if r["what"] != what]
+        now = time.strftime("%Y-%m-%dT%H:%M:%S")
+        rows.append({"what": what, "upper cost": cost, "cap": SAFETY * cost, "status": "settled",
+                     "at": now})  # fmt: skip
+
+
+def budget(use: Use, here: Path = HERE) -> str:
+    with ledger(here) as rows:
+        booked = sum(r["cap"] for r in rows)
+        left = remaining(rows, use, spending(here))
+    return (
+        f"budget ${PROJECT_LIMIT:.2f}: metered ${use.total:.4f}, booked ${booked:.4f}, "
+        f"remaining ${left:.2f}"
+    )
 
 
 def live_rates() -> dict[str, float]:
@@ -277,14 +358,19 @@ def live_rates() -> dict[str, float]:
     return {k: float(v) for k, v in billing.rates().items() if k in RATES}
 
 
-def metered() -> float:
-    return float(_modal().Workspace.from_context().billing.summary().metered_cost)
+def metered() -> Use:
+    billing, months = _modal().Workspace.from_context().billing, []
+    year, month = FIRST_MONTH
+    while (year, month) <= time.localtime()[:2]:
+        months.append(float(billing.summary(cycle=f"{year}-{month:02d}").metered_cost))
+        year, month = (year, month + 1) if month < 12 else (year + 1, 1)
+    return Use(sum(months), months[-1])
 
 
 # --- experiments ---------------------------------------------------------------------------------
 
 
-def experiment(name: str, backend: str, workers: int | None = None) -> Plan:
+def experiment(name: str, backend: str, workers: int | None = None, gpu: str | None = None) -> Plan:
     from htr_tables.routing import configurations
 
     settings = list(configurations())
@@ -304,15 +390,20 @@ def experiment(name: str, backend: str, workers: int | None = None) -> Plan:
         modes = ("none", "error", "exit", "hang")
         listed = tuple(Job("faulty", {"mode": m, "seconds": 60}) for m in modes)
         plan = Plan(name, backend, (listed,), timeout=20, deadline=120)
+    elif name == "training":  # the same training twice, once with a machine that dies
+        runs = [{"steps": 200, "every": 20, "die_at": d, "gpu": backend == "modal-gpu"}
+                for d in (None, 130)]  # fmt: skip
+        listed = tuple(Job("synthetic-training", a) for a in runs)
+        plan = Plan(name, backend, (listed,), timeout=60, deadline=120)
     elif name == "m3":  # the nested choice of Sprint 1.5 on its real inputs
         real = [{"held": h, "name": n} for h in (0, 1, 2, 3, 4, None) for n in settings]
         plan = Plan(name, backend, (tuple(Job("router", a) for a in real),))
     else:
-        raise SystemExit("experiments: smoke, pages, routers, faults, m3")
+        raise SystemExit("experiments: smoke, pages, routers, faults, training, m3")
     if backend == "modal-gpu":
-        if name != "smoke":
-            raise Refused("no method here uses a GPU; only `smoke` may ask for one")
-        plan = replace(plan, gpu="T4")
+        if name not in ("smoke", "training"):
+            raise Refused(f"{name} does not use a GPU")
+        plan = replace(plan, gpu=gpu or "T4")
     if backend != "local" and plan.needs & FORBIDDEN_REMOTE:
         raise Refused(f"{name} needs {', '.join(sorted(plan.needs))}, which must stay local")
     return replace(plan, workers=workers) if workers else plan
@@ -337,22 +428,23 @@ def provenance() -> dict[str, Any]:
 
 def describe(plan: Plan, rates: Mapping[str, float]) -> str:
     work = known_seconds(plan)
-    hour = plan.cores * rates["cpu_hour_cost"] + plan.memory / 1024 * rates["mem_gib_hour_cost"]
-    if plan.gpu:
-        hour += rates[f"gpu_hour_cost_{plan.gpu.lower()}"]
     guess = "unknown; run it locally first" if work is None else f"{work:.0f} s"
     lines = [
         f"{plan.id}: {len(plan.jobs)} jobs on {plan.backend}",
-        f"  each job     {plan.cores:g} core, {plan.memory} MiB, GPU {plan.gpu or 'none'}, "
-        f"at most {plan.timeout} s",
+        f"  each machine {plan.cores:g} core, {plan.memory} MiB, GPU {plan.gpu or 'none'}, "
+        f"at most {plan.timeout} s per batch",
         f"  at once      {plan.workers}; no job starts after {plan.deadline} s; "
         f"{plan.attempts} attempts",
         f"  work         {guess} on this computer",
     ]
     if plan.backend != "local":
-        if work is not None:
-            lines.append(f"  expected     ${work * hour / 3600:.4f} if a cloud core is as fast")
-        lines.append(f"  at most      ${highest_cost(plan, rates):.4f}")
+        lines += [
+            f"  estimate     ${estimate(plan, rates):.4f}",
+            f"  at most      ${highest_cost(plan, rates):.4f}",
+            f"  to book      ${to_book(plan, rates):.4f} of ${EXPERIMENT_LIMIT:.2f} per experiment",
+        ]
+        if work is not None and work < SMALL and not plan.gpu:
+            lines.append("  advice       small enough for this computer: leave out `--on`")
     return "\n".join(lines)
 
 
@@ -370,10 +462,11 @@ def start(plan: Plan, detach: bool) -> Path:
         return folder
     rates = live_rates()
     print(describe(plan, rates))
-    cap = highest_cost(plan, rates)
-    allow(cap, metered())
+    if plan.deadline + plan.timeout + STARTUP > LONGEST:
+        raise Refused(f"an experiment may last {LONGEST / 3600:.0f} hours at most")
+    left = book(plan.id, estimate(plan, rates), to_book(plan, rates), metered())
+    print(f"  remaining    ${left:.2f} after booking")
     jobs.save_plan(folder, plan, provenance())
-    book(plan.id, cap)
     store = ModalStore("experiments")
     if f"{plan.id}/cancelled" in store.sizes(plan.id):
         store.volume.remove_file(f"{plan.id}/cancelled")
@@ -393,7 +486,8 @@ def start(plan: Plan, detach: bool) -> Path:
 def fetch(name: str) -> int:
     count, folder = download(name), folder_of(name)
     if (folder / "jobs").exists() and read(folder / "state.json")["state"] == "finished":
-        settle(name, measure(folder)["calculated cost $"])
+        settle(name, measure(folder)["upper cost $"])
+    print(budget(metered()))
     return count
 
 
@@ -485,11 +579,15 @@ def measure(folder: Path, rates: Mapping[str, float] = RATES) -> dict[str, Any]:
         report["from request to first job s"] = round(began - asked, 1)
         report["from request to finished s"] = round(state["seen"] - asked, 1)
         report |= containers(rows)
-        hour = plan.cores * rates["cpu_hour_cost"] + plan.memory / 1024 * rates["mem_gib_hour_cost"]
+        hour = hourly(plan, rates)
         alive = report["container seconds"] + IDLE * report["containers"]
         control = 0.5 * rates["cpu_hour_cost"] + 0.5 * rates["mem_gib_hour_cost"]
         cost = alive * hour + (state["seen"] - state["started"]) * control
         report["calculated cost $"] = round(cost / 3600, 5)
+        # As if every machine had been there all the time. Our clocks miss the start of a machine,
+        # which is most of the bill for a short run on a GPU.
+        whole = state["seen"] - asked + IDLE
+        report["upper cost $"] = round(whole * (plan.workers * hour + control) / 3600, 5)
     return report
 
 
@@ -503,10 +601,11 @@ def check() -> None:
         rates, used = live_rates(), metered()
     except modal.exception.AuthError:
         raise SystemExit("Not signed in. Run: uv run modal setup") from None
-    print(f"signed in; used this month: ${used:.2f}; dollars per hour: {rates}")
+    print(f"signed in; used this month: ${used.month:.2f}; dollars per hour: {rates}")
     try:
         known = spending()
         print(f"confirmed by the owner: credit ${known['credit']}, limit ${known['spend limit']}")
+        print(budget(used))
     except Refused as reason:
         print(reason)
 
@@ -532,6 +631,7 @@ def main() -> None:
     parser.add_argument("names", nargs="*", help="experiment, experiment id or dataset")
     parser.add_argument("--on", default="local", choices=("local", "modal-cpu", "modal-gpu"))
     parser.add_argument("--workers", type=int)
+    parser.add_argument("--gpu", choices=tuple(GPUS), help="with --on modal-gpu")
     parser.add_argument("--cores", type=float)
     parser.add_argument("--memory", type=int, help="MiB")
     parser.add_argument("--tag", default="", help="keeps a repeated run apart")
@@ -549,7 +649,10 @@ def main() -> None:
             if a.credit is None or a.spend_limit is None:
                 raise SystemExit("give --credit and --spend-limit as shown on the billing page")
             write_whole(HERE / "spending.json", {"month": time.strftime("%Y-%m"),
-                        "credit": a.credit, "spend limit": a.spend_limit})  # fmt: skip
+                        "credit": a.credit, "spend limit": a.spend_limit,
+                        "metered then": metered().month})  # fmt: skip
+        case "budget":
+            print(budget(metered()))
         case "storage":
             storage(a.create)
         case "upload":
@@ -557,15 +660,15 @@ def main() -> None:
         case "verify":
             print(f"{verify_dataset(one, ModalStore('data'))} files equal the allowlist")
         case "plan":
-            plan = experiment(one, a.on, a.workers)
+            plan = experiment(one, a.on, a.workers, a.gpu)
             print(describe(plan, RATES if a.on == "local" else live_rates()))
         case "deploy":
-            allow(BUILD_RESERVE, metered())
-            book("image build", BUILD_RESERVE)
+            now = time.strftime("%Y-%m-%d %H:%M:%S")
+            book(f"image build {now}", BUILD_RESERVE, BUILD_RESERVE, metered())
             command = [sys.executable, "-m", "modal", "deploy", "-m", "htr_tables.modal_app"]
             raise SystemExit(subprocess.run(command, check=False).returncode)
         case "start":
-            plan = experiment(one, a.on, a.workers)
+            plan = experiment(one, a.on, a.workers, a.gpu)
             limits = {k: v for k, v in (("cores", a.cores), ("memory", a.memory)) if v}
             name = f"{one}-{a.tag}" if a.tag else one
             start(replace(plan, name=name, **limits), a.detach)
