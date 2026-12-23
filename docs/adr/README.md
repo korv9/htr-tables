@@ -20,6 +20,8 @@ For decisions that outlive a sprint. Small or reversible choices belong in the s
 | [0014](0014-optional-modal.md) | Modal as an optional place to run and store | Accepted; rule on images changed by 0016 |
 | [0015](0015-path-over-lines.md) | Choose lines as the best path; keep M3 as the main method | Accepted, pending review |
 | [0016](0016-images-in-private-cloud.md) | Finnish images in a private cloud | Accepted |
-| [0017](0017-neural-segmentation.md) | Find lines with a small U-Net; five folds before it replaces M3 | Accepted, pending review |
+| [0017](0017-neural-segmentation.md) | Find lines with a small U-Net; five folds before it replaces M3 | Accepted; the five folds are done, see 0019 |
+| [0018](0018-robust-reconstruction.md) | The aim is robust reconstruction; the retrieval findings stay | Accepted |
+| [0019](0019-m6b-replaces-m3.md) | M6b replaces M3 as the main method | Accepted by the owner, with an exception to frozen condition 6 |
 
 Each ADR has the seven fields that `scripts/check_docs_workflow.py` checks. To replace one, write a new ADR and mark the old one as superseded.

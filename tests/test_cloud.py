@@ -262,6 +262,14 @@ def test_booking_stops_at_each_limit(tmp_path: Path) -> None:
         cloud.book("x", 0.1, 0.2, cloud.Use(24.9, 0.0), tmp_path)
 
 
+def test_experiments_of_the_sprint_share_six_dollars(tmp_path: Path) -> None:
+    confirm(tmp_path)
+    cloud.book("folds-modal-gpu-a", 2, 4.5, NONE, tmp_path)
+    with pytest.raises(Refused, match="owner's approval"):
+        cloud.book("mild-modal-gpu-b", 1, 1.6, NONE, tmp_path)
+    cloud.book("mild-modal-gpu-b", 0.7, 1.4, NONE, tmp_path)
+
+
 def test_the_reserve_of_the_credit_is_kept(tmp_path: Path) -> None:
     confirm(tmp_path, credit=6.0, **{"metered then": 3.0})
     assert cloud.remaining([], cloud.Use(3.0, 3.0), cloud.spending(tmp_path)) == pytest.approx(1)

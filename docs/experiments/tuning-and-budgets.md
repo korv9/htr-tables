@@ -15,6 +15,8 @@ Protocol v1 allows 50 configurations per held-out fold and says that M0+ gets as
 
 **Sprint 1.5.2.** M5: no informal variants, 32 formal settings per fold, nested. M6: one training setting per network and 12 ways to read each kind of answer, chosen on fold 4; the outer fold was scored once. Three short trainings with other targets chose nothing. The use of references was changed four times on maps drawn from the annotation of fold 4, before any network's output was used. The development split was not scored.
 
+**Sprint 1.5.3.** M6b: the configuration of the pilot, one training per fold, 12 ways to read, chosen on each inner fold; every outer fold was scored once. Weaker augmentation: one variant, two networks, inner fold 4 only. Nothing was chosen on outer folds. The development split was not scored.
+
 The informal M1 variants are logged by the script in the ignored `runs/1.3/exploration.jsonl`. The deviation for M0+ is in the [experiment index](README.md#deviations-from-a-frozen-protocol) and stands.
 
 ## What each kind can do to a result

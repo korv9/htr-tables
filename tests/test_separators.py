@@ -85,7 +85,8 @@ def drawn(rows: np.ndarray) -> np.ndarray:
     return page
 
 
-def test_targets_follow_the_page_when_it_is_distorted() -> None:
+@pytest.mark.parametrize("way", ["distort", "mild"])
+def test_targets_follow_the_page_when_it_is_distorted(way: str) -> None:
     torch = pytest.importorskip("torch")
     from htr_tables import segmenter
 
@@ -93,7 +94,7 @@ def test_targets_follow_the_page_when_it_is_distorted() -> None:
     pages = torch.from_numpy(np.stack([drawn(rows)] * 4)).float() / 255
     gen = torch.Generator().manual_seed(3)
     params = segmenter.M6Params(target="binary", half=1.0)
-    out, moved = segmenter.distort(pages, segmenter.pad_rows([rows] * 4), gen)
+    out, moved = getattr(segmenter, way)(pages, segmenter.pad_rows([rows] * 4), gen)
     maps, weight = segmenter.draw_targets(moved, params)
     assert set(moved[0, :, 4].tolist()) == {0.0, 1.0, 2.0}
     for page, line in zip(out[:, 1], maps[:, LINE], strict=True):

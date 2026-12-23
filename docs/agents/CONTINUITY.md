@@ -1,17 +1,17 @@
 # Continuity
 Active handover, at most 40 lines. Replace stale lines; history is in [the sprint index](../sprints/README.md).
 
-- **Objective:** find out whether retrieved reference pages improve column reconstruction on unseen volumes.
-- **Sprint:** [1.5.2](../sprints/tables/1.5.2-neural-separators.md), learned lines (M5) and a pilot of neural segmentation (M6), is done; its gate was met on one fold. No sprint is active.
-- **Branch and commit:** `sprint/1.5.2-neural-separators`, started at `35d05e5`. The sprint is uncommitted. No remote. `[TOOL]`
-- **Completed:** Sprints 1.0 to 1.5.2 here; Sprints 0.1 and 0.2 outside this repository.
+- **Objective:** robust reconstruction of historical tables ([ADR 0018](../adr/0018-robust-reconstruction.md)); the retrieval question keeps its protocol and findings.
+- **Sprint:** [1.5.3](../sprints/tables/1.5.3-neural-validation.md), M6b on five folds, is done and verified. No sprint is active.
+- **Branch and commit:** 1.5.3 is committed on `sprint/1.5.3-neural-validation`. No remote. `[TOOL]`
+- **Completed:** Sprints 1.0 to 1.5.3 here; Sprints 0.1 and 0.2 outside this repository.
 - **Running processes:** none here and no container on Modal. The app `htr-tables` is deployed and idle, at no cost.
-- **Results so far:** all folds, F1 printed / hand-drawn: M0+ 0.825 / 0.793, M2-5 0.892 / 0.588, M3 0.901 / 0.792, M4c 0.920 / 0.795, M5 0.922 / 0.799. **Fold 3 only: M6b 0.965 / 0.909, whole structure 62.6% / 39.2%; M3 there 46.8% / 11.4%.** M3 stays the main method until five folds agree.
-- **Pending experiments:** M6b on folds 0, 1, 2 and 4; weaker augmentation on the inner fold; rerun 0010 to 0012, 0014 to 0016 from their commits.
-- **Checkpoints:** `runs/1.5/near.pkl` and `plus.pkl` feed 1.5.1 and 1.5.2. Weights of M6 in `runs/cloud/pilot-modal-gpu-48a737e8/files/` and in the private volume.
-- **Outstanding decisions:** commit of 1.5.2; five folds of M6b, about $1.60 expected and $3.70 booked, above the $2 per experiment; is retrieval still the main question; ask the rights holder to confirm cloud use. `[USER-PENDING]`
-- **Blockers:** the booking limit of $2 stops five folds until the owner decides. $21.79 of $25 is left after booking.
-- **Next authorised action:** none. Five-fold training, M7 and Sprint 1.6 each need approval.
+- **Results so far:** all folds, F1 printed / hand-drawn: M2-5 0.892 / 0.588, M3 0.901 / 0.792, M4c 0.920 / 0.795, M5 0.922 / 0.799, **M6b 0.941 / 0.882**; whole structure M3 47.9% / 11.1%, M6b 59.5% / 37.8%. On the four new folds M6b is +0.064 [0.046, 0.080] over M3. Weak point: the number of tables.
+- **Pending experiments:** none approved. Proposed: division into tables (free), then the [annotation study](../experiments/annotation-efficiency-design.md).
+- **Checkpoints:** `runs/1.5/near.pkl` and `plus.pkl` feed 1.5.1 to 1.5.3. Weights of M6 in `runs/cloud/pilot-modal-gpu-48a737e8/files/`, `runs/cloud/folds-modal-gpu-15c6cad8/files/` and the private volume.
+- **Outstanding decisions:** ask the rights holder to confirm cloud use. `[USER-PENDING]`
+- **Blockers:** none. $17.74 of $25 is left after booking.
+- **Next authorised action:** Sprint 1.5.4. M6b is the main method ([ADR 0019](../adr/0019-m6b-replaces-m3.md)).
 - **Read first:** [protocol](../experiments/protocol-v1.md) and [evaluation](../evaluation.md), both **frozen**, [experiments](../experiments/README.md), [architecture](../architecture.md).
 - **Data restrictions:** `data/` and `runs/` hold images that may not be redistributed. Only private Modal volumes, by [approved list](../cloud.md#restricted-images). The test split is sealed: read by integrity checks only, never viewed or evaluated.
 
@@ -25,4 +25,6 @@ Owner decisions `[USER]`:
 - 2026-12-23: [budget](../cloud.md#budget) for Modal $25 in all, $2 per experiment, $5 of the credit kept, estimates doubled; CPU and GPU (T4, L4, A10) within it. Small CPU work stays local. Replaces the earlier limits.
 - 2026-12-23: training and development images and their features may be processed in private on Modal, in Europe where possible; never the test set, SwedPop or ARDIS. Budget commit approved.
 - 2026-12-23: 1.5.1 committed. M6 is the primary direction, M5 its CPU control. Licensed pretrained weights approved. Images in private cloud approved, storage in the United States included. At most $2 for the first GPU experiment. No five-fold training yet; M7 to be designed, not built.
-- No remote, commit, push, five-fold training or M7 without separate approval.
+- 2026-12-23: 1.5.2 committed. Five folds of M6b approved, $6 for the sprint, pilots included. The aim is robust reconstruction of tables; retrieval findings are kept. M7 deferred. M3 stays until validation is complete.
+- 2026-12-23: 1.5.3 committed. M6b is the main method, as an exception: frozen condition 6 stays failed. 1.5.4 (division into tables, bands, reproducibility, model documentation) started; no retraining, no M7, no annotation study.
+- No remote, commit, push, M7 or opening of the test set without separate approval.

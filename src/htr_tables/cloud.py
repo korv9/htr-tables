@@ -49,6 +49,8 @@ HERE = Path("runs/cloud")
 # Budget, set by the owner on 2026-12-23. Dollars. Only the owner changes it.
 PROJECT_LIMIT = 25.00  # in all, earlier use included
 EXPERIMENT_LIMIT = 2.00  # for one experiment without a new approval
+# Approved by the owner on 2026-12-23 for Sprint 1.5.3: these experiments share one limit.
+SPRINT_LIMIT, SPRINT = 6.00, ("folds", "mild")
 RESERVE = 5.00  # of the credit, never used
 SAFETY = 2.0  # times the estimate
 METERED = 1.6  # metered cost over cost calculated from our clocks (experiment 0013)
@@ -83,6 +85,8 @@ NEURAL: dict[str, dict[str, Any]] = {
     "speed": {"workers": 1, "cores": 2.0, "memory": 6144, "timeout": 300, "deadline": 300},
     "pilot": {"workers": 2, "cores": 2.0, "memory": 12288, "timeout": 1100, "deadline": 60},
     "targets": {"workers": 3, "cores": 2.0, "memory": 12288, "timeout": 600, "deadline": 60},
+    "folds": {"workers": 4, "cores": 2.0, "memory": 12288, "timeout": 1400, "deadline": 60},
+    "mild": {"workers": 2, "cores": 2.0, "memory": 12288, "timeout": 1400, "deadline": 60},
     "try": {"workers": 1, "timeout": 600},
 }
 
@@ -383,16 +387,24 @@ def remaining(rows: Sequence[Mapping[str, Any]], use: Use, known: Mapping[str, f
     return min(PROJECT_LIMIT - used, credit - RESERVE)
 
 
+def limit_of(what: str) -> tuple[float, tuple[str, ...]]:
+    """The limit for an experiment, and the starts of the names that share it."""
+    if what.split("-")[0] in SPRINT:
+        return SPRINT_LIMIT, tuple(f"{n}-" for n in SPRINT)
+    return EXPERIMENT_LIMIT, (what,)
+
+
 def book(what: str, guess: float, cap: float, use: Use, here: Path = HERE) -> float:
     """Reserve `cap` or raise. Returns what is left."""
     known = spending(here)
     if known["spend limit"] != 0:
         raise Refused("The spend limit must be $0: free credit alone does not stop a bill")
     with ledger(here) as rows:
-        same = sum(row["cap"] for row in rows if row["what"] == what)
-        if same + cap > EXPERIMENT_LIMIT:
+        limit, names = limit_of(what)
+        same = sum(row["cap"] for row in rows if row["what"].startswith(names))
+        if same + cap > limit:
             raise Refused(
-                f"{what} would book ${same + cap:.2f}; more than ${EXPERIMENT_LIMIT:.2f} for one "
+                f"{what} would book ${same + cap:.2f}; more than ${limit:.2f} for one "
                 "experiment needs the owner's approval"
             )
         left = remaining(rows, use, known)
@@ -478,7 +490,7 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
                 for f in itertools.batched((r["path"] for r in rows), 4)]  # fmt: skip
         listed = tuple(Job("image-lines", a) for a in four)
         plan = Plan(name, backend, (listed,), timeout=120, deadline=180)
-    elif name in NEURAL:  # M6, Sprint 1.5.2
+    elif name in NEURAL:  # M6, Sprints 1.5.2 and 1.5.3
         from htr_tables.neural import plan_of
 
         plan = Plan(name, backend, (plan_of(name, backend == "modal-gpu"),), **NEURAL[name])
@@ -486,7 +498,7 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
         others = "smoke, pages, routers, faults, training, images, m3"
         raise SystemExit(f"experiments: {others}, {', '.join(NEURAL)}")
     if backend == "modal-gpu":
-        if name not in ("smoke", "training", "overfit", "speed", "pilot", "targets"):
+        if name not in ("smoke", "training", "overfit", "speed", "pilot", "targets", *SPRINT):
             raise Refused(f"{name} does not use a GPU")
         plan = replace(plan, gpu=gpu or "T4")
     if backend != "local" and plan.needs & FORBIDDEN_REMOTE:
@@ -526,7 +538,7 @@ def describe(plan: Plan, rates: Mapping[str, float]) -> str:
         lines += [
             f"  estimate     ${estimate(plan, rates):.4f}",
             f"  at most      ${highest_cost(plan, rates):.4f}",
-            f"  to book      ${to_book(plan, rates):.4f} of ${EXPERIMENT_LIMIT:.2f} per experiment",
+            f"  to book      ${to_book(plan, rates):.4f} of ${limit_of(plan.id)[0]:.2f}",
         ]
         if work is not None and work < SMALL and not plan.gpu:
             lines.append("  advice       small enough for this computer: leave out `--on`")

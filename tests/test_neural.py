@@ -42,6 +42,27 @@ def test_no_source_group_is_shared_and_no_test_page_is_used() -> None:
     assert not held & set(neural.plan_of("targets", True)[0].args["predict"])
 
 
+@pytest.mark.skipif(not cloud.ALLOWED["finnish-images"].exists(), reason="needs the local lists")
+def test_the_five_folds_are_apart_and_trained_as_in_the_pilot() -> None:
+    from htr_tables.benchmark import read_manifest
+
+    known = {r.page_id: r for r in read_manifest()}
+    records = [known[PurePosixPath(r["path"]).stem] for r in cloud.allowlist("finnish-images")]
+    pilot = neural.plan_of("pilot", True)[1].args["params"]
+    held = []
+    for job in neural.plan_of("folds", True):
+        a = job.args
+        outer = [
+            k for k in a["predict"] if records[k].fold == (records[a["check"][0]].fold - 1) % 5
+        ]
+        groups = [{records[k].group_id for k in part} for part in (a["train"], a["check"], outer)]
+        assert not groups[0] & groups[1] and not groups[2] & (groups[0] | groups[1])
+        assert all(records[k].split == "train" for k in (*a["train"], *a["predict"]))
+        assert {**a["params"], "most_seconds": 0} == {**pilot, "most_seconds": 0}
+        held += outer
+    assert sorted(held) == [k for k, r in enumerate(records) if r.split == "train" and r.fold != 3]
+
+
 def test_checkpoints_stay_in_the_volume(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(cloud, "HERE", tmp_path / "here")
     store = cloud.FolderStore(tmp_path / "volume")

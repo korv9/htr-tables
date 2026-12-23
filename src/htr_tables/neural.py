@@ -129,7 +129,7 @@ def segment(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
 
 
 def plan_of(name: str, gpu: bool) -> tuple[jobs.Job, ...]:
-    """Jobs of the experiments of Sprint 1.5.2. Reads the lists on this computer."""
+    """Jobs of the experiments of Sprints 1.5.2 and 1.5.3. Reads the lists on this computer."""
     from htr_tables import cloud
     from htr_tables.benchmark import read_manifest
 
@@ -141,6 +141,18 @@ def plan_of(name: str, gpu: bool) -> tuple[jobs.Job, ...]:
     known = {r.page_id: r for r in read_manifest()}
     records = [known[PurePosixPath(r["path"]).stem] for r in rows]
     fold = [r.fold if r.split == "train" else None for r in records]
+    if name == "folds":  # the M6b of the pilot on the four folds that it left out
+        made = []
+        for this in (4, 0, 1, 2):
+            stop = (this + 1) % 5  # as in the pilot, where fold 4 stopped the network of fold 3
+            seen = [k for k, f in enumerate(fold) if f is not None and f not in (this, stop)]
+            stopped, outer = ([k for k, f in enumerate(fold) if f == n] for n in (stop, this))
+            made.append(jobs.Job("segment", {
+                **base, "gpu": gpu, "train": seen, "check": stopped[::2],
+                "predict": stopped + outer,
+                "params": {"epochs": 20, "most_seconds": 1200.0, "encoder": "resnet18"},
+            }))  # fmt: skip
+        return tuple(made)
     train = [k for k, f in enumerate(fold) if f is not None and f not in (HELD, INNER)]
     inner, held = ([k for k, f in enumerate(fold) if f == n] for n in (INNER, HELD))
     dev = [k for k, r in enumerate(records) if r.split == "dev"]
@@ -156,6 +168,9 @@ def plan_of(name: str, gpu: bool) -> tuple[jobs.Job, ...]:
     elif name == "pilot":
         parts = (train, inner[::2], inner + held + dev)
         common = {"epochs": 20, "most_seconds": 900.0}
+    elif name == "mild":  # weaker augmentation: M6b as in the pilot, M6a as in `targets`
+        parts = (train, inner[::2], inner)
+        common = {"augment": "mild", "most_seconds": 1200.0}
     elif name == "targets":  # shorter, and judged on the inner fold only
         parts = (train, inner[::2], inner)
         common = {"epochs": 8, "most_seconds": 420.0}
@@ -165,6 +180,8 @@ def plan_of(name: str, gpu: bool) -> tuple[jobs.Job, ...]:
     else:
         raise ValueError(f"unknown experiment: {name}")
     kinds: tuple[dict[str, Any], ...] = ({"encoder": "scratch"}, {"encoder": "resnet18"})
+    if name == "mild":
+        kinds = ({"encoder": "resnet18", "epochs": 20}, {"epochs": 8})
     if name == "targets":
         kinds = ({}, {"target": "binary"}, {"augment": False})
     return tuple(

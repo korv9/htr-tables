@@ -1,14 +1,23 @@
 # htr-tables
 
-Can automatically retrieved reference documents improve column reconstruction in historical forms from previously unseen archival volumes?
+Robust reconstruction of historical tables from archival volumes that the system has never seen.
 
-Many archive forms were printed centrally and used in hundreds of parishes. If the system can find annotated pages that use the same form, it can borrow their columns. The open question is whether that helps on volumes it has never seen, and whether it knows when not to.
+The project began with one question: can automatically retrieved reference documents improve column reconstruction? Many archive forms were printed centrally and used in hundreds of parishes. If the system can find annotated pages that use the same form, it can borrow their columns. The open question is whether that helps on volumes it has never seen, and whether it knows when not to.
 
-**Status:** retrieval works on printed forms and fails on hand-drawn tables, measured on training pages from held-out volumes (Sprints 1.3 to 1.5.1). On printed pages the retrieving method M1 gets the whole structure right on 46%, against 9% for the baseline M0+, and boundary F1 rises from 0.83 to 0.88. A vote among several references (M2) adds about three points of structure and 0.01 F1. On hand-drawn pages retrieval lowers F1 from 0.79 to 0.59. A router (M3) that chooses one of the two answers per page protects the hand-drawn pages and gives F1 0.87 over all material, against 0.81 for the baseline. On printed forms that are in the index, retrieval without the router is still better. Choosing single lines instead of whole answers (M4) raises printed F1 to 0.92 but gets no more whole pages right. Nothing has been confirmed on the sealed test pages. See [experiments](docs/experiments/README.md).
+**Status:** measured on training pages from held-out volumes (Sprints 1.2 to 1.5.3). F1 is for column boundaries; *whole* is the share of pages with every column right.
+
+| Method | F1, printed / hand-drawn | Whole, printed / hand-drawn |
+|---|---|---|
+| M0+: line detection | 0.825 / 0.793 | 9% / 11% |
+| M2-5: retrieved references | 0.892 / 0.588 | 50% / 0% |
+| M3: chooses one of the two per page | 0.901 / 0.792 | 48% / 11% |
+| **M6b: small neural network, no references** | **0.941 / 0.882** | **60% / 38%** |
+
+Retrieval helps on printed forms and harms hand-drawn tables. A network trained on column lines does better on both, one training per fold. It is still wrong on four of ten printed pages and six of ten hand-drawn ones, often because two tables are read as one. Nothing has been confirmed on the sealed test pages. See [experiments](docs/experiments/README.md) and [hypotheses](docs/research/hypotheses.md).
 
 | Read | For |
 |---|---|
-| [Architecture](docs/architecture.md) | Methods M0 to M4 and what is and is not unsupervised |
+| [Architecture](docs/architecture.md) | Methods M0 to M6 and what is and is not unsupervised |
 | [Protocol](docs/experiments/protocol-v1.md) | How success, failure and doubt are defined |
 | [Evaluation](docs/evaluation.md) | Coordinates, matching, metrics and what they can tell |
 | [Related work](docs/research/related-work.md) | What others did first |

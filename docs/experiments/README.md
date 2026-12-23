@@ -27,12 +27,17 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [Extension 1.5.2](extension-1.5.2.md) | **Frozen** before the outer fold of M5 and M6 was read. Exploratory; does not change protocol v1 |
 | [0016: M5](0016-m5-learned-lines.md) | Done, `exploratory`. Right about 81% of disputed printed lines (M3 67%); printed F1 0.922, **no more whole pages** |
 | [0017: M6 pilot](0017-m6-pilot.md) | Done, `exploratory`, **one fold, one seed. Go.** F1 0.965 printed and 0.909 hand-drawn; whole structure 62.6% and 39.2%. References add nothing on top |
+| [Extension 1.5.3](extension-1.5.3.md) | **Frozen** before M6b was trained for the four other folds. Exploratory; does not change protocol v1 |
+| [0018: M6b on five folds](0018-m6-five-folds.md) | Done, `exploratory`, one seed. **Five of six conditions met, the sixth on 1,000 of 1,002 pages:** averaged F1 +0.064 over M3 on four new folds, structure +18.5 points. Number of tables right less often |
+| [0019: weaker augmentation](0019-weaker-augmentation.md) | Done, `exploratory`, inner fold. **No gain** (0.900 against 0.914) |
+| [0020: where errors arise](0020-where-errors-arise.md) | Done, `oracle` and `post-hoc`. The division into tables costs about ten points of structure; resolution of the maps costs nothing |
+| [Annotation study](annotation-efficiency-design.md) | Proposal. Nothing run |
 | [Design of M7](m7-design.md) | Proposal: references as input channels, with protection against wrong ones. Nothing built |
 | [Plan for M5 to M7](learned-methods-plan.md) | The plan before Sprint 1.5.2. M5 and the pilot of M6 are done |
 | [Summary of M3](summary-m3.md) | Performance, limits and kinds of errors, for planning. Counts are `post-hoc` |
 | [M3 proposal](m3-proposal.md) | Carried out in Sprint 1.5, with the changes in the extension |
 
-Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json`, `results-1.5.1.json` and `results-1.5.2.json`. `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
+Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json`, `results-1.5.1.json`, `results-1.5.2.json` and `results-1.5.3.json`. `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
 
 ## What a label can claim
 
@@ -66,6 +71,7 @@ Records 0001 to 0009 are left as written. Reproduction does not make them confir
 | 2026-12-23 | v1, 4 | **M3 chooses a whole answer instead of combining lines,** and uses M2 with five equal votes, fixed after seeing Sprint 1.4. The original M2 keeps its results. Of the ablations of M3 listed in v1, fallback always, never and by confidence is reported; random and most frequent references inside M3 are not |
 
 | 2026-12-23 | v1, 4 | **M4 of Sprint 1.5.1 is not in protocol v1.** It has 48 listed settings and 79 informal variants on the 251-page sample. The sample promised +3.5 points over M2-5 in printed structure; folds 3 and 4, unseen until the formal run, gave −3.5. The exploration was too hopeful |
+| 2026-12-23 | Extension 1.5.2 | **The interval of the averaged difference** in 0017 came from a bootstrap with fixed weights. Corrected: [+0.040, +0.098] instead of [+0.039, +0.106]. The decision is the same |
 
 ## Scorings of the development split
 

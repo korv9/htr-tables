@@ -2,7 +2,7 @@
 
 Canonical instructions for all coding agents. `CLAUDE.md` and `GEMINI.md` import this file; edit only this one.
 
-`htr-tables` studies whether automatically retrieved reference pages improve column reconstruction in historical forms from unseen archival volumes. It is an independent project, not part of Riksarkivet. Design: [docs/architecture.md](docs/architecture.md). Protocol: [docs/experiments/protocol-v1.md](docs/experiments/protocol-v1.md).
+`htr-tables` studies robust reconstruction of historical tables from unseen archival volumes. Its first question, whether automatically retrieved reference pages improve columns, stays with its protocol and findings ([ADR 0018](docs/adr/0018-robust-reconstruction.md)). It is an independent project, not part of Riksarkivet. Design: [docs/architecture.md](docs/architecture.md). Protocol: [docs/experiments/protocol-v1.md](docs/experiments/protocol-v1.md).
 
 ## Work Modes (Choose Before Reading Extra Context)
 
@@ -33,7 +33,7 @@ Explicit user instructions override automatic mode selection. A mention of a pas
 - Retrieval from annotated references is not unsupervised. Do not call it that.
 - Consensus templates, template matching and column correction from a known form are prior work ([docs/research/related-work.md](docs/research/related-work.md)). Do not claim them.
 - The images may not be redistributed. Images, crops, thumbnails, overlays and features stay in ignored folders. Training and development images, and what is computed from them, may go to the private Modal volumes, on European machines, by an approved list ([ADR 0016](docs/adr/0016-images-in-private-cloud.md)). Never the test set, SwedPop or ARDIS. No public endpoint, no other service.
-- Approved: `timm/resnet18.a1_in1k` for M6, M5, and the pilot of M6. Other weights, five-fold training of M6 and M7 ([design](docs/experiments/m7-design.md)) need separate approval. Never commit weights or checkpoints. GPU runs are allowed on Modal within the owner's [budget](docs/cloud.md#budget), for approved experiments only.
+- Approved: `timm/resnet18.a1_in1k` for M6, M5, and M6 (pilot and five folds, done). Other weights, more training of M6 and M7 ([design](docs/experiments/m7-design.md)) need separate approval. Never commit weights or checkpoints. GPU runs are allowed on Modal within the owner's [budget](docs/cloud.md#budget), for approved experiments only.
 - Use Modal only through `htr_tables.cloud`, which checks rights and cost ([docs/cloud.md](docs/cloud.md)). Never type in the owner's spending confirmation.
 
 ## Verification

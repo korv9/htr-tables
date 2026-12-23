@@ -39,7 +39,7 @@ class M6Params:
     epochs: int = 40
     patience: int = 8  # validations without gain before stopping
     every: int = 2  # epochs between validations
-    augment: bool = True
+    augment: bool | str = True  # as in the pilot; "mild" for the weaker one
     most_seconds: float = 1200.0
 
 
@@ -230,6 +230,57 @@ def distort(pages: Tensor, rows: Tensor, gen: torch.Generator) -> tuple[Tensor, 
     return (pages + draw(0, 0.05, 1, 1, 1) * noise).clamp(0, 1), moved
 
 
+def mild(pages: Tensor, rows: Tensor, gen: torch.Generator) -> tuple[Tensor, Tensor]:
+    """Weaker than `distort`: half a degree, 3% of scale, slight perspective, uneven light, some
+    fading, gaps in single lines, a trace of blur and noise. No mirror and no other page."""
+    n, device = len(pages), pages.device
+
+    def draw(low: float, high: float, *shape: int) -> Tensor:
+        return low + (high - low) * torch.rand(n, *shape, device=device, generator=gen)
+
+    def chance(p: float) -> Tensor:
+        return (torch.rand(n, device=device, generator=gen) < p).float().view(n, 1, 1, 1)
+
+    def cloud(tall: int, wide: int) -> Tensor:
+        small = torch.rand(n, 1, tall, wide, device=device, generator=gen)
+        return nnf.interpolate(small, (TALL, WIDE), mode="bilinear", align_corners=False)
+
+    # Page out to page in: x_in - 1/2 = (a + p v)(x - 1/2) + s v + b, y_in - 1/2 = c v + d, with
+    # v = y - 1/2. Lines bend by less than a tenth of a pixel.
+    a, c, p = draw(0.97, 1.03, 1), draw(0.97, 1.03, 1), draw(-0.01, 0.01, 1)
+    s, b, d = draw(-0.006, 0.006, 1), draw(-0.01, 0.01, 1), draw(-0.01, 0.01, 1)
+    x = (torch.arange(WIDE, device=device) + 0.5) / WIDE - 0.5
+    v = (torch.arange(TALL, device=device) + 0.5) / TALL - 0.5
+    across = (a + p * v)[..., None] * x + (s * v + b)[..., None]
+    along = (c * v + d)[..., None].expand(n, TALL, WIDE)
+    pages = nnf.grid_sample(pages, torch.stack([across, along], -1) * 2, mode="bilinear",
+                            padding_mode="border", align_corners=False)  # fmt: skip
+    moved = rows.clone()
+    for k in (0, 2):
+        at = (rows[..., k + 1] - 0.5 - d) / c
+        moved[..., k + 1] = at + 0.5
+        moved[..., k] = (rows[..., k] - 0.5 - s * at - b) / (a + p * at) + 0.5
+    paper = nnf.avg_pool2d(pages, (1, 31), 1, (0, 15), count_include_pad=False)
+    faded = chance(0.3) * draw(0.2, 0.5, 1, 1, 1) * (cloud(6, 8) > 0.7).float()
+    # Gaps: every fifth line, on half of the pages, is missing over 3 to 12% of the height.
+    m = rows.shape[1]
+    first = draw(0, 1, m, 1) - 0.5
+    gone = (v >= first) & (v <= first + draw(0.03, 0.12, m, 1)) & (moved[..., 4:] >= 0)
+    gone = gone & (draw(0, 1, m, 1) < 0.2) & (chance(0.5)[:, 0] > 0)
+    slope = (moved[..., 2] - moved[..., 0]) / (moved[..., 3] - moved[..., 1]).clamp(min=1e-3)
+    for k in range(m):  # one line of every page at a time, to spare memory
+        centre = moved[:, k, :1] + slope[:, k, None] * (v + 0.5 - moved[:, k, 1:2]) - 0.5
+        hole = gone[:, k, :, None] & ((x - centre[..., None]).abs() * WIDE <= 3)
+        faded = torch.maximum(faded, hole[:, None].float())
+    pages = pages + faded * (paper - pages).clamp(min=0)
+    light = 1 - chance(0.5) * draw(0, 0.2, 1, 1, 1) * cloud(3, 4)
+    pages = (pages * light).clamp(1e-3, 1) ** draw(0.85, 1.2, 1, 1, 1)
+    soft = nnf.avg_pool2d(pages, 3, 1, 1, count_include_pad=False)
+    pages = torch.lerp(pages, soft, chance(0.25) * draw(0, 0.33, 1, 1, 1))
+    noise = torch.randn(pages.shape, device=device, generator=gen)
+    return (pages + draw(0, 0.02, 1, 1, 1) * noise).clamp(0, 1), moved
+
+
 def loss_of(out: Tensor, maps: Tensor, weight: Tensor, positive: float) -> Tensor:
     """Cross-entropy with more weight on lines, and an overlap term that ignores their rarity."""
     point = nnf.binary_cross_entropy_with_logits(out, maps, reduction="none")
@@ -325,7 +376,7 @@ def train(
             which = order[step * params.batch : (step + 1) * params.batch].tolist()
             x, rows = pages.batch(which), pad_rows([pages.rows[k] for k in which]).to(device)
             if params.augment:
-                x, rows = distort(x, rows, gen)
+                x, rows = (mild if params.augment == "mild" else distort)(x, rows, gen)
             maps, weight = draw_targets(rows, params)
             with torch.autocast(device.type, torch.float16, fast):
                 out = net(x)

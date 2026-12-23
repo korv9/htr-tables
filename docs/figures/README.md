@@ -48,4 +48,9 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `m6_recovery.png` | `python -m htr_tables.neural_report` | Lines missed by M0+ and M2-5 that M4c and M6b find, outer fold 3 |
 | `m6_architecture.png` | `python -m htr_tables.neural_report` | Diagram of M6 |
 | `m6_invented_page.png` | `python -m htr_tables.neural_report` | The trained network on a page drawn by code. Not a measured result |
+| `m6_five_folds.png` | `python -m htr_tables.validation_report` | M6b minus M3 with intervals: pilot fold, four new folds, all five |
+| `m6_five_folds_methods.png` | `python -m htr_tables.validation_report` | M0+ to M6b, four new folds of the training split |
+| `m6_five_folds_curves.png` | `python -m htr_tables.validation_report` | Training loss, and line F1 on the inner fold, for five networks |
+| `m6_error_origin.png` | `python -m htr_tables.validation_report` | Where missing lines were lost, and what perfect choices would give (oracle) |
+| `m6_near_misses.png` | `python -m htr_tables.validation_report` | Lines 2 to 4% away: answer, annotation and visible ruling (oracle) |
 | `m7_design.png` | `python -m htr_tables.neural_report` | Diagram of the proposed M7 |

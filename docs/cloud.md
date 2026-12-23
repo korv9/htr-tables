@@ -31,6 +31,7 @@ Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.p
 |---|---:|
 | All use, earlier use included | $25 |
 | One experiment, resumed runs included | $2; more needs approval |
+| Sprint 1.5.3: `folds` and `mild` together | $6, approved for that sprint only |
 | Part of the credit never used | $5 |
 | Safety factor on estimates | 2 |
 
@@ -71,7 +72,7 @@ All start with `uv run python -m htr_tables.cloud`.
 
 Experiments: `smoke` (one machine check; also `--on modal-gpu`), `pages` (M0+, M1 and M2-5 on drawn pages), `routers` (nested choice of M3 on invented inputs), `faults` (planned failures), `training` (a small fit with checkpoints and a planned crash; also on a GPU, which it only looks at), `m3` (the same on real inputs, **local only**), `images` (M0+ on the 20 pilot images, in Europe).
 
-For M6, all in Europe: `prepare` (pages brought to one size, once), `overfit`, `speed`, `pilot` and `targets` on a GPU, and `try` (four pages, on this computer). They need `uv sync --extra neural` only for `try`; the machines on Modal have their own image with PyTorch.
+For M6, all in Europe: `prepare` (pages brought to one size, once), `overfit`, `speed`, `pilot`, `targets`, `folds` (M6b on the four other folds) and `mild` (weaker augmentation) on a GPU, and `try` (four pages, on this computer). They need `uv sync --extra neural` only for `try`; the machines on Modal have their own image with PyTorch.
 
 ## When the computer is off
 
