@@ -17,5 +17,6 @@ For decisions that outlive a sprint. Small or reversible choices belong in the s
 | [0011](0011-joint-retrieval.md) | Reference and placement are found together | Accepted |
 | [0012](0012-consensus-by-structure.md) | Vote on structure, then copy one reference | Accepted |
 | [0013](0013-router.md) | Choose a whole answer per page, by a rule unless learning clearly wins | Accepted, pending review |
+| [0014](0014-optional-modal.md) | Modal as an optional place to run and store | Accepted, pending review |
 
 Each ADR has the seven fields that `scripts/check_docs_workflow.py` checks. To replace one, write a new ADR and mark the old one as superseded.

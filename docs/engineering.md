@@ -14,6 +14,8 @@ The short version is in `AGENTS.md`.
 
 OpenCV (`opencv-python-headless`, Apache-2.0) came with Sprint 1.2 for image reading and morphology.
 
+Modal (`modal`, Apache-2.0) is the optional extra `cloud`. Checks and tests pass without it; one test is then skipped. See [cloud.md](cloud.md).
+
 Not added yet: CI, pre-commit hooks, HTRflow. The sprint that first needs one adds it and gives the reason.
 
 ## Verification

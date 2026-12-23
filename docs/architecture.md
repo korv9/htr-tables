@@ -71,6 +71,8 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 | `consensus_study`, `consensus_report`, `consensus_views` | Selection and runs; numbers and figures; local page pictures |
 | `routing` | Inputs, routers and quality models of M3 |
 | `routing_study`, `routing_report`, `routing_views` | Nested evaluation; numbers and figures; local page pictures |
+| `jobs` | Experiments as resumable jobs, local running, comparison of results, names for cached results. Knows nothing about Modal |
+| `cloud`, `modal_app` | Commands, allowlists, spending gate; the functions that run on Modal ([guide](cloud.md)) |
 | `oracle_study`, `retrieval_oracle`, `routing_oracle` | **Oracle.** The only modules that use true outlines, forms or lines of the page being read; nothing may import them |
 
 ## HTRflow

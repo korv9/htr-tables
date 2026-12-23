@@ -8,7 +8,8 @@ Audited 2026-12-22. Counts and annotation problems are in the generated [quality
 |---|---|
 | Annotations | CC BY according to their README, commit `07cea7d` |
 | Images | [Zenodo 15836012](https://zenodo.org/records/15836012), v1. May train models, and those models may be distributed. **No redistribution of images** |
-| Cloud processing | **Unknown.** Nothing found. Treated as not allowed |
+| Cloud processing of images | **Unknown.** Nothing found. Treated as not allowed. Zenodo refused automated reading on 2026-12-23, so the terms were not read again |
+| Cloud storage of annotations | Allowed by CC BY with attribution. Training and development files are in a private Modal volume, by the allowlist `benchmark/cloud/finnish-annotations.csv` |
 | Attribution | TurkuNLP; Finland's Family History Association |
 
 Features such as thumbnails, profiles and hashes are derived from restricted images and stay local. Aggregates may be published.

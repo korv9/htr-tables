@@ -34,6 +34,7 @@ Explicit user instructions override automatic mode selection. A mention of a pas
 - Consensus templates, template matching and column correction from a known form are prior work ([docs/research/related-work.md](docs/research/related-work.md)). Do not claim them.
 - The images may not be redistributed. Images, crops, thumbnails, overlays and features stay in ignored folders. Never upload them; whether cloud processing is allowed is unknown.
 - GPU runs, pretrained weights and M4 need separate approval.
+- Use Modal only through `htr_tables.cloud`, which checks rights and cost ([docs/cloud.md](docs/cloud.md)). Never type in the owner's spending confirmation.
 
 ## Verification
 

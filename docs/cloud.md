@@ -1,0 +1,77 @@
+# Running on Modal
+
+Optional. Everything here also runs on this computer, and nothing needs Modal to be installed. Why it is built this way: [ADR 0014](adr/0014-optional-modal.md).
+
+## Once
+
+```
+uv sync --extra cloud
+uv run modal setup                                  # only if `check` says you are not signed in
+uv run python -m htr_tables.cloud check
+```
+
+Then, **each calendar month**, open [Usage & Billing](https://modal.com/settings/usage), read the credit that is left, set the **spend limit to $0**, and write both down:
+
+```
+uv run python -m htr_tables.cloud confirm --credit 30 --spend-limit 0
+uv run python -m htr_tables.cloud deploy            # after every change of the code
+```
+
+According to [Modal's documentation](https://modal.com/docs/guide/budgets), the spend limit stops work that would cost money beyond the credit. Its default is not zero. Modal shows neither credit nor limit through its programs, so `confirm` is the only check there is.
+
+## Commands
+
+All start with `uv run python -m htr_tables.cloud`.
+
+| Want | Command |
+|---|---|
+| Signed in? Prices, use this month | `check` |
+| Volumes and their size | `storage` (`--create` makes missing ones) |
+| Send permitted data | `upload finnish-annotations` |
+| Read it back and compare hashes | `verify finnish-annotations` |
+| Estimate cost | `plan pages --on modal-cpu --workers 4` |
+| Run here | `start pages --workers 2` |
+| Run in the cloud and wait | `start pages --on modal-cpu` |
+| Run in the cloud, computer off | `start pages --on modal-cpu --detach` |
+| Progress | `status <id>` |
+| Fetch results | `download <id>` |
+| Go on after an interruption | `resume <id>` |
+| Stop | `cancel <id>` |
+| Speed and calculated cost | `measure <id>` |
+| Are two results equal? | `compare <id> <id>` |
+
+Experiments: `smoke` (one machine check; also `--on modal-gpu`), `pages` (M0+, M1 and M2-5 on drawn pages), `routers` (nested choice of M3 on invented inputs), `m3` (the same on real inputs, **local only**).
+
+## When the computer is off
+
+`start --detach` sends the plan and asks the controller to begin. The controller runs on Modal, starts the jobs, tries failed ones again and writes every result to the volume `htr-tables-experiments`. When the command has printed `started`, the computer is no longer needed. Without `--detach` only the waiting happens here, so closing the lid does no harm either.
+
+## From a phone
+
+1. Sign in at [modal.com](https://modal.com) in the browser of the phone.
+2. **Apps → htr-tables → control → Logs** shows `stage 1: 12 of 58`. The command prints a direct link to the run; send it to yourself.
+3. **Storage → htr-tables-experiments → `<id>` → `state.json`** says `running`, `finished`, `failed` or `out of time`. `jobs/` has one file per finished job.
+4. **Usage & Billing** shows the cost so far.
+5. To stop everything: **Apps → htr-tables → Stop**. Results are kept; run `deploy` before the next start.
+
+The menu names are from Modal's site and documentation and may change. These steps have not been tried with a real run yet.
+
+## Where things are
+
+| Volume | Holds |
+|---|---|
+| `htr-tables-data` | `objects/<sha256>` and `manifests/<dataset>/<version>.json`, with attribution |
+| `htr-tables-experiments` | `<experiment id>/plan.json`, `state.json`, `jobs/`, `failures/` |
+| `htr-tables-features` | Empty. Features are computed from the images and stay local |
+| `htr-tables-models` | Empty. A router is fitted in at most one second, so none is stored |
+
+Local copies are in the ignored `runs/cloud/`. An experiment id ends in a hash of its jobs and of the code, so changed code never continues an old run.
+
+**Never uploaded:** images, crops, features and stored runs; the test set, annotations included; SwedPop; ARDIS. A new dataset needs an audit, an allowlist in `benchmark/cloud/` and the owner's approval.
+
+## Rules that keep it safe
+
+- **Money:** the highest cost is every machine at its hard limit from the start until the last timeout. It is booked before the run and never taken back, against $2 in all. Memory and cores cannot grow past the request. Work that Modal itself moves to another machine is bounded by the same deadline.
+- **Writing:** one job, one file, one writer. A file is written beside its place and then moved there.
+- **Equality:** compare with `compare` before trusting a new place. Chosen methods must be the same on every page. Positions and gains may differ by at most 1e-6: far below what is scored (2% of a table), and above the rounding that other processors and libraries cause. Larger differences must be explained.
+- **Caches:** `jobs.feature_key` names an intermediate result by everything it depends on. M0+ and the layout of a page depend on the page and fixed parameters and can be shared by all folds. M1 and M2 also depend on the reference pages, so each held-out fold has its own.
