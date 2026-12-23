@@ -188,7 +188,7 @@ def test_forbidden_paths_are_refused_even_if_listed(small: FolderStore, path: st
         cloud.upload(DATA, small)
 
 
-@pytest.mark.parametrize("name", ["finnish-images", "finnish-features", "swedpop", "ardis"])
+@pytest.mark.parametrize("name", ["finnish-test", "swedpop", "ardis"])
 def test_restricted_data_have_no_way_out(name: str) -> None:
     assert name in cloud.FORBIDDEN_REMOTE
     with pytest.raises(Refused, match="stays on this computer"):
@@ -367,6 +367,7 @@ def test_the_cloud_controller_repairs_and_stops(tmp_path: Path, monkeypatch) -> 
     monkeypatch.setattr(modal_app, "ROOT", tmp_path)
     monkeypatch.setattr(modal_app, "experiments", Volume)
     monkeypatch.setattr(modal_app, "cache", Volume)
+    monkeypatch.setattr(modal_app, "data", Volume)
     monkeypatch.setattr(jobs, "persist", dict(jobs.persist))
     monkeypatch.setattr(modal, "current_function_call_id", lambda: "call-1")
     real = modal_app.work
@@ -387,7 +388,7 @@ def test_the_cloud_controller_repairs_and_stops(tmp_path: Path, monkeypatch) -> 
     assert control(stopped.id) == "failed"
     assert jobs.progress(tmp_path / stopped.id)["done"] == 0
 
-    with pytest.raises(PermissionError, match="may not be in the cloud"):
+    with pytest.raises(PermissionError, match="Europe only"):
         modal_app._work("x", [{"task": "router", "args": {}, "seed": 0}], "modal-cpu", time.time())
 
 
@@ -453,3 +454,63 @@ def test_settling_counts_machines_from_the_request(tmp_path: Path) -> None:
     found = cloud.measure(tmp_path)
     assert found["upper cost $"] == pytest.approx(57 * (0.5953 + 0.02765) / 3600, abs=1e-5)
     assert found["upper cost $"] > 2 * found["calculated cost $"]
+
+
+IMAGES = "finnish-images-pilot"
+
+
+@pytest.fixture
+def pictures(tmp_path: Path, monkeypatch) -> FolderStore:
+    """Two invented files listed as pilot images."""
+    folder = tmp_path / "images" / "training-set"
+    folder.mkdir(parents=True)
+    rows = ["path,bytes,sha256"]
+    for n in range(2):
+        (folder / f"{n}.jpg").write_bytes(bytes([n]) * 10)
+        rows.append(f"training-set/{n}.jpg,10,{jobs.file_hash(folder / f'{n}.jpg')}")
+    listed = tmp_path / "list.csv"
+    listed.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    monkeypatch.setitem(cloud.ALLOWED, IMAGES, listed)
+    monkeypatch.setitem(cloud.SOURCE, IMAGES, tmp_path / "images")
+    monkeypatch.setattr(cloud, "SUMMARY", tmp_path / "summary.json")
+    jobs.write_whole(cloud.SUMMARY, {IMAGES: {"sha256 of the list": jobs.file_hash(listed)}})
+    return FolderStore(tmp_path / "volume")
+
+
+def test_images_travel_by_an_approved_list(pictures: FolderStore, monkeypatch) -> None:
+    sent = cloud.upload(IMAGES, pictures)
+    assert sent["sent"] == 2 and cloud.upload(IMAGES, pictures)["sent"] == 0
+    assert cloud.verify_dataset(IMAGES, pictures) == 2
+    note = pictures.get(f"manifests/{IMAGES}/ATTRIBUTION.md").decode()
+    assert "MAY NOT BE REDISTRIBUTED" in note
+    here = jobs.data_file(IMAGES, sent["version"], "training-set/1.jpg")
+    monkeypatch.setenv("HTR_DATA", str(pictures.root))
+    assert jobs.data_file(IMAGES, sent["version"], "training-set/1.jpg") == here
+    for file in (pictures.root / "objects").iterdir():
+        file.write_bytes(b"damaged")
+    with pytest.raises(ValueError, match="not the one on the list"):
+        jobs.data_file(IMAGES, sent["version"], "training-set/1.jpg")
+
+
+def test_a_changed_list_or_a_test_image_is_refused(pictures: FolderStore) -> None:
+    listed = cloud.ALLOWED[IMAGES]
+    listed.write_text("path,bytes,sha256\ntest-set/a.jpg,1,0\n", encoding="utf-8")
+    with pytest.raises(Refused, match="not the one that was approved"):
+        cloud.upload(IMAGES, pictures)
+    jobs.write_whole(cloud.SUMMARY, {IMAGES: {"sha256 of the list": jobs.file_hash(listed)}})
+    with pytest.raises(Refused, match="may not be uploaded"):
+        cloud.upload(IMAGES, pictures)
+
+
+def test_real_images_are_read_in_europe_only(tmp_path: Path, monkeypatch) -> None:
+    modal_app = pytest.importorskip("htr_tables.modal_app")
+    job = Job("image-lines", {"files": []})
+    for region in ("us-east", ""):
+        monkeypatch.setenv("MODAL_REGION", region)
+        with pytest.raises(PermissionError, match="Europe only"):
+            modal_app._work("x", [{"task": job.task, "args": job.args, "seed": 0}], "modal-cpu", 0)
+    pinned = Plan("x", "modal-cpu", ((job,),))
+    free = Plan("x", "modal-cpu", ((number(1),),))
+    assert cloud.hourly(pinned, cloud.RATES) == pytest.approx(
+        1.15 * cloud.hourly(free, cloud.RATES)
+    )

@@ -13,6 +13,8 @@ Fill in: identifier, question, hypothesis, baseline, candidate, dataset and vers
 
 Then freeze: record the SHA-256 of the protocol and config. A later change needs a new version and a line under Deviations.
 
+Run where it is fastest and cheapest, which has so far been the owner's computer. In the cloud: estimate first, stay within `docs/cloud.md#budget`, and measure GPU types with the real workload before choosing one.
+
 ## After the run
 
 Record: actual config, commit or source snapshot, `uv.lock` hash, hardware, runtime, memory if measured, results with intervals, failure cases, deviations, limitations, interpretation, follow-up questions.

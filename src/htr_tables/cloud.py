@@ -4,6 +4,7 @@ check      is Modal installed and signed in? prices, use this month, spending pr
 confirm    the owner writes down credit and spend limit as read on Modal's billing page
 budget     metered, booked and remaining dollars
 storage    volumes and what they hold; `--create` makes the missing ones
+list       write the lists of permitted images, with the hash of every file
 upload     send an allowlisted dataset; files that are there already are skipped
 verify     read a dataset back and compare every hash
 plan       show what an experiment would use and cost at most
@@ -36,6 +37,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Protocol
 
 from htr_tables import jobs
+from htr_tables.benchmark import read_manifest
 from htr_tables.dataset import COMMIT, ROOT, SPLITS
 from htr_tables.jobs import Job, Plan, read, write_whole
 
@@ -64,9 +66,12 @@ RATES = {
     "gpu_hour_cost_l4": 0.74,
     "gpu_hour_cost_a10g": 0.99,
 }
-# The rights holder has not said whether the images, or features of them, may be processed in a
-# cloud. Removing a name here needs that answer and the owner's decision.
-FORBIDDEN_REMOTE = frozenset({"finnish-images", "finnish-features", "swedpop", "ardis"})
+PINNED = 1.15  # price of asking for a broad region, modal.com/pricing, read 2026-12-23
+# Never in a cloud: the sealed test set, and collections whose terms do not allow it.
+FORBIDDEN_REMOTE = frozenset({"finnish-test", "swedpop", "ardis"})
+# May be processed in private by the owner's decision of 2026-12-23 (ADR 0016), on machines in the
+# European Economic Area only. Modal stores volumes in the United States.
+EUROPE = frozenset({"finnish-images", "finnish-features"})
 
 
 class Refused(SystemExit):
@@ -75,12 +80,29 @@ class Refused(SystemExit):
 
 # --- datasets ------------------------------------------------------------------------------------
 
-ALLOWED = {"finnish-annotations": Path("benchmark/cloud/finnish-annotations.csv")}
-SOURCE = {"finnish-annotations": ROOT / "annotations"}
+# File names and hashes of images are not published, so their lists stay beside the images. The
+# summary of a list is tracked, and the list must agree with it.
+SUMMARY = Path("benchmark/cloud/finnish-images.json")
+ALLOWED = {
+    "finnish-annotations": Path("benchmark/cloud/finnish-annotations.csv"),
+    "finnish-images": ROOT / "manifests/finnish-images.csv",
+    "finnish-images-pilot": ROOT / "manifests/finnish-images-pilot.csv",
+}
+SOURCE = {
+    "finnish-annotations": ROOT / "annotations",
+    "finnish-images": ROOT / "images",
+    "finnish-images-pilot": ROOT / "images",
+}
+PILOT = 20  # training pages, spread evenly
 ATTRIBUTION = f"""Page annotations of Finnish migration records, by TurkuNLP and Finland's Family
 History Association. https://github.com/TurkuNLP/htr-annotations, commit {COMMIT}.
 Licence: CC BY, as stated in the README of that repository. Files are unchanged.
 The test set is left out because it is sealed in this project. Images are not included.
+"""
+RESTRICTED = """Images of Finnish migration records, property of Finland's Family History
+Association (Suomen Sukuhistoriallinen Yhdistys ry), https://doi.org/10.5281/zenodo.15836012.
+MAY NOT BE REDISTRIBUTED. They may train computer vision models. Kept in private for one project.
+Do not share this volume, make an endpoint that shows it, or copy it elsewhere.
 """
 
 
@@ -99,15 +121,50 @@ def list_annotations() -> None:
             table.writerow((name, f.stat().st_size, jobs.file_hash(f)))
 
 
+def list_images() -> None:
+    """Lists of training and development images, and the summary that is tracked.
+
+    Every file is hashed. Names come from the page manifest, so a test page cannot get in.
+    """
+    base, found = SOURCE["finnish-images"], []
+    pages = {r.page_id: r.split for r in read_manifest() if r.split in ("train", "dev")}
+    for split in ("train", "dev"):
+        files = {f.stem: f for f in (base / SPLITS[split]).rglob("*.jpg")}
+        for page in sorted(p for p, s in pages.items() if s == split):
+            f = files[page]
+            found.append((f.relative_to(base).as_posix(), f.stat().st_size, jobs.file_hash(f)))
+    train = [row for row in found if row[0].startswith(SPLITS["train"])]
+    summary = {}
+    pilot = train[:: len(train) // PILOT][:PILOT]
+    for name, rows in (("finnish-images", found), ("finnish-images-pilot", pilot)):
+        ALLOWED[name].parent.mkdir(parents=True, exist_ok=True)
+        with ALLOWED[name].open("w", encoding="utf-8", newline="") as out:
+            table = csv.writer(out, lineterminator="\n")
+            table.writerow(("path", "bytes", "sha256"))
+            table.writerows(rows)
+        summary[name] = {
+            "version": dataset_version(_rows(name)), "files": len(rows),
+            "bytes": sum(r[1] for r in rows), "sha256 of the list": jobs.file_hash(ALLOWED[name]),
+        }  # fmt: skip
+    write_whole(SUMMARY, summary)
+
+
+def _rows(dataset: str) -> list[dict[str, str]]:
+    with ALLOWED[dataset].open(encoding="utf-8", newline="") as file:
+        return list(csv.DictReader(file))
+
+
 def allowlist(dataset: str) -> list[dict[str, str]]:
     if dataset not in ALLOWED:
         raise Refused(f"{dataset} has no allowlist and stays on this computer")
-    with ALLOWED[dataset].open(encoding="utf-8", newline="") as file:
-        rows = list(csv.DictReader(file))
+    images = dataset.startswith("finnish-images")
+    if images and jobs.file_hash(ALLOWED[dataset]) != read(SUMMARY)[dataset]["sha256 of the list"]:
+        raise Refused(f"the list of {dataset} is not the one that was approved")
+    rows, kinds = _rows(dataset), (".jpg",) if images else (".xml", ".md")
     for row in rows:
         path = PurePosixPath(row["path"])
         sealed = path.parts[0] == SPLITS["test"]
-        if path.is_absolute() or ".." in path.parts or sealed or path.suffix not in (".xml", ".md"):
+        if path.is_absolute() or ".." in path.parts or sealed or path.suffix not in kinds:
             raise Refused(f"{row['path']} may not be uploaded")
     return rows
 
@@ -179,9 +236,10 @@ def upload(dataset: str, store: Store) -> dict[str, Any]:
         wanted[name] = base / row["path"]
     store.put([(path, name) for name, path in wanted.items()])
     label = dataset_version(rows)
+    note = ATTRIBUTION if dataset == "finnish-annotations" else RESTRICTED
     store.put(
         [
-            (ATTRIBUTION.encode(), f"manifests/{dataset}/ATTRIBUTION.md"),
+            (note.encode(), f"manifests/{dataset}/ATTRIBUTION.md"),
             (json.dumps({"version": label, "files": rows}).encode(),
              f"manifests/{dataset}/{label}.json"),
         ]
@@ -227,7 +285,8 @@ def _modal() -> Any:  # noqa: ANN401
 def hourly(plan: Plan, rates: Mapping[str, float]) -> float:
     """Dollars per hour for one machine."""
     hour = plan.cores * rates["cpu_hour_cost"] + plan.memory / 1024 * rates["mem_gib_hour_cost"]
-    return hour + (rates[GPUS[plan.gpu]] if plan.gpu else 0.0)
+    hour += rates[GPUS[plan.gpu]] if plan.gpu else 0.0
+    return hour * (PINNED if plan.needs & EUROPE else 1.0)
 
 
 def highest_cost(plan: Plan, rates: Mapping[str, float] = RATES) -> float:
@@ -398,8 +457,16 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
     elif name == "m3":  # the nested choice of Sprint 1.5 on its real inputs
         real = [{"held": h, "name": n} for h in (0, 1, 2, 3, 4, None) for n in settings]
         plan = Plan(name, backend, (tuple(Job("router", a) for a in real),))
+        if backend != "local":
+            raise Refused("m3 must stay local: a minute here, and its inputs are not uploaded")
+    elif name == "images":  # M0+ on the pilot images: hashes, speed and equal answers
+        rows, pilot = allowlist("finnish-images-pilot"), "finnish-images-pilot"
+        four = [{"dataset": pilot, "version": dataset_version(rows), "files": list(f)}
+                for f in itertools.batched((r["path"] for r in rows), 4)]  # fmt: skip
+        listed = tuple(Job("image-lines", a) for a in four)
+        plan = Plan(name, backend, (listed,), timeout=120, deadline=180)
     else:
-        raise SystemExit("experiments: smoke, pages, routers, faults, training, m3")
+        raise SystemExit("experiments: smoke, pages, routers, faults, training, images, m3")
     if backend == "modal-gpu":
         if name not in ("smoke", "training"):
             raise Refused(f"{name} does not use a GPU")
@@ -653,6 +720,9 @@ def main() -> None:
                         "metered then": metered().month})  # fmt: skip
         case "budget":
             print(budget(metered()))
+        case "list":
+            list_images()
+            print(SUMMARY.read_text(encoding="utf-8"))
         case "storage":
             storage(a.create)
         case "upload":

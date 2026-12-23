@@ -173,6 +173,8 @@ def test_method_cannot_reach_annotations_or_oracles() -> None:
     named = set(inspect.signature(describe).parameters)
     assert named == {"layout", "diagnosis", "plain", "matches", "ballot", "voted", "groups", "look"}
     for path in SOURCE.glob("*.py"):
+        if path.stem.endswith("_oracle"):  # one oracle may build on another
+            continue
         assert "routing_oracle" not in ours(path.stem), path.name
 
 

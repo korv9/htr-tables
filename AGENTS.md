@@ -32,8 +32,8 @@ Explicit user instructions override automatic mode selection. A mention of a pas
 - The test split is sealed. Never tune on it or look at it; open it once per frozen protocol, with the owner's approval.
 - Retrieval from annotated references is not unsupervised. Do not call it that.
 - Consensus templates, template matching and column correction from a known form are prior work ([docs/research/related-work.md](docs/research/related-work.md)). Do not claim them.
-- The images may not be redistributed. Images, crops, thumbnails, overlays and features stay in ignored folders. Never upload them; whether cloud processing is allowed is unknown.
-- Pretrained weights and M4 need separate approval. GPU runs are allowed on Modal within the owner's [budget](docs/cloud.md#budget), for approved experiments only.
+- The images may not be redistributed. Images, crops, thumbnails, overlays and features stay in ignored folders. Training and development images, and what is computed from them, may go to the private Modal volumes, on European machines, by an approved list ([ADR 0016](docs/adr/0016-images-in-private-cloud.md)). Never the test set, SwedPop or ARDIS. No public endpoint, no other service.
+- Pretrained weights, and M5 to M7 ([plan](docs/experiments/learned-methods-plan.md)), need separate approval. GPU runs are allowed on Modal within the owner's [budget](docs/cloud.md#budget), for approved experiments only.
 - Use Modal only through `htr_tables.cloud`, which checks rights and cost ([docs/cloud.md](docs/cloud.md)). Never type in the owner's spending confirmation.
 
 ## Verification

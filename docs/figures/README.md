@@ -39,3 +39,7 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `m3_boundary_oracle.png` | `python -m htr_tables.routing_report` | Ceilings for combining lines (oracle), training split |
 | `m3_time.png` | `python -m htr_tables.routing_report` | F1 by time per page, training split |
 | `m3_steps_synthetic.png` | `python -m htr_tables.routing_views demo` | Two choices on drawn pages. Not a measured result |
+| `m4_results.png` | `python -m htr_tables.fusion_report` | M0+ to M4c, training split |
+| `m4_pages.png` | `python -m htr_tables.fusion_report` | Pages corrected and broken by M4c, training split |
+| `m4_ceiling.png` | `python -m htr_tables.fusion_report` | Structure reached, and possible with perfect choices (oracle), training split |
+| `m4_steps_synthetic.png` | `python -m htr_tables.fusion_report` | Steps of M4c on an invented page. Not a measured result |

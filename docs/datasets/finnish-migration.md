@@ -8,11 +8,32 @@ Audited 2026-12-22. Counts and annotation problems are in the generated [quality
 |---|---|
 | Annotations | CC BY according to their README, commit `07cea7d` |
 | Images | [Zenodo 15836012](https://zenodo.org/records/15836012), v1. May train models, and those models may be distributed. **No redistribution of images** |
-| Cloud processing of images | **Unknown.** Nothing found. Treated as not allowed. Zenodo refused automated reading on 2026-12-23, so the terms were not read again |
+| Cloud processing of images | **Not mentioned in the terms.** Allowed in private by the owner's decision of 2026-12-23, with [the uncertainties below](#cloud-processing) |
 | Cloud storage of annotations | Allowed by CC BY with attribution. Training and development files are in a private Modal volume, by the allowlist `benchmark/cloud/finnish-annotations.csv` |
 | Attribution | TurkuNLP; Finland's Family History Association |
 
-Features such as thumbnails, profiles and hashes are derived from restricted images and stay local. Aggregates may be published.
+Features such as thumbnails, profiles and hashes are derived from restricted images. They are never published; they may be kept in the private volumes under the same rules as the images. Aggregates may be published.
+
+### Cloud processing
+
+Read 2026-12-23. The licence text of the record comes from its [DataCite metadata](https://api.datacite.org/dois/10.5281/zenodo.15836012), since Zenodo refuses automated reading. The association's rules were read on [its site](https://www.sukuhistoria.fi/sshy/index_eng.htm), English pages only.
+
+| The terms say | Effect here |
+|---|---|
+| "You are not allowed to redistribute the images" | No sharing, no endpoint, no public volume |
+| "can be used to train computer vision models, and trained models can be freely distributed" | Training is allowed. Where it runs is not limited |
+| "the association's usage policies apply": material from member pages is "not to be copied for open use", and publication is restricted | Private use is not open use |
+| "The source should be mentioned" | Attribution lies beside the files |
+
+**No rule was found that forbids private cloud processing. No rule was found that allows it either.** What remains uncertain:
+
+1. **Is storing the images with a cloud company redistribution?** Read here as no: only the owner's account can open them, and the company acts for the account holder. The association has not been asked. This is a reading, not legal advice.
+2. **Files at rest are in the United States.** [Modal states](https://modal.com/docs/guide/data-residency) that volumes, logs and the arguments of detached calls are stored there and that this cannot be chosen. Only the machines can be kept in Europe.
+3. **How long deleted files remain** at Modal is not documented on the pages read.
+4. **Personal data.** The records are from 1800 to 1920. Persons in them are very likely dead, which places them outside the GDPR. This was not checked page by page.
+5. The Finnish pages of the association may say more, and were not read.
+
+**Rules that follow:** training and development images only, by a list with hashes; machines in the European Economic Area only; private volumes; no image data in logs; volume deleted when the project ends. A no from the association ends it: `modal volume delete htr-tables-data` and `htr-tables-features`.
 
 ## Integrity
 

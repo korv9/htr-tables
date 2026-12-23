@@ -11,7 +11,7 @@ Output: `docs/datasets/<name>.md`, plus a contract that tests can check on synth
 
 Stop at the first blocking answer.
 
-1. **Rights:** source, version, licence, redistribution, cloud processing. Unknown is written as unknown and treated as not allowed.
+1. **Rights:** source, version, licence, redistribution, cloud processing. Unknown is written as unknown and treated as not allowed, unless the owner decides otherwise after the uncertainty is written down. Quote the terms that were read, and say which were not.
 2. **Integrity:** hashes, counts, corrupt files, missing pairs.
 3. **Schema:** formats, coordinate system, units, missing values, annotation consistency.
 4. **Duplicates:** exact, near, and the same volume photographed twice. View near-duplicate candidates before calling them duplicates.
@@ -30,3 +30,4 @@ Raw data, processed data, ground truth, weak labels, model predictions, syntheti
 - Ground truth never enters a method that is meant to run on unannotated pages. Contract tests check the inputs.
 - Thumbnails, crops and overlays of restricted images are restricted.
 - Never overwrite raw data. Never commit it.
+- Cloud: only by a versioned list with SHA-256 per file, checked before upload and before use. For the Finnish images see `docs/adr/0016-images-in-private-cloud.md`. The sealed split never leaves the computer.

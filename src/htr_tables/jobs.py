@@ -275,6 +275,42 @@ def hardware_check(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     return {"gpu": subprocess.run(query, capture_output=True, text=True, check=True).stdout.strip()}
 
 
+def data_file(dataset: str, version: str, path: str) -> bytes:
+    """A listed file, here or on Modal, after its hash has been checked against the list."""
+    if "HTR_DATA" not in os.environ:
+        from htr_tables import cloud
+
+        row = next(r for r in cloud.allowlist(dataset) if r["path"] == path)
+        data = (cloud.SOURCE[dataset] / path).read_bytes()
+    else:
+        root = Path(os.environ["HTR_DATA"])
+        rows = read(root / "manifests" / dataset / f"{version}.json")["files"]
+        row = next(r for r in rows if r["path"] == path)
+        data = (root / "objects" / row["sha256"]).read_bytes()
+    if hashlib.sha256(data).hexdigest() != row["sha256"]:
+        raise ValueError(f"{row['sha256'][:12]}: the file is not the one on the list")
+    return data
+
+
+def image_lines(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    """M0+ on real images. The answer holds column positions, which are restricted too."""
+    import cv2
+
+    from htr_tables.baselines import M0PlusParams, m0_plus
+    from htr_tables.rulings import find_masks, shrink, summarise
+
+    found, params = [], M0PlusParams()
+    for path in args["files"]:
+        data = data_file(args["dataset"], args["version"], path)
+        image = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_GRAYSCALE)
+        if image is None:
+            raise ValueError("not a readable image")
+        masks = find_masks(shrink(image), (image.shape[1], image.shape[0]), params.image)
+        tables, _ = m0_plus(summarise(masks), params)
+        found.append([[x for b in t.boundaries for x in (*b.top, *b.bottom)] for t in tables])
+    return {"lines": found}
+
+
 def synthetic_training(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     """Fits a line by small random steps, with checkpoints, as a network would be trained.
 
@@ -328,6 +364,7 @@ TASKS = {
     "hardware": Task(hardware_check, frozenset()),
     "faulty": Task(faulty, frozenset()),
     "synthetic-training": Task(synthetic_training, frozenset()),
+    "image-lines": Task(image_lines, frozenset({"finnish-images"})),
     "router": Task(router, frozenset({"finnish-features"})),
     "study": Task(study, frozenset({"finnish-annotations", "finnish-images"})),
 }

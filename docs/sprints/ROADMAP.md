@@ -9,9 +9,11 @@ Only the owner marks work `APPROVED`. The order was accepted with Sprint 1.0; ea
 | 1.2 | Table localisation, M0 and M0+ | On printed pages, M1 loses at most 0.05 F1 with the automatic box against the true box | Done, **gate missed** (0.30); committed |
 | 1.3 | Representation, retrieval and alignment (M1) | Nearest page beats random and most common reference | Done, gate met; committed |
 | 1.4 | Template consensus (M2, setting U) | Number of neighbours chosen, or consensus dropped | Done, **five neighbours**; committed |
-| 1.4.1 | Modal as an optional backend | Smoke test and equal results on Modal | Done, gate met; budget and GPU wait for review |
+| 1.4.1 | Modal as an optional backend | Smoke test and equal results on Modal | Done, gate met; committed |
 | 1.5 | Choice per page and confidence (M3) | Method frozen | Done, **frozen**; committed |
-| – | Lines combined within a page, by rules (M4) | Printed structure at least 3 points over always M2-5 | `PROPOSED`, number not given |
+| 1.5.1 | Lines combined within a page, by rules (M4) | Printed structure at least 3 points over always M2-5 | Done, **gate missed** (−0.6); committed |
+| – | Neural segmentation of separators (M6), begun as a pilot, with M5 as a control ([plan](../experiments/learned-methods-plan.md)) | Pilot: AUROC of rulings on hand-drawn pages from 0.77 to 0.85 | `PROPOSED`, number not given |
+| – | Segmentation with references (M7) | Only if M6 passes | `PROPOSED` |
 | 1.6 | Generalisation and statistical evaluation | One of the four interpretations, reported | `PROPOSED` |
 | 1.7 | HTRflow integration | A pipeline runs on a page that may be shown | `PROPOSED` |
 | 1.8 | Annotation sampling and data gaps | Optional | `PROPOSED` |
@@ -33,9 +35,9 @@ Learnt embeddings, trainable detectors, graph-based records, cell-level active l
 
 | Question | Needed by |
 |---|---|
-| Commit of budget, GPU and checkpoints in Sprint 1.4.1 | Before the next sprint |
-| Which learnt method, if any ([M3 so far](../experiments/summary-m3.md)) | Before a protocol for it |
-| Combine lines within a page ([proposal](../experiments/0012-boundary-oracle.md#what-a-rule-based-method-could-try-m4-proposal-not-built)), or go on with M3 as it is | Before the next sprint |
+| Commit of Sprint 1.5.1 | Before the next sprint |
+| M6 pilot with M5 as a control, or go to 1.6 with M3 ([reasons](../experiments/learned-methods-plan.md#recommendation)) | Before the next sprint |
+| Five folds of M6 may need more than $2 for one experiment | After a pilot |
 | Open the test split for M3 now, or once for a later method | 1.6 |
 | Public repository, and when | 1.9 |
-| May the images be processed in a cloud? The rights holder must answer | Before real pages, or features of them, run on Modal |
+| Ask the Family History Association to confirm private cloud processing? [Uncertainties](../datasets/finnish-migration.md#cloud-processing) | Before the full upload, if at all |

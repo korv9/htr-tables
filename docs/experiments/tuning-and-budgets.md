@@ -4,14 +4,14 @@ Protocol v1 allows 50 configurations per held-out fold and says that M0+ gets as
 
 ## What was tried
 
-| Kind | M0 | M0+ | M1 | M2 | M3 |
-|---|---:|---:|---:|---:|---:|
-| Informal variants, scored while designing | A handful | About 90 (99 score rows can be recovered from the session log, some of them repeats) | 32 | 0 | 0 |
-| – pages used for that | Folds 0 to 2 | 251 pages of folds 0 to 2 | 251 pages of folds 0 to 2 | – | – |
-| Formal configurations per held-out fold | 18 | 48 | 30 | 40 | 29 |
-| – of which also serve as ablations | 0 | 14 | 10 | All | All |
-| Diagnostic runs that chose nothing | – | Error statistics on all training pages, 24 pages viewed | Oracle and control runs after selection | None beyond the listed settings | 17 sets of inputs for two fixed settings, shuffled inputs, oracles |
-| Scorings of the development split | 1, repeated when reproduced | 1, repeated when reproduced | 1, repeated when reproduced | 1 | 1 |
+| Kind | M0 | M0+ | M1 | M2 | M3 | M4 |
+|---|---:|---:|---:|---:|---:|---:|
+| Informal variants, scored while designing | A handful | About 90 (99 score rows can be recovered from the session log, some of them repeats) | 32 | 0 | 0 | 79, logged |
+| – pages used for that | Folds 0 to 2 | 251 pages of folds 0 to 2 | 251 pages of folds 0 to 2 | – | – | 251 pages of folds 0 to 2 |
+| Formal configurations per held-out fold | 18 | 48 | 30 | 40 | 29 | 48 |
+| – of which also serve as ablations | 0 | 14 | 10 | All | All | 0 |
+| Diagnostic runs that chose nothing | – | Error statistics on all training pages, 24 pages viewed | Oracle and control runs after selection | None beyond the listed settings | 17 sets of inputs for two fixed settings, shuffled inputs, oracles | 9 ablations of one fixed setting, oracles |
+| Scorings of the development split | 1, repeated when reproduced | 1, repeated when reproduced | 1, repeated when reproduced | 1 | 1 | 1 |
 
 The informal M1 variants are logged by the script in the ignored `runs/1.3/exploration.jsonl`. The deviation for M0+ is in the [experiment index](README.md#deviations-from-a-frozen-protocol) and stands.
 

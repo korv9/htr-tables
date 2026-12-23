@@ -2,18 +2,18 @@
 Active handover, at most 40 lines. Replace stale lines; history is in [the sprint index](../sprints/README.md).
 
 - **Objective:** find out whether retrieved reference pages improve column reconstruction on unseen volumes.
-- **Sprint:** [1.4.1](../sprints/tables/1.4.1-modal-infrastructure.md), Modal, is done and validated; it was made after [1.5](../sprints/tables/1.5-algorithm-selection.md). No sprint is active.
-- **Branch and commit:** `sprint/1.4.1-modal-infrastructure` at `b2d9fbe` (validation), on `a1bb6c1` and 1.5 at `7a2948e`. Budget, GPU and checkpoints are uncommitted. No remote. `[TOOL]`
-- **Completed:** Sprints 1.0 to 1.5 here; Sprints 0.1 and 0.2 outside this repository.
-- **Running processes:** None here and no container on Modal. The app `htr-tables` is deployed and idle, at no cost.
-- **Results so far:** F1 all / printed / hand-drawn: M0+ 0.815 / 0.825 / 0.793, M2-5 0.796 / 0.892 / 0.588, M3 0.867 / 0.901 / 0.792. Structure printed 9%, 50%, 48%. On known printed forms M2-5 beats M3. All on development data.
-- **Pending experiments:** rerun 0010 to 0012 from commit `7a2948e`. 0001 to 0006 and the predictions of 0007 are reproduced from commits.
-- **Checkpoints:** `runs/1.5/`: `near.pkl` and `plus.pkl` carry keys; the rest takes minutes. At most three workers in all.
-- **Outstanding decisions:** commit of budget, GPU and checkpoints; rights and region for images in a cloud; test split now or later; M4 as [rules within a page](../experiments/0012-boundary-oracle.md) or a learnt method ([M3 so far](../experiments/summary-m3.md)). `[USER-PENDING]`
-- **Blockers:** none for local work. Real pages and features may not run on Modal, GPU included, until the rights are clear.
-- **Next authorised action:** none; plan the learnt experiments with the owner. No new research run, M4 or Sprint 1.6 yet.
+- **Sprint:** [1.5.1](../sprints/tables/1.5.1-line-fusion.md), choosing single lines (M4), is done; its gate was missed. No sprint is active.
+- **Branch and commit:** `sprint/1.5.1-line-fusion`, started at `8ecf35b` (budget, GPU, checkpoints). The sprint is uncommitted. No remote. `[TOOL]`
+- **Completed:** Sprints 1.0 to 1.5.1 here; Sprints 0.1 and 0.2 outside this repository.
+- **Running processes:** none here and no container on Modal. The app `htr-tables` is deployed and idle, at no cost.
+- **Results so far:** F1 printed / hand-drawn: M0+ 0.825 / 0.793, M2-5 0.892 / 0.588, M3 0.901 / 0.792, M4c 0.920 / 0.795. Printed structure 9%, 50.2%, 47.9%, 49.6%. M3 stays the main method. All on development data.
+- **Pending experiments:** rerun 0010 to 0012 from `7a2948e`, and 0014 and 0015 once committed.
+- **Checkpoints:** `runs/1.5/near.pkl` and `plus.pkl` feed `runs/1.5.1/`; the rest takes minutes.
+- **Outstanding decisions:** commit of 1.5.1; [M6 pilot with M5 as a control](../experiments/learned-methods-plan.md) or 1.6 with M3; ask the rights holder to confirm cloud use. `[USER-PENDING]`
+- **Blockers:** none. The way for images to Modal is open and tried with 20; the full 2.3 GB waits for an approved GPU experiment.
+- **Next authorised action:** none. M5, M6, M7 and Sprint 1.6 each need approval.
 - **Read first:** [protocol](../experiments/protocol-v1.md) and [evaluation](../evaluation.md), both **frozen**, [experiments](../experiments/README.md), [architecture](../architecture.md).
-- **Data restrictions:** `data/` and `runs/` hold images that may not be redistributed or uploaded. The test split is sealed: read by integrity checks only, never viewed or evaluated.
+- **Data restrictions:** `data/` and `runs/` hold images that may not be redistributed. Only private Modal volumes, by [approved list](../cloud.md#restricted-images). The test split is sealed: read by integrity checks only, never viewed or evaluated.
 
 Owner decisions `[USER]`:
 - 2026-12-22: main direction is retrieval-augmented column reconstruction. Active learning on GPU is deferred, and cost-based selection is rejected.
@@ -23,4 +23,5 @@ Owner decisions `[USER]`:
 - 2026-12-23: commit Sprint 1.4; M3 chooses between M0+ and M2-5 (five equal votes); scikit-learn, no XGBoost; at least 0.005 F1 for a more complex model; leave 1.5 uncommitted; do not start 1.6.
 - 2026-12-23: Modal as optional backend, at most $2 of free credit, no out-of-pocket cost, synthetic runs only; CC BY annotations may be uploaded; no SwedPop, no ARDIS. Same day: 1.5 and 1.4.1 committed; $30 credit and spend limit $0 confirmed; $0.20 for the validation.
 - 2026-12-23: [budget](../cloud.md#budget) for Modal $25 in all, $2 per experiment, $5 of the credit kept, estimates doubled; CPU and GPU (T4, L4, A10) within it. Small CPU work stays local. Replaces the earlier limits.
-- No remote, commit, push, pretrained weights or M4 without separate approval.
+- 2026-12-23: training and development images and their features may be processed in private on Modal, in Europe where possible; never the test set, SwedPop or ARDIS. Budget commit approved.
+- No remote, commit, push, pretrained weights or M5 to M7 without separate approval.

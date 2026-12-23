@@ -1,0 +1,14 @@
+{
+ "finnish-images": {
+  "version": "07cea7d-60da7d29",
+  "files": 1440,
+  "bytes": 2324739169,
+  "sha256 of the list": "131b75ec962a015dd8d18bf5e73fe325083e8adeffc00a091f807a325778eb84"
+ },
+ "finnish-images-pilot": {
+  "version": "07cea7d-d0b85112",
+  "files": 20,
+  "bytes": 43920079,
+  "sha256 of the list": "a328d3d231a2cd6fc8079870f296d653142bf5bb0b7db1bf7a2fa54c9457ebf9"
+ }
+}

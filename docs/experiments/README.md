@@ -21,10 +21,14 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0011: quality, unknown forms](0011-quality-and-unknown-forms.md) | Done, `exploratory`. 10% review finds 66% of the severe failures; wrong structures are too common to rank |
 | [0012: boundary oracle](0012-boundary-oracle.md) | Done, `oracle`. Ceiling for combining lines: structure 73% on printed pages |
 | [0013: Modal](0013-modal-backend.md) | Done, `exploratory`, synthetic. Same answers as here; slower than four local processes for work of this size |
+| [Extension 1.5.1](extension-1.5.1.md) | **Frozen** before M4 was scored on folds 3 and 4. Exploratory; does not change protocol v1 |
+| [0014: M4](0014-m4-fusion.md) | Done, `exploratory`. **Gate missed.** Printed F1 0.920, the best so far, but whole structure 49.6% against 50.2% for M2-5 |
+| [0015: line errors](0015-line-errors.md) | Done, `oracle` and `post-hoc`. The ceiling of 73% holds when lines are really drawn; part of it is chance |
+| [Plan for M5 to M7](learned-methods-plan.md) | Proposal. Segmentation first, as a small pilot. Nothing built |
 | [Summary of M3](summary-m3.md) | Performance, limits and kinds of errors, for planning. Counts are `post-hoc` |
 | [M3 proposal](m3-proposal.md) | Carried out in Sprint 1.5, with the changes in the extension |
 
-Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json` and `results-1.5.json`. `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
+Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json` and `results-1.5.1.json`. `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
 
 ## What a label can claim
 
@@ -57,6 +61,8 @@ Records 0001 to 0009 are left as written. Reproduction does not make them confir
 | 2026-12-23 | v1, 5.5 | The idea behind M1, joint search and whole openings, came from errors measured on all training folds in Sprint 1.2 |
 | 2026-12-23 | v1, 4 | **M3 chooses a whole answer instead of combining lines,** and uses M2 with five equal votes, fixed after seeing Sprint 1.4. The original M2 keeps its results. Of the ablations of M3 listed in v1, fallback always, never and by confidence is reported; random and most frequent references inside M3 are not |
 
+| 2026-12-23 | v1, 4 | **M4 of Sprint 1.5.1 is not in protocol v1.** It has 48 listed settings and 79 informal variants on the 251-page sample. The sample promised +3.5 points over M2-5 in printed structure; folds 3 and 4, unseen until the formal run, gave −3.5. The exploration was too hopeful |
+
 ## Scorings of the development split
 
 | Date | Method | Led to a change? |
@@ -67,6 +73,7 @@ Records 0001 to 0009 are left as written. Reproduction does not make them confir
 | 2026-12-23 | M1 again, while reproducing from the commit | No |
 | 2026-12-23 | M2 of Sprint 1.4, once: the selected setting and five equal votes | No |
 | 2026-12-23 | M3 of Sprint 1.5, once, after the method was fixed | No |
+| 2026-12-23 | M4c of Sprint 1.5.1, once, after the method was fixed | No |
 
 ## Openings of the test split
 

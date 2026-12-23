@@ -29,7 +29,8 @@ All methods share masks and output record. M0+ takes the outline from its lines;
 | [M1](experiments/0004-m1.md) | Finds the reference and its place on the whole opening together, then copies its tables and columns. Better than M0+ on printed pages, worse on hand-drawn ones | 1.3, built |
 | [M2](experiments/0007-m2.md) | Takes M1's best references as votes: first on the number of tables, then on the column pattern. Copies the best-ranked reference that agrees ([ADR 0012](adr/0012-consensus-by-structure.md)) | 1.4, built |
 | [M3](experiments/0010-m3-router.md) | Runs M0+ and M2-5 (five equal votes) and copies one answer whole, chosen from the inputs of the [feature contract](feature-contract.md). Falls back to M0+ ([ADR 0013](adr/0013-router.md)) | 1.5, built |
-| M4 | Lines from both answers combined within a page, by rules. [Only its ceiling is measured](experiments/0012-boundary-oracle.md). Earlier plans used the name for learnt embeddings | Proposed; needs separate approval |
+| [M4](experiments/0014-m4-fusion.md) | Chooses single lines from rulings, M0+ and up to ten references, as the best path through the page ([ADR 0015](adr/0015-path-over-lines.md)). Better lines, no more whole pages than M2-5: **M3 stays the main method** | 1.5.1, built, gate missed |
+| M5 to M7 | Learnt classification of lines, neural segmentation, segmentation with references ([plan](experiments/learned-methods-plan.md)) | Proposed; needs separate approval |
 
 ## Which parts are unsupervised
 
@@ -71,9 +72,11 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 | `consensus_study`, `consensus_report`, `consensus_views` | Selection and runs; numbers and figures; local page pictures |
 | `routing` | Inputs, routers and quality models of M3 |
 | `routing_study`, `routing_report`, `routing_views` | Nested evaluation; numbers and figures; local page pictures |
+| `fusion` | Candidates, their worth and the best path of M4 |
+| `fusion_study`, `fusion_report` | Nested evaluation; numbers and figures |
 | `jobs` | Experiments as resumable jobs, local running, comparison of results, names for cached results. Knows nothing about Modal |
 | `cloud`, `modal_app` | Commands, allowlists, spending gate; the functions that run on Modal ([guide](cloud.md)) |
-| `oracle_study`, `retrieval_oracle`, `routing_oracle` | **Oracle.** The only modules that use true outlines, forms or lines of the page being read; nothing may import them |
+| `oracle_study`, `retrieval_oracle`, `routing_oracle`, `fusion_oracle` | **Oracle.** The only modules that use true outlines, forms or lines of the page being read; nothing may import them, except each other |
 
 ## HTRflow
 

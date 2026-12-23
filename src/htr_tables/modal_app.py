@@ -16,19 +16,26 @@ from pathlib import Path
 import modal
 
 from htr_tables import jobs
-from htr_tables.cloud import APP, FORBIDDEN_REMOTE, LONGEST, VOLUMES
+from htr_tables.cloud import APP, EUROPE, FORBIDDEN_REMOTE, LONGEST, VOLUMES
 
+CONTAINER = {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "HTR_CACHE": "/cache",
+    "HTR_DATA": "/data",
+}
 image = (
     modal.Image.debian_slim("3.12")
     .uv_sync(extra_options="--no-dev")
-    .env({"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "HTR_CACHE": "/cache"})
+    .env(CONTAINER)
     .add_local_python_source("htr_tables")
 )
 app = modal.App(APP, image=image, tags={"project": "htr-tables"})
 experiments = modal.Volume.from_name(VOLUMES["experiments"], version=2)
 cache = modal.Volume.from_name(VOLUMES["features"], version=2)
 ROOT = Path("/experiments")
-MOUNTS: dict = {str(ROOT): experiments, "/cache": cache}
+data = modal.Volume.from_name(VOLUMES["data"], version=2).read_only()
+MOUNTS: dict = {str(ROOT): experiments, "/cache": cache, "/data": data}
 SAVE = 10  # seconds between commits: more often costs time, less often loses more in a crash
 BORN = time.time()  # of this container, as near as our code can see
 
@@ -38,8 +45,12 @@ def _work(name: str, batch: list[dict], backend: str, last_start: float) -> int:
     for job in batch:
         if jobs.TASKS[job["task"]].needs & FORBIDDEN_REMOTE:
             raise PermissionError(f"{job['task']} needs data that may not be in the cloud")
+        abroad = not os.environ.get("MODAL_REGION", "").startswith("eu")
+        if jobs.TASKS[job["task"]].needs & EUROPE and abroad:
+            raise PermissionError(f"{job['task']} may run in Europe only")
     experiments.reload()
     cache.reload()
+    data.reload()
     jobs.persist.update(checkpoint=experiments.commit, cache=cache.commit)
     if (ROOT / name / "cancelled").exists():
         raise RuntimeError("the experiment was cancelled")
@@ -97,6 +108,7 @@ def control(name: str) -> str:
     chosen = machine.with_options(
         cpu=(plan.cores, plan.cores), memory=(plan.memory, plan.memory),
         timeout=plan.timeout, max_containers=plan.workers,
+        region="eu" if plan.needs & EUROPE else None,
     )  # fmt: skip
 
     def submit(left: list[jobs.Job]) -> Iterator[object]:

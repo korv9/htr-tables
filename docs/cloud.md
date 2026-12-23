@@ -52,6 +52,9 @@ All start with `uv run python -m htr_tables.cloud`.
 | Volumes and their size | `storage` (`--create` makes missing ones) |
 | Send permitted data | `upload finnish-annotations` |
 | Read it back and compare hashes | `verify finnish-annotations` |
+| Write the lists of permitted images, with every hash | `list` |
+| Send 20 training images to try the way | `upload finnish-images-pilot` |
+| Send all training and development images, 2.3 GB, **once, when a GPU experiment is approved** | `upload finnish-images` |
 | Estimate cost | `plan pages --on modal-cpu --workers 4` |
 | Run here | `start pages --workers 2` |
 | Run in the cloud and wait | `start pages --on modal-cpu` |
@@ -64,7 +67,7 @@ All start with `uv run python -m htr_tables.cloud`.
 | Speed and calculated cost | `measure <id>` |
 | Are two results equal? | `compare <id> <id>` |
 
-Experiments: `smoke` (one machine check; also `--on modal-gpu`), `pages` (M0+, M1 and M2-5 on drawn pages), `routers` (nested choice of M3 on invented inputs), `faults` (planned failures), `training` (a small fit with checkpoints and a planned crash; also on a GPU, which it only looks at), `m3` (the same on real inputs, **local only**).
+Experiments: `smoke` (one machine check; also `--on modal-gpu`), `pages` (M0+, M1 and M2-5 on drawn pages), `routers` (nested choice of M3 on invented inputs), `faults` (planned failures), `training` (a small fit with checkpoints and a planned crash; also on a GPU, which it only looks at), `m3` (the same on real inputs, **local only**), `images` (M0+ on the 20 pilot images, in Europe).
 
 ## When the computer is off
 
@@ -86,7 +89,7 @@ The menu names are from Modal's site and documentation and may change. The link,
 |---|---|
 | `htr-tables-data` | `objects/<sha256>` and `manifests/<dataset>/<version>.json`, with attribution |
 | `htr-tables-experiments` | `<experiment id>/plan.json`, `state.json`, `jobs/`, `failures/`, `checkpoints/` |
-| `htr-tables-features` | Cache of intermediate results, so far from drawn pages only. Real features stay local |
+| `htr-tables-features` | Cache of intermediate results, so far from drawn pages only. Features of permitted images may be kept here |
 | `htr-tables-models` | Empty. A router is fitted in at most one second, so none is stored |
 
 Jobs go to a machine in batches, and results are saved at least every 10 s and at the end of a batch. A crash loses at most that.
@@ -95,7 +98,20 @@ Jobs go to a machine in batches, and results are saved at least every 10 s and a
 
 Local copies are in the ignored `runs/cloud/`. An experiment id ends in a hash of its jobs and of the code, so changed code never continues an old run.
 
-**Never uploaded:** images, crops, features and stored runs; the test set, annotations included; SwedPop; ARDIS. A new dataset needs an audit, an allowlist in `benchmark/cloud/` and the owner's approval.
+**Never uploaded:** the test set, annotations included; SwedPop; ARDIS. A new dataset needs an audit, an allowlist and the owner's approval.
+
+## Restricted images
+
+Allowed in private since 2026-12-23 ([ADR 0016](adr/0016-images-in-private-cloud.md)). [What the terms say and what is uncertain](datasets/finnish-migration.md#cloud-processing).
+
+- **What:** training and development images by a list with the SHA-256 of each file. The lists are in `data/finnish-migration/manifests/`, not in Git. Their versions, sizes and own hashes are in `benchmark/cloud/finnish-images.json`; a list that differs is refused, and so is any path of the test set.
+- **Once:** files are stored under their hash. A second upload sends nothing, and the pilot images are not sent again with the full set.
+- **Where:** a task that needs the images runs with `region="eu"` and refuses to start elsewhere. This costs 15% more, which estimates include. **Files at rest and logs are in the United States;** Modal offers no choice.
+- **How:** jobs mount the data volume read-only and compare the hash of each image before using it. Do not print file names or image content: logs leave Europe.
+- **Never:** public endpoints, shared volumes, copies to other services.
+- **To end it:** `modal volume delete htr-tables-data` and `htr-tables-features`.
+
+Before a large GPU run, measure T4, L4 and A10 with the real network ([plan](experiments/learned-methods-plan.md#before-the-first-gpu-run)).
 
 ## Rules that keep it safe
 
