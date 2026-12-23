@@ -243,21 +243,21 @@ def develop(records: Sequence[PageRecord], out: Path) -> None:
         write_run(in_parallel(_predict_page, jobs), out, f"{method}-dev")
 
 
-def isolate(records: Sequence[PageRecord], out: Path, pages: int = 20) -> None:
-    """Repeat predictions while opening anything in the data folder but images is an error."""
-    images, sample = image_files(), records[:: max(1, len(records) // pages)][:pages]
-    selection = json.loads((out / "selection.json").read_text(encoding="utf-8"))
-    stored = {m: read_predictions(out / f"{m}-oof.jsonl")[0] for m in ("M0", "M0+")}
-    data = str(ROOT.resolve()).lower()
-    allowed = str((ROOT / "images").resolve()).lower()
+def close_annotations(also: Sequence[str] = ()) -> list[str]:
+    """From now on, opening anything in the data folder but images is an error in this process.
+
+    `also` names further files. Returns the list that later attempts are added to.
+    """
+    data = str(ROOT.absolute()).lower()
+    allowed = str((ROOT / "images").absolute()).lower()
     blocked: list[str] = []
 
     def guard(event: str, arguments: tuple[Any, ...]) -> None:
         if event == "open" and isinstance(arguments[0], str | bytes | Path):
             name = arguments[0].decode() if isinstance(arguments[0], bytes) else str(arguments[0])
             full = str(Path(name).absolute()).lower()
-            manifest = Path(name).name == "pages.csv"
-            if manifest or (full.startswith(data) and not full.startswith(allowed)):
+            closed = Path(name).name in ("pages.csv", *also)
+            if closed or (full.startswith(data) and not full.startswith(allowed)):
                 blocked.append(name)
                 raise PermissionError(f"closed during the isolation check: {name}")
 
@@ -267,6 +267,15 @@ def isolate(records: Sequence[PageRecord], out: Path, pages: int = 20) -> None:
     if not blocked:
         raise SystemExit("the guard does not work: an annotation could be opened")
     blocked.clear()
+    return blocked
+
+
+def isolate(records: Sequence[PageRecord], out: Path, pages: int = 20) -> None:
+    """Repeat predictions while opening anything in the data folder but images is an error."""
+    images, sample = image_files(), records[:: max(1, len(records) // pages)][:pages]
+    selection = json.loads((out / "selection.json").read_text(encoding="utf-8"))
+    stored = {m: read_predictions(out / f"{m}-oof.jsonl")[0] for m in ("M0", "M0+")}
+    close_annotations()
     for method, predictions in stored.items():
         by_page = {p.page_id: p for p in predictions}
         params = configurations(method)

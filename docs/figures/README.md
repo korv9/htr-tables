@@ -14,3 +14,9 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `outline_error_and_f1.png` | `python -m htr_tables.baseline_report` | F1 by error of the outer sides, printed pages, training split |
 | `baseline_time.png` | `python -m htr_tables.baseline_report` | Time per page, training split |
 | `baseline_steps_synthetic.png` | `python -m htr_tables.page_views demo` | Steps of M0+ on a drawn page. Not a measured result |
+| `m1_comparison.png` | `python -m htr_tables.retrieval_report` | M1, M0+ and controls, training split |
+| `m1_complementarity.png` | `python -m htr_tables.retrieval_report` | F1 of M1 against M0+ page by page, training split |
+| `m1_score_and_quality.png` | `python -m htr_tables.retrieval_report` | F1 and structure by retrieval score, training split |
+| `m1_potential.png` | `python -m htr_tables.retrieval_report` | Oracle choice between methods and true outlines, training split |
+| `m1_outline_gap.png` | `python -m htr_tables.retrieval_report` | F1 lost by not knowing the outline (oracle comparison), training split |
+| `m1_steps_synthetic.png` | `python -m htr_tables.retrieval_views demo` | Steps of M1 on drawn pages. Not a measured result |

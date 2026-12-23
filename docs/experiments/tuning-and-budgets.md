@@ -1,0 +1,34 @@
+# How much was each method tuned, and how to compare fairly
+
+Protocol v1 allows 50 configurations per held-out fold and says that M0+ gets as many as M3 (section 5.3). It does not say how to count informal exploration. This note keeps the count and proposes a rule. **Protocol v1 is not changed.**
+
+## What was tried
+
+| Kind | M0 | M0+ | M1 |
+|---|---:|---:|---:|
+| Informal variants, scored while designing | A handful | About 90 (99 score rows can be recovered from the session log, some of them repeats) | 32 |
+| – pages used for that | Folds 0 to 2 | 251 pages of folds 0 to 2 | 251 pages of folds 0 to 2 |
+| Formal configurations per held-out fold | 18 | 48 | 30 |
+| – of which also serve as ablations | 0 | 14 | 10 |
+| Diagnostic runs that chose nothing | – | Error statistics on all training pages, 24 pages viewed | Oracle and control runs after selection |
+| Scorings of the development split | 1, repeated when reproduced | 1, repeated when reproduced | 1 |
+
+The informal M1 variants are logged by the script in the ignored `runs/1.3/exploration.jsonl`. The deviation for M0+ is in the [experiment index](README.md#deviations-from-a-frozen-protocol) and stands.
+
+## What each kind can do to a result
+
+| Kind | Effect on the reported score |
+|---|---|
+| Formal, nested | None in expectation: the held-out fold is absent from the choice |
+| Informal, on folds 0 to 2 | Can raise scores on folds 0 to 2. Folds 3 and 4 were not scored while exploring, for either method, and are shown separately |
+| Ablations and oracles, run afterwards | None, as long as nothing is changed because of them |
+| Scoring from a commit | **None.** It shows that the numbers can be repeated. It removes neither selection nor earlier exposure to the data |
+
+## Proposal for M3 (Sprint 1.5)
+
+1. **Primary comparison: equal formal budgets.** M3 may list at most 50 configurations, fixed before the run. M0+ keeps its 48. This is protocol v1 as it stands.
+2. **Informal exploration is capped and logged.** At most 100 scored variants on the same 251-page sample, as M0+ had. Folds 3 and 4 stay unscored until the formal run. This adds a rule where v1 is silent and changes none, so no version 2 is needed.
+3. **Secondary: how much does the budget matter?** Report the expected score when only *N* of the listed settings may be used, for every method. It costs no extra runs. Results for M0+ and M1: [0004](0004-m1.md#budgets).
+4. **No larger budget for M3.** An extended budget would be a second analysis under a new protocol, and only if point 3 shows that the budget matters.
+
+A protocol v2 is needed if the cap of 50, the folds, the metric or a success rule is to change. None of that is proposed.

@@ -1,16 +1,15 @@
 # Architecture
 
-**Built:** dataset reader, records, transforms, scoring, splits, statistics, M0 and M0+. **Planned:** M1 to M3.
+**Built:** dataset reader, records, transforms, scoring, splits, statistics, M0, M0+ and M1. **Planned:** M2 and M3.
 
 ```mermaid
 flowchart LR
-  A[Raw image] --> B[Ruling masks]
-  B --> C[Table localisation]
-  C --> D[Column profile]
-  B --> E[Direct lines, M0 and M0+]
-  D --> F[Nearest reference pages]
-  R[(Reference index)] --> F
-  F --> G[Alignment to page]
+  A[Raw opening] --> B[Ruling masks]
+  B --> E[Direct lines and outline, M0 and M0+]
+  B --> D[Candidate rulings and slant]
+  D --> F[Stage 1: every reference, scale and shift]
+  R[(Annotated openings)] --> F
+  F --> G[Stage 2: match and fit the best 30 with one and with two tables]
   G --> H[Template, M1 or M2]
   E --> I[Combine and check, M3]
   H --> I
@@ -18,7 +17,7 @@ flowchart LR
   I -->|not confident| K[M0+ columns, with reason]
 ```
 
-All methods share masks and output record. M0+ takes the outline from its lines; its outer sides are often a page margin too wide, so M1 to M3 must not trust them ([experiment 0003](experiments/0003-outline-study.md)).
+All methods share masks and output record. M0+ takes the outline from its lines; its outer sides are often a page margin too wide, so M1 does not use them ([experiment 0003](experiments/0003-outline-study.md), [ADR 0011](adr/0011-joint-retrieval.md)). The number of tables and the outer sides come from the reference; slant and vertical extent come from the page.
 
 ## Methods
 
@@ -26,7 +25,7 @@ All methods share masks and output record. M0+ takes the outline from its lines;
 |---|---|---|
 | [M0](experiments/0001-m0.md) | Connected rulings are tables; peaks of vertical cover are columns | 1.2, built |
 | [M0+](experiments/0002-m0-plus.md) | Slanted line search over 32 bands, line fit, rejection rules, cut at the fold. The fair baseline | 1.2, built |
-| M1 | Copies boundaries from the nearest reference and aligns them | 1.3 |
+| [M1](experiments/0004-m1.md) | Finds the reference and its place on the whole opening together, then copies its tables and columns. Better than M0+ on printed pages, worse on hand-drawn ones | 1.3, built |
 | M2 | Uses several neighbours: weighted vote on count, weighted median of positions | 1.4 |
 | M3 | Combines M0 lines with retrieved structure, checks the result, falls back to M0+ | 1.5 |
 | M4 | Learnt visual embeddings | Not planned; needs separate approval |
@@ -35,8 +34,8 @@ All methods share masks and output record. M0+ takes the outline from its lines;
 
 | Part | Uses labels? | Role |
 |---|---|---|
-| Layout representation (column profiles) | No | Describes a page from its pixels |
-| Similarity search | No | Finds pages with similar profiles |
+| Layout representation (candidate rulings with support) | No | Describes a page from its pixels |
+| Similarity search in M1 | **Yes** | Compares rulings of the query with annotated boundaries of the references |
 | Reference boundaries copied by M1 to M3 | **Yes** | Annotated by people |
 | Structural clustering | No | Explores which forms recur. Clusters were unstable, so no method depends on them |
 | Template discovery from unlabelled pages (setting U) | No | Consensus over lines detected on neighbours |
@@ -51,7 +50,7 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 - A method takes an image and an index. It never receives a form name, a true box, a column count or the page's own source.
 - The evaluation code, not the method, removes the query's own source group and fold from the index before the search, and afterwards checks which references were used.
 - Predictions, ground truth and their coordinates are defined in [evaluation](evaluation.md).
-- Reference record, for Sprint 1.3: `page_id`, `group_id`, `vector`, `boundaries`, `feature_version`.
+- Reference record: `layouts.ReferenceLayout`, flat numbers per page (rulings, support, slant, boundaries per table). It could be written to Arrow or Lance as it is; no export exists.
 
 | Module | Holds |
 |---|---|
@@ -64,7 +63,9 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 | `rulings`, `baselines` | Masks and line evidence; M0 and M0+. May import only `contracts` from this package |
 | `baseline_study`, `baseline_report`, `page_views` | Selection and runs; numbers and figures; local page pictures |
 | `nearest_reference` | Minimal copied layout, a measuring tool |
-| `oracle_study` | **Oracle.** The only module that hands out true outlines; nothing may import it |
+| `layouts`, `joint_retrieval` | Page description; index, search, matching and transfer of M1 |
+| `retrieval_study`, `retrieval_report`, `retrieval_views` | Selection, runs and controls; numbers and figures; local page pictures |
+| `oracle_study`, `retrieval_oracle` | **Oracle.** The only modules that hand out true outlines or forms to a method; nothing may import them |
 
 ## HTRflow
 
@@ -72,4 +73,4 @@ One step, `TableColumns(PipelineStep)`, in a module of its own that alone import
 
 ## Lance and Rask
 
-Not needed. About 1,250 vectors fit in memory and exact search is instant. A vector with `page_id` and `feature_version` can later become a Lance column without change. Rask's own README says it is not ready for use.
+Not needed. About 1,250 references fit in memory and exact search takes about 0.1 s per page. A vector with `page_id` and `feature_version` can later become a Lance column without change. Rask's own README says it is not ready for use.

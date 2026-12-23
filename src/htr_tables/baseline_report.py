@@ -167,8 +167,8 @@ class Report:
         self.scores: dict[str, Sequence[PageScore]] = {}
         self.outer: dict[str, Prediction] = {}  # M0+ predictions by page
 
-    def load(self, name: str) -> list[Prediction]:
-        predictions, invalid = read_predictions(RUNS / f"{name}.jsonl")
+    def load(self, name: str, folder: Path = RUNS) -> list[Prediction]:
+        predictions, invalid = read_predictions(folder / f"{name}.jsonl")
         self.scores[name] = evaluate(self.pages, predictions, invalid).scores
         return predictions
 

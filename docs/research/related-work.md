@@ -1,6 +1,6 @@
 # Related work and contribution
 
-Searches on 2026-12-22. The "Read" column says how much was read.
+Searches on 2026-12-22, and on 2026-12-23 for [retrieval methods](retrieval-methods.md). The "Read" column says how much was read.
 
 | Work | Did | Read | Relation |
 |---|---|---|---|
@@ -10,17 +10,20 @@ Searches on 2026-12-22. The "Read" column says how much was read.
 | [Singh and Middleton, IJDAR 2025](https://doi.org/10.1007/s10032-025-00562-6) | Semi-supervised training on historical tables; helps with many labels, hurts at 17% labelled | Both preprints, not the journal text | Other route to fewer labels. No retrieval |
 | Löfgren, Lenas and Karsvall, HiC 2025 | Riksarkivet: tables without ruling lines from 1571; region segmentation "proved unstable" | Abstract | Shows that structure is a real problem there. A case that ruling-based methods cannot handle |
 | [Lenas, Löfgren and Karsvall, ICDAR 2026](https://doi.org/10.1007/978-3-032-36023-6_26) | Riksarkivet: predicts transcription quality | Package inspected; paper not read in full | Quality of text, not of table structure |
+| [Fan and Chang, ICDAR 2001](https://www.academia.edu/42735649/Form_document_identification_using_line_structure_based_features) | Identify a form from the structure of its lines | Search extract | **Direct precedent for finding a form by its rulings (M1)** |
+| [US 6970601](https://patents.google.com/patent/US6970601B1/en) and [US 5293429](https://patents.google.com/patent/US5293429) | Coarse, then fine comparison of a page with stored form models | Search extracts | Precedent for two stages. Modern business forms |
 
-No retrieval-based recognition of table structure was found in two searches. That does not show that none exists.
+No retrieval-based recognition of table structure in historical registers was found. That does not show that none exists.
 
 ## Contribution
 
 | | Status |
 |---|---|
-| Demonstrated | Nothing yet |
+| Shown on development data only | Joint retrieval and placement on whole openings gives the right structure more often than the line baseline on printed forms, and does worse on hand-drawn tables ([0004](../experiments/0004-m1.md)) |
+| Demonstrated on independent data | Nothing yet |
 | Proposed | An experimental combination: automatic retrieval of references from a mixed collection, geometric alignment, evidence from the target image, robust consensus, and fallback based on confidence, evaluated on unfamiliar archival volumes |
 | Not claimed | Consensus templates, template matching, form identification from lines, or a new learning algorithm |
 
-Move an item to "Demonstrated" only with a link to a record in [docs/experiments/](../experiments/README.md).
+Move an item to "Demonstrated on independent data" only with a link to a record in [docs/experiments/](../experiments/README.md).
 
-Still to read: Nielson and Barrett in full, and "Form document identification using line structure based features".
+Still to read in full: Nielson and Barrett; Fan and Chang.
