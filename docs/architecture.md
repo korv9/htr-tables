@@ -1,6 +1,6 @@
 # Architecture
 
-**Built:** dataset reader, records, transforms, scoring, splits, statistics, M0, M0+, M1 and M2. **Planned:** M3 ([proposal](experiments/m3-proposal.md)).
+**Built:** dataset reader, records, transforms, scoring, splits, statistics, M0, M0+, M1, M2 and M3.
 
 ```mermaid
 flowchart LR
@@ -11,10 +11,11 @@ flowchart LR
   R[(Annotated openings)] --> F
   F --> G[Stage 2: match and fit the best 30 with one and with two tables]
   G --> H[Best reference, M1, or vote among five, M2]
-  E --> I[Combine and check, M3]
+  E --> I[Router, M3: which answer?]
   H --> I
-  I -->|confident| J[Hybrid columns]
-  I -->|not confident| K[M0+ columns, with reason]
+  I -->|references fit| J[Columns of M2-5]
+  I -->|they do not| K[M0+ columns, with reason]
+  I --> L[Expected quality, for the order of review]
 ```
 
 All methods share masks and output record. M0+ takes the outline from its lines; its outer sides are often a page margin too wide, so M1 does not use them ([experiment 0003](experiments/0003-outline-study.md), [ADR 0011](adr/0011-joint-retrieval.md)). The number of tables and the outer sides come from the reference; slant and vertical extent come from the page.
@@ -27,8 +28,8 @@ All methods share masks and output record. M0+ takes the outline from its lines;
 | [M0+](experiments/0002-m0-plus.md) | Slanted line search over 32 bands, line fit, rejection rules, cut at the fold. The fair baseline | 1.2, built |
 | [M1](experiments/0004-m1.md) | Finds the reference and its place on the whole opening together, then copies its tables and columns. Better than M0+ on printed pages, worse on hand-drawn ones | 1.3, built |
 | [M2](experiments/0007-m2.md) | Takes M1's best references as votes: first on the number of tables, then on the column pattern. Copies the best-ranked reference that agrees ([ADR 0012](adr/0012-consensus-by-structure.md)) | 1.4, built |
-| M3 | Combines M0 lines with retrieved structure, checks the result, falls back to M0+ | 1.5 |
-| M4 | Learnt visual embeddings | Not planned; needs separate approval |
+| [M3](experiments/0010-m3-router.md) | Runs M0+ and M2-5 (five equal votes) and copies one answer whole, chosen from the inputs of the [feature contract](feature-contract.md). Falls back to M0+ ([ADR 0013](adr/0013-router.md)) | 1.5, built |
+| M4 | Lines from both answers combined within a page, by rules. [Only its ceiling is measured](experiments/0012-boundary-oracle.md). Earlier plans used the name for learnt embeddings | Proposed; needs separate approval |
 
 ## Which parts are unsupervised
 
@@ -42,7 +43,7 @@ All methods share masks and output record. M0+ takes the outline from its lines;
 | Template discovery from unlabelled pages (setting U) | No | Consensus over lines detected on neighbours |
 | Out-of-distribution detection | Distance: no. Threshold: **yes** | Warns that no reference is close |
 | Coverage analysis | No for distances; **yes** to know which pages are annotated | Shows layouts with few references |
-| Confidence model of M3 | **Yes** | Calibrated on training folds |
+| Router and quality models of M3 | **Yes** | Fitted on scores of annotated training pages |
 
 The pipeline as a whole is therefore **not** unsupervised. Setting U is the only one without annotated references, and even there thresholds are tuned with labels.
 
@@ -68,7 +69,9 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 | `retrieval_study`, `retrieval_report`, `retrieval_views` | Selection, runs and controls; numbers and figures; local page pictures |
 | `consensus` | Vote, representative and optional median of M2 |
 | `consensus_study`, `consensus_report`, `consensus_views` | Selection and runs; numbers and figures; local page pictures |
-| `oracle_study`, `retrieval_oracle` | **Oracle.** The only modules that hand out true outlines or forms to a method; nothing may import them |
+| `routing` | Inputs, routers and quality models of M3 |
+| `routing_study`, `routing_report`, `routing_views` | Nested evaluation; numbers and figures; local page pictures |
+| `oracle_study`, `retrieval_oracle`, `routing_oracle` | **Oracle.** The only modules that use true outlines, forms or lines of the page being read; nothing may import them |
 
 ## HTRflow
 

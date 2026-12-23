@@ -16,17 +16,21 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0008: ambiguity](0008-consensus-ambiguity.md) | Done, `post-hoc`. Limits per source group change nothing. 29% of printed pages deviate from the usual annotation of their form |
 | [0009: choosing, unknown forms](0009-choosing-and-unknown-forms.md) | Done, `exploratory` and `oracle`. Choosing between M0+ and M2 could add up to 0.036 F1 on printed pages |
 | [Tuning and budgets](tuning-and-budgets.md) | Count of what was tried; rule for M3, approved by the owner |
-| [M3 proposal](m3-proposal.md) | `PROPOSED`. Nothing trained |
+| [Extension 1.5](extension-1.5.md) | **Frozen** before the first router was scored. Exploratory; does not change protocol v1 |
+| [0010: M3](0010-m3-router.md) | Done, `exploratory`. F1 0.867 over all pages, hand-drawn protected. **On known printed forms worse than always M2-5.** Learning not clearly better than one threshold |
+| [0011: quality, unknown forms](0011-quality-and-unknown-forms.md) | Done, `exploratory`. 10% review finds 66% of the severe failures; wrong structures are too common to rank |
+| [0012: boundary oracle](0012-boundary-oracle.md) | Done, `oracle`. Ceiling for combining lines: structure 73% on printed pages |
+| [M3 proposal](m3-proposal.md) | Carried out in Sprint 1.5, with the changes in the extension |
 
-Numbers are in `benchmark/results-1.2.json`, `results-1.3.json` and `results-1.4.json`. `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
+Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json` and `results-1.5.json`. `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
 
 ## What a label can claim
 
 | Kind of evidence | Which results | What it supports |
 |---|---|---|
-| Reproduced | 0001 to 0003, from commit `8262ea1` | The numbers follow from the code and data |
-| Exploratory development | 0001, 0002, 0004, 0006, 0007, 0009 | Out-of-fold estimates on data that shaped the design |
-| Post-hoc diagnostics | Joint search in 0003; parts of 0005; 0008 | Ideas for the next step |
+| Reproduced | 0001 to 0003 from commit `8262ea1`; 0004 to 0006 from `1e97775`; the predictions of 0007 from `87108d2` | The numbers follow from the code and data |
+| Exploratory development | 0001, 0002, 0004, 0006, 0007, 0009, 0010, 0011 | Out-of-fold estimates on data that shaped the design |
+| Post-hoc diagnostics | Joint search in 0003; parts of 0005; 0008; marked parts of 0010 | Ideas for the next step |
 | Independent confirmation | **None yet** | Needs the sealed test split under a frozen method |
 
 ## Reproductions
@@ -35,8 +39,10 @@ Numbers are in `benchmark/results-1.2.json`, `results-1.3.json` and `results-1.4
 |---|---|---|
 | 2026-12-23 | `8262ea1` (Sprint 1.2) | Clean clone, all steps from raw images. Selection and the out-of-fold predictions of M0 and M0+ identical on all 1,252 pages. Every number in `results-1.2.json` identical except time and memory (25 values), which are higher because another job was running |
 | 2026-12-23 | `1e97775` (Sprint 1.3) | Clean clone, page descriptions rebuilt from raw images, stored runs of 1.2 as input. All 57 stored files identical: grid, selection, predictions, controls and oracles. 3,226 of 3,233 values in `results-1.3.json` identical; the other 7 are time and memory. **In a clean clone the parallel start fails on Windows,** because the workers write one cache file at once. The file was made first with `load()`; the code was not changed. Repaired in Sprint 1.4 |
+| 2026-12-23 | `87108d2` (Sprint 1.4) | **Full recomputation:** clean clone, no stored runs, all steps of 1.2, 1.3 and 1.4 from raw images up to the out-of-fold predictions of M2. All 54 files identical apart from recorded seconds: grids, selections, neighbours, votes and predictions. The controls, oracles and development scores were not computed again in this chain |
+| 2026-12-23 | Sprint 1.4 before its commit | **Cached reproduction:** clean copy, stored runs of 1.2 and 1.3 as input. All 15 files, figures and reported values identical |
 
-Records 0001 to 0006 are left as written. Reproduction does not make them confirmatory: the data had already shaped the methods, and the deviations below stand.
+Records 0001 to 0009 are left as written. Reproduction does not make them confirmatory: the data had already shaped the methods, and the deviations below stand.
 
 ## Deviations from a frozen protocol
 
@@ -47,6 +53,7 @@ Records 0001 to 0006 are left as written. Reproduction does not make them confir
 | 2026-12-23 | v1, 5.3 | **Informal exploration of M1:** 32 variants scored on the same 251 pages before the formal run of 30 listed configurations. The protocol does not say how to count such exploration. Folds 3 and 4 were not scored, and show a gain of the same size |
 | 2026-12-23 | v1, 5.5 | The idea behind M2, five votes, was measured on all training folds in Sprint 1.3. M2 itself had no informal variants: 40 listed settings, all reported |
 | 2026-12-23 | v1, 5.5 | The idea behind M1, joint search and whole openings, came from errors measured on all training folds in Sprint 1.2 |
+| 2026-12-23 | v1, 4 | **M3 chooses a whole answer instead of combining lines,** and uses M2 with five equal votes, fixed after seeing Sprint 1.4. The original M2 keeps its results. Of the ablations of M3 listed in v1, fallback always, never and by confidence is reported; random and most frequent references inside M3 are not |
 
 ## Scorings of the development split
 
@@ -57,6 +64,7 @@ Records 0001 to 0006 are left as written. Reproduction does not make them confir
 | 2026-12-23 | M1 of Sprint 1.3, once, after the method was fixed | No |
 | 2026-12-23 | M1 again, while reproducing from the commit | No |
 | 2026-12-23 | M2 of Sprint 1.4, once: the selected setting and five equal votes | No |
+| 2026-12-23 | M3 of Sprint 1.5, once, after the method was fixed | No |
 
 ## Openings of the test split
 

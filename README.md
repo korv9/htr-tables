@@ -4,7 +4,7 @@ Can automatically retrieved reference documents improve column reconstruction in
 
 Many archive forms were printed centrally and used in hundreds of parishes. If the system can find annotated pages that use the same form, it can borrow their columns. The open question is whether that helps on volumes it has never seen, and whether it knows when not to.
 
-**Status:** retrieval works on printed forms and fails on hand-drawn tables, measured on training pages from held-out volumes (Sprints 1.3 and 1.4). On printed pages the retrieving method M1 gets the whole structure right on 46%, against 9% for the baseline M0+, and boundary F1 rises from 0.83 to 0.88. A vote among several references (M2) adds about three points of structure and 0.01 F1. On hand-drawn pages retrieval lowers F1 from 0.79 to 0.59. Combining the two is the next question. Nothing has been confirmed on the sealed test pages. See [experiments](docs/experiments/README.md).
+**Status:** retrieval works on printed forms and fails on hand-drawn tables, measured on training pages from held-out volumes (Sprints 1.3 to 1.5). On printed pages the retrieving method M1 gets the whole structure right on 46%, against 9% for the baseline M0+, and boundary F1 rises from 0.83 to 0.88. A vote among several references (M2) adds about three points of structure and 0.01 F1. On hand-drawn pages retrieval lowers F1 from 0.79 to 0.59. A router (M3) that chooses one of the two answers per page protects the hand-drawn pages and gives F1 0.87 over all material, against 0.81 for the baseline. On printed forms that are in the index, retrieval without the router is still better. Nothing has been confirmed on the sealed test pages. See [experiments](docs/experiments/README.md).
 
 | Read | For |
 |---|---|

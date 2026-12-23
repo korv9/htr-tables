@@ -28,3 +28,14 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `m2_unknown_forms.png` | `python -m htr_tables.consensus_report` | Low score as an alarm for unknown forms, training split |
 | `m2_disagreements.png` | `python -m htr_tables.consensus_report` | How pages differ from the usual annotation of their form, training split |
 | `m2_steps_synthetic.png` | `python -m htr_tables.consensus_views demo` | Steps of M2 on drawn pages. Not a measured result |
+| `m3_comparison.png` | `python -m htr_tables.routing_report` | M0+, M1, M2, M2-5, M3 and the best choice per page (oracle), training split |
+| `m3_routing.png` | `python -m htr_tables.routing_report` | Similarity, gain of M2-5 and the choice made, page by page without names, training split |
+| `m3_regret.png` | `python -m htr_tables.routing_report` | F1 lost by the choice, training split |
+| `m3_potential.png` | `python -m htr_tables.routing_report` | Router families against the oracle, training split |
+| `m3_inputs.png` | `python -m htr_tables.routing_report` | Loss when an input is shuffled, training split |
+| `m3_calibration.png` | `python -m htr_tables.routing_report` | Predicted and observed quality, training split |
+| `m3_review.png` | `python -m htr_tables.routing_report` | Errors found by share of pages reviewed, training split |
+| `m3_unknown_forms.png` | `python -m htr_tables.routing_report` | Signals for unknown and poorly placed forms, training split |
+| `m3_boundary_oracle.png` | `python -m htr_tables.routing_report` | Ceilings for combining lines (oracle), training split |
+| `m3_time.png` | `python -m htr_tables.routing_report` | F1 by time per page, training split |
+| `m3_steps_synthetic.png` | `python -m htr_tables.routing_views demo` | Two choices on drawn pages. Not a measured result |
