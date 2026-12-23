@@ -30,12 +30,20 @@ image = (
     .env(CONTAINER)
     .add_local_python_source("htr_tables")
 )
+neural_image = (  # apart, since PyTorch is some gigabytes that only the GPU needs
+    modal.Image.debian_slim("3.12")
+    .uv_sync(extra_options="--no-dev --extra neural")
+    .env({**CONTAINER, "OMP_NUM_THREADS": "2", "HTR_MODELS": "/models",
+          "CUBLAS_WORKSPACE_CONFIG": ":4096:8"})
+    .add_local_python_source("htr_tables")
+)  # fmt: skip
 app = modal.App(APP, image=image, tags={"project": "htr-tables"})
 experiments = modal.Volume.from_name(VOLUMES["experiments"], version=2)
 cache = modal.Volume.from_name(VOLUMES["features"], version=2)
 ROOT = Path("/experiments")
 data = modal.Volume.from_name(VOLUMES["data"], version=2).read_only()
 MOUNTS: dict = {str(ROOT): experiments, "/cache": cache, "/data": data}
+models = modal.Volume.from_name(VOLUMES["models"], version=2).read_only()
 SAVE = 10  # seconds between commits: more often costs time, less often loses more in a crash
 BORN = time.time()  # of this container, as near as our code can see
 
@@ -82,7 +90,8 @@ def work(name: str, batch: list[dict], last_start: float) -> int:
     return _work(name, batch, "modal-cpu", last_start)
 
 
-@app.function(volumes=MOUNTS, cpu=(1, 1), memory=(1024, 1024), timeout=120,
+@app.function(volumes={**MOUNTS, "/models": models}, image=neural_image, cpu=(1, 1),
+              memory=(1024, 1024), timeout=120,
               gpu="T4", max_containers=1, scaledown_window=5)  # fmt: skip
 def work_gpu(name: str, batch: list[dict], last_start: float) -> int:
     return _work(name, batch, "modal-gpu", last_start)

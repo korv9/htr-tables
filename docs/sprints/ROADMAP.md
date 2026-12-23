@@ -12,8 +12,9 @@ Only the owner marks work `APPROVED`. The order was accepted with Sprint 1.0; ea
 | 1.4.1 | Modal as an optional backend | Smoke test and equal results on Modal | Done, gate met; committed |
 | 1.5 | Choice per page and confidence (M3) | Method frozen | Done, **frozen**; committed |
 | 1.5.1 | Lines combined within a page, by rules (M4) | Printed structure at least 3 points over always M2-5 | Done, **gate missed** (−0.6); committed |
-| – | Neural segmentation of separators (M6), begun as a pilot, with M5 as a control ([plan](../experiments/learned-methods-plan.md)) | Pilot: AUROC of rulings on hand-drawn pages from 0.77 to 0.85 | `PROPOSED`, number not given |
-| – | Segmentation with references (M7) | Only if M6 passes | `PROPOSED` |
+| 1.5.2 | Learned lines (M5) and a pilot of neural segmentation (M6) | Pilot at least 0.02 F1 over M3, structure not lower | Done, **gate met** (+0.070, one fold); uncommitted |
+| 1.5.3 | M6b on five folds, one seed ([reasons](../experiments/0017-m6-pilot.md#recommendation)) | Better than M3 on all folds together, printed and hand-drawn; then the main method changes | `PROPOSED`, needs a limit above $2 |
+| – | Segmentation with references (M7, [design](../experiments/m7-design.md)) | After 1.5.3, and if errors at the sides of known forms remain | `PROPOSED` |
 | 1.6 | Generalisation and statistical evaluation | One of the four interpretations, reported | `PROPOSED` |
 | 1.7 | HTRflow integration | A pipeline runs on a page that may be shown | `PROPOSED` |
 | 1.8 | Annotation sampling and data gaps | Optional | `PROPOSED` |
@@ -35,9 +36,9 @@ Learnt embeddings, trainable detectors, graph-based records, cell-level active l
 
 | Question | Needed by |
 |---|---|
-| Commit of Sprint 1.5.1 | Before the next sprint |
-| M6 pilot with M5 as a control, or go to 1.6 with M3 ([reasons](../experiments/learned-methods-plan.md#recommendation)) | Before the next sprint |
-| Five folds of M6 may need more than $2 for one experiment | After a pilot |
-| Open the test split for M3 now, or once for a later method | 1.6 |
+| Commit of Sprint 1.5.2 | Before the next sprint |
+| Five folds of M6b: about $1.60 expected, $3.70 booked, above the $2 per experiment | 1.5.3 |
+| The best method so far uses no references. Is the main question still retrieval, or the best reconstruction? | Before 1.6 |
+| Open the test split for M3, or once for M6 after five folds | 1.6 |
 | Public repository, and when | 1.9 |
-| Ask the Family History Association to confirm private cloud processing? [Uncertainties](../datasets/finnish-migration.md#cloud-processing) | Before the full upload, if at all |
+| Ask the Family History Association to confirm private cloud processing? [Uncertainties](../datasets/finnish-migration.md#cloud-processing) | Open; the images were uploaded in private on 2026-12-23 |

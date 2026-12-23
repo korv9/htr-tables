@@ -352,6 +352,18 @@ def faulty(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     return {"numbers": []}
 
 
+def prepare(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables import neural
+
+    return neural.prepare(args, seed)
+
+
+def segment(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables import neural
+
+    return neural.segment(args, seed)
+
+
 @dataclass(frozen=True)
 class Task:
     run: Callable[[Mapping[str, Any], int], dict[str, Any]]
@@ -365,6 +377,8 @@ TASKS = {
     "faulty": Task(faulty, frozenset()),
     "synthetic-training": Task(synthetic_training, frozenset()),
     "image-lines": Task(image_lines, frozenset({"finnish-images"})),
+    "prepare": Task(prepare, frozenset({"finnish-annotations", "finnish-images"})),
+    "segment": Task(segment, frozenset({"finnish-annotations", "finnish-images"})),
     "router": Task(router, frozenset({"finnish-features"})),
     "study": Task(study, frozenset({"finnish-annotations", "finnish-images"})),
 }

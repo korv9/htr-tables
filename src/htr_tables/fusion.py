@@ -53,6 +53,7 @@ class M4Params:
     high: float = 0.7
     stay: float = 0.0  # worth of a column that the answer of M3 has: every change must pay for it
     margin: float = 0.0  # keep the answer of M3 as it is unless the path is worth this much more
+    learned: float = 0.0  # above 0: a line is worth this much times (its learned value - price)
     count: str = "M3"  # answer that gives the number of tables, or "free" (path only)
     frame: str = "M3"  # answer that gives the tables, for union and single
 
@@ -72,6 +73,7 @@ class Graph:
     score: float  # mean retrieval score of the references, 0 without any
     answers: dict[str, tuple[tuple[int, ...], ...]] = field(default_factory=dict)
     # Voter 0 is M0+; the others are references, best first.
+    learned: np.ndarray | None = None  # value of each candidate from a trained model, 0 to 1
 
 
 def middle_of(layout: Layout) -> float:
@@ -191,6 +193,10 @@ def worth(graph: Graph, params: M4Params) -> tuple[np.ndarray, np.ndarray, np.nd
         + params.own * own.any(1)
         - params.price
     )
+    if params.learned:
+        if graph.learned is None:
+            raise ValueError("no learned values for these candidates")
+        line = params.learned * (graph.learned - params.price)
     believed = t * share + (1 - t) * own
     value = np.repeat(line[:, None], 3, axis=1)
     # A side of a table is more than a line: somebody must say that the table ends here.
@@ -204,6 +210,8 @@ def worth(graph: Graph, params: M4Params) -> tuple[np.ndarray, np.ndarray, np.nd
             column[a, b] += params.neighbours * w
         for a, b in graph.gaps[k]:
             gap[a, b] += params.neighbours * w
+    if params.learned:  # a line shared by two tables is one line, and is paid for once
+        gap[np.diag_indices(n)] -= line
     for table in graph.answers.get("M3", ()):
         for a, b in pairwise(table):
             column[a, b] += params.stay

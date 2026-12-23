@@ -43,3 +43,9 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `m4_pages.png` | `python -m htr_tables.fusion_report` | Pages corrected and broken by M4c, training split |
 | `m4_ceiling.png` | `python -m htr_tables.fusion_report` | Structure reached, and possible with perfect choices (oracle), training split |
 | `m4_steps_synthetic.png` | `python -m htr_tables.fusion_report` | Steps of M4c on an invented page. Not a measured result |
+| `m6_results.png` | `python -m htr_tables.neural_report` | M0+ to M6b+R, outer fold 3 of the training split |
+| `m6_curves.png` | `python -m htr_tables.neural_report` | Training loss, and line F1 on the inner fold |
+| `m6_recovery.png` | `python -m htr_tables.neural_report` | Lines missed by M0+ and M2-5 that M4c and M6b find, outer fold 3 |
+| `m6_architecture.png` | `python -m htr_tables.neural_report` | Diagram of M6 |
+| `m6_invented_page.png` | `python -m htr_tables.neural_report` | The trained network on a page drawn by code. Not a measured result |
+| `m7_design.png` | `python -m htr_tables.neural_report` | Diagram of the proposed M7 |

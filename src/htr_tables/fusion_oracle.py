@@ -18,51 +18,22 @@ import numpy as np
 from htr_tables.baseline_report import auroc
 from htr_tables.bootstrap import compare
 from htr_tables.contracts import Boundary, GroundTruth, Prediction, Table
-from htr_tables.fusion import Graph, draw, middle_of
+from htr_tables.fusion import Graph, draw
 from htr_tables.fusion_study import RUNS, chosen
 from htr_tables.geometry import from_quad
 from htr_tables.joint_retrieval import M1Params
 from htr_tables.layouts import Layout
+from htr_tables.learned import FEATURES, evidence
 from htr_tables.metrics import PRIMARY, TOLERANCES, positions, score_page
 from htr_tables.retrieval_study import _save, forms, index_for, pooled, world
 from htr_tables.routing_oracle import page_oracle
 from htr_tables.routing_study import RUNS as M3RUNS
 from htr_tables.routing_study import _read, settings, sources, voted
+from htr_tables.separators import distances, partners
 
 VISIBLE, FAINT = 0.7, 0.3  # support relative to the page: clearly ruled, hardly ruled
 MOST, FEW = 0.8, 0.2  # share of the references
 BELIEVED = 0.6  # mean retrieval score
-FEATURES = (
-    "ruling", "longest piece", "ruling, relative", "references with a line here",
-    "M0+ drew it", "M2-5 drew it", "both drew it", "distance to the next candidate",
-    "distance, relative to the median column", "slope away from the page",
-    "distance to the nearest reference line", "a side for most references",
-)  # fmt: skip
-
-
-def distances(truth: GroundTruth, graph: Graph, layout: Layout) -> list[np.ndarray]:
-    """For each true table: from its lines (rows) to the candidates, as in the metric."""
-    middle, width = middle_of(layout), layout.size[0]
-    result = []
-    for table in truth.tables:
-        frame = from_quad(table.outline, uses_reference=True)
-        top, bottom = table.outline[0][1], table.outline[3][1]
-        lines = [
-            Boundary(
-                (x * width + s * (top - middle), top), (x * width + s * (bottom - middle), bottom)
-            )
-            for x, s in zip(graph.x.tolist(), graph.slope.tolist(), strict=True)
-        ]
-        a = np.array(positions(table.boundaries, frame))
-        b = np.array(positions(lines, frame)).reshape(-1, 2)
-        result.append(np.abs(a[:, None] - b[None]).max(2))
-    return result
-
-
-def partners(far: np.ndarray, pool: np.ndarray) -> list[int]:
-    """Nearest candidate of the pool for each true line, or -1 beyond 2% of the table width."""
-    away = np.where(pool, far, np.inf)
-    return [int(row.argmin()) if len(row) and row.min() <= PRIMARY else -1 for row in away]
 
 
 def inside(truth: GroundTruth, graph: Graph, layout: Layout) -> np.ndarray:
@@ -72,27 +43,6 @@ def inside(truth: GroundTruth, graph: Graph, layout: Layout) -> np.ndarray:
         x = [p[0] / layout.size[0] for p in table.outline]
         found |= (graph.x > min(x) - 0.01) & (graph.x < max(x) + 0.01)
     return found
-
-
-def evidence(graph: Graph, layout: Layout) -> np.ndarray:
-    """One row per candidate, in the order of FEATURES. No annotation is used."""
-    n = len(graph.x)
-    others = graph.roles[1:11]
-    any_role = others.sum(0) / max(1, len(others))
-    own = graph.roles[0].any(1)
-    level = max(0.3, float(np.median(graph.ruled[own])) if own.any() else 0.3)
-    five = np.isin(np.arange(n), [i for t in graph.answers["M2-5"] for i in t])
-    gaps = np.r_[np.inf, np.diff(graph.x), np.inf]
-    near = np.minimum(np.minimum(gaps[:-1], gaps[1:]), 1.0)
-    widths = [graph.x[b] - graph.x[a] for k in graph.columns[:6] for a, b in k]
-    voted_x = graph.x[others.any(2).any(0)] if len(others) else np.array([])
-    away = np.abs(graph.x[:, None] - voted_x).min(1) if len(voted_x) else np.ones(n)
-    usual = np.array([layout.slope(x) for x in graph.x])
-    return np.stack(
-        [graph.ruled, graph.longest, graph.ruled / level, any_role.sum(1), own, five, own & five,
-         near, near / (float(np.median(widths)) if widths else 0.05),
-         -np.abs(graph.slope - usual), -away, any_role[:, 0] + any_role[:, 2]], axis=1,
-    )  # fmt: skip
 
 
 def drawn_ceiling(

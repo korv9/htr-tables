@@ -24,11 +24,15 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [Extension 1.5.1](extension-1.5.1.md) | **Frozen** before M4 was scored on folds 3 and 4. Exploratory; does not change protocol v1 |
 | [0014: M4](0014-m4-fusion.md) | Done, `exploratory`. **Gate missed.** Printed F1 0.920, the best so far, but whole structure 49.6% against 50.2% for M2-5 |
 | [0015: line errors](0015-line-errors.md) | Done, `oracle` and `post-hoc`. The ceiling of 73% holds when lines are really drawn; part of it is chance |
-| [Plan for M5 to M7](learned-methods-plan.md) | Proposal. Segmentation first, as a small pilot. Nothing built |
+| [Extension 1.5.2](extension-1.5.2.md) | **Frozen** before the outer fold of M5 and M6 was read. Exploratory; does not change protocol v1 |
+| [0016: M5](0016-m5-learned-lines.md) | Done, `exploratory`. Right about 81% of disputed printed lines (M3 67%); printed F1 0.922, **no more whole pages** |
+| [0017: M6 pilot](0017-m6-pilot.md) | Done, `exploratory`, **one fold, one seed. Go.** F1 0.965 printed and 0.909 hand-drawn; whole structure 62.6% and 39.2%. References add nothing on top |
+| [Design of M7](m7-design.md) | Proposal: references as input channels, with protection against wrong ones. Nothing built |
+| [Plan for M5 to M7](learned-methods-plan.md) | The plan before Sprint 1.5.2. M5 and the pilot of M6 are done |
 | [Summary of M3](summary-m3.md) | Performance, limits and kinds of errors, for planning. Counts are `post-hoc` |
 | [M3 proposal](m3-proposal.md) | Carried out in Sprint 1.5, with the changes in the extension |
 
-Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json` and `results-1.5.1.json`. `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
+Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json`, `results-1.5.1.json` and `results-1.5.2.json`. `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
 
 ## What a label can claim
 

@@ -6,6 +6,7 @@ budget     metered, booked and remaining dollars
 storage    volumes and what they hold; `--create` makes the missing ones
 list       write the lists of permitted images, with the hash of every file
 upload     send an allowlisted dataset; files that are there already are skipped
+weights    send the approved pretrained weights
 verify     read a dataset back and compare every hash
 plan       show what an experiment would use and cost at most
 deploy     put the code on Modal (needs confirmed spending protection, as does `start`)
@@ -40,6 +41,7 @@ from htr_tables import jobs
 from htr_tables.benchmark import read_manifest
 from htr_tables.dataset import COMMIT, ROOT, SPLITS
 from htr_tables.jobs import Job, Plan, read, write_whole
+from htr_tables.separators import WEIGHTS
 
 APP = "htr-tables"
 VOLUMES = {n: f"htr-tables-{n}" for n in ("data", "features", "experiments", "models")}
@@ -72,6 +74,17 @@ FORBIDDEN_REMOTE = frozenset({"finnish-test", "swedpop", "ardis"})
 # May be processed in private by the owner's decision of 2026-12-23 (ADR 0016), on machines in the
 # European Economic Area only. Modal stores volumes in the United States.
 EUROPE = frozenset({"finnish-images", "finnish-features"})
+
+
+# Limits of the experiments of M6. A run that loses its machine late goes on with `resume`.
+NEURAL: dict[str, dict[str, Any]] = {
+    "prepare": {"workers": 4, "memory": 2048, "timeout": 300, "deadline": 420, "batch": 4},
+    "overfit": {"workers": 1, "cores": 2.0, "memory": 6144, "timeout": 420, "deadline": 420},
+    "speed": {"workers": 1, "cores": 2.0, "memory": 6144, "timeout": 300, "deadline": 300},
+    "pilot": {"workers": 2, "cores": 2.0, "memory": 12288, "timeout": 1100, "deadline": 60},
+    "targets": {"workers": 3, "cores": 2.0, "memory": 12288, "timeout": 600, "deadline": 60},
+    "try": {"workers": 1, "timeout": 600},
+}
 
 
 class Refused(SystemExit):
@@ -465,10 +478,15 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
                 for f in itertools.batched((r["path"] for r in rows), 4)]  # fmt: skip
         listed = tuple(Job("image-lines", a) for a in four)
         plan = Plan(name, backend, (listed,), timeout=120, deadline=180)
+    elif name in NEURAL:  # M6, Sprint 1.5.2
+        from htr_tables.neural import plan_of
+
+        plan = Plan(name, backend, (plan_of(name, backend == "modal-gpu"),), **NEURAL[name])
     else:
-        raise SystemExit("experiments: smoke, pages, routers, faults, training, images, m3")
+        others = "smoke, pages, routers, faults, training, images, m3"
+        raise SystemExit(f"experiments: {others}, {', '.join(NEURAL)}")
     if backend == "modal-gpu":
-        if name not in ("smoke", "training"):
+        if name not in ("smoke", "training", "overfit", "speed", "pilot", "targets"):
             raise Refused(f"{name} does not use a GPU")
         plan = replace(plan, gpu=gpu or "T4")
     if backend != "local" and plan.needs & FORBIDDEN_REMOTE:
@@ -578,8 +596,10 @@ def remote_status(name: str) -> dict[str, Any]:
              for k in ("jobs", "failures")}  # fmt: skip
     if state.get("state") in (None, "running") and (folder_of(name) / "call.json").exists():
         state["state"] = call_state(folder_of(name))
+    now = [json.loads(store.get(f)) for f in files if f.startswith(f"{name}/progress/")]
     return {
         **state,
+        **({"training": now} if now else {}),
         "done": count["jobs"],
         "of": planned,
         "with an error at some time": count["failures"],
@@ -592,12 +612,16 @@ def download(name: str, store: Store | None = None) -> int:
     fetched = 0
     for remote in source.sizes(name):
         inside = PurePosixPath(remote).relative_to(name)
-        if ".." in inside.parts or inside.suffix != ".json" or inside.name == "call.json":
+        kinds = (".json", ".npz", ".pt")  # checkpoints end in .bin and stay in the volume
+        if ".." in inside.parts or inside.suffix not in kinds or inside.name == "call.json":
             continue
         target = folder / inside
-        if target.exists() and inside.parts[0] in ("jobs", "plan.json"):
+        if target.exists() and inside.parts[0] in ("jobs", "files", "plan.json"):
             continue
-        write_whole(target, json.loads(source.get(remote)))
+        data = source.get(remote)
+        if inside.suffix == ".json":
+            json.loads(data)
+        jobs.write_bytes_whole(target, data)
         fetched += 1
     return fetched
 
@@ -727,6 +751,11 @@ def main() -> None:
             storage(a.create)
         case "upload":
             print(json.dumps(upload(one, ModalStore("data"))))
+        case "weights":
+            for file, known in WEIGHTS.items():
+                if jobs.file_hash(Path("models") / file) != known:
+                    raise Refused(f"{file} is not the file that was approved")
+                ModalStore("models").put([(Path("models") / file, file)])
         case "verify":
             print(f"{verify_dataset(one, ModalStore('data'))} files equal the allowlist")
         case "plan":

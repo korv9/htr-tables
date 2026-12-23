@@ -37,6 +37,7 @@ Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.p
 - **Before a run** the estimate is printed. It is the time of the same jobs here × price × 1.6. Without such a time, and always for a GPU, it is the most that the run can use. The ledger books twice the estimate, and never less than the most the run can use: every machine from start to the last timeout. If that passes a limit, nothing starts.
 - **After a run**, `download` frees what was not used and prints what remains. It keeps twice the price of all machines from the request to the end. A run that failed or was cancelled stays booked in full.
 - **What counts as used** is the ledger or Modal's own metering, whichever is higher. Metering is late and may move up and down for some minutes.
+- **The metering covers the whole Modal account.** Other projects of the owner count as used here. `modal billing report --start <date> --resolution h` shows each app by itself.
 - The ledger is `runs/cloud/ledger.json`, on this computer only. Do not delete it.
 - One machine for one experiment can be booked for about 1.6 hours on T4, 1.2 on L4 and 0.9 on A10, since a GPU run is booked at twice its longest time.
 - Do not split an experiment under several `--tag` names to pass the $2.
@@ -54,7 +55,8 @@ All start with `uv run python -m htr_tables.cloud`.
 | Read it back and compare hashes | `verify finnish-annotations` |
 | Write the lists of permitted images, with every hash | `list` |
 | Send 20 training images to try the way | `upload finnish-images-pilot` |
-| Send all training and development images, 2.3 GB, **once, when a GPU experiment is approved** | `upload finnish-images` |
+| Send all training and development images, 2.3 GB (done 2026-12-23) | `upload finnish-images` |
+| Send the approved pretrained weights | `weights` |
 | Estimate cost | `plan pages --on modal-cpu --workers 4` |
 | Run here | `start pages --workers 2` |
 | Run in the cloud and wait | `start pages --on modal-cpu` |
@@ -68,6 +70,8 @@ All start with `uv run python -m htr_tables.cloud`.
 | Are two results equal? | `compare <id> <id>` |
 
 Experiments: `smoke` (one machine check; also `--on modal-gpu`), `pages` (M0+, M1 and M2-5 on drawn pages), `routers` (nested choice of M3 on invented inputs), `faults` (planned failures), `training` (a small fit with checkpoints and a planned crash; also on a GPU, which it only looks at), `m3` (the same on real inputs, **local only**), `images` (M0+ on the 20 pilot images, in Europe).
+
+For M6, all in Europe: `prepare` (pages brought to one size, once), `overfit`, `speed`, `pilot` and `targets` on a GPU, and `try` (four pages, on this computer). They need `uv sync --extra neural` only for `try`; the machines on Modal have their own image with PyTorch.
 
 ## When the computer is off
 
@@ -88,9 +92,9 @@ The menu names are from Modal's site and documentation and may change. The link,
 | Volume | Holds |
 |---|---|
 | `htr-tables-data` | `objects/<sha256>` and `manifests/<dataset>/<version>.json`, with attribution |
-| `htr-tables-experiments` | `<experiment id>/plan.json`, `state.json`, `jobs/`, `failures/`, `checkpoints/` |
-| `htr-tables-features` | Cache of intermediate results, so far from drawn pages only. Features of permitted images may be kept here |
-| `htr-tables-models` | Empty. A router is fitted in at most one second, so none is stored |
+| `htr-tables-experiments` | `<experiment id>/plan.json`, `state.json`, `jobs/`, `failures/`, `checkpoints/`, `progress/`, and `files/` with maps and the best weights |
+| `htr-tables-features` | Cache of intermediate results: pages prepared for M6, 2.8 GB. **Restricted like the images** |
+| `htr-tables-models` | Pretrained weights, 47 MB, checked by hash before use |
 
 Jobs go to a machine in batches, and results are saved at least every 10 s and at the end of a batch. A crash loses at most that.
 
@@ -111,7 +115,7 @@ Allowed in private since 2026-12-23 ([ADR 0016](adr/0016-images-in-private-cloud
 - **Never:** public endpoints, shared volumes, copies to other services.
 - **To end it:** `modal volume delete htr-tables-data` and `htr-tables-features`.
 
-Before a large GPU run, measure T4, L4 and A10 with the real network ([plan](experiments/learned-methods-plan.md#before-the-first-gpu-run)).
+For training M6 the **A10 is the cheapest per page** of T4, L4 and A10, and the fastest ([measured](experiments/0017-m6-pilot.md#speed-and-cost)). A training writes a line per epoch to the log, and its last validation to `progress/`, which `status` shows.
 
 ## Rules that keep it safe
 

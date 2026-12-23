@@ -16,6 +16,8 @@ OpenCV (`opencv-python-headless`, Apache-2.0) came with Sprint 1.2 for image rea
 
 Modal (`modal`, Apache-2.0) is the optional extra `cloud`. Checks and tests pass without it; one test is then skipped. See [cloud.md](cloud.md).
 
+PyTorch (BSD-3), torchvision (BSD-3) and safetensors (Apache-2.0) are the optional extra `neural`, for M6 only: `uv sync --extra neural`. Tests that need them are skipped without it. The network code in `segmenter.py` is our own; the ResNet-18 comes from torchvision, its weights from [timm](research/neural-separators.md#pretrained-weights).
+
 Not added yet: CI, pre-commit hooks, HTRflow. The sprint that first needs one adds it and gives the reason.
 
 ## Verification

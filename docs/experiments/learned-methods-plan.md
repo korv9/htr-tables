@@ -1,5 +1,7 @@
 # Plan for M5, M6 and M7
 
+**Update, Sprint 1.5.2:** M5 and the pilot of M6 are done ([0016](0016-m5-learned-lines.md), [0017](0017-m6-pilot.md)), and M7 has [a design](m7-design.md). The text below is the plan as it was.
+
 **Status:** proposal, 2026-12-23. Nothing is built, trained or downloaded. Each needs the owner's approval and an own frozen plan. Times and costs are `simulated`: calculated from assumptions named below, not measured.
 
 ## Recommendation

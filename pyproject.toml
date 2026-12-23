@@ -18,6 +18,11 @@ dependencies = [
 cloud = [
     "modal>=1.7,<2",
 ]
+neural = [
+    "safetensors>=0.8.0",
+    "torch>=2.6",
+    "torchvision>=0.21",
+]
 
 [dependency-groups]
 dev = ["mypy>=1.13", "pytest>=8", "ruff>=0.8"]
@@ -51,7 +56,7 @@ disallow_untyped_defs = true
 warn_unused_ignores = true
 
 [[tool.mypy.overrides]]
-module = ["sklearn.*", "modal.*"]
+module = ["sklearn.*", "modal.*", "torch.*", "torchvision.*", "safetensors.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

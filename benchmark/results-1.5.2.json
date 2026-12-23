@@ -1,0 +1,5384 @@
+{
+ "judged": "M6b",
+ "M5, all folds": {
+  "chosen": {
+   "0": {
+    "f1": "boosting, 15 leaves, scale 4, price 0.5, columns 1",
+    "right": "boosting, 15 leaves, scale 2, price 0.5, columns 1"
+   },
+   "1": {
+    "f1": "boosting, 7 leaves, scale 4, price 0.5, columns 1",
+    "right": "boosting, 15 leaves, scale 2, price 0.5, columns 1"
+   },
+   "2": {
+    "f1": "boosting, 15 leaves, scale 4, price 0.5, columns 1",
+    "right": "boosting, 7 leaves, scale 2, price 0.5, columns 2"
+   },
+   "3": {
+    "f1": "boosting, 15 leaves, scale 4, price 0.5, columns 1",
+    "right": "boosting, 15 leaves, scale 2, price 0.5, columns 2"
+   },
+   "4": {
+    "f1": "boosting, 15 leaves, scale 4, price 0.5, columns 1",
+    "right": "boosting, 7 leaves, scale 2, price 0.5, columns 1"
+   }
+  },
+  "means": {
+   "M5": {
+    "all": {
+     "boundary F1 @1%": 0.7663,
+     "boundary F1 @3%": 0.8968,
+     "boundary F1 @2%": 0.8833,
+     "structure right": 0.3522,
+     "column counts right": 0.4289,
+     "table count right": 0.9313,
+     "table IoU": 0.8772,
+     "missing boundaries": 1.7859,
+     "additional boundaries": 2.373
+    },
+    "printed": {
+     "boundary F1 @1%": 0.8004,
+     "boundary F1 @3%": 0.9333,
+     "boundary F1 @2%": 0.9224,
+     "structure right": 0.462,
+     "column counts right": 0.5532,
+     "table count right": 0.9415,
+     "table IoU": 0.892,
+     "missing boundaries": 1.2947,
+     "additional boundaries": 1.4585
+    },
+    "hand-drawn": {
+     "boundary F1 @1%": 0.6929,
+     "boundary F1 @3%": 0.8182,
+     "boundary F1 @2%": 0.799,
+     "structure right": 0.1159,
+     "column counts right": 0.1612,
+     "table count right": 0.9093,
+     "table IoU": 0.8454,
+     "missing boundaries": 2.8438,
+     "additional boundaries": 4.3426
+    },
+    "printed, known": {
+     "boundary F1 @1%": 0.8232,
+     "boundary F1 @3%": 0.9474,
+     "boundary F1 @2%": 0.9386,
+     "structure right": 0.515,
+     "column counts right": 0.6077,
+     "table count right": 0.9429,
+     "table IoU": 0.9022,
+     "missing boundaries": 0.9971,
+     "additional boundaries": 1.2782
+    },
+    "printed, rare": {
+     "boundary F1 @1%": 0.8073,
+     "boundary F1 @3%": 0.9366,
+     "boundary F1 @2%": 0.9297,
+     "structure right": 0.5,
+     "column counts right": 0.5476,
+     "table count right": 0.9286,
+     "table IoU": 0.8991,
+     "missing boundaries": 1.4048,
+     "additional boundaries": 1.2381
+    },
+    "printed, absent": {
+     "boundary F1 @1%": 0.6593,
+     "boundary F1 @3%": 0.8428,
+     "boundary F1 @2%": 0.8215,
+     "structure right": 0.0652,
+     "column counts right": 0.163,
+     "table count right": 0.9348,
+     "table IoU": 0.8191,
+     "missing boundaries": 2.9783,
+     "additional boundaries": 2.8152
+    }
+   },
+   "M5 logistic": {
+    "all": {
+     "boundary F1 @1%": 0.7629,
+     "boundary F1 @3%": 0.8942,
+     "boundary F1 @2%": 0.8802,
+     "structure right": 0.3259,
+     "column counts right": 0.405,
+     "table count right": 0.9313,
+     "table IoU": 0.8772,
+     "missing boundaries": 1.8067,
+     "additional boundaries": 2.5559
+    },
+    "printed": {
+     "boundary F1 @1%": 0.797,
+     "boundary F1 @3%": 0.9315,
+     "boundary F1 @2%": 0.9199,
+     "structure right": 0.4339,
+     "column counts right": 0.5251,
+     "table count right": 0.9415,
+     "table IoU": 0.892,
+     "missing boundaries": 1.2947,
+     "additional boundaries": 1.5556
+    },
+    "hand-drawn": {
+     "boundary F1 @1%": 0.6894,
+     "boundary F1 @3%": 0.814,
+     "boundary F1 @2%": 0.7948,
+     "structure right": 0.0932,
+     "column counts right": 0.1461,
+     "table count right": 0.9093,
+     "table IoU": 0.8452,
+     "missing boundaries": 2.9093,
+     "additional boundaries": 4.7103
+    },
+    "printed, known": {
+     "boundary F1 @1%": 0.8196,
+     "boundary F1 @3%": 0.9457,
+     "boundary F1 @2%": 0.9361,
+     "structure right": 0.4836,
+     "column counts right": 0.582,
+     "table count right": 0.9429,
+     "table IoU": 0.9023,
+     "missing boundaries": 0.9843,
+     "additional boundaries": 1.3894
+    },
+    "printed, rare": {
+     "boundary F1 @1%": 0.8058,
+     "boundary F1 @3%": 0.9355,
+     "boundary F1 @2%": 0.9275,
+     "structure right": 0.4762,
+     "column counts right": 0.5,
+     "table count right": 0.9286,
+     "table IoU": 0.9135,
+     "missing boundaries": 1.381,
+     "additional boundaries": 1.4048
+    },
+    "printed, absent": {
+     "boundary F1 @1%": 0.6567,
+     "boundary F1 @3%": 0.8388,
+     "boundary F1 @2%": 0.8179,
+     "structure right": 0.0435,
+     "column counts right": 0.1087,
+     "table count right": 0.9348,
+     "table IoU": 0.8107,
+     "missing boundaries": 3.0978,
+     "additional boundaries": 2.7935
+    }
+   },
+   "M5 boosting": {
+    "all": {
+     "boundary F1 @1%": 0.7663,
+     "boundary F1 @3%": 0.8968,
+     "boundary F1 @2%": 0.8833,
+     "structure right": 0.3522,
+     "column counts right": 0.4289,
+     "table count right": 0.9313,
+     "table IoU": 0.8772,
+     "missing boundaries": 1.7859,
+     "additional boundaries": 2.373
+    },
+    "printed": {
+     "boundary F1 @1%": 0.8004,
+     "boundary F1 @3%": 0.9333,
+     "boundary F1 @2%": 0.9224,
+     "structure right": 0.462,
+     "column counts right": 0.5532,
+     "table count right": 0.9415,
+     "table IoU": 0.892,
+     "missing boundaries": 1.2947,
+     "additional boundaries": 1.4585
+    },
+    "hand-drawn": {
+     "boundary F1 @1%": 0.6929,
+     "boundary F1 @3%": 0.8182,
+     "boundary F1 @2%": 0.799,
+     "structure right": 0.1159,
+     "column counts right": 0.1612,
+     "table count right": 0.9093,
+     "table IoU": 0.8454,
+     "missing boundaries": 2.8438,
+     "additional boundaries": 4.3426
+    },
+    "printed, known": {
+     "boundary F1 @1%": 0.8232,
+     "boundary F1 @3%": 0.9474,
+     "boundary F1 @2%": 0.9386,
+     "structure right": 0.515,
+     "column counts right": 0.6077,
+     "table count right": 0.9429,
+     "table IoU": 0.9022,
+     "missing boundaries": 0.9971,
+     "additional boundaries": 1.2782
+    },
+    "printed, rare": {
+     "boundary F1 @1%": 0.8073,
+     "boundary F1 @3%": 0.9366,
+     "boundary F1 @2%": 0.9297,
+     "structure right": 0.5,
+     "column counts right": 0.5476,
+     "table count right": 0.9286,
+     "table IoU": 0.8991,
+     "missing boundaries": 1.4048,
+     "additional boundaries": 1.2381
+    },
+    "printed, absent": {
+     "boundary F1 @1%": 0.6593,
+     "boundary F1 @3%": 0.8428,
+     "boundary F1 @2%": 0.8215,
+     "structure right": 0.0652,
+     "column counts right": 0.163,
+     "table count right": 0.9348,
+     "table IoU": 0.8191,
+     "missing boundaries": 2.9783,
+     "additional boundaries": 2.8152
+    }
+   },
+   "M5 by structure": {
+    "all": {
+     "boundary F1 @1%": 0.7623,
+     "boundary F1 @3%": 0.8941,
+     "boundary F1 @2%": 0.8797,
+     "structure right": 0.3602,
+     "column counts right": 0.4409,
+     "table count right": 0.9313,
+     "table IoU": 0.8799,
+     "missing boundaries": 1.7308,
+     "additional boundaries": 2.7316
+    },
+    "printed": {
+     "boundary F1 @1%": 0.7955,
+     "boundary F1 @3%": 0.9298,
+     "boundary F1 @2%": 0.9179,
+     "structure right": 0.4725,
+     "column counts right": 0.5614,
+     "table count right": 0.9415,
+     "table IoU": 0.8931,
+     "missing boundaries": 1.262,
+     "additional boundaries": 1.738
+    },
+    "hand-drawn": {
+     "boundary F1 @1%": 0.6909,
+     "boundary F1 @3%": 0.8173,
+     "boundary F1 @2%": 0.7975,
+     "structure right": 0.1184,
+     "column counts right": 0.1814,
+     "table count right": 0.9093,
+     "table IoU": 0.8515,
+     "missing boundaries": 2.7406,
+     "additional boundaries": 4.8715
+    },
+    "printed, known": {
+     "boundary F1 @1%": 0.8196,
+     "boundary F1 @3%": 0.9452,
+     "boundary F1 @2%": 0.9355,
+     "structure right": 0.5292,
+     "column counts right": 0.6305,
+     "table count right": 0.9429,
+     "table IoU": 0.9031,
+     "missing boundaries": 0.97,
+     "additional boundaries": 1.4922
+    },
+    "printed, rare": {
+     "boundary F1 @1%": 0.8023,
+     "boundary F1 @3%": 0.935,
+     "boundary F1 @2%": 0.9283,
+     "structure right": 0.5,
+     "column counts right": 0.5238,
+     "table count right": 0.9286,
+     "table IoU": 0.8991,
+     "missing boundaries": 1.2619,
+     "additional boundaries": 1.5
+    },
+    "printed, absent": {
+     "boundary F1 @1%": 0.6432,
+     "boundary F1 @3%": 0.8276,
+     "boundary F1 @2%": 0.8039,
+     "structure right": 0.0435,
+     "column counts right": 0.0652,
+     "table count right": 0.9348,
+     "table IoU": 0.821,
+     "missing boundaries": 2.9565,
+     "additional boundaries": 3.663
+    }
+   }
+  },
+  "differences": {
+   "M5 minus M3": {
+    "all": {
+     "boundary F1 @2%": {
+      "difference": 0.0166,
+      "low": 0.0108,
+      "high": 0.023,
+      "lower one-sided": 0.0116,
+      "groups": 340,
+      "verdict": "positive, below target"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0388,
+      "low": 0.0316,
+      "high": 0.0461,
+      "lower one-sided": 0.0327,
+      "groups": 340,
+      "verdict": "practical improvement"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0101,
+      "low": 0.0049,
+      "high": 0.0163,
+      "lower one-sided": 0.0056,
+      "groups": 340,
+      "verdict": "positive, below target"
+     },
+     "structure right": {
+      "difference": -0.0104,
+      "low": -0.036,
+      "high": 0.0129,
+      "lower one-sided": -0.0316,
+      "groups": 340,
+      "verdict": "inconclusive"
+     },
+     "column counts right": {
+      "difference": -0.0423,
+      "low": -0.0673,
+      "high": -0.0184,
+      "lower one-sided": -0.0631,
+      "groups": 340,
+      "verdict": "degradation"
+     },
+     "missing boundaries": {
+      "difference": -0.2372,
+      "low": -0.339,
+      "high": -0.1377,
+      "lower one-sided": -0.3224,
+      "groups": 340,
+      "verdict": "degradation"
+     },
+     "additional boundaries": {
+      "difference": -0.5783,
+      "low": -0.8631,
+      "high": -0.3605,
+      "lower one-sided": -0.806,
+      "groups": 340,
+      "verdict": "degradation"
+     }
+    },
+    "printed": {
+     "boundary F1 @2%": {
+      "difference": 0.021,
+      "low": 0.0128,
+      "high": 0.0296,
+      "lower one-sided": 0.014,
+      "groups": 252,
+      "verdict": "positive, below target"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0504,
+      "low": 0.0406,
+      "high": 0.0602,
+      "lower one-sided": 0.0421,
+      "groups": 252,
+      "verdict": "practical improvement"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0119,
+      "low": 0.0044,
+      "high": 0.0208,
+      "lower one-sided": 0.0054,
+      "groups": 252,
+      "verdict": "positive, below target"
+     },
+     "structure right": {
+      "difference": -0.0175,
+      "low": -0.0541,
+      "high": 0.0149,
+      "lower one-sided": -0.0478,
+      "groups": 252,
+      "verdict": "inconclusive"
+     },
+     "column counts right": {
+      "difference": -0.055,
+      "low": -0.0894,
+      "high": -0.0222,
+      "lower one-sided": -0.084,
+      "groups": 252,
+      "verdict": "degradation"
+     },
+     "missing boundaries": {
+      "difference": -0.3181,
+      "low": -0.456,
+      "high": -0.1864,
+      "lower one-sided": -0.4326,
+      "groups": 252,
+      "verdict": "degradation"
+     },
+     "additional boundaries": {
+      "difference": -0.6234,
+      "low": -0.9966,
+      "high": -0.3344,
+      "lower one-sided": -0.9337,
+      "groups": 252,
+      "verdict": "degradation"
+     }
+    },
+    "hand-drawn": {
+     "boundary F1 @2%": {
+      "difference": 0.0072,
+      "low": 0.0018,
+      "high": 0.0123,
+      "lower one-sided": 0.0027,
+      "groups": 198,
+      "verdict": "positive, below target"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0138,
+      "low": 0.0073,
+      "high": 0.0201,
+      "lower one-sided": 0.0083,
+      "groups": 198,
+      "verdict": "positive, below target"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0062,
+      "low": 0.0011,
+      "high": 0.0112,
+      "lower one-sided": 0.0019,
+      "groups": 198,
+      "verdict": "positive, below target"
+     },
+     "structure right": {
+      "difference": 0.005,
+      "low": -0.0141,
+      "high": 0.0254,
+      "lower one-sided": -0.0109,
+      "groups": 198,
+      "verdict": "inconclusive"
+     },
+     "column counts right": {
+      "difference": -0.0151,
+      "low": -0.0427,
+      "high": 0.0117,
+      "lower one-sided": -0.038,
+      "groups": 198,
+      "verdict": "inconclusive"
+     },
+     "missing boundaries": {
+      "difference": -0.063,
+      "low": -0.1741,
+      "high": 0.0563,
+      "lower one-sided": -0.1558,
+      "groups": 198,
+      "verdict": "inconclusive"
+     },
+     "additional boundaries": {
+      "difference": -0.4811,
+      "low": -0.8259,
+      "high": -0.1902,
+      "lower one-sided": -0.7656,
+      "groups": 198,
+      "verdict": "degradation"
+     }
+    },
+    "printed, known": {
+     "boundary F1 @2%": {
+      "difference": 0.0229,
+      "low": 0.0138,
+      "high": 0.0325,
+      "lower one-sided": 0.0151,
+      "groups": 226,
+      "verdict": "positive, below target"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0549,
+      "low": 0.045,
+      "high": 0.0648,
+      "lower one-sided": 0.0466,
+      "groups": 226,
+      "verdict": "practical improvement"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0126,
+      "low": 0.0044,
+      "high": 0.0227,
+      "lower one-sided": 0.0054,
+      "groups": 226,
+      "verdict": "positive, below target"
+     },
+     "structure right": {
+      "difference": -0.0271,
+      "low": -0.0684,
+      "high": 0.0109,
+      "lower one-sided": -0.0611,
+      "groups": 226,
+      "verdict": "inconclusive"
+     },
+     "column counts right": {
+      "difference": -0.0656,
+      "low": -0.1036,
+      "high": -0.0296,
+      "lower one-sided": -0.0971,
+      "groups": 226,
+      "verdict": "degradation"
+     },
+     "missing boundaries": {
+      "difference": -0.3324,
+      "low": -0.4783,
+      "high": -0.186,
+      "lower one-sided": -0.4552,
+      "groups": 226,
+      "verdict": "degradation"
+     },
+     "additional boundaries": {
+      "difference": -0.7175,
+      "low": -1.1594,
+      "high": -0.3875,
+      "lower one-sided": -1.0827,
+      "groups": 226,
+      "verdict": "degradation"
+     }
+    },
+    "printed, rare": {
+     "boundary F1 @2%": {
+      "difference": 0.0094,
+      "low": -0.0313,
+      "high": 0.0392,
+      "lower one-sided": -0.0236,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0633,
+      "low": 0.0161,
+      "high": 0.098,
+      "lower one-sided": 0.0255,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0061,
+      "low": -0.0357,
+      "high": 0.0383,
+      "lower one-sided": -0.0286,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "structure right": {
+      "difference": 0.0952,
+      "low": 0.0,
+      "high": 0.2093,
+      "lower one-sided": 0.0217,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "column counts right": {
+      "difference": 0.0238,
+      "low": -0.1143,
+      "high": 0.1579,
+      "lower one-sided": -0.0976,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "missing boundaries": {
+      "difference": -0.0238,
+      "low": -0.6842,
+      "high": 0.8445,
+      "lower one-sided": -0.5854,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "additional boundaries": {
+      "difference": -0.2381,
+      "low": -0.8158,
+      "high": 0.4706,
+      "lower one-sided": -0.7298,
+      "groups": 26,
+      "verdict": "too few groups"
+     }
+    },
+    "printed, absent": {
+     "boundary F1 @2%": {
+      "difference": 0.0136,
+      "low": 0.0032,
+      "high": 0.0379,
+      "lower one-sided": 0.0043,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0146,
+      "low": 0.0051,
+      "high": 0.0359,
+      "lower one-sided": 0.0062,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0097,
+      "low": -0.0017,
+      "high": 0.0367,
+      "lower one-sided": -0.0005,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "structure right": {
+      "difference": 0.0109,
+      "low": -0.0435,
+      "high": 0.0494,
+      "lower one-sided": -0.0316,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "column counts right": {
+      "difference": 0.0109,
+      "low": -0.0833,
+      "high": 0.0726,
+      "lower one-sided": -0.0645,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "missing boundaries": {
+      "difference": -0.3804,
+      "low": -0.95,
+      "high": -0.1071,
+      "lower one-sided": -0.8215,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "additional boundaries": {
+      "difference": -0.1196,
+      "low": -0.5334,
+      "high": 0.0484,
+      "lower one-sided": -0.4524,
+      "groups": 17,
+      "verdict": "too few groups"
+     }
+    }
+   },
+   "M5 minus M4c": {
+    "all": {
+     "boundary F1 @2%": {
+      "difference": 0.0032,
+      "low": -0.0003,
+      "high": 0.0066,
+      "lower one-sided": 0.0003,
+      "groups": 340,
+      "verdict": "inconclusive"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0043,
+      "low": 0.001,
+      "high": 0.0075,
+      "lower one-sided": 0.0016,
+      "groups": 340,
+      "verdict": "positive, below target"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0019,
+      "low": -0.0014,
+      "high": 0.0052,
+      "lower one-sided": -0.0009,
+      "groups": 340,
+      "verdict": "inconclusive"
+     },
+     "structure right": {
+      "difference": -0.02,
+      "low": -0.0399,
+      "high": -0.0023,
+      "lower one-sided": -0.0366,
+      "groups": 340,
+      "verdict": "degradation"
+     },
+     "column counts right": {
+      "difference": -0.0359,
+      "low": -0.0594,
+      "high": -0.0154,
+      "lower one-sided": -0.0552,
+      "groups": 340,
+      "verdict": "degradation"
+     },
+     "missing boundaries": {
+      "difference": -0.0176,
+      "low": -0.083,
+      "high": 0.0504,
+      "lower one-sided": -0.0723,
+      "groups": 340,
+      "verdict": "inconclusive"
+     },
+     "additional boundaries": {
+      "difference": -0.246,
+      "low": -0.3774,
+      "high": -0.1296,
+      "lower one-sided": -0.3538,
+      "groups": 340,
+      "verdict": "degradation"
+     }
+    },
+    "printed": {
+     "boundary F1 @2%": {
+      "difference": 0.0028,
+      "low": -0.0018,
+      "high": 0.0074,
+      "lower one-sided": -0.0012,
+      "groups": 252,
+      "verdict": "inconclusive"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0043,
+      "low": -0.0002,
+      "high": 0.0085,
+      "lower one-sided": 0.0004,
+      "groups": 252,
+      "verdict": "inconclusive"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0012,
+      "low": -0.0032,
+      "high": 0.0057,
+      "lower one-sided": -0.0025,
+      "groups": 252,
+      "verdict": "inconclusive"
+     },
+     "structure right": {
+      "difference": -0.0339,
+      "low": -0.0611,
+      "high": -0.0096,
+      "lower one-sided": -0.0565,
+      "groups": 252,
+      "verdict": "degradation"
+     },
+     "column counts right": {
+      "difference": -0.0538,
+      "low": -0.086,
+      "high": -0.0254,
+      "lower one-sided": -0.0802,
+      "groups": 252,
+      "verdict": "degradation"
+     },
+     "missing boundaries": {
+      "difference": -0.0211,
+      "low": -0.1059,
+      "high": 0.0694,
+      "lower one-sided": -0.0928,
+      "groups": 252,
+      "verdict": "inconclusive"
+     },
+     "additional boundaries": {
+      "difference": -0.1462,
+      "low": -0.2668,
+      "high": -0.036,
+      "lower one-sided": -0.2457,
+      "groups": 252,
+      "verdict": "degradation"
+     }
+    },
+    "hand-drawn": {
+     "boundary F1 @2%": {
+      "difference": 0.0039,
+      "low": -0.0003,
+      "high": 0.0078,
+      "lower one-sided": 0.0005,
+      "groups": 198,
+      "verdict": "inconclusive"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0044,
+      "low": 0.0006,
+      "high": 0.0079,
+      "lower one-sided": 0.0013,
+      "groups": 198,
+      "verdict": "positive, below target"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0033,
+      "low": -0.0008,
+      "high": 0.0072,
+      "lower one-sided": -0.0002,
+      "groups": 198,
+      "verdict": "inconclusive"
+     },
+     "structure right": {
+      "difference": 0.0101,
+      "low": -0.0052,
+      "high": 0.0254,
+      "lower one-sided": -0.0026,
+      "groups": 198,
+      "verdict": "inconclusive"
+     },
+     "column counts right": {
+      "difference": 0.0025,
+      "low": -0.0197,
+      "high": 0.0237,
+      "lower one-sided": -0.0159,
+      "groups": 198,
+      "verdict": "inconclusive"
+     },
+     "missing boundaries": {
+      "difference": -0.0101,
+      "low": -0.093,
+      "high": 0.0831,
+      "lower one-sided": -0.081,
+      "groups": 198,
+      "verdict": "inconclusive"
+     },
+     "additional boundaries": {
+      "difference": -0.461,
+      "low": -0.7995,
+      "high": -0.1759,
+      "lower one-sided": -0.7407,
+      "groups": 198,
+      "verdict": "degradation"
+     }
+    },
+    "printed, known": {
+     "boundary F1 @2%": {
+      "difference": -0.0014,
+      "low": -0.0056,
+      "high": 0.0022,
+      "lower one-sided": -0.0048,
+      "groups": 226,
+      "verdict": "inconclusive"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0003,
+      "low": -0.0039,
+      "high": 0.0038,
+      "lower one-sided": -0.0031,
+      "groups": 226,
+      "verdict": "inconclusive"
+     },
+     "boundary F1 @3%": {
+      "difference": -0.003,
+      "low": -0.0068,
+      "high": 0.0004,
+      "lower one-sided": -0.0062,
+      "groups": 226,
+      "verdict": "inconclusive"
+     },
+     "structure right": {
+      "difference": -0.0485,
+      "low": -0.0791,
+      "high": -0.0208,
+      "lower one-sided": -0.0741,
+      "groups": 226,
+      "verdict": "degradation"
+     },
+     "column counts right": {
+      "difference": -0.067,
+      "low": -0.1014,
+      "high": -0.0354,
+      "lower one-sided": -0.0955,
+      "groups": 226,
+      "verdict": "degradation"
+     },
+     "missing boundaries": {
+      "difference": 0.0499,
+      "low": -0.0245,
+      "high": 0.1346,
+      "lower one-sided": -0.0141,
+      "groups": 226,
+      "verdict": "inconclusive"
+     },
+     "additional boundaries": {
+      "difference": -0.0699,
+      "low": -0.182,
+      "high": 0.0314,
+      "lower one-sided": -0.1626,
+      "groups": 226,
+      "verdict": "inconclusive"
+     }
+    },
+    "printed, rare": {
+     "boundary F1 @2%": {
+      "difference": 0.0188,
+      "low": 0.0031,
+      "high": 0.0412,
+      "lower one-sided": 0.0041,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0239,
+      "low": 0.0037,
+      "high": 0.0524,
+      "lower one-sided": 0.0054,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0143,
+      "low": -0.0012,
+      "high": 0.0351,
+      "lower one-sided": 0.0005,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "structure right": {
+      "difference": 0.0714,
+      "low": 0.0,
+      "high": 0.1739,
+      "lower one-sided": 0.0,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "column counts right": {
+      "difference": 0.0476,
+      "low": -0.1021,
+      "high": 0.1818,
+      "lower one-sided": -0.075,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "missing boundaries": {
+      "difference": -0.2619,
+      "low": -0.5406,
+      "high": 0.0,
+      "lower one-sided": -0.5,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "additional boundaries": {
+      "difference": -0.4762,
+      "low": -1.1842,
+      "high": 0.0,
+      "lower one-sided": -1.0625,
+      "groups": 26,
+      "verdict": "too few groups"
+     }
+    },
+    "printed, absent": {
+     "boundary F1 @2%": {
+      "difference": 0.0284,
+      "low": 0.0084,
+      "high": 0.0367,
+      "lower one-sided": 0.0118,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0268,
+      "low": 0.0088,
+      "high": 0.0359,
+      "lower one-sided": 0.0119,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0285,
+      "low": 0.0113,
+      "high": 0.0352,
+      "lower one-sided": 0.0146,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "structure right": {
+      "difference": 0.0217,
+      "low": 0.0,
+      "high": 0.0548,
+      "lower one-sided": 0.0,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "column counts right": {
+      "difference": 0.0217,
+      "low": -0.0556,
+      "high": 0.064,
+      "lower one-sided": -0.0405,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "missing boundaries": {
+      "difference": -0.4674,
+      "low": -0.6133,
+      "high": -0.125,
+      "lower one-sided": -0.5929,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "additional boundaries": {
+      "difference": -0.587,
+      "low": -0.8955,
+      "high": -0.0851,
+      "lower one-sided": -0.8553,
+      "groups": 17,
+      "verdict": "too few groups"
+     }
+    }
+   },
+   "M5 minus M2-5": {
+    "all": {
+     "boundary F1 @2%": {
+      "difference": 0.0877,
+      "low": 0.0736,
+      "high": 0.1021,
+      "lower one-sided": 0.0758,
+      "groups": 340,
+      "verdict": "practical improvement"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.1563,
+      "low": 0.1372,
+      "high": 0.1763,
+      "lower one-sided": 0.1401,
+      "groups": 340,
+      "verdict": "practical improvement"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.064,
+      "low": 0.0522,
+      "high": 0.0768,
+      "lower one-sided": 0.0539,
+      "groups": 340,
+      "verdict": "practical improvement"
+     },
+     "structure right": {
+      "difference": 0.0096,
+      "low": -0.0198,
+      "high": 0.0368,
+      "lower one-sided": -0.0149,
+      "groups": 340,
+      "verdict": "inconclusive"
+     },
+     "column counts right": {
+      "difference": -0.0503,
+      "low": -0.0959,
+      "high": -0.0099,
+      "lower one-sided": -0.0879,
+      "groups": 340,
+      "verdict": "degradation"
+     },
+     "missing boundaries": {
+      "difference": -1.3442,
+      "low": -1.584,
+      "high": -1.1159,
+      "lower one-sided": -1.5442,
+      "groups": 340,
+      "verdict": "degradation"
+     },
+     "additional boundaries": {
+      "difference": -2.1813,
+      "low": -2.5915,
+      "high": -1.7966,
+      "lower one-sided": -2.5239,
+      "groups": 340,
+      "verdict": "degradation"
+     }
+    },
+    "printed": {
+     "boundary F1 @2%": {
+      "difference": 0.0303,
+      "low": 0.0151,
+      "high": 0.0472,
+      "lower one-sided": 0.0173,
+      "groups": 252,
+      "verdict": "practical improvement"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0761,
+      "low": 0.0552,
+      "high": 0.0983,
+      "lower one-sided": 0.058,
+      "groups": 252,
+      "verdict": "practical improvement"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0161,
+      "low": 0.0033,
+      "high": 0.0317,
+      "lower one-sided": 0.005,
+      "groups": 252,
+      "verdict": "positive, below target"
+     },
+     "structure right": {
+      "difference": -0.0398,
+      "low": -0.0789,
+      "high": -0.0044,
+      "lower one-sided": -0.072,
+      "groups": 252,
+      "verdict": "degradation"
+     },
+     "column counts right": {
+      "difference": -0.0889,
+      "low": -0.1448,
+      "high": -0.0381,
+      "lower one-sided": -0.1351,
+      "groups": 252,
+      "verdict": "degradation"
+     },
+     "missing boundaries": {
+      "difference": -0.5123,
+      "low": -0.7805,
+      "high": -0.2648,
+      "lower one-sided": -0.7359,
+      "groups": 252,
+      "verdict": "degradation"
+     },
+     "additional boundaries": {
+      "difference": -0.848,
+      "low": -1.3676,
+      "high": -0.4082,
+      "lower one-sided": -1.2834,
+      "groups": 252,
+      "verdict": "degradation"
+     }
+    },
+    "hand-drawn": {
+     "boundary F1 @2%": {
+      "difference": 0.2114,
+      "low": 0.196,
+      "high": 0.2266,
+      "lower one-sided": 0.1986,
+      "groups": 198,
+      "verdict": "practical improvement"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.3292,
+      "low": 0.3081,
+      "high": 0.3502,
+      "lower one-sided": 0.3115,
+      "groups": 198,
+      "verdict": "practical improvement"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.1672,
+      "low": 0.1536,
+      "high": 0.1812,
+      "lower one-sided": 0.1558,
+      "groups": 198,
+      "verdict": "practical improvement"
+     },
+     "structure right": {
+      "difference": 0.1159,
+      "low": 0.0859,
+      "high": 0.1497,
+      "lower one-sided": 0.0903,
+      "groups": 198,
+      "verdict": "practical improvement"
+     },
+     "column counts right": {
+      "difference": 0.0327,
+      "low": -0.0169,
+      "high": 0.0855,
+      "lower one-sided": -0.0094,
+      "groups": 198,
+      "verdict": "inconclusive"
+     },
+     "missing boundaries": {
+      "difference": -3.136,
+      "low": -3.4612,
+      "high": -2.8173,
+      "lower one-sided": -3.4084,
+      "groups": 198,
+      "verdict": "degradation"
+     },
+     "additional boundaries": {
+      "difference": -5.0529,
+      "low": -5.6545,
+      "high": -4.4624,
+      "lower one-sided": -5.5533,
+      "groups": 198,
+      "verdict": "degradation"
+     }
+    },
+    "printed, known": {
+     "boundary F1 @2%": {
+      "difference": 0.0119,
+      "low": 0.0022,
+      "high": 0.0221,
+      "lower one-sided": 0.0035,
+      "groups": 226,
+      "verdict": "positive, below target"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0519,
+      "low": 0.0359,
+      "high": 0.0684,
+      "lower one-sided": 0.0384,
+      "groups": 226,
+      "verdict": "practical improvement"
+     },
+     "boundary F1 @3%": {
+      "difference": -0.0016,
+      "low": -0.0072,
+      "high": 0.0048,
+      "lower one-sided": -0.0063,
+      "groups": 226,
+      "verdict": "inconclusive"
+     },
+     "structure right": {
+      "difference": -0.0613,
+      "low": -0.1031,
+      "high": -0.0222,
+      "lower one-sided": -0.0957,
+      "groups": 226,
+      "verdict": "degradation"
+     },
+     "column counts right": {
+      "difference": -0.1255,
+      "low": -0.1789,
+      "high": -0.0771,
+      "lower one-sided": -0.1703,
+      "groups": 226,
+      "verdict": "degradation"
+     },
+     "missing boundaries": {
+      "difference": -0.2311,
+      "low": -0.4354,
+      "high": -0.0419,
+      "lower one-sided": -0.4014,
+      "groups": 226,
+      "verdict": "degradation"
+     },
+     "additional boundaries": {
+      "difference": -0.2953,
+      "low": -0.4932,
+      "high": -0.1031,
+      "lower one-sided": -0.4591,
+      "groups": 226,
+      "verdict": "degradation"
+     }
+    },
+    "printed, rare": {
+     "boundary F1 @2%": {
+      "difference": 0.0172,
+      "low": -0.0283,
+      "high": 0.0603,
+      "lower one-sided": -0.0209,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.0831,
+      "low": 0.0287,
+      "high": 0.1367,
+      "lower one-sided": 0.0379,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.0086,
+      "low": -0.0365,
+      "high": 0.0487,
+      "lower one-sided": -0.0292,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "structure right": {
+      "difference": 0.0952,
+      "low": -0.0238,
+      "high": 0.2273,
+      "lower one-sided": 0.0,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "column counts right": {
+      "difference": 0.0476,
+      "low": -0.1143,
+      "high": 0.2,
+      "lower one-sided": -0.0857,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "missing boundaries": {
+      "difference": -0.1667,
+      "low": -1.0556,
+      "high": 0.8044,
+      "lower one-sided": -0.9111,
+      "groups": 26,
+      "verdict": "too few groups"
+     },
+     "additional boundaries": {
+      "difference": -0.5714,
+      "low": -1.6,
+      "high": 0.3864,
+      "lower one-sided": -1.4186,
+      "groups": 26,
+      "verdict": "too few groups"
+     }
+    },
+    "printed, absent": {
+     "boundary F1 @2%": {
+      "difference": 0.1781,
+      "low": 0.1532,
+      "high": 0.2009,
+      "lower one-sided": 0.1558,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "boundary F1 @1%": {
+      "difference": 0.2606,
+      "low": 0.2113,
+      "high": 0.3049,
+      "lower one-sided": 0.217,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "boundary F1 @3%": {
+      "difference": 0.1539,
+      "low": 0.1299,
+      "high": 0.1711,
+      "lower one-sided": 0.1338,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "structure right": {
+      "difference": 0.0652,
+      "low": 0.0,
+      "high": 0.1481,
+      "lower one-sided": 0.012,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "column counts right": {
+      "difference": 0.1304,
+      "low": 0.0471,
+      "high": 0.1967,
+      "lower one-sided": 0.0667,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "missing boundaries": {
+      "difference": -2.9565,
+      "low": -3.8636,
+      "high": -2.2053,
+      "lower one-sided": -3.7073,
+      "groups": 17,
+      "verdict": "too few groups"
+     },
+     "additional boundaries": {
+      "difference": -4.9239,
+      "low": -5.6017,
+      "high": -3.5111,
+      "lower one-sided": -5.5152,
+      "groups": 17,
+      "verdict": "too few groups"
+     }
+    }
+   }
+  },
+  "boosting minus logistic": {
+   "printed": {
+    "boundary F1 @2%": {
+     "difference": 0.0024,
+     "low": 0.0007,
+     "high": 0.0041,
+     "lower one-sided": 0.0009,
+     "groups": 252,
+     "verdict": "positive, below target"
+    },
+    "structure right": {
+     "difference": 0.0281,
+     "low": 0.0086,
+     "high": 0.0488,
+     "lower one-sided": 0.0111,
+     "groups": 252,
+     "verdict": "positive, below target"
+    }
+   },
+   "hand-drawn": {
+    "boundary F1 @2%": {
+     "difference": 0.0043,
+     "low": 0.0,
+     "high": 0.0082,
+     "lower one-sided": 0.0008,
+     "groups": 198,
+     "verdict": "positive, below target"
+    },
+    "structure right": {
+     "difference": 0.0227,
+     "low": 0.0054,
+     "high": 0.0407,
+     "lower one-sided": 0.0081,
+     "groups": 198,
+     "verdict": "positive, below target"
+    }
+   }
+  },
+  "disputed candidates": {
+   "printed": {
+    "candidates": 3696,
+    "true": 0.4727,
+    "correct, M0+ is right": 0.5027,
+    "correct, M2-5 is right": 0.4973,
+    "correct, M3": 0.6745,
+    "correct, M5": 0.8144,
+    "AUROC, M5": 0.894,
+    "M5 minus M3": {
+     "difference": 0.1399,
+     "low": 0.0776,
+     "high": 0.214
+    },
+    "M5 minus M0+ is right": {
+     "difference": 0.3117,
+     "low": 0.2222,
+     "high": 0.422
+    },
+    "M5 minus M2-5 is right": {
+     "difference": 0.3171,
+     "low": 0.1942,
+     "high": 0.4265
+    }
+   },
+   "hand-drawn": {
+    "candidates": 5347,
+    "true": 0.3677,
+    "correct, M0+ is right": 0.8158,
+    "correct, M2-5 is right": 0.1842,
+    "correct, M3": 0.8096,
+    "correct, M5": 0.8741,
+    "AUROC, M5": 0.94,
+    "M5 minus M3": {
+     "difference": 0.0645,
+     "low": 0.0419,
+     "high": 0.0875
+    },
+    "M5 minus M0+ is right": {
+     "difference": 0.0584,
+     "low": 0.0359,
+     "high": 0.0815
+    },
+    "M5 minus M2-5 is right": {
+     "difference": 0.6899,
+     "low": 0.6429,
+     "high": 0.736
+    }
+   }
+  }
+ },
+ "pages on fold 3": {
+  "all": 250,
+  "printed": 171,
+  "hand-drawn": 79,
+  "printed, known": 120,
+  "printed, rare": 11,
+  "printed, absent": 38
+ },
+ "means on fold 3": {
+  "M0+": {
+   "all": {
+    "boundary F1 @1%": 0.7304,
+    "boundary F1 @3%": 0.8572,
+    "boundary F1 @2%": 0.8431,
+    "structure right": 0.096,
+    "column counts right": 0.152,
+    "table count right": 0.92,
+    "table IoU": 0.8024,
+    "missing boundaries": 2.64,
+    "additional boundaries": 3.328
+   },
+   "printed": {
+    "boundary F1 @1%": 0.7425,
+    "boundary F1 @3%": 0.8718,
+    "boundary F1 @2%": 0.8588,
+    "structure right": 0.0877,
+    "column counts right": 0.152,
+    "table count right": 0.9298,
+    "table IoU": 0.7856,
+    "missing boundaries": 2.5029,
+    "additional boundaries": 3.1111
+   },
+   "hand-drawn": {
+    "boundary F1 @1%": 0.7041,
+    "boundary F1 @3%": 0.8256,
+    "boundary F1 @2%": 0.8092,
+    "structure right": 0.1139,
+    "column counts right": 0.1519,
+    "table count right": 0.8987,
+    "table IoU": 0.8387,
+    "missing boundaries": 2.9367,
+    "additional boundaries": 3.7975
+   },
+   "printed, known": {
+    "boundary F1 @1%": 0.7535,
+    "boundary F1 @3%": 0.8656,
+    "boundary F1 @2%": 0.8557,
+    "structure right": 0.0917,
+    "column counts right": 0.1417,
+    "table count right": 0.9,
+    "table IoU": 0.7626,
+    "missing boundaries": 2.4333,
+    "additional boundaries": 3.1917
+   },
+   "printed, rare": {
+    "boundary F1 @1%": 0.775,
+    "boundary F1 @3%": 0.8912,
+    "boundary F1 @2%": 0.8912,
+    "structure right": 0.2727,
+    "column counts right": 0.2727,
+    "table count right": 1.0,
+    "table IoU": 0.7969,
+    "missing boundaries": 1.6364,
+    "additional boundaries": 2.5455
+   },
+   "printed, absent": {
+    "boundary F1 @1%": 0.6996,
+    "boundary F1 @3%": 0.8821,
+    "boundary F1 @2%": 0.8613,
+    "structure right": 0.0,
+    "column counts right": 0.1316,
+    "table count right": 1.0,
+    "table IoU": 0.8521,
+    "missing boundaries": 2.8421,
+    "additional boundaries": 2.9737
+   }
+  },
+  "M1": {
+   "all": {
+    "boundary F1 @1%": 0.603,
+    "boundary F1 @3%": 0.8354,
+    "boundary F1 @2%": 0.8002,
+    "structure right": 0.316,
+    "column counts right": 0.448,
+    "table count right": 0.964,
+    "table IoU": 0.8747,
+    "missing boundaries": 3.5,
+    "additional boundaries": 4.16
+   },
+   "printed": {
+    "boundary F1 @1%": 0.6996,
+    "boundary F1 @3%": 0.9145,
+    "boundary F1 @2%": 0.8919,
+    "structure right": 0.462,
+    "column counts right": 0.5906,
+    "table count right": 0.9825,
+    "table IoU": 0.896,
+    "missing boundaries": 2.0819,
+    "additional boundaries": 2.386
+   },
+   "hand-drawn": {
+    "boundary F1 @1%": 0.3938,
+    "boundary F1 @3%": 0.6642,
+    "boundary F1 @2%": 0.6017,
+    "structure right": 0.0,
+    "column counts right": 0.1392,
+    "table count right": 0.9241,
+    "table IoU": 0.8286,
+    "missing boundaries": 6.5696,
+    "additional boundaries": 8.0
+   },
+   "printed, known": {
+    "boundary F1 @1%": 0.7816,
+    "boundary F1 @3%": 0.9702,
+    "boundary F1 @2%": 0.9543,
+    "structure right": 0.6,
+    "column counts right": 0.75,
+    "table count right": 0.975,
+    "table IoU": 0.93,
+    "missing boundaries": 0.9333,
+    "additional boundaries": 0.825
+   },
+   "printed, rare": {
+    "boundary F1 @1%": 0.7153,
+    "boundary F1 @3%": 0.9479,
+    "boundary F1 @2%": 0.9441,
+    "structure right": 0.5455,
+    "column counts right": 0.7273,
+    "table count right": 1.0,
+    "table IoU": 0.9431,
+    "missing boundaries": 0.7273,
+    "additional boundaries": 0.6364
+   },
+   "printed, absent": {
+    "boundary F1 @1%": 0.4355,
+    "boundary F1 @3%": 0.7337,
+    "boundary F1 @2%": 0.6873,
+    "structure right": 0.0,
+    "column counts right": 0.0263,
+    "table count right": 1.0,
+    "table IoU": 0.7727,
+    "missing boundaries": 5.8684,
+    "additional boundaries": 7.6053
+   }
+  },
+  "M2-5": {
+   "all": {
+    "boundary F1 @1%": 0.598,
+    "boundary F1 @3%": 0.8353,
+    "boundary F1 @2%": 0.7989,
+    "structure right": 0.332,
+    "column counts right": 0.464,
+    "table count right": 0.952,
+    "table IoU": 0.8734,
+    "missing boundaries": 3.368,
+    "additional boundaries": 4.492
+   },
+   "printed": {
+    "boundary F1 @1%": 0.6951,
+    "boundary F1 @3%": 0.9149,
+    "boundary F1 @2%": 0.8915,
+    "structure right": 0.4854,
+    "column counts right": 0.6082,
+    "table count right": 0.9708,
+    "table IoU": 0.8977,
+    "missing boundaries": 1.9415,
+    "additional boundaries": 2.6491
+   },
+   "hand-drawn": {
+    "boundary F1 @1%": 0.3877,
+    "boundary F1 @3%": 0.6631,
+    "boundary F1 @2%": 0.5982,
+    "structure right": 0.0,
+    "column counts right": 0.1519,
+    "table count right": 0.9114,
+    "table IoU": 0.8208,
+    "missing boundaries": 6.4557,
+    "additional boundaries": 8.481
+   },
+   "printed, known": {
+    "boundary F1 @1%": 0.7774,
+    "boundary F1 @3%": 0.9705,
+    "boundary F1 @2%": 0.9535,
+    "structure right": 0.625,
+    "column counts right": 0.775,
+    "table count right": 0.9667,
+    "table IoU": 0.9368,
+    "missing boundaries": 0.8833,
+    "additional boundaries": 0.925
+   },
+   "printed, rare": {
+    "boundary F1 @1%": 0.7329,
+    "boundary F1 @3%": 0.941,
+    "boundary F1 @2%": 0.9372,
+    "structure right": 0.6364,
+    "column counts right": 0.7273,
+    "table count right": 0.9091,
+    "table IoU": 0.9293,
+    "missing boundaries": 0.5455,
+    "additional boundaries": 1.4545
+   },
+   "printed, absent": {
+    "boundary F1 @1%": 0.4234,
+    "boundary F1 @3%": 0.7365,
+    "boundary F1 @2%": 0.6901,
+    "structure right": 0.0,
+    "column counts right": 0.0263,
+    "table count right": 1.0,
+    "table IoU": 0.7628,
+    "missing boundaries": 5.4474,
+    "additional boundaries": 8.2368
+   }
+  },
+  "M3": {
+   "all": {
+    "boundary F1 @1%": 0.7392,
+    "boundary F1 @3%": 0.9054,
+    "boundary F1 @2%": 0.8878,
+    "structure right": 0.356,
+    "column counts right": 0.464,
+    "table count right": 0.952,
+    "table IoU": 0.8918,
+    "missing boundaries": 1.932,
+    "additional boundaries": 2.292
+   },
+   "printed": {
+    "boundary F1 @1%": 0.7557,
+    "boundary F1 @3%": 0.9407,
+    "boundary F1 @2%": 0.9233,
+    "structure right": 0.4678,
+    "column counts right": 0.6082,
+    "table count right": 0.9708,
+    "table IoU": 0.9126,
+    "missing boundaries": 1.4795,
+    "additional boundaries": 1.614
+   },
+   "hand-drawn": {
+    "boundary F1 @1%": 0.7034,
+    "boundary F1 @3%": 0.8288,
+    "boundary F1 @2%": 0.8109,
+    "structure right": 0.1139,
+    "column counts right": 0.1519,
+    "table count right": 0.9114,
+    "table IoU": 0.8468,
+    "missing boundaries": 2.9114,
+    "additional boundaries": 3.7595
+   },
+   "printed, known": {
+    "boundary F1 @1%": 0.7793,
+    "boundary F1 @3%": 0.9645,
+    "boundary F1 @2%": 0.948,
+    "structure right": 0.6,
+    "column counts right": 0.7417,
+    "table count right": 0.9667,
+    "table IoU": 0.9321,
+    "missing boundaries": 1.0,
+    "additional boundaries": 1.0333
+   },
+   "printed, rare": {
+    "boundary F1 @1%": 0.7038,
+    "boundary F1 @3%": 0.9043,
+    "boundary F1 @2%": 0.9005,
+    "structure right": 0.6364,
+    "column counts right": 0.7273,
+    "table count right": 0.9091,
+    "table IoU": 0.911,
+    "missing boundaries": 1.0909,
+    "additional boundaries": 2.3636
+   },
+   "printed, absent": {
+    "boundary F1 @1%": 0.6996,
+    "boundary F1 @3%": 0.8821,
+    "boundary F1 @2%": 0.8613,
+    "structure right": 0.0,
+    "column counts right": 0.1316,
+    "table count right": 1.0,
+    "table IoU": 0.8521,
+    "missing boundaries": 2.8421,
+    "additional boundaries": 2.9737
+   }
+  },
+  "M4c": {
+   "all": {
+    "boundary F1 @1%": 0.774,
+    "boundary F1 @3%": 0.9112,
+    "boundary F1 @2%": 0.8969,
+    "structure right": 0.352,
+    "column counts right": 0.472,
+    "table count right": 0.948,
+    "table IoU": 0.8891,
+    "missing boundaries": 1.732,
+    "additional boundaries": 2.22
+   },
+   "printed": {
+    "boundary F1 @1%": 0.8027,
+    "boundary F1 @3%": 0.9467,
+    "boundary F1 @2%": 0.9336,
+    "structure right": 0.4678,
+    "column counts right": 0.6257,
+    "table count right": 0.9649,
+    "table IoU": 0.9081,
+    "missing boundaries": 1.2573,
+    "additional boundaries": 1.5088
+   },
+   "hand-drawn": {
+    "boundary F1 @1%": 0.7119,
+    "boundary F1 @3%": 0.8343,
+    "boundary F1 @2%": 0.8173,
+    "structure right": 0.1013,
+    "column counts right": 0.1392,
+    "table count right": 0.9114,
+    "table IoU": 0.8482,
+    "missing boundaries": 2.7595,
+    "additional boundaries": 3.7595
+   },
+   "printed, known": {
+    "boundary F1 @1%": 0.8418,
+    "boundary F1 @3%": 0.9758,
+    "boundary F1 @2%": 0.9645,
+    "structure right": 0.6,
+    "column counts right": 0.7667,
+    "table count right": 0.9667,
+    "table IoU": 0.9349,
+    "missing boundaries": 0.7,
+    "additional boundaries": 0.7167
+   },
+   "printed, rare": {
+    "boundary F1 @1%": 0.8024,
+    "boundary F1 @3%": 0.9353,
+    "boundary F1 @2%": 0.9353,
+    "structure right": 0.7273,
+    "column counts right": 0.7273,
+    "table count right": 0.9091,
+    "table IoU": 0.8899,
+    "missing boundaries": 0.6364,
+    "additional boundaries": 1.6364
+   },
+   "printed, absent": {
+    "boundary F1 @1%": 0.684,
+    "boundary F1 @3%": 0.8591,
+    "boundary F1 @2%": 0.8421,
+    "structure right": 0.0,
+    "column counts right": 0.1579,
+    "table count right": 0.9737,
+    "table IoU": 0.8288,
+    "missing boundaries": 3.0,
+    "additional boundaries": 3.8158
+   }
+  },
+  "M5": {
+   "all": {
+    "boundary F1 @1%": 0.7813,
+    "boundary F1 @3%": 0.9188,
+    "boundary F1 @2%": 0.9045,
+    "structure right": 0.34,
+    "column counts right": 0.436,
+    "table count right": 0.952,
+    "table IoU": 0.8911,
+    "missing boundaries": 1.632,
+    "additional boundaries": 1.884
+   },
+   "printed": {
+    "boundary F1 @1%": 0.8111,
+    "boundary F1 @3%": 0.9556,
+    "boundary F1 @2%": 0.9426,
+    "structure right": 0.4444,
+    "column counts right": 0.5731,
+    "table count right": 0.9708,
+    "table IoU": 0.9112,
+    "missing boundaries": 1.1228,
+    "additional boundaries": 1.2456
+   },
+   "hand-drawn": {
+    "boundary F1 @1%": 0.7166,
+    "boundary F1 @3%": 0.8391,
+    "boundary F1 @2%": 0.8222,
+    "structure right": 0.1139,
+    "column counts right": 0.1392,
+    "table count right": 0.9114,
+    "table IoU": 0.8476,
+    "missing boundaries": 2.7342,
+    "additional boundaries": 3.2658
+   },
+   "printed, known": {
+    "boundary F1 @1%": 0.8443,
+    "boundary F1 @3%": 0.9764,
+    "boundary F1 @2%": 0.9659,
+    "structure right": 0.5667,
+    "column counts right": 0.7,
+    "table count right": 0.9667,
+    "table IoU": 0.9318,
+    "missing boundaries": 0.7167,
+    "additional boundaries": 0.6167
+   },
+   "printed, rare": {
+    "boundary F1 @1%": 0.8024,
+    "boundary F1 @3%": 0.9353,
+    "boundary F1 @2%": 0.9353,
+    "structure right": 0.7273,
+    "column counts right": 0.7273,
+    "table count right": 0.9091,
+    "table IoU": 0.8899,
+    "missing boundaries": 0.6364,
+    "additional boundaries": 1.6364
+   },
+   "printed, absent": {
+    "boundary F1 @1%": 0.7149,
+    "boundary F1 @3%": 0.8978,
+    "boundary F1 @2%": 0.8785,
+    "structure right": 0.0,
+    "column counts right": 0.1579,
+    "table count right": 1.0,
+    "table IoU": 0.8528,
+    "missing boundaries": 2.3158,
+    "additional boundaries": 2.9474
+   }
+  },
+  "M6a": {
+   "all": {
+    "boundary F1 @1%": 0.8285,
+    "boundary F1 @3%": 0.9525,
+    "boundary F1 @2%": 0.9427,
+    "structure right": 0.516,
+    "column counts right": 0.684,
+    "table count right": 0.932,
+    "table IoU": 0.9166,
+    "missing boundaries": 1.072,
+    "additional boundaries": 0.984
+   },
+   "printed": {
+    "boundary F1 @1%": 0.8465,
+    "boundary F1 @3%": 0.975,
+    "boundary F1 @2%": 0.965,
+    "structure right": 0.5848,
+    "column counts right": 0.7778,
+    "table count right": 0.9708,
+    "table IoU": 0.94,
+    "missing boundaries": 0.6725,
+    "additional boundaries": 0.7544
+   },
+   "hand-drawn": {
+    "boundary F1 @1%": 0.7893,
+    "boundary F1 @3%": 0.9038,
+    "boundary F1 @2%": 0.8942,
+    "structure right": 0.3671,
+    "column counts right": 0.481,
+    "table count right": 0.8481,
+    "table IoU": 0.8659,
+    "missing boundaries": 1.9367,
+    "additional boundaries": 1.481
+   },
+   "printed, known": {
+    "boundary F1 @1%": 0.8689,
+    "boundary F1 @3%": 0.9768,
+    "boundary F1 @2%": 0.9724,
+    "structure right": 0.6583,
+    "column counts right": 0.775,
+    "table count right": 0.9667,
+    "table IoU": 0.9414,
+    "missing boundaries": 0.4917,
+    "additional boundaries": 0.6
+   },
+   "printed, rare": {
+    "boundary F1 @1%": 0.8776,
+    "boundary F1 @3%": 0.9935,
+    "boundary F1 @2%": 0.9891,
+    "structure right": 0.7273,
+    "column counts right": 0.8182,
+    "table count right": 1.0,
+    "table IoU": 0.9211,
+    "missing boundaries": 0.0909,
+    "additional boundaries": 0.2727
+   },
+   "printed, absent": {
+    "boundary F1 @1%": 0.7719,
+    "boundary F1 @3%": 0.9643,
+    "boundary F1 @2%": 0.9406,
+    "structure right": 0.3158,
+    "column counts right": 0.7895,
+    "table count right": 0.9737,
+    "table IoU": 0.94,
+    "missing boundaries": 1.2368,
+    "additional boundaries": 1.2368
+   }
+  },
+  "M6b": {
+   "all": {
+    "boundary F1 @1%": 0.8418,
+    "boundary F1 @3%": 0.9569,
+    "boundary F1 @2%": 0.9473,
+    "structure right": 0.552,
+    "column counts right": 0.716,
+    "table count right": 0.94,
+    "table IoU": 0.9245,
+    "missing boundaries": 0.96,
+    "additional boundaries": 1.04
+   },
+   "printed": {
+    "boundary F1 @1%": 0.8563,
+    "boundary F1 @3%": 0.9744,
+    "boundary F1 @2%": 0.9651,
+    "structure right": 0.6257,
+    "column counts right": 0.8129,
+    "table count right": 0.9708,
+    "table IoU": 0.9437,
+    "missing boundaries": 0.6667,
+    "additional boundaries": 0.7778
+   },
+   "hand-drawn": {
+    "boundary F1 @1%": 0.8105,
+    "boundary F1 @3%": 0.9189,
+    "boundary F1 @2%": 0.9087,
+    "structure right": 0.3924,
+    "column counts right": 0.5063,
+    "table count right": 0.8734,
+    "table IoU": 0.8827,
+    "missing boundaries": 1.5949,
+    "additional boundaries": 1.6076
+   },
+   "printed, known": {
+    "boundary F1 @1%": 0.8775,
+    "boundary F1 @3%": 0.9812,
+    "boundary F1 @2%": 0.9777,
+    "structure right": 0.7583,
+    "column counts right": 0.8417,
+    "table count right": 0.975,
+    "table IoU": 0.9508,
+    "missing boundaries": 0.3833,
+    "additional boundaries": 0.5083
+   },
+   "printed, rare": {
+    "boundary F1 @1%": 0.8394,
+    "boundary F1 @3%": 0.9435,
+    "boundary F1 @2%": 0.9392,
+    "structure right": 0.6364,
+    "column counts right": 0.7273,
+    "table count right": 0.9091,
+    "table IoU": 0.8592,
+    "missing boundaries": 1.1818,
+    "additional boundaries": 1.2727
+   },
+   "printed, absent": {
+    "boundary F1 @1%": 0.7996,
+    "boundary F1 @3%": 0.962,
+    "boundary F1 @2%": 0.9386,
+    "structure right": 0.2105,
+    "column counts right": 0.7632,
+    "table count right": 0.9737,
+    "table IoU": 0.9446,
+    "missing boundaries": 1.2368,
+    "additional boundaries": 1.3421
+   }
+  },
+  "M6a+R": {
+   "all": {
+    "boundary F1 @1%": 0.8192,
+    "boundary F1 @3%": 0.9432,
+    "boundary F1 @2%": 0.9338,
+    "structure right": 0.528,
+    "column counts right": 0.684,
+    "table count right": 0.904,
+    "table IoU": 0.8986,
+    "missing boundaries": 1.248,
+    "additional boundaries": 1.268
+   },
+   "printed": {
+    "boundary F1 @1%": 0.8346,
+    "boundary F1 @3%": 0.9606,
+    "boundary F1 @2%": 0.9509,
+    "structure right": 0.6023,
+    "column counts right": 0.7661,
+    "table count right": 0.9357,
+    "table IoU": 0.9159,
+    "missing boundaries": 0.9649,
+    "additional boundaries": 1.0819
+   },
+   "hand-drawn": {
+    "boundary F1 @1%": 0.7859,
+    "boundary F1 @3%": 0.9054,
+    "boundary F1 @2%": 0.8969,
+    "structure right": 0.3671,
+    "column counts right": 0.5063,
+    "table count right": 0.8354,
+    "table IoU": 0.861,
+    "missing boundaries": 1.8608,
+    "additional boundaries": 1.6709
+   },
+   "printed, known": {
+    "boundary F1 @1%": 0.8585,
+    "boundary F1 @3%": 0.9641,
+    "boundary F1 @2%": 0.9597,
+    "structure right": 0.6833,
+    "column counts right": 0.7583,
+    "table count right": 0.9333,
+    "table IoU": 0.9189,
+    "missing boundaries": 0.7667,
+    "additional boundaries": 0.9083
+   },
+   "printed, rare": {
+    "boundary F1 @1%": 0.8776,
+    "boundary F1 @3%": 0.9935,
+    "boundary F1 @2%": 0.9891,
+    "structure right": 0.7273,
+    "column counts right": 0.8182,
+    "table count right": 1.0,
+    "table IoU": 0.9211,
+    "missing boundaries": 0.0909,
+    "additional boundaries": 0.2727
+   },
+   "printed, absent": {
+    "boundary F1 @1%": 0.751,
+    "boundary F1 @3%": 0.9395,
+    "boundary F1 @2%": 0.917,
+    "structure right": 0.3158,
+    "column counts right": 0.7895,
+    "table count right": 0.9211,
+    "table IoU": 0.9029,
+    "missing boundaries": 1.6842,
+    "additional boundaries": 1.7368
+   }
+  },
+  "M6b+R": {
+   "all": {
+    "boundary F1 @1%": 0.8346,
+    "boundary F1 @3%": 0.9477,
+    "boundary F1 @2%": 0.9378,
+    "structure right": 0.552,
+    "column counts right": 0.704,
+    "table count right": 0.932,
+    "table IoU": 0.9176,
+    "missing boundaries": 1.316,
+    "additional boundaries": 0.916
+   },
+   "printed": {
+    "boundary F1 @1%": 0.8499,
+    "boundary F1 @3%": 0.9671,
+    "boundary F1 @2%": 0.958,
+    "structure right": 0.6316,
+    "column counts right": 0.8012,
+    "table count right": 0.9532,
+    "table IoU": 0.9342,
+    "missing boundaries": 0.8772,
+    "additional boundaries": 0.8187
+   },
+   "hand-drawn": {
+    "boundary F1 @1%": 0.8015,
+    "boundary F1 @3%": 0.9058,
+    "boundary F1 @2%": 0.8939,
+    "structure right": 0.3797,
+    "column counts right": 0.4937,
+    "table count right": 0.8861,
+    "table IoU": 0.8818,
+    "missing boundaries": 2.2658,
+    "additional boundaries": 1.1266
+   },
+   "printed, known": {
+    "boundary F1 @1%": 0.8727,
+    "boundary F1 @3%": 0.9747,
+    "boundary F1 @2%": 0.9716,
+    "structure right": 0.7667,
+    "column counts right": 0.8417,
+    "table count right": 0.9583,
+    "table IoU": 0.9392,
+    "missing boundaries": 0.5583,
+    "additional boundaries": 0.5583
+   },
+   "printed, rare": {
+    "boundary F1 @1%": 0.8342,
+    "boundary F1 @3%": 0.9401,
+    "boundary F1 @2%": 0.9358,
+    "structure right": 0.7273,
+    "column counts right": 0.8182,
+    "table count right": 0.9091,
+    "table IoU": 0.9045,
+    "missing boundaries": 1.4545,
+    "additional boundaries": 1.1818
+   },
+   "printed, absent": {
+    "boundary F1 @1%": 0.7876,
+    "boundary F1 @3%": 0.9508,
+    "boundary F1 @2%": 0.9272,
+    "structure right": 0.1842,
+    "column counts right": 0.6842,
+    "table count right": 0.9474,
+    "table IoU": 0.9254,
+    "missing boundaries": 1.5526,
+    "additional boundaries": 1.3947
+   }
+  }
+ },
+ "chosen": {
+  "M6a": "M6a, price 0.4, sides 4",
+  "M6b": "M6b, price 0.3, sides 2",
+  "M6a+R": "M6a+R, votes 0.4, price 0.35, sides 4",
+  "M6b+R": "M6b+R, votes 0.2, price 0.5, sides 4"
+ },
+ "decision, printed and hand-drawn averaged": {
+  "M6b minus M3": {
+   "boundary F1 @2%": {
+    "difference": 0.0698,
+    "low": 0.039,
+    "high": 0.1058,
+    "groups": 68
+   },
+   "structure right": {
+    "difference": 0.2182,
+    "low": 0.1405,
+    "high": 0.3043,
+    "groups": 68
+   }
+  },
+  "M6b minus M4c": {
+   "boundary F1 @2%": {
+    "difference": 0.0614,
+    "low": 0.0323,
+    "high": 0.0932,
+    "groups": 68
+   },
+   "structure right": {
+    "difference": 0.2245,
+    "low": 0.1454,
+    "high": 0.3127,
+    "groups": 68
+   }
+  },
+  "M6b minus M5": {
+   "boundary F1 @2%": {
+    "difference": 0.0545,
+    "low": 0.0273,
+    "high": 0.0866,
+    "groups": 68
+   },
+   "structure right": {
+    "difference": 0.2299,
+    "low": 0.1475,
+    "high": 0.3184,
+    "groups": 68
+   }
+  }
+ },
+ "differences on fold 3": {
+  "M6b minus M3": {
+   "all": {
+    "boundary F1 @2%": {
+     "difference": 0.0595,
+     "low": 0.0362,
+     "high": 0.0842,
+     "groups": 68
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1026,
+     "low": 0.0798,
+     "high": 0.1272,
+     "groups": 68
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0515,
+     "low": 0.0279,
+     "high": 0.075,
+     "groups": 68
+    },
+    "structure right": {
+     "difference": 0.196,
+     "low": 0.1172,
+     "high": 0.2675,
+     "groups": 68
+    },
+    "column counts right": {
+     "difference": 0.252,
+     "low": 0.136,
+     "high": 0.3537,
+     "groups": 68
+    },
+    "missing boundaries": {
+     "difference": -0.972,
+     "low": -1.3227,
+     "high": -0.5773,
+     "groups": 68
+    },
+    "additional boundaries": {
+     "difference": -1.252,
+     "low": -2.1992,
+     "high": -0.5185,
+     "groups": 68
+    }
+   },
+   "printed": {
+    "boundary F1 @2%": {
+     "difference": 0.0417,
+     "low": 0.0173,
+     "high": 0.063,
+     "groups": 53
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1006,
+     "low": 0.0727,
+     "high": 0.1291,
+     "groups": 53
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0337,
+     "low": 0.0084,
+     "high": 0.0554,
+     "groups": 53
+    },
+    "structure right": {
+     "difference": 0.1579,
+     "low": 0.0398,
+     "high": 0.25,
+     "groups": 53
+    },
+    "column counts right": {
+     "difference": 0.2047,
+     "low": 0.0352,
+     "high": 0.3478,
+     "groups": 53
+    },
+    "missing boundaries": {
+     "difference": -0.8129,
+     "low": -1.1676,
+     "high": -0.3559,
+     "groups": 53
+    },
+    "additional boundaries": {
+     "difference": -0.8363,
+     "low": -1.4088,
+     "high": -0.2381,
+     "groups": 53
+    }
+   },
+   "hand-drawn": {
+    "boundary F1 @2%": {
+     "difference": 0.0978,
+     "low": 0.0441,
+     "high": 0.1507,
+     "groups": 41
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1072,
+     "low": 0.0622,
+     "high": 0.1496,
+     "groups": 41
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0901,
+     "low": 0.037,
+     "high": 0.1423,
+     "groups": 41
+    },
+    "structure right": {
+     "difference": 0.2785,
+     "low": 0.1613,
+     "high": 0.3971,
+     "groups": 41
+    },
+    "column counts right": {
+     "difference": 0.3544,
+     "low": 0.2273,
+     "high": 0.4795,
+     "groups": 41
+    },
+    "missing boundaries": {
+     "difference": -1.3165,
+     "low": -2.1364,
+     "high": -0.403,
+     "groups": 41
+    },
+    "additional boundaries": {
+     "difference": -2.1519,
+     "low": -4.8273,
+     "high": -0.1904,
+     "groups": 41
+    }
+   },
+   "printed, known": {
+    "boundary F1 @2%": {
+     "difference": 0.0297,
+     "low": 0.0146,
+     "high": 0.048,
+     "groups": 50
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0981,
+     "low": 0.0698,
+     "high": 0.1257,
+     "groups": 50
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0167,
+     "low": 0.0056,
+     "high": 0.0304,
+     "groups": 50
+    },
+    "structure right": {
+     "difference": 0.1583,
+     "low": 0.0187,
+     "high": 0.2794,
+     "groups": 50
+    },
+    "column counts right": {
+     "difference": 0.1,
+     "low": -0.0075,
+     "high": 0.1963,
+     "groups": 50
+    },
+    "missing boundaries": {
+     "difference": -0.6167,
+     "low": -0.9576,
+     "high": -0.2857,
+     "groups": 50
+    },
+    "additional boundaries": {
+     "difference": -0.525,
+     "low": -1.0091,
+     "high": -0.1803,
+     "groups": 50
+    }
+   },
+   "printed, rare": {
+    "boundary F1 @2%": {
+     "difference": 0.0387,
+     "low": -0.132,
+     "high": 0.1998,
+     "groups": 8
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1356,
+     "low": -0.0461,
+     "high": 0.2905,
+     "groups": 8
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0392,
+     "low": -0.131,
+     "high": 0.196,
+     "groups": 8
+    },
+    "structure right": {
+     "difference": 0.0,
+     "low": -0.3333,
+     "high": 0.375,
+     "groups": 8
+    },
+    "column counts right": {
+     "difference": 0.0,
+     "low": -0.3,
+     "high": 0.2308,
+     "groups": 8
+    },
+    "missing boundaries": {
+     "difference": 0.0909,
+     "low": -2.1,
+     "high": 2.9004,
+     "groups": 8
+    },
+    "additional boundaries": {
+     "difference": -1.0909,
+     "low": -5.3846,
+     "high": 2.9167,
+     "groups": 8
+    }
+   },
+   "printed, absent": {
+    "boundary F1 @2%": {
+     "difference": 0.0773,
+     "low": -0.0318,
+     "high": 0.1699,
+     "groups": 4
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0999,
+     "low": -0.008,
+     "high": 0.1919,
+     "groups": 4
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0799,
+     "low": -0.0194,
+     "high": 0.1726,
+     "groups": 4
+    },
+    "structure right": {
+     "difference": 0.2105,
+     "low": 0.0,
+     "high": 0.3333,
+     "groups": 4
+    },
+    "column counts right": {
+     "difference": 0.6316,
+     "low": 0.3333,
+     "high": 0.72,
+     "groups": 4
+    },
+    "missing boundaries": {
+     "difference": -1.6053,
+     "low": -3.3,
+     "high": -0.1818,
+     "groups": 4
+    },
+    "additional boundaries": {
+     "difference": -1.6316,
+     "low": -3.8571,
+     "high": 1.3636,
+     "groups": 4
+    }
+   }
+  },
+  "M6b minus M4c": {
+   "all": {
+    "boundary F1 @2%": {
+     "difference": 0.0504,
+     "low": 0.0262,
+     "high": 0.0722,
+     "groups": 68
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0678,
+     "low": 0.0462,
+     "high": 0.087,
+     "groups": 68
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0457,
+     "low": 0.0194,
+     "high": 0.0693,
+     "groups": 68
+    },
+    "structure right": {
+     "difference": 0.2,
+     "low": 0.1186,
+     "high": 0.2746,
+     "groups": 68
+    },
+    "column counts right": {
+     "difference": 0.244,
+     "low": 0.1235,
+     "high": 0.3566,
+     "groups": 68
+    },
+    "missing boundaries": {
+     "difference": -0.772,
+     "low": -1.1153,
+     "high": -0.3579,
+     "groups": 68
+    },
+    "additional boundaries": {
+     "difference": -1.18,
+     "low": -2.0945,
+     "high": -0.372,
+     "groups": 68
+    }
+   },
+   "printed": {
+    "boundary F1 @2%": {
+     "difference": 0.0314,
+     "low": 0.0012,
+     "high": 0.0575,
+     "groups": 53
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0536,
+     "low": 0.0226,
+     "high": 0.0796,
+     "groups": 53
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0277,
+     "low": -0.0045,
+     "high": 0.0567,
+     "groups": 53
+    },
+    "structure right": {
+     "difference": 0.1579,
+     "low": 0.035,
+     "high": 0.2534,
+     "groups": 53
+    },
+    "column counts right": {
+     "difference": 0.1871,
+     "low": 0.0147,
+     "high": 0.345,
+     "groups": 53
+    },
+    "missing boundaries": {
+     "difference": -0.5906,
+     "low": -1.0359,
+     "high": -0.021,
+     "groups": 53
+    },
+    "additional boundaries": {
+     "difference": -0.731,
+     "low": -1.4612,
+     "high": 0.0511,
+     "groups": 53
+    }
+   },
+   "hand-drawn": {
+    "boundary F1 @2%": {
+     "difference": 0.0914,
+     "low": 0.0391,
+     "high": 0.1445,
+     "groups": 41
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0986,
+     "low": 0.055,
+     "high": 0.1395,
+     "groups": 41
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0846,
+     "low": 0.0323,
+     "high": 0.1368,
+     "groups": 41
+    },
+    "structure right": {
+     "difference": 0.2911,
+     "low": 0.1746,
+     "high": 0.4103,
+     "groups": 41
+    },
+    "column counts right": {
+     "difference": 0.3671,
+     "low": 0.2388,
+     "high": 0.4935,
+     "groups": 41
+    },
+    "missing boundaries": {
+     "difference": -1.1646,
+     "low": -1.9334,
+     "high": -0.2958,
+     "groups": 41
+    },
+    "additional boundaries": {
+     "difference": -2.1519,
+     "low": -4.8204,
+     "high": -0.1975,
+     "groups": 41
+    }
+   },
+   "printed, known": {
+    "boundary F1 @2%": {
+     "difference": 0.0132,
+     "low": 0.0012,
+     "high": 0.0271,
+     "groups": 50
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0357,
+     "low": 0.0207,
+     "high": 0.0516,
+     "groups": 50
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0054,
+     "low": -0.0066,
+     "high": 0.019,
+     "groups": 50
+    },
+    "structure right": {
+     "difference": 0.1583,
+     "low": 0.0101,
+     "high": 0.2836,
+     "groups": 50
+    },
+    "column counts right": {
+     "difference": 0.075,
+     "low": -0.0288,
+     "high": 0.1818,
+     "groups": 50
+    },
+    "missing boundaries": {
+     "difference": -0.3167,
+     "low": -0.6512,
+     "high": -0.0413,
+     "groups": 50
+    },
+    "additional boundaries": {
+     "difference": -0.2083,
+     "low": -0.5755,
+     "high": 0.049,
+     "groups": 50
+    }
+   },
+   "printed, rare": {
+    "boundary F1 @2%": {
+     "difference": 0.0039,
+     "low": -0.1434,
+     "high": 0.1192,
+     "groups": 8
+    },
+    "boundary F1 @1%": {
+     "difference": 0.037,
+     "low": -0.1086,
+     "high": 0.1528,
+     "groups": 8
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0082,
+     "low": -0.1386,
+     "high": 0.1226,
+     "groups": 8
+    },
+    "structure right": {
+     "difference": -0.0909,
+     "low": -0.375,
+     "high": 0.2,
+     "groups": 8
+    },
+    "column counts right": {
+     "difference": 0.0,
+     "low": -0.3,
+     "high": 0.2308,
+     "groups": 8
+    },
+    "missing boundaries": {
+     "difference": 0.5455,
+     "low": -1.5455,
+     "high": 3.3,
+     "groups": 8
+    },
+    "additional boundaries": {
+     "difference": -0.3636,
+     "low": -3.6154,
+     "high": 3.1111,
+     "groups": 8
+    }
+   },
+   "printed, absent": {
+    "boundary F1 @2%": {
+     "difference": 0.0965,
+     "low": -0.0508,
+     "high": 0.114,
+     "groups": 4
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1155,
+     "low": -0.0197,
+     "high": 0.1411,
+     "groups": 4
+    },
+    "boundary F1 @3%": {
+     "difference": 0.1029,
+     "low": -0.0487,
+     "high": 0.12,
+     "groups": 4
+    },
+    "structure right": {
+     "difference": 0.2105,
+     "low": 0.0,
+     "high": 0.3333,
+     "groups": 4
+    },
+    "column counts right": {
+     "difference": 0.6053,
+     "low": 0.0,
+     "high": 0.6585,
+     "groups": 4
+    },
+    "missing boundaries": {
+     "difference": -1.7632,
+     "low": -2.2,
+     "high": 1.3333,
+     "groups": 4
+    },
+    "additional boundaries": {
+     "difference": -2.4737,
+     "low": -3.5714,
+     "high": 1.4545,
+     "groups": 4
+    }
+   }
+  },
+  "M6b minus M2-5": {
+   "all": {
+    "boundary F1 @2%": {
+     "difference": 0.1484,
+     "low": 0.1,
+     "high": 0.1953,
+     "groups": 68
+    },
+    "boundary F1 @1%": {
+     "difference": 0.2438,
+     "low": 0.1876,
+     "high": 0.2998,
+     "groups": 68
+    },
+    "boundary F1 @3%": {
+     "difference": 0.1215,
+     "low": 0.0763,
+     "high": 0.1649,
+     "groups": 68
+    },
+    "structure right": {
+     "difference": 0.22,
+     "low": 0.1443,
+     "high": 0.2914,
+     "groups": 68
+    },
+    "column counts right": {
+     "difference": 0.252,
+     "low": 0.1194,
+     "high": 0.3746,
+     "groups": 68
+    },
+    "missing boundaries": {
+     "difference": -2.408,
+     "low": -3.1642,
+     "high": -1.6398,
+     "groups": 68
+    },
+    "additional boundaries": {
+     "difference": -3.452,
+     "low": -4.8062,
+     "high": -2.1013,
+     "groups": 68
+    }
+   },
+   "printed": {
+    "boundary F1 @2%": {
+     "difference": 0.0735,
+     "low": 0.0131,
+     "high": 0.1386,
+     "groups": 53
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1611,
+     "low": 0.0853,
+     "high": 0.2383,
+     "groups": 53
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0595,
+     "low": 0.0023,
+     "high": 0.1204,
+     "groups": 53
+    },
+    "structure right": {
+     "difference": 0.1404,
+     "low": 0.0288,
+     "high": 0.2308,
+     "groups": 53
+    },
+    "column counts right": {
+     "difference": 0.2047,
+     "low": 0.0071,
+     "high": 0.393,
+     "groups": 53
+    },
+    "missing boundaries": {
+     "difference": -1.2749,
+     "low": -2.3027,
+     "high": -0.2517,
+     "groups": 53
+    },
+    "additional boundaries": {
+     "difference": -1.8713,
+     "low": -3.7265,
+     "high": -0.2088,
+     "groups": 53
+    }
+   },
+   "hand-drawn": {
+    "boundary F1 @2%": {
+     "difference": 0.3105,
+     "low": 0.2607,
+     "high": 0.3569,
+     "groups": 41
+    },
+    "boundary F1 @1%": {
+     "difference": 0.4228,
+     "low": 0.3679,
+     "high": 0.4758,
+     "groups": 41
+    },
+    "boundary F1 @3%": {
+     "difference": 0.2558,
+     "low": 0.2059,
+     "high": 0.3016,
+     "groups": 41
+    },
+    "structure right": {
+     "difference": 0.3924,
+     "low": 0.2874,
+     "high": 0.5,
+     "groups": 41
+    },
+    "column counts right": {
+     "difference": 0.3544,
+     "low": 0.2037,
+     "high": 0.4945,
+     "groups": 41
+    },
+    "missing boundaries": {
+     "difference": -4.8608,
+     "low": -5.6364,
+     "high": -4.0,
+     "groups": 41
+    },
+    "additional boundaries": {
+     "difference": -6.8734,
+     "low": -9.1549,
+     "high": -5.0139,
+     "groups": 41
+    }
+   },
+   "printed, known": {
+    "boundary F1 @2%": {
+     "difference": 0.0242,
+     "low": 0.0082,
+     "high": 0.0449,
+     "groups": 50
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1,
+     "low": 0.0725,
+     "high": 0.127,
+     "groups": 50
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0107,
+     "low": -0.0028,
+     "high": 0.0279,
+     "groups": 50
+    },
+    "structure right": {
+     "difference": 0.1333,
+     "low": 0.0,
+     "high": 0.256,
+     "groups": 50
+    },
+    "column counts right": {
+     "difference": 0.0667,
+     "low": -0.0367,
+     "high": 0.1696,
+     "groups": 50
+    },
+    "missing boundaries": {
+     "difference": -0.5,
+     "low": -0.8908,
+     "high": -0.1613,
+     "groups": 50
+    },
+    "additional boundaries": {
+     "difference": -0.4167,
+     "low": -0.9444,
+     "high": -0.0703,
+     "groups": 50
+    }
+   },
+   "printed, rare": {
+    "boundary F1 @2%": {
+     "difference": 0.0019,
+     "low": -0.1504,
+     "high": 0.125,
+     "groups": 8
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1065,
+     "low": -0.0585,
+     "high": 0.2351,
+     "groups": 8
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0025,
+     "low": -0.1498,
+     "high": 0.1255,
+     "groups": 8
+    },
+    "structure right": {
+     "difference": 0.0,
+     "low": -0.2,
+     "high": 0.3333,
+     "groups": 8
+    },
+    "column counts right": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "groups": 8
+    },
+    "missing boundaries": {
+     "difference": 0.6364,
+     "low": -0.9,
+     "high": 3.1,
+     "groups": 8
+    },
+    "additional boundaries": {
+     "difference": -0.1818,
+     "low": -3.0,
+     "high": 3.3,
+     "groups": 8
+    }
+   },
+   "printed, absent": {
+    "boundary F1 @2%": {
+     "difference": 0.2485,
+     "low": 0.0251,
+     "high": 0.2782,
+     "groups": 4
+    },
+    "boundary F1 @1%": {
+     "difference": 0.3761,
+     "low": 0.1584,
+     "high": 0.4088,
+     "groups": 4
+    },
+    "boundary F1 @3%": {
+     "difference": 0.2255,
+     "low": -0.0039,
+     "high": 0.2523,
+     "groups": 4
+    },
+    "structure right": {
+     "difference": 0.2105,
+     "low": 0.0,
+     "high": 0.3333,
+     "groups": 4
+    },
+    "column counts right": {
+     "difference": 0.7368,
+     "low": 0.0,
+     "high": 0.8235,
+     "groups": 4
+    },
+    "missing boundaries": {
+     "difference": -4.2105,
+     "low": -4.6552,
+     "high": -1.1818,
+     "groups": 4
+    },
+    "additional boundaries": {
+     "difference": -6.8947,
+     "low": -7.7561,
+     "high": -0.3333,
+     "groups": 4
+    }
+   }
+  },
+  "M6b minus M0+": {
+   "all": {
+    "boundary F1 @2%": {
+     "difference": 0.1041,
+     "low": 0.0783,
+     "high": 0.1314,
+     "groups": 68
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1115,
+     "low": 0.091,
+     "high": 0.1332,
+     "groups": 68
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0997,
+     "low": 0.0745,
+     "high": 0.1256,
+     "groups": 68
+    },
+    "structure right": {
+     "difference": 0.456,
+     "low": 0.3684,
+     "high": 0.5524,
+     "groups": 68
+    },
+    "column counts right": {
+     "difference": 0.564,
+     "low": 0.4936,
+     "high": 0.6255,
+     "groups": 68
+    },
+    "missing boundaries": {
+     "difference": -1.68,
+     "low": -2.203,
+     "high": -1.156,
+     "groups": 68
+    },
+    "additional boundaries": {
+     "difference": -2.288,
+     "low": -3.2368,
+     "high": -1.553,
+     "groups": 68
+    }
+   },
+   "printed": {
+    "boundary F1 @2%": {
+     "difference": 0.1062,
+     "low": 0.0775,
+     "high": 0.1365,
+     "groups": 53
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1138,
+     "low": 0.0898,
+     "high": 0.1383,
+     "groups": 53
+    },
+    "boundary F1 @3%": {
+     "difference": 0.1026,
+     "low": 0.0735,
+     "high": 0.1326,
+     "groups": 53
+    },
+    "structure right": {
+     "difference": 0.538,
+     "low": 0.4276,
+     "high": 0.6641,
+     "groups": 53
+    },
+    "column counts right": {
+     "difference": 0.6608,
+     "low": 0.5938,
+     "high": 0.7279,
+     "groups": 53
+    },
+    "missing boundaries": {
+     "difference": -1.8363,
+     "low": -2.5476,
+     "high": -1.1438,
+     "groups": 53
+    },
+    "additional boundaries": {
+     "difference": -2.3333,
+     "low": -2.8951,
+     "high": -1.7933,
+     "groups": 53
+    }
+   },
+   "hand-drawn": {
+    "boundary F1 @2%": {
+     "difference": 0.0995,
+     "low": 0.045,
+     "high": 0.1531,
+     "groups": 41
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1064,
+     "low": 0.0619,
+     "high": 0.148,
+     "groups": 41
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0933,
+     "low": 0.0395,
+     "high": 0.1459,
+     "groups": 41
+    },
+    "structure right": {
+     "difference": 0.2785,
+     "low": 0.1613,
+     "high": 0.3971,
+     "groups": 41
+    },
+    "column counts right": {
+     "difference": 0.3544,
+     "low": 0.2273,
+     "high": 0.4795,
+     "groups": 41
+    },
+    "missing boundaries": {
+     "difference": -1.3418,
+     "low": -2.1808,
+     "high": -0.4167,
+     "groups": 41
+    },
+    "additional boundaries": {
+     "difference": -2.1899,
+     "low": -4.8764,
+     "high": -0.2169,
+     "groups": 41
+    }
+   },
+   "printed, known": {
+    "boundary F1 @2%": {
+     "difference": 0.122,
+     "low": 0.0863,
+     "high": 0.1542,
+     "groups": 50
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1239,
+     "low": 0.0961,
+     "high": 0.1514,
+     "groups": 50
+    },
+    "boundary F1 @3%": {
+     "difference": 0.1156,
+     "low": 0.0799,
+     "high": 0.1482,
+     "groups": 50
+    },
+    "structure right": {
+     "difference": 0.6667,
+     "low": 0.5798,
+     "high": 0.7519,
+     "groups": 50
+    },
+    "column counts right": {
+     "difference": 0.7,
+     "low": 0.6172,
+     "high": 0.7807,
+     "groups": 50
+    },
+    "missing boundaries": {
+     "difference": -2.05,
+     "low": -2.8541,
+     "high": -1.1485,
+     "groups": 50
+    },
+    "additional boundaries": {
+     "difference": -2.6833,
+     "low": -3.2,
+     "high": -2.0894,
+     "groups": 50
+    }
+   },
+   "printed, rare": {
+    "boundary F1 @2%": {
+     "difference": 0.0479,
+     "low": -0.1139,
+     "high": 0.1393,
+     "groups": 8
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0644,
+     "low": -0.0886,
+     "high": 0.1599,
+     "groups": 8
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0523,
+     "low": -0.1131,
+     "high": 0.1445,
+     "groups": 8
+    },
+    "structure right": {
+     "difference": 0.3636,
+     "low": -0.1111,
+     "high": 0.6667,
+     "groups": 8
+    },
+    "column counts right": {
+     "difference": 0.4545,
+     "low": -0.1111,
+     "high": 0.8125,
+     "groups": 8
+    },
+    "missing boundaries": {
+     "difference": -0.4545,
+     "low": -2.6364,
+     "high": 2.8889,
+     "groups": 8
+    },
+    "additional boundaries": {
+     "difference": -1.2727,
+     "low": -4.0,
+     "high": 2.5,
+     "groups": 8
+    }
+   },
+   "printed, absent": {
+    "boundary F1 @2%": {
+     "difference": 0.0773,
+     "low": -0.0318,
+     "high": 0.1699,
+     "groups": 4
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0999,
+     "low": -0.008,
+     "high": 0.1919,
+     "groups": 4
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0799,
+     "low": -0.0194,
+     "high": 0.1726,
+     "groups": 4
+    },
+    "structure right": {
+     "difference": 0.2105,
+     "low": 0.0,
+     "high": 0.3333,
+     "groups": 4
+    },
+    "column counts right": {
+     "difference": 0.6316,
+     "low": 0.3333,
+     "high": 0.72,
+     "groups": 4
+    },
+    "missing boundaries": {
+     "difference": -1.6053,
+     "low": -3.3,
+     "high": -0.1818,
+     "groups": 4
+    },
+    "additional boundaries": {
+     "difference": -1.6316,
+     "low": -3.8571,
+     "high": 1.3636,
+     "groups": 4
+    }
+   }
+  },
+  "M6b minus M5": {
+   "all": {
+    "boundary F1 @2%": {
+     "difference": 0.0427,
+     "low": 0.0226,
+     "high": 0.0625,
+     "groups": 68
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0606,
+     "low": 0.0422,
+     "high": 0.0778,
+     "groups": 68
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0381,
+     "low": 0.0161,
+     "high": 0.0588,
+     "groups": 68
+    },
+    "structure right": {
+     "difference": 0.212,
+     "low": 0.1255,
+     "high": 0.2912,
+     "groups": 68
+    },
+    "column counts right": {
+     "difference": 0.28,
+     "low": 0.1676,
+     "high": 0.3791,
+     "groups": 68
+    },
+    "missing boundaries": {
+     "difference": -0.672,
+     "low": -0.9538,
+     "high": -0.3333,
+     "groups": 68
+    },
+    "additional boundaries": {
+     "difference": -0.844,
+     "low": -1.562,
+     "high": -0.2294,
+     "groups": 68
+    }
+   },
+   "printed": {
+    "boundary F1 @2%": {
+     "difference": 0.0225,
+     "low": -0.0006,
+     "high": 0.0406,
+     "groups": 53
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0451,
+     "low": 0.0199,
+     "high": 0.0648,
+     "groups": 53
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0188,
+     "low": -0.005,
+     "high": 0.0388,
+     "groups": 53
+    },
+    "structure right": {
+     "difference": 0.1813,
+     "low": 0.0547,
+     "high": 0.2813,
+     "groups": 53
+    },
+    "column counts right": {
+     "difference": 0.2398,
+     "low": 0.0804,
+     "high": 0.3743,
+     "groups": 53
+    },
+    "missing boundaries": {
+     "difference": -0.4561,
+     "low": -0.7824,
+     "high": 0.0,
+     "groups": 53
+    },
+    "additional boundaries": {
+     "difference": -0.4678,
+     "low": -0.9775,
+     "high": 0.123,
+     "groups": 53
+    }
+   },
+   "hand-drawn": {
+    "boundary F1 @2%": {
+     "difference": 0.0865,
+     "low": 0.0346,
+     "high": 0.1381,
+     "groups": 41
+    },
+    "boundary F1 @1%": {
+     "difference": 0.094,
+     "low": 0.0501,
+     "high": 0.1344,
+     "groups": 41
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0798,
+     "low": 0.0277,
+     "high": 0.1314,
+     "groups": 41
+    },
+    "structure right": {
+     "difference": 0.2785,
+     "low": 0.1613,
+     "high": 0.3971,
+     "groups": 41
+    },
+    "column counts right": {
+     "difference": 0.3671,
+     "low": 0.24,
+     "high": 0.4891,
+     "groups": 41
+    },
+    "missing boundaries": {
+     "difference": -1.1392,
+     "low": -1.92,
+     "high": -0.2727,
+     "groups": 41
+    },
+    "additional boundaries": {
+     "difference": -1.6582,
+     "low": -3.7353,
+     "high": -0.075,
+     "groups": 41
+    }
+   },
+   "printed, known": {
+    "boundary F1 @2%": {
+     "difference": 0.0118,
+     "low": 0.001,
+     "high": 0.0239,
+     "groups": 50
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0332,
+     "low": 0.0193,
+     "high": 0.0479,
+     "groups": 50
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0048,
+     "low": -0.0053,
+     "high": 0.0153,
+     "groups": 50
+    },
+    "structure right": {
+     "difference": 0.1917,
+     "low": 0.0396,
+     "high": 0.3171,
+     "groups": 50
+    },
+    "column counts right": {
+     "difference": 0.1417,
+     "low": 0.0312,
+     "high": 0.2459,
+     "groups": 50
+    },
+    "missing boundaries": {
+     "difference": -0.3333,
+     "low": -0.6618,
+     "high": -0.0588,
+     "groups": 50
+    },
+    "additional boundaries": {
+     "difference": -0.1083,
+     "low": -0.3204,
+     "high": 0.0787,
+     "groups": 50
+    }
+   },
+   "printed, rare": {
+    "boundary F1 @2%": {
+     "difference": 0.0039,
+     "low": -0.1434,
+     "high": 0.1192,
+     "groups": 8
+    },
+    "boundary F1 @1%": {
+     "difference": 0.037,
+     "low": -0.1086,
+     "high": 0.1528,
+     "groups": 8
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0082,
+     "low": -0.1386,
+     "high": 0.1226,
+     "groups": 8
+    },
+    "structure right": {
+     "difference": -0.0909,
+     "low": -0.375,
+     "high": 0.2,
+     "groups": 8
+    },
+    "column counts right": {
+     "difference": 0.0,
+     "low": -0.3,
+     "high": 0.2308,
+     "groups": 8
+    },
+    "missing boundaries": {
+     "difference": 0.5455,
+     "low": -1.5455,
+     "high": 3.3,
+     "groups": 8
+    },
+    "additional boundaries": {
+     "difference": -0.3636,
+     "low": -3.6154,
+     "high": 3.1111,
+     "groups": 8
+    }
+   },
+   "printed, absent": {
+    "boundary F1 @2%": {
+     "difference": 0.0601,
+     "low": -0.0736,
+     "high": 0.0813,
+     "groups": 4
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0847,
+     "low": -0.0487,
+     "high": 0.112,
+     "groups": 4
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0642,
+     "low": -0.0693,
+     "high": 0.085,
+     "groups": 4
+    },
+    "structure right": {
+     "difference": 0.2105,
+     "low": 0.0,
+     "high": 0.3333,
+     "groups": 4
+    },
+    "column counts right": {
+     "difference": 0.6053,
+     "low": 0.3333,
+     "high": 0.6286,
+     "groups": 4
+    },
+    "missing boundaries": {
+     "difference": -1.0789,
+     "low": -1.4,
+     "high": 1.6667,
+     "groups": 4
+    },
+    "additional boundaries": {
+     "difference": -1.6053,
+     "low": -3.2857,
+     "high": 1.5455,
+     "groups": 4
+    }
+   }
+  },
+  "M6b minus M6a": {
+   "all": {
+    "boundary F1 @2%": {
+     "difference": 0.0046,
+     "low": -0.0057,
+     "high": 0.0164,
+     "groups": 68
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0134,
+     "low": 0.0012,
+     "high": 0.0253,
+     "groups": 68
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0043,
+     "low": -0.0067,
+     "high": 0.0164,
+     "groups": 68
+    },
+    "structure right": {
+     "difference": 0.036,
+     "low": -0.0138,
+     "high": 0.0923,
+     "groups": 68
+    },
+    "column counts right": {
+     "difference": 0.032,
+     "low": -0.0037,
+     "high": 0.0703,
+     "groups": 68
+    },
+    "missing boundaries": {
+     "difference": -0.112,
+     "low": -0.3507,
+     "high": 0.1022,
+     "groups": 68
+    },
+    "additional boundaries": {
+     "difference": 0.056,
+     "low": -0.1789,
+     "high": 0.2664,
+     "groups": 68
+    }
+   },
+   "printed": {
+    "boundary F1 @2%": {
+     "difference": 0.0,
+     "low": -0.0092,
+     "high": 0.0103,
+     "groups": 53
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0097,
+     "low": -0.0041,
+     "high": 0.0218,
+     "groups": 53
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0006,
+     "low": -0.0103,
+     "high": 0.0097,
+     "groups": 53
+    },
+    "structure right": {
+     "difference": 0.0409,
+     "low": -0.0259,
+     "high": 0.1143,
+     "groups": 53
+    },
+    "column counts right": {
+     "difference": 0.0351,
+     "low": -0.0057,
+     "high": 0.0854,
+     "groups": 53
+    },
+    "missing boundaries": {
+     "difference": -0.0058,
+     "low": -0.2074,
+     "high": 0.1833,
+     "groups": 53
+    },
+    "additional boundaries": {
+     "difference": 0.0234,
+     "low": -0.2053,
+     "high": 0.2338,
+     "groups": 53
+    }
+   },
+   "hand-drawn": {
+    "boundary F1 @2%": {
+     "difference": 0.0145,
+     "low": -0.0131,
+     "high": 0.0405,
+     "groups": 41
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0212,
+     "low": -0.0043,
+     "high": 0.0458,
+     "groups": 41
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0151,
+     "low": -0.0142,
+     "high": 0.0421,
+     "groups": 41
+    },
+    "structure right": {
+     "difference": 0.0253,
+     "low": -0.0506,
+     "high": 0.1042,
+     "groups": 41
+    },
+    "column counts right": {
+     "difference": 0.0253,
+     "low": -0.0541,
+     "high": 0.1045,
+     "groups": 41
+    },
+    "missing boundaries": {
+     "difference": -0.3418,
+     "low": -0.8572,
+     "high": 0.2308,
+     "groups": 41
+    },
+    "additional boundaries": {
+     "difference": 0.1266,
+     "low": -0.3816,
+     "high": 0.6945,
+     "groups": 41
+    }
+   },
+   "printed, known": {
+    "boundary F1 @2%": {
+     "difference": 0.0053,
+     "low": -0.0032,
+     "high": 0.0177,
+     "groups": 50
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0086,
+     "low": -0.0048,
+     "high": 0.024,
+     "groups": 50
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0044,
+     "low": -0.0052,
+     "high": 0.0172,
+     "groups": 50
+    },
+    "structure right": {
+     "difference": 0.1,
+     "low": 0.0424,
+     "high": 0.1635,
+     "groups": 50
+    },
+    "column counts right": {
+     "difference": 0.0667,
+     "low": 0.0177,
+     "high": 0.1238,
+     "groups": 50
+    },
+    "missing boundaries": {
+     "difference": -0.1083,
+     "low": -0.3412,
+     "high": 0.0411,
+     "groups": 50
+    },
+    "additional boundaries": {
+     "difference": -0.0917,
+     "low": -0.3736,
+     "high": 0.1191,
+     "groups": 50
+    }
+   },
+   "printed, rare": {
+    "boundary F1 @2%": {
+     "difference": -0.0499,
+     "low": -0.1747,
+     "high": 0.0,
+     "groups": 8
+    },
+    "boundary F1 @1%": {
+     "difference": -0.0382,
+     "low": -0.1429,
+     "high": 0.0151,
+     "groups": 8
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0499,
+     "low": -0.1747,
+     "high": 0.0,
+     "groups": 8
+    },
+    "structure right": {
+     "difference": -0.0909,
+     "low": -0.3333,
+     "high": 0.0,
+     "groups": 8
+    },
+    "column counts right": {
+     "difference": -0.0909,
+     "low": -0.3333,
+     "high": 0.0,
+     "groups": 8
+    },
+    "missing boundaries": {
+     "difference": 1.0909,
+     "low": 0.0,
+     "high": 3.6687,
+     "groups": 8
+    },
+    "additional boundaries": {
+     "difference": 1.0,
+     "low": 0.0,
+     "high": 3.6667,
+     "groups": 8
+    }
+   },
+   "printed, absent": {
+    "boundary F1 @2%": {
+     "difference": -0.002,
+     "low": -0.0031,
+     "high": 0.0034,
+     "groups": 4
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0276,
+     "low": 0.0053,
+     "high": 0.0319,
+     "groups": 4
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0023,
+     "low": -0.0053,
+     "high": 0.0019,
+     "groups": 4
+    },
+    "structure right": {
+     "difference": -0.1053,
+     "low": -0.1446,
+     "high": 0.0,
+     "groups": 4
+    },
+    "column counts right": {
+     "difference": -0.0263,
+     "low": -0.0361,
+     "high": 0.0,
+     "groups": 4
+    },
+    "missing boundaries": {
+     "difference": 0.0,
+     "low": -0.6667,
+     "high": 0.0714,
+     "groups": 4
+    },
+    "additional boundaries": {
+     "difference": 0.1053,
+     "low": -0.1111,
+     "high": 0.6667,
+     "groups": 4
+    }
+   }
+  },
+  "M6b+R minus M6b": {
+   "all": {
+    "boundary F1 @2%": {
+     "difference": -0.0095,
+     "low": -0.0196,
+     "high": -0.0014,
+     "groups": 68
+    },
+    "boundary F1 @1%": {
+     "difference": -0.0072,
+     "low": -0.0152,
+     "high": -0.0006,
+     "groups": 68
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0091,
+     "low": -0.0196,
+     "high": -0.0007,
+     "groups": 68
+    },
+    "structure right": {
+     "difference": 0.0,
+     "low": -0.0288,
+     "high": 0.0363,
+     "groups": 68
+    },
+    "column counts right": {
+     "difference": -0.012,
+     "low": -0.052,
+     "high": 0.0376,
+     "groups": 68
+    },
+    "missing boundaries": {
+     "difference": 0.356,
+     "low": 0.1972,
+     "high": 0.5615,
+     "groups": 68
+    },
+    "additional boundaries": {
+     "difference": -0.124,
+     "low": -0.2878,
+     "high": 0.0605,
+     "groups": 68
+    }
+   },
+   "printed": {
+    "boundary F1 @2%": {
+     "difference": -0.0071,
+     "low": -0.0203,
+     "high": 0.0023,
+     "groups": 53
+    },
+    "boundary F1 @1%": {
+     "difference": -0.0064,
+     "low": -0.0169,
+     "high": 0.0019,
+     "groups": 53
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0073,
+     "low": -0.0212,
+     "high": 0.0023,
+     "groups": 53
+    },
+    "structure right": {
+     "difference": 0.0058,
+     "low": -0.0237,
+     "high": 0.0473,
+     "groups": 53
+    },
+    "column counts right": {
+     "difference": -0.0117,
+     "low": -0.0552,
+     "high": 0.042,
+     "groups": 53
+    },
+    "missing boundaries": {
+     "difference": 0.2105,
+     "low": 0.0246,
+     "high": 0.4747,
+     "groups": 53
+    },
+    "additional boundaries": {
+     "difference": 0.0409,
+     "low": -0.1503,
+     "high": 0.2961,
+     "groups": 53
+    }
+   },
+   "hand-drawn": {
+    "boundary F1 @2%": {
+     "difference": -0.0148,
+     "low": -0.0374,
+     "high": 0.002,
+     "groups": 41
+    },
+    "boundary F1 @1%": {
+     "difference": -0.009,
+     "low": -0.0228,
+     "high": 0.0028,
+     "groups": 41
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0131,
+     "low": -0.0361,
+     "high": 0.0043,
+     "groups": 41
+    },
+    "structure right": {
+     "difference": -0.0127,
+     "low": -0.0753,
+     "high": 0.0556,
+     "groups": 41
+    },
+    "column counts right": {
+     "difference": -0.0127,
+     "low": -0.1011,
+     "high": 0.0896,
+     "groups": 41
+    },
+    "missing boundaries": {
+     "difference": 0.6709,
+     "low": 0.3625,
+     "high": 1.092,
+     "groups": 41
+    },
+    "additional boundaries": {
+     "difference": -0.481,
+     "low": -0.7361,
+     "high": -0.2674,
+     "groups": 41
+    }
+   },
+   "printed, known": {
+    "boundary F1 @2%": {
+     "difference": -0.0061,
+     "low": -0.0242,
+     "high": 0.0029,
+     "groups": 50
+    },
+    "boundary F1 @1%": {
+     "difference": -0.0048,
+     "low": -0.0192,
+     "high": 0.0026,
+     "groups": 50
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0066,
+     "low": -0.0256,
+     "high": 0.0029,
+     "groups": 50
+    },
+    "structure right": {
+     "difference": 0.0083,
+     "low": -0.0292,
+     "high": 0.0583,
+     "groups": 50
+    },
+    "column counts right": {
+     "difference": 0.0,
+     "low": -0.05,
+     "high": 0.056,
+     "groups": 50
+    },
+    "missing boundaries": {
+     "difference": 0.175,
+     "low": 0.0,
+     "high": 0.5338,
+     "groups": 50
+    },
+    "additional boundaries": {
+     "difference": 0.05,
+     "low": -0.1473,
+     "high": 0.4029,
+     "groups": 50
+    }
+   },
+   "printed, rare": {
+    "boundary F1 @2%": {
+     "difference": -0.0034,
+     "low": -0.0255,
+     "high": 0.011,
+     "groups": 8
+    },
+    "boundary F1 @1%": {
+     "difference": -0.0053,
+     "low": -0.0316,
+     "high": 0.011,
+     "groups": 8
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0034,
+     "low": -0.0255,
+     "high": 0.011,
+     "groups": 8
+    },
+    "structure right": {
+     "difference": 0.0909,
+     "low": 0.0,
+     "high": 0.2727,
+     "groups": 8
+    },
+    "column counts right": {
+     "difference": 0.0909,
+     "low": 0.0,
+     "high": 0.2727,
+     "groups": 8
+    },
+    "missing boundaries": {
+     "difference": 0.2727,
+     "low": 0.0,
+     "high": 1.0,
+     "groups": 8
+    },
+    "additional boundaries": {
+     "difference": -0.0909,
+     "low": -0.2727,
+     "high": 0.0,
+     "groups": 8
+    }
+   },
+   "printed, absent": {
+    "boundary F1 @2%": {
+     "difference": -0.0114,
+     "low": -0.0181,
+     "high": 0.0155,
+     "groups": 4
+    },
+    "boundary F1 @1%": {
+     "difference": -0.0119,
+     "low": -0.0184,
+     "high": 0.0132,
+     "groups": 4
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0112,
+     "low": -0.018,
+     "high": 0.0163,
+     "groups": 4
+    },
+    "structure right": {
+     "difference": -0.0263,
+     "low": -0.0361,
+     "high": 0.0,
+     "groups": 4
+    },
+    "column counts right": {
+     "difference": -0.0789,
+     "low": -0.1084,
+     "high": 0.0,
+     "groups": 4
+    },
+    "missing boundaries": {
+     "difference": 0.3158,
+     "low": 0.0,
+     "high": 0.4667,
+     "groups": 4
+    },
+    "additional boundaries": {
+     "difference": 0.0526,
+     "low": -1.3333,
+     "high": 0.2143,
+     "groups": 4
+    }
+   }
+  },
+  "M6a+R minus M6a": {
+   "all": {
+    "boundary F1 @2%": {
+     "difference": -0.0088,
+     "low": -0.021,
+     "high": 0.0018,
+     "groups": 68
+    },
+    "boundary F1 @1%": {
+     "difference": -0.0092,
+     "low": -0.0183,
+     "high": -0.0011,
+     "groups": 68
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0094,
+     "low": -0.0215,
+     "high": 0.0011,
+     "groups": 68
+    },
+    "structure right": {
+     "difference": 0.012,
+     "low": -0.0153,
+     "high": 0.0377,
+     "groups": 68
+    },
+    "column counts right": {
+     "difference": 0.0,
+     "low": -0.0398,
+     "high": 0.0324,
+     "groups": 68
+    },
+    "missing boundaries": {
+     "difference": 0.176,
+     "low": -0.0352,
+     "high": 0.4346,
+     "groups": 68
+    },
+    "additional boundaries": {
+     "difference": 0.284,
+     "low": 0.1059,
+     "high": 0.5018,
+     "groups": 68
+    }
+   },
+   "printed": {
+    "boundary F1 @2%": {
+     "difference": -0.0142,
+     "low": -0.03,
+     "high": -0.0016,
+     "groups": 53
+    },
+    "boundary F1 @1%": {
+     "difference": -0.0119,
+     "low": -0.0239,
+     "high": -0.0019,
+     "groups": 53
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0144,
+     "low": -0.0303,
+     "high": -0.0016,
+     "groups": 53
+    },
+    "structure right": {
+     "difference": 0.0175,
+     "low": -0.0222,
+     "high": 0.0567,
+     "groups": 53
+    },
+    "column counts right": {
+     "difference": -0.0117,
+     "low": -0.0684,
+     "high": 0.0359,
+     "groups": 53
+    },
+    "missing boundaries": {
+     "difference": 0.2924,
+     "low": 0.0127,
+     "high": 0.6535,
+     "groups": 53
+    },
+    "additional boundaries": {
+     "difference": 0.3275,
+     "low": 0.0732,
+     "high": 0.6379,
+     "groups": 53
+    }
+   },
+   "hand-drawn": {
+    "boundary F1 @2%": {
+     "difference": 0.0027,
+     "low": -0.0169,
+     "high": 0.019,
+     "groups": 41
+    },
+    "boundary F1 @1%": {
+     "difference": -0.0034,
+     "low": -0.0207,
+     "high": 0.0074,
+     "groups": 41
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0016,
+     "low": -0.0175,
+     "high": 0.0165,
+     "groups": 41
+    },
+    "structure right": {
+     "difference": 0.0,
+     "low": -0.039,
+     "high": 0.0337,
+     "groups": 41
+    },
+    "column counts right": {
+     "difference": 0.0253,
+     "low": -0.025,
+     "high": 0.0723,
+     "groups": 41
+    },
+    "missing boundaries": {
+     "difference": -0.0759,
+     "low": -0.2949,
+     "high": 0.1667,
+     "groups": 41
+    },
+    "additional boundaries": {
+     "difference": 0.1899,
+     "low": 0.0125,
+     "high": 0.4493,
+     "groups": 41
+    }
+   },
+   "printed, known": {
+    "boundary F1 @2%": {
+     "difference": -0.0127,
+     "low": -0.0348,
+     "high": 0.0033,
+     "groups": 50
+    },
+    "boundary F1 @1%": {
+     "difference": -0.0104,
+     "low": -0.0274,
+     "high": 0.0018,
+     "groups": 50
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0127,
+     "low": -0.0348,
+     "high": 0.0032,
+     "groups": 50
+    },
+    "structure right": {
+     "difference": 0.025,
+     "low": -0.031,
+     "high": 0.0776,
+     "groups": 50
+    },
+    "column counts right": {
+     "difference": -0.0167,
+     "low": -0.0889,
+     "high": 0.0522,
+     "groups": 50
+    },
+    "missing boundaries": {
+     "difference": 0.275,
+     "low": -0.0885,
+     "high": 0.7704,
+     "groups": 50
+    },
+    "additional boundaries": {
+     "difference": 0.3083,
+     "low": -0.0269,
+     "high": 0.7429,
+     "groups": 50
+    }
+   },
+   "printed, rare": {
+    "boundary F1 @2%": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "groups": 8
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "groups": 8
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "groups": 8
+    },
+    "structure right": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "groups": 8
+    },
+    "column counts right": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "groups": 8
+    },
+    "missing boundaries": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "groups": 8
+    },
+    "additional boundaries": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "groups": 8
+    }
+   },
+   "printed, absent": {
+    "boundary F1 @2%": {
+     "difference": -0.0236,
+     "low": -0.0483,
+     "high": 0.0,
+     "groups": 4
+    },
+    "boundary F1 @1%": {
+     "difference": -0.021,
+     "low": -0.0376,
+     "high": 0.0,
+     "groups": 4
+    },
+    "boundary F1 @3%": {
+     "difference": -0.0248,
+     "low": -0.0537,
+     "high": 0.0,
+     "groups": 4
+    },
+    "structure right": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "groups": 4
+    },
+    "column counts right": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "groups": 4
+    },
+    "missing boundaries": {
+     "difference": 0.4474,
+     "low": 0.0,
+     "high": 1.0385,
+     "groups": 4
+    },
+    "additional boundaries": {
+     "difference": 0.5,
+     "low": 0.0,
+     "high": 1.0385,
+     "groups": 4
+    }
+   }
+  },
+  "M6a minus M3": {
+   "all": {
+    "boundary F1 @2%": {
+     "difference": 0.0548,
+     "low": 0.0321,
+     "high": 0.0772,
+     "groups": 68
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0893,
+     "low": 0.0656,
+     "high": 0.1142,
+     "groups": 68
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0472,
+     "low": 0.0239,
+     "high": 0.0695,
+     "groups": 68
+    },
+    "structure right": {
+     "difference": 0.16,
+     "low": 0.0693,
+     "high": 0.2357,
+     "groups": 68
+    },
+    "column counts right": {
+     "difference": 0.22,
+     "low": 0.0931,
+     "high": 0.336,
+     "groups": 68
+    },
+    "missing boundaries": {
+     "difference": -0.86,
+     "low": -1.2241,
+     "high": -0.4244,
+     "groups": 68
+    },
+    "additional boundaries": {
+     "difference": -1.308,
+     "low": -2.2249,
+     "high": -0.5833,
+     "groups": 68
+    }
+   },
+   "printed": {
+    "boundary F1 @2%": {
+     "difference": 0.0417,
+     "low": 0.0169,
+     "high": 0.062,
+     "groups": 53
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0908,
+     "low": 0.0615,
+     "high": 0.1219,
+     "groups": 53
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0343,
+     "low": 0.0087,
+     "high": 0.0552,
+     "groups": 53
+    },
+    "structure right": {
+     "difference": 0.117,
+     "low": -0.0323,
+     "high": 0.2305,
+     "groups": 53
+    },
+    "column counts right": {
+     "difference": 0.1696,
+     "low": -0.0195,
+     "high": 0.3352,
+     "groups": 53
+    },
+    "missing boundaries": {
+     "difference": -0.807,
+     "low": -1.1401,
+     "high": -0.3596,
+     "groups": 53
+    },
+    "additional boundaries": {
+     "difference": -0.8596,
+     "low": -1.4321,
+     "high": -0.2395,
+     "groups": 53
+    }
+   },
+   "hand-drawn": {
+    "boundary F1 @2%": {
+     "difference": 0.0833,
+     "low": 0.0321,
+     "high": 0.1375,
+     "groups": 41
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0859,
+     "low": 0.0438,
+     "high": 0.1272,
+     "groups": 41
+    },
+    "boundary F1 @3%": {
+     "difference": 0.075,
+     "low": 0.0234,
+     "high": 0.1287,
+     "groups": 41
+    },
+    "structure right": {
+     "difference": 0.2532,
+     "low": 0.1356,
+     "high": 0.378,
+     "groups": 41
+    },
+    "column counts right": {
+     "difference": 0.3291,
+     "low": 0.1975,
+     "high": 0.4521,
+     "groups": 41
+    },
+    "missing boundaries": {
+     "difference": -0.9747,
+     "low": -1.8846,
+     "high": -0.0294,
+     "groups": 41
+    },
+    "additional boundaries": {
+     "difference": -2.2785,
+     "low": -4.8988,
+     "high": -0.4531,
+     "groups": 41
+    }
+   },
+   "printed, known": {
+    "boundary F1 @2%": {
+     "difference": 0.0244,
+     "low": 0.0043,
+     "high": 0.0431,
+     "groups": 50
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0895,
+     "low": 0.0554,
+     "high": 0.1199,
+     "groups": 50
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0123,
+     "low": -0.0054,
+     "high": 0.0278,
+     "groups": 50
+    },
+    "structure right": {
+     "difference": 0.0583,
+     "low": -0.0901,
+     "high": 0.1885,
+     "groups": 50
+    },
+    "column counts right": {
+     "difference": 0.0333,
+     "low": -0.094,
+     "high": 0.1458,
+     "groups": 50
+    },
+    "missing boundaries": {
+     "difference": -0.5083,
+     "low": -0.874,
+     "high": -0.0957,
+     "groups": 50
+    },
+    "additional boundaries": {
+     "difference": -0.4333,
+     "low": -0.8974,
+     "high": 0.0154,
+     "groups": 50
+    }
+   },
+   "printed, rare": {
+    "boundary F1 @2%": {
+     "difference": 0.0886,
+     "low": -0.0045,
+     "high": 0.2291,
+     "groups": 8
+    },
+    "boundary F1 @1%": {
+     "difference": 0.1738,
+     "low": 0.0716,
+     "high": 0.3079,
+     "groups": 8
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0892,
+     "low": 0.0,
+     "high": 0.2291,
+     "groups": 8
+    },
+    "structure right": {
+     "difference": 0.0909,
+     "low": -0.1667,
+     "high": 0.4444,
+     "groups": 8
+    },
+    "column counts right": {
+     "difference": 0.0909,
+     "low": 0.0,
+     "high": 0.2727,
+     "groups": 8
+    },
+    "missing boundaries": {
+     "difference": -1.0,
+     "low": -2.7778,
+     "high": 0.0833,
+     "groups": 8
+    },
+    "additional boundaries": {
+     "difference": -2.0909,
+     "low": -6.3636,
+     "high": 0.1667,
+     "groups": 8
+    }
+   },
+   "printed, absent": {
+    "boundary F1 @2%": {
+     "difference": 0.0793,
+     "low": -0.0352,
+     "high": 0.169,
+     "groups": 4
+    },
+    "boundary F1 @1%": {
+     "difference": 0.0723,
+     "low": -0.0359,
+     "high": 0.1721,
+     "groups": 4
+    },
+    "boundary F1 @3%": {
+     "difference": 0.0822,
+     "low": -0.0185,
+     "high": 0.1737,
+     "groups": 4
+    },
+    "structure right": {
+     "difference": 0.3158,
+     "low": 0.0,
+     "high": 0.4242,
+     "groups": 4
+    },
+    "column counts right": {
+     "difference": 0.6579,
+     "low": 0.3333,
+     "high": 0.72,
+     "groups": 4
+    },
+    "missing boundaries": {
+     "difference": -1.6053,
+     "low": -3.1,
+     "high": -0.1818,
+     "groups": 4
+    },
+    "additional boundaries": {
+     "difference": -1.7368,
+     "low": -4.5,
+     "high": 1.6364,
+     "groups": 4
+    }
+   }
+  }
+ },
+ "M6b against M3": {
+  "all": {
+   "pages": 250,
+   "corrected": 65,
+   "broken": 16,
+   "line errors before": 1056,
+   "after": 500,
+   "removed": 725,
+   "introduced": 169
+  },
+  "printed": {
+   "pages": 171,
+   "corrected": 40,
+   "broken": 13,
+   "line errors before": 529,
+   "after": 247,
+   "removed": 363,
+   "introduced": 81
+  },
+  "hand-drawn": {
+   "pages": 79,
+   "corrected": 25,
+   "broken": 3,
+   "line errors before": 527,
+   "after": 253,
+   "removed": 362,
+   "introduced": 88
+  },
+  "printed, known": {
+   "pages": 120,
+   "corrected": 30,
+   "broken": 11,
+   "line errors before": 244,
+   "after": 107,
+   "removed": 177,
+   "introduced": 40
+  },
+  "printed, rare": {
+   "pages": 11,
+   "corrected": 2,
+   "broken": 2,
+   "line errors before": 38,
+   "after": 27,
+   "removed": 35,
+   "introduced": 24
+  },
+  "printed, absent": {
+   "pages": 38,
+   "corrected": 8,
+   "broken": 0,
+   "line errors before": 221,
+   "after": 98,
+   "removed": 140,
+   "introduced": 17
+  }
+ },
+ "M6b against M4c": {
+  "all": {
+   "pages": 250,
+   "corrected": 65,
+   "broken": 15,
+   "line errors before": 988,
+   "after": 500,
+   "removed": 658,
+   "introduced": 170
+  },
+  "printed": {
+   "pages": 171,
+   "corrected": 39,
+   "broken": 12,
+   "line errors before": 473,
+   "after": 247,
+   "removed": 306,
+   "introduced": 80
+  },
+  "hand-drawn": {
+   "pages": 79,
+   "corrected": 26,
+   "broken": 3,
+   "line errors before": 515,
+   "after": 253,
+   "removed": 352,
+   "introduced": 90
+  },
+  "printed, known": {
+   "pages": 120,
+   "corrected": 29,
+   "broken": 10,
+   "line errors before": 170,
+   "after": 107,
+   "removed": 102,
+   "introduced": 39
+  },
+  "printed, rare": {
+   "pages": 11,
+   "corrected": 1,
+   "broken": 2,
+   "line errors before": 25,
+   "after": 27,
+   "removed": 22,
+   "introduced": 24
+  },
+  "printed, absent": {
+   "pages": 38,
+   "corrected": 8,
+   "broken": 0,
+   "line errors before": 259,
+   "after": 98,
+   "removed": 178,
+   "introduced": 17
+  }
+ },
+ "recovery": {
+  "all": {
+   "true lines": 4770,
+   "missed by M0+ and M2-5": 199,
+   "of these without any candidate": 71,
+   "M4c": {
+    "recovered": 29,
+    "share": 0.1457,
+    "recovered without candidate": 0,
+    "lost, though M0+ or M2-5 had it": 162,
+    "wrong lines per page": 2.22
+   },
+   "M6a": {
+    "recovered": 123,
+    "share": 0.6181,
+    "recovered without candidate": 29,
+    "lost, though M0+ or M2-5 had it": 76,
+    "wrong lines per page": 0.984
+   },
+   "M6b": {
+    "recovered": 127,
+    "share": 0.6382,
+    "recovered without candidate": 32,
+    "lost, though M0+ or M2-5 had it": 49,
+    "wrong lines per page": 1.04
+   },
+   "M6a+R": {
+    "recovered": 136,
+    "share": 0.6834,
+    "recovered without candidate": 37,
+    "lost, though M0+ or M2-5 had it": 62,
+    "wrong lines per page": 1.268
+   },
+   "M6b+R": {
+    "recovered": 109,
+    "share": 0.5477,
+    "recovered without candidate": 26,
+    "lost, though M0+ or M2-5 had it": 95,
+    "wrong lines per page": 0.916
+   },
+   "M3": {
+    "wrong lines per page": 2.292
+   }
+  },
+  "printed": {
+   "true lines": 3399,
+   "missed by M0+ and M2-5": 89,
+   "of these without any candidate": 35,
+   "M4c": {
+    "recovered": 24,
+    "share": 0.2697,
+    "recovered without candidate": 0,
+    "lost, though M0+ or M2-5 had it": 101,
+    "wrong lines per page": 1.509
+   },
+   "M6a": {
+    "recovered": 51,
+    "share": 0.573,
+    "recovered without candidate": 14,
+    "lost, though M0+ or M2-5 had it": 33,
+    "wrong lines per page": 0.754
+   },
+   "M6b": {
+    "recovered": 50,
+    "share": 0.5618,
+    "recovered without candidate": 12,
+    "lost, though M0+ or M2-5 had it": 24,
+    "wrong lines per page": 0.778
+   },
+   "M6a+R": {
+    "recovered": 52,
+    "share": 0.5843,
+    "recovered without candidate": 14,
+    "lost, though M0+ or M2-5 had it": 22,
+    "wrong lines per page": 1.082
+   },
+   "M6b+R": {
+    "recovered": 48,
+    "share": 0.5393,
+    "recovered without candidate": 12,
+    "lost, though M0+ or M2-5 had it": 31,
+    "wrong lines per page": 0.819
+   },
+   "M3": {
+    "wrong lines per page": 1.614
+   }
+  },
+  "hand-drawn": {
+   "true lines": 1371,
+   "missed by M0+ and M2-5": 110,
+   "of these without any candidate": 36,
+   "M4c": {
+    "recovered": 5,
+    "share": 0.0455,
+    "recovered without candidate": 0,
+    "lost, though M0+ or M2-5 had it": 61,
+    "wrong lines per page": 3.759
+   },
+   "M6a": {
+    "recovered": 72,
+    "share": 0.6545,
+    "recovered without candidate": 15,
+    "lost, though M0+ or M2-5 had it": 43,
+    "wrong lines per page": 1.481
+   },
+   "M6b": {
+    "recovered": 77,
+    "share": 0.7,
+    "recovered without candidate": 20,
+    "lost, though M0+ or M2-5 had it": 25,
+    "wrong lines per page": 1.608
+   },
+   "M6a+R": {
+    "recovered": 84,
+    "share": 0.7636,
+    "recovered without candidate": 23,
+    "lost, though M0+ or M2-5 had it": 40,
+    "wrong lines per page": 1.671
+   },
+   "M6b+R": {
+    "recovered": 61,
+    "share": 0.5545,
+    "recovered without candidate": 14,
+    "lost, though M0+ or M2-5 had it": 64,
+    "wrong lines per page": 1.127
+   },
+   "M3": {
+    "wrong lines per page": 3.759
+   }
+  },
+  "printed, known": {
+   "true lines": 2344,
+   "missed by M0+ and M2-5": 36,
+   "of these without any candidate": 8,
+   "M4c": {
+    "recovered": 20,
+    "share": 0.5556,
+    "recovered without candidate": 0,
+    "lost, though M0+ or M2-5 had it": 44,
+    "wrong lines per page": 0.717
+   },
+   "M6a": {
+    "recovered": 28,
+    "share": 0.7778,
+    "recovered without candidate": 5,
+    "lost, though M0+ or M2-5 had it": 17,
+    "wrong lines per page": 0.6
+   },
+   "M6b": {
+    "recovered": 30,
+    "share": 0.8333,
+    "recovered without candidate": 5,
+    "lost, though M0+ or M2-5 had it": 10,
+    "wrong lines per page": 0.508
+   },
+   "M6a+R": {
+    "recovered": 29,
+    "share": 0.8056,
+    "recovered without candidate": 5,
+    "lost, though M0+ or M2-5 had it": 7,
+    "wrong lines per page": 0.908
+   },
+   "M6b+R": {
+    "recovered": 29,
+    "share": 0.8056,
+    "recovered without candidate": 5,
+    "lost, though M0+ or M2-5 had it": 12,
+    "wrong lines per page": 0.558
+   },
+   "M3": {
+    "wrong lines per page": 1.033
+   }
+  },
+  "printed, rare": {
+   "true lines": 225,
+   "missed by M0+ and M2-5": 0,
+   "of these without any candidate": 0,
+   "M4c": {
+    "recovered": 0,
+    "share": null,
+    "recovered without candidate": 0,
+    "lost, though M0+ or M2-5 had it": 7,
+    "wrong lines per page": 1.636
+   },
+   "M6a": {
+    "recovered": 0,
+    "share": null,
+    "recovered without candidate": 0,
+    "lost, though M0+ or M2-5 had it": 1,
+    "wrong lines per page": 0.273
+   },
+   "M6b": {
+    "recovered": 0,
+    "share": null,
+    "recovered without candidate": 0,
+    "lost, though M0+ or M2-5 had it": 2,
+    "wrong lines per page": 1.273
+   },
+   "M6a+R": {
+    "recovered": 0,
+    "share": null,
+    "recovered without candidate": 0,
+    "lost, though M0+ or M2-5 had it": 1,
+    "wrong lines per page": 0.273
+   },
+   "M6b+R": {
+    "recovered": 0,
+    "share": null,
+    "recovered without candidate": 0,
+    "lost, though M0+ or M2-5 had it": 5,
+    "wrong lines per page": 1.182
+   },
+   "M3": {
+    "wrong lines per page": 2.364
+   }
+  },
+  "printed, absent": {
+   "true lines": 782,
+   "missed by M0+ and M2-5": 44,
+   "of these without any candidate": 19,
+   "M4c": {
+    "recovered": 3,
+    "share": 0.0682,
+    "recovered without candidate": 0,
+    "lost, though M0+ or M2-5 had it": 49,
+    "wrong lines per page": 3.816
+   },
+   "M6a": {
+    "recovered": 22,
+    "share": 0.5,
+    "recovered without candidate": 9,
+    "lost, though M0+ or M2-5 had it": 15,
+    "wrong lines per page": 1.237
+   },
+   "M6b": {
+    "recovered": 19,
+    "share": 0.4318,
+    "recovered without candidate": 7,
+    "lost, though M0+ or M2-5 had it": 12,
+    "wrong lines per page": 1.342
+   },
+   "M6a+R": {
+    "recovered": 22,
+    "share": 0.5,
+    "recovered without candidate": 9,
+    "lost, though M0+ or M2-5 had it": 14,
+    "wrong lines per page": 1.737
+   },
+   "M6b+R": {
+    "recovered": 18,
+    "share": 0.4091,
+    "recovered without candidate": 7,
+    "lost, though M0+ or M2-5 had it": 14,
+    "wrong lines per page": 1.395
+   },
+   "M3": {
+    "wrong lines per page": 2.974
+   }
+  }
+ },
+ "sight": {
+  "printed": {
+   "candidates with a ruling": 3880,
+   "disputed": 771,
+   "disputed, true": 0.4734,
+   "AUROC, ruling": {
+    "with a ruling": 0.876,
+    "disputed": 0.817
+   },
+   "AUROC, M6b": {
+    "with a ruling": 0.976,
+    "disputed": 0.962
+   },
+   "AUROC, M6a": {
+    "with a ruling": 0.976,
+    "disputed": 0.961
+   },
+   "disputed judged rightly by M6b": 0.8949,
+   "disputed judged rightly by M6a": 0.8936
+  },
+  "hand-drawn": {
+   "candidates with a ruling": 1757,
+   "disputed": 980,
+   "disputed, true": 0.4133,
+   "AUROC, ruling": {
+    "with a ruling": 0.782,
+    "disputed": 0.854
+   },
+   "AUROC, M6b": {
+    "with a ruling": 0.963,
+    "disputed": 0.974
+   },
+   "AUROC, M6a": {
+    "with a ruling": 0.96,
+    "disputed": 0.973
+   },
+   "disputed judged rightly by M6b": 0.9082,
+   "disputed judged rightly by M6a": 0.902
+  }
+ },
+ "ceilings": {
+  "all": {
+   "ceiling": 0.54,
+   "ceiling, drawn": 0.58,
+   "ceiling, all candidates": 0.752,
+   "M6b": 0.552,
+   "right though beyond every ceiling": 18
+  },
+  "printed": {
+   "ceiling": 0.6491,
+   "ceiling, drawn": 0.6374,
+   "ceiling, all candidates": 0.7485,
+   "M6b": 0.6257,
+   "right though beyond every ceiling": 15
+  },
+  "hand-drawn": {
+   "ceiling": 0.3038,
+   "ceiling, drawn": 0.4557,
+   "ceiling, all candidates": 0.7595,
+   "M6b": 0.3924,
+   "right though beyond every ceiling": 3
+  },
+  "printed, known": {
+   "ceiling": 0.7917,
+   "ceiling, drawn": 0.7583,
+   "ceiling, all candidates": 0.8417,
+   "M6b": 0.7583,
+   "right though beyond every ceiling": 11
+  },
+  "printed, rare": {
+   "ceiling": 1.0,
+   "ceiling, drawn": 1.0,
+   "ceiling, all candidates": 1.0,
+   "M6b": 0.6364,
+   "right though beyond every ceiling": 0
+  },
+  "printed, absent": {
+   "ceiling": 0.1053,
+   "ceiling, drawn": 0.1579,
+   "ceiling, all candidates": 0.3947,
+   "M6b": 0.2105,
+   "right though beyond every ceiling": 4
+  }
+ },
+ "remaining errors": {
+  "printed": {
+   "pages": {
+    "right": 107,
+    "right number of columns, a line out of place": 32,
+    "wrong columns, more line errors": 7,
+    "wrong columns, one or two line errors": 20,
+    "wrong number of tables": 5
+   },
+   "lines": {
+    "wrong": 68,
+    "wrong, 2 to 4% from a true line": 49,
+    "wrong, drawn by M6a too": 57,
+    "missing": 63,
+    "missing, side of a table": 43,
+    "missing, map has a trace (a fifth of the height)": 39,
+    "missing, no trace and no ruling": 24,
+    "missing in M6a too": 55
+   }
+  },
+  "hand-drawn": {
+   "pages": {
+    "right": 31,
+    "right number of columns, a line out of place": 9,
+    "wrong columns, more line errors": 18,
+    "wrong columns, one or two line errors": 11,
+    "wrong number of tables": 10
+   },
+   "lines": {
+    "wrong": 67,
+    "wrong, 2 to 4% from a true line": 43,
+    "wrong, drawn by M6a too": 49,
+    "missing": 58,
+    "missing, side of a table": 29,
+    "missing, map has a trace (a fifth of the height)": 36,
+    "missing, no trace and no ruling": 20,
+    "missing in M6a too": 47
+   }
+  }
+ },
+ "again from the image alone": {
+  "pages": 20,
+  "same number of tables and lines": 20,
+  "largest difference in pixels where equal": 1.83,
+  "attempts to open an annotation": 0,
+  "seconds per page on this computer": {
+   "network": 1.501,
+   "lines": 0.087,
+   "picture": 0.045
+  }
+ },
+ "control, maps of another page": {
+  "printed": {
+   "F1": 0.2225,
+   "structure": 0.0
+  },
+  "hand-drawn": {
+   "F1": 0.2332,
+   "structure": 0.0
+  }
+ },
+ "targets, inner fold": {
+  "soft": {
+   "printed": {
+    "F1": 0.8987,
+    "structure": 0.5848
+   },
+   "hand-drawn": {
+    "F1": 0.8542,
+    "structure": 0.2785
+   },
+   "line F1": 0.965,
+   "last loss": 0.43699
+  },
+  "binary": {
+   "printed": {
+    "F1": 0.8019,
+    "structure": 0.3684
+   },
+   "hand-drawn": {
+    "F1": 0.8313,
+    "structure": 0.2658
+   },
+   "line F1": 0.9661,
+   "last loss": 0.57194
+  },
+  "soft, no augmentation": {
+   "printed": {
+    "F1": 0.9236,
+    "structure": 0.6082
+   },
+   "hand-drawn": {
+    "F1": 0.8599,
+    "structure": 0.4177
+   },
+   "line F1": 0.9758,
+   "last loss": 0.36665
+  }
+ },
+ "cloud": {
+  "pilot-modal-gpu-48a737e8": {
+   "runs": {
+    "resnet18, soft": {
+     "GPU": "NVIDIA A10",
+     "weights": 14402467,
+     "epochs": 20,
+     "best epoch": 18,
+     "best line F1, inner": 0.9751,
+     "ended": "all epochs",
+     "seconds per epoch": 42.8,
+     "pages per second": 17.6,
+     "dollars per 1000 pages": 0.0215,
+     "peak GPU memory MB": 9328,
+     "job s": 870,
+     "training s": 804,
+     "load s": 18.7,
+     "predict pages per s": 43.2
+    },
+    "scratch, soft": {
+     "GPU": "NVIDIA A10",
+     "weights": 2757075,
+     "epochs": 20,
+     "best epoch": 18,
+     "best line F1, inner": 0.9724,
+     "ended": "all epochs",
+     "seconds per epoch": 42.6,
+     "pages per second": 17.7,
+     "dollars per 1000 pages": 0.0214,
+     "peak GPU memory MB": 9530,
+     "job s": 920,
+     "training s": 853,
+     "load s": 23.1,
+     "predict pages per s": 40.0
+    }
+   },
+   "calculated cost $": 0.68673,
+   "upper cost $": 0.71498,
+   "container seconds": 1792.0
+  },
+  "targets-modal-gpu-873279b8": {
+   "runs": {
+    "scratch, soft": {
+     "GPU": "NVIDIA A10",
+     "weights": 2757075,
+     "epochs": 8,
+     "best epoch": 8,
+     "best line F1, inner": 0.965,
+     "ended": "all epochs",
+     "seconds per epoch": 42.4,
+     "pages per second": 17.7,
+     "dollars per 1000 pages": 0.0213,
+     "peak GPU memory MB": 9530,
+     "job s": 363,
+     "training s": 334,
+     "load s": 7.5,
+     "predict pages per s": 47.7
+    },
+    "scratch, binary": {
+     "GPU": "NVIDIA A10",
+     "weights": 2757075,
+     "epochs": 8,
+     "best epoch": 4,
+     "best line F1, inner": 0.9661,
+     "ended": "all epochs",
+     "seconds per epoch": 42.2,
+     "pages per second": 17.8,
+     "dollars per 1000 pages": 0.0212,
+     "peak GPU memory MB": 9530,
+     "job s": 369,
+     "training s": 333,
+     "load s": 7.6,
+     "predict pages per s": 47.1
+    },
+    "scratch, soft, plain": {
+     "GPU": "NVIDIA A10",
+     "weights": 2757075,
+     "epochs": 8,
+     "best epoch": 8,
+     "best line F1, inner": 0.9758,
+     "ended": "all epochs",
+     "seconds per epoch": 41.5,
+     "pages per second": 18.1,
+     "dollars per 1000 pages": 0.0208,
+     "peak GPU memory MB": 9532,
+     "job s": 359,
+     "training s": 327,
+     "load s": 8.0,
+     "predict pages per s": 46.7
+    }
+   },
+   "calculated cost $": 0.42149,
+   "upper cost $": 0.44377,
+   "container seconds": 1094.9
+  },
+  "overfit-modal-gpu-69de1461": {
+   "runs": {
+    "resnet18, soft, plain": {
+     "GPU": "Tesla T4",
+     "weights": 14402467,
+     "epochs": 100,
+     "best epoch": 60,
+     "best line F1, inner": 0.9964,
+     "ended": "all epochs",
+     "seconds per epoch": 0.9,
+     "pages per second": 8.9,
+     "dollars per 1000 pages": 0.0245,
+     "peak GPU memory MB": 4733,
+     "job s": 115,
+     "training s": 98,
+     "load s": 8.6,
+     "predict pages per s": null
+    },
+    "scratch, soft, plain": {
+     "GPU": "Tesla T4",
+     "weights": 2757075,
+     "epochs": 100,
+     "best epoch": 60,
+     "best line F1, inner": 0.9964,
+     "ended": "all epochs",
+     "seconds per epoch": 1.0,
+     "pages per second": 8.0,
+     "dollars per 1000 pages": 0.0273,
+     "peak GPU memory MB": 4733,
+     "job s": 107,
+     "training s": 105,
+     "load s": 1.8,
+     "predict pages per s": null
+    }
+   },
+   "calculated cost $": 0.05198,
+   "upper cost $": 0.05495,
+   "container seconds": 225.2
+  },
+  "speed-t4-modal-gpu-f1dc93e1": {
+   "runs": {
+    "scratch, soft": {
+     "GPU": "Tesla T4",
+     "weights": 2757075,
+     "epochs": 3,
+     "best epoch": 3,
+     "best line F1, inner": 0.9445,
+     "ended": "all epochs",
+     "seconds per epoch": 19.6,
+     "pages per second": 8.2,
+     "dollars per 1000 pages": 0.0267,
+     "peak GPU memory MB": 8168,
+     "job s": 100,
+     "training s": 61,
+     "load s": 29.8,
+     "predict pages per s": null
+    },
+    "resnet18, soft": {
+     "GPU": "Tesla T4",
+     "weights": 14402467,
+     "epochs": 3,
+     "best epoch": 3,
+     "best line F1, inner": 0.608,
+     "ended": "all epochs",
+     "seconds per epoch": 17.5,
+     "pages per second": 9.1,
+     "dollars per 1000 pages": 0.0238,
+     "peak GPU memory MB": 8168,
+     "job s": 61,
+     "training s": 54,
+     "load s": 5.3,
+     "predict pages per s": null
+    }
+   },
+   "calculated cost $": 0.03845,
+   "upper cost $": 0.04173,
+   "container seconds": 165.2
+  },
+  "speed-l4-modal-gpu-f1dc93e1": {
+   "runs": {
+    "scratch, soft": {
+     "GPU": "NVIDIA L4",
+     "weights": 2757075,
+     "epochs": 3,
+     "best epoch": 3,
+     "best line F1, inner": 0.9528,
+     "ended": "all epochs",
+     "seconds per epoch": 12.6,
+     "pages per second": 12.7,
+     "dollars per 1000 pages": 0.0222,
+     "peak GPU memory MB": 8170,
+     "job s": 75,
+     "training s": 40,
+     "load s": 26.3,
+     "predict pages per s": null
+    },
+    "resnet18, soft": {
+     "GPU": "NVIDIA L4",
+     "weights": 14402467,
+     "epochs": 3,
+     "best epoch": 3,
+     "best line F1, inner": 0.6256,
+     "ended": "all epochs",
+     "seconds per epoch": 11.3,
+     "pages per second": 14.2,
+     "dollars per 1000 pages": 0.0199,
+     "peak GPU memory MB": 8170,
+     "job s": 45,
+     "training s": 35,
+     "load s": 6.7,
+     "predict pages per s": null
+    }
+   },
+   "calculated cost $": 0.03706,
+   "upper cost $": 0.04311,
+   "container seconds": 122.8
+  },
+  "speed-a10-modal-gpu-f1dc93e1": {
+   "runs": {
+    "scratch, soft": {
+     "GPU": "NVIDIA A10",
+     "weights": 2757075,
+     "epochs": 3,
+     "best epoch": 3,
+     "best line F1, inner": 0.9548,
+     "ended": "all epochs",
+     "seconds per epoch": 8.2,
+     "pages per second": 19.5,
+     "dollars per 1000 pages": 0.0185,
+     "peak GPU memory MB": 8170,
+     "job s": 58,
+     "training s": 27,
+     "load s": 26.1,
+     "predict pages per s": null
+    },
+    "resnet18, soft": {
+     "GPU": "NVIDIA A10",
+     "weights": 14402467,
+     "epochs": 3,
+     "best epoch": 3,
+     "best line F1, inner": 0.6067,
+     "ended": "all epochs",
+     "seconds per epoch": 7.6,
+     "pages per second": 21.1,
+     "dollars per 1000 pages": 0.0172,
+     "peak GPU memory MB": 8170,
+     "job s": 29,
+     "training s": 23,
+     "load s": 3.5,
+     "predict pages per s": null
+    }
+   },
+   "calculated cost $": 0.03501,
+   "upper cost $": 0.04051,
+   "container seconds": 89.7
+  }
+ }
+}

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from htr_tables import fusion, fusion_oracle, fusion_study
+from htr_tables import fusion, fusion_oracle, fusion_study, separators
 from htr_tables.baselines import Diagnosis, Line
 from htr_tables.contracts import Boundary, GroundTruth, Prediction, Table
 from htr_tables.fusion import LEFT, RIGHT, Graph, M4Params, best_path, build, draw, fuse, value_of
@@ -168,11 +168,11 @@ def test_the_oracle_draws_the_page_only_if_every_line_is_in_the_pool() -> None:
     truth = GroundTruth("p", 1200, 800, (table(0.1, 0.3, 0.5, 0.9),))
     plain = [table(0.1, 0.3, 0.9)]
     g = graph(plain, [[table(0.1, 0.5, 0.7, 0.9)]] * 3, (0.1, 0.3, 0.9), 0.8)
-    far = fusion_oracle.distances(truth, g, LAYOUT)
+    far = separators.distances(truth, g, LAYOUT)
     own, everything = g.roles[0].any(1), np.ones(len(g.x), bool)
     assert not fusion_oracle.drawn_ceiling(truth, g, LAYOUT, [plain], own, far)
     assert fusion_oracle.drawn_ceiling(truth, g, LAYOUT, [plain], everything, far)
-    found = fusion_oracle.partners(far[0], own)
+    found = separators.partners(far[0], own)
     assert found.count(-1) == 1 and g.x[found[1]] == pytest.approx(0.3)
 
 

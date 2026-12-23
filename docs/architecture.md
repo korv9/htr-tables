@@ -1,6 +1,6 @@
 # Architecture
 
-**Built:** dataset reader, records, transforms, scoring, splits, statistics, M0, M0+, M1, M2 and M3.
+**Built:** dataset reader, records, transforms, scoring, splits, statistics and M0 to M5; M6 as a pilot on one fold.
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,9 @@ All methods share masks and output record. M0+ takes the outline from its lines;
 | [M2](experiments/0007-m2.md) | Takes M1's best references as votes: first on the number of tables, then on the column pattern. Copies the best-ranked reference that agrees ([ADR 0012](adr/0012-consensus-by-structure.md)) | 1.4, built |
 | [M3](experiments/0010-m3-router.md) | Runs M0+ and M2-5 (five equal votes) and copies one answer whole, chosen from the inputs of the [feature contract](feature-contract.md). Falls back to M0+ ([ADR 0013](adr/0013-router.md)) | 1.5, built |
 | [M4](experiments/0014-m4-fusion.md) | Chooses single lines from rulings, M0+ and up to ten references, as the best path through the page ([ADR 0015](adr/0015-path-over-lines.md)). Better lines, no more whole pages than M2-5: **M3 stays the main method** | 1.5.1, built, gate missed |
-| M5 to M7 | Learnt classification of lines, neural segmentation, segmentation with references ([plan](experiments/learned-methods-plan.md)) | Proposed; needs separate approval |
+| [M5](experiments/0016-m5-learned-lines.md) | Gives the candidates of M4 learned values; same path search. Judges lines better, no more whole pages | 1.5.2, built |
+| [M6](experiments/0017-m6-pilot.md) | A U-Net marks column lines and table sides; the path search of M4 chooses among the lines read from its maps. No references ([ADR 0017](adr/0017-neural-segmentation.md)) | 1.5.2, pilot on one fold, **go for five** |
+| M7 | Segmentation with references as input ([design](experiments/m7-design.md)) | Proposed; needs separate approval |
 
 ## Which parts are unsupervised
 
@@ -45,6 +47,7 @@ All methods share masks and output record. M0+ takes the outline from its lines;
 | Out-of-distribution detection | Distance: no. Threshold: **yes** | Warns that no reference is close |
 | Coverage analysis | No for distances; **yes** to know which pages are annotated | Shows layouts with few references |
 | Router and quality models of M3 | **Yes** | Fitted on scores of annotated training pages |
+| M5 and M6 | **Yes** | Trained on annotated lines. M6 uses pretrained weights from photographs |
 
 The pipeline as a whole is therefore **not** unsupervised. Setting U is the only one without annotated references, and even there thresholds are tuned with labels.
 
@@ -74,6 +77,11 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 | `routing_study`, `routing_report`, `routing_views` | Nested evaluation; numbers and figures; local page pictures |
 | `fusion` | Candidates, their worth and the best path of M4 |
 | `fusion_study`, `fusion_report` | Nested evaluation; numbers and figures |
+| `learned`, `learned_study` | Evidence per candidate and models of M5; nested evaluation |
+| `separators` | Page arrays, line targets, lines and tables read from heat maps. No PyTorch |
+| `segmenter` | Networks, augmentation, loss and training of M6. **The only module that imports PyTorch for training** |
+| `neural` | Jobs of M6: prepare pages, train, predict. Runs here or on Modal |
+| `neural_study`, `neural_report` | From maps to columns, choice on the inner fold, checks; numbers and figures |
 | `jobs` | Experiments as resumable jobs, local running, comparison of results, names for cached results. Knows nothing about Modal |
 | `cloud`, `modal_app` | Commands, allowlists, spending gate; the functions that run on Modal ([guide](cloud.md)) |
 | `oracle_study`, `retrieval_oracle`, `routing_oracle`, `fusion_oracle` | **Oracle.** The only modules that use true outlines, forms or lines of the page being read; nothing may import them, except each other |
