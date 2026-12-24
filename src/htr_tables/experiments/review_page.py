@@ -28,6 +28,7 @@ PAGE = """<!doctype html><html lang="sv"><meta charset="utf-8">
 body{font:16px/1.5 system-ui;margin:0 auto;max-width:60rem;padding:1rem;color:#1d1d1b;background:#fff}
 img{max-width:100%;border:1px solid #bbb;display:block}#cell{min-width:26rem}
 label{display:block;margin:.8rem 0 .2rem}input,select{font:inherit;padding:.4rem;min-width:18rem}
+#text,#job{width:100%;max-width:44rem;box-sizing:border-box}
 button{font:inherit;padding:.5rem .9rem;margin:.9rem .4rem 0 0}:focus-visible{outline:3px solid #2a78d6}
 small,#where{color:#555}</style><h1>__TITLE__, liggare 07393</h1>
 <p id="how"></p><p id="where" aria-live="polite"></p><p>Cell</p><img id="cell" alt="Cellen">

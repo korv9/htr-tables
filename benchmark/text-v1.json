@@ -120,10 +120,10 @@
   },
   "lion": {
    "development": {
-    "letter error rate": 0.16139907290349767,
-    "whole cells right": 0.3366906474820144,
-    "right with \u00e5, \u00e4, \u00f6": 0.3087248322147651,
-    "right without": 0.3443223443223443,
+    "letter error rate": 0.13938053097345132,
+    "whole cells right": 0.339568345323741,
+    "right with \u00e5, \u00e4, \u00f6": 0.31543624161073824,
+    "right without": 0.34615384615384615,
     "words right": {
      "title": [
       132,
@@ -131,19 +131,19 @@
      ],
      "name or place": [
       1097,
-      0.5587967183226983
+      0.5815861440291704
      ],
      "other": [
       200,
-      0.435
+      0.44
      ]
     }
    },
    "name": {
-    "letter error rate": 0.07983440662373505,
-    "whole cells right": 0.3869265123832724,
-    "right with \u00e5, \u00e4, \u00f6": 0.31852791878172587,
-    "right without": 0.4191044776119403,
+    "letter error rate": 0.06820607175712971,
+    "whole cells right": 0.39545269995939913,
+    "right with \u00e5, \u00e4, \u00f6": 0.3350253807106599,
+    "right without": 0.42388059701492536,
     "words right": {
      "title": [
       1645,
@@ -151,11 +151,11 @@
      ],
      "name or place": [
       5834,
-      0.7949948577305451
+      0.8112787110044566
      ],
      "other": [
       610,
-      0.4737704918032787
+      0.5065573770491804
      ]
     }
    },
@@ -453,9 +453,9 @@
  "best general reader": "fin",
  "letter error rate, minus the best general reader": {
   "lion": [
-   5.046354825115886,
-   2.9992637606573753,
-   7.422806742523252
+   2.8445006321112505,
+   1.5751872157670228,
+   4.271726760860657
   ],
   "ctc": [
    22.21871049304678,

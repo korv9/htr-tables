@@ -64,7 +64,7 @@ def inked(s: Strip) -> bool:
     below reach into it, so only its middle counts."""
     grey = cv2.cvtColor(s.picture, cv2.COLOR_RGB2GRAY)[12:-12, 12:-40]
     dark = grey < np.median(grey) - 45
-    return float((dark.sum(0) > 2).mean()) > 0.1  # a ruling is one or two high
+    return float((dark.sum(0) > 2).mean()) > 0.06  # a ruling is one or two high
 
 
 def sheets() -> None:
@@ -85,7 +85,7 @@ def sheets() -> None:
 
 def _reader(name: str) -> readers.TrOCR:
     if name == "fin":
-        return forgetting._published()
+        return forgetting._published(readers.LONG)
     folder, files = readers.folder_of(name), readers.READERS[name].files
     store, large = cloud_data.ModalStore("models"), "model.safetensors"
     for file in files:
@@ -97,7 +97,7 @@ def _reader(name: str) -> readers.TrOCR:
     data = store.get(f"readers/{folder.name}/{large}")
     if hashlib.sha256(data).hexdigest() != files[large]:
         raise ValueError(f"{name}: not the file that was approved")
-    return readers.TrOCR(name, state=load(data))
+    return readers.TrOCR(name, state=load(data), longest=readers.LONG)
 
 
 def read_strips(name: str, every: bool = False) -> None:
@@ -132,8 +132,8 @@ def person(text: str) -> Person:
         given, _, rest = first[2].partition(",")
         return Person("", given.strip(), rest.strip(" ,.-"), first[1].casefold())
     parts = [p.strip(" .-") for p in plain.split(",") if p.strip(" .-")]
-    if len(parts) == 1:
-        return Person(given=parts[0])
+    if len(parts) < 2:
+        return Person(given="".join(parts))
     small = next((k for k, p in enumerate(parts) if k and p[:1].islower()), len(parts))
     return Person(parts[0], " ".join(parts[1:small]), ", ".join(parts[small:]))
 

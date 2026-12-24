@@ -195,7 +195,7 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
 
         limits = TUNE_RUNS[name.split("-")[1]]
         plan = Plan(name, backend, (plan_tuning(name),), workers=1, cores=2.0, **limits)
-    elif name == "text-read":
+    elif name in ("text-read", "text-read-long"):
         from htr_tables.experiments.text_study import plan_of as plan_text
 
         plan = Plan(name, backend, (plan_text(name),), workers=1, cores=2.0, timeout=300,

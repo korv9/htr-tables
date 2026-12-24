@@ -119,9 +119,11 @@ def targets() -> tuple[Target, ...]:
 
 
 def plan_of(name: str) -> tuple[worker.Job, ...]:
+    """`text-read-long` reads again with `lion`, which was cut off after 32 letters at first."""
     jobs = []
-    for reader in READERS:
+    for reader in READERS if name == "text-read" else ("lion",):
         variant, recipe = study.chosen("fin" if reader == "tab" else reader)
+        variant = "long" if reader == "lion" else variant
         for data in (reading.IMAGES, EXTRA):
             places = [(t.page, t.polygon) for t in targets() if t.dataset == data]
             label = cloud_data.dataset_version(cloud_data.allowlist(data))
@@ -141,6 +143,8 @@ def answers() -> dict[str, list[list[Any]]]:
     for file in sorted(Path("runs/cloud").glob("text-read-*/jobs/*.json")):
         row = read(file)
         args = row["job"]["args"]
+        if args["reader"] == "lion" and args["variant"] != "long":
+            continue
         places = [(args["dataset"], k, *p) for k, ps in args["pages"] for p in ps]
         found[args["reader"]] |= dict(zip(places, row["value"]["cells"], strict=True))
     return {r: [found[r][t.place] or ["", 0.0, 0.0] for t in targets()]

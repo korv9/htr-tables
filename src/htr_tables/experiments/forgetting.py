@@ -55,7 +55,7 @@ def _state(volume: str, name: str, known: str = "") -> Any:  # noqa: ANN401
     return torch.load(io.BytesIO(data), map_location="cpu", weights_only=True)
 
 
-def _published() -> readers.TrOCR:
+def _published(longest: int = readers.LONGEST) -> readers.TrOCR:
     """`fin` with its small files from here and its weights straight into memory."""
     reader, weights = readers.READERS["fin"], "pytorch_model.bin"
     folder = readers.folder_of("fin")
@@ -67,7 +67,7 @@ def _published() -> readers.TrOCR:
                 raise ValueError(f"{file}: not the file that was approved")
             write_bytes_whole(folder / file, data)
     state = _state("models", f"readers/{folder.name}/{weights}", reader.files[weights])
-    return readers.TrOCR("fin", state=state)
+    return readers.TrOCR("fin", state=state, longest=longest)
 
 
 def read_lines(arm: str, shares: Sequence[float] = (tuning_study.HALF, 1.0)) -> None:

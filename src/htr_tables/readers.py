@@ -25,6 +25,7 @@ import numpy as np
 from htr_tables.files import file_hash
 
 LONGEST = 32  # tokens; the longest date in the training split has 14 characters
+LONG = 128  # for other text: a token of `lion` is one letter
 
 
 @dataclass(frozen=True)
@@ -159,7 +160,8 @@ class TrOCR:
     """The transformers. Half precision on a GPU."""
 
     def __init__(self, name: str, repeats: bool = False, beams: int = 1, layout: str = "",
-                 state: dict[str, Any] | None = None) -> None:  # fmt: skip
+                 state: dict[str, Any] | None = None,
+                 longest: int = LONGEST) -> None:  # fmt: skip
         """`state`: weights already in memory, for a computer without room for the file."""
         import torch
         from transformers import AutoConfig, TrOCRProcessor, VisionEncoderDecoderModel
@@ -177,7 +179,7 @@ class TrOCR:
         size = self.processor.image_processor.size
         self.aspect = size["width"] / size["height"]
         self.options: dict[str, Any] = {
-            "max_new_tokens": LONGEST, "max_length": None, "num_beams": beams, "use_cache": True,
+            "max_new_tokens": longest, "max_length": None, "num_beams": beams, "use_cache": True,
             "output_scores": True, "return_dict_in_generate": True,
             "interpolate_pos_encoding": True}  # fmt: skip
         if repeats:  # `fin` comes with a ban on repeating three tokens
@@ -274,13 +276,16 @@ def collapse(best: np.ndarray, chance: np.ndarray, letters: Sequence[str]) -> Re
 
 @lru_cache(3)  # as many fit on one GPU
 def load(name: str, variant: str = "") -> TrOCR | CTC:
-    """Variants: `repeats` (no ban on repeated tokens) and `beams` of the transformers, and for
+    """Variants: `long` for text that is no date, `repeats` (no ban on repeated tokens),
+    and `beams` of the transformers, and for
     `ctc` the least width in pixels. `guided <layout>` lets a transformer write dates only;
     `guided any` in every order."""
     if name == "ctc":
         return CTC(int(variant or CTC.WIDTH), int(os.environ.get("OMP_NUM_THREADS", "0")))
     if variant.startswith("guided "):
         return TrOCR(name, repeats=True, beams=4, layout=variant.removeprefix("guided "))
+    if variant == "long":
+        return TrOCR(name, longest=LONG)
     if variant == "free":  # as guided, without the guide
         return TrOCR(name, repeats=True, beams=4)
     return TrOCR(name, repeats=variant == "repeats", beams=4 if variant == "beams" else 1)

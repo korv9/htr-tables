@@ -1,0 +1,382 @@
+{
+ "decoder": {
+  "development": {
+   "0.0": {
+    "text": {
+     "letter error rate": 6.336575302092544,
+     "word error rate": 22.405876951331496,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "finnish, plain": [
+     0.5843429636533085,
+     0.5361612759537728,
+     0.6305794622825408
+    ],
+    "finnish, plain, minus published": {
+     "points": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mended": 0,
+     "broken": 0,
+     "both right": 627,
+     "both wrong": 446
+    },
+    "swedish, plain": [
+     0.7795698924731183,
+     0.7178720511890263,
+     0.8314360676653315
+    ],
+    "swedish, plain, minus published": {
+     "points": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mended": 0,
+     "broken": 0,
+     "both right": 580,
+     "both wrong": 164
+    },
+    "finnish, guided": [
+     0.6598322460391426,
+     0.6148767981768979,
+     0.7089728632969441
+    ],
+    "finnish, guided, minus published": {
+     "points": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mended": 0,
+     "broken": 0,
+     "both right": 708,
+     "both wrong": 365
+    },
+    "swedish, guided": [
+     0.8602150537634409,
+     0.8014077221952405,
+     0.9055034937106013
+    ],
+    "swedish, guided, minus published": {
+     "points": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mended": 0,
+     "broken": 0,
+     "both right": 640,
+     "both wrong": 104
+    }
+   },
+   "0.25": {
+    "text": {
+     "letter error rate": 6.410256410256411,
+     "word error rate": 22.95684113865932,
+     "rise": [
+      0.07368110816386686,
+      -0.15857677725864075,
+      0.42560329789233287
+     ]
+    },
+    "finnish, plain": [
+     0.6999068033550793,
+     0.6575616335837573,
+     0.7462690528250467
+    ],
+    "finnish, plain, minus published": {
+     "points": [
+      11.556383970177073,
+      9.120449319793064,
+      14.382259476411633
+     ],
+     "mended": 137,
+     "broken": 13,
+     "both right": 614,
+     "both wrong": 309
+    },
+    "swedish, plain": [
+     0.7540322580645161,
+     0.6942016491754123,
+     0.8047495054834374
+    ],
+    "swedish, plain, minus published": {
+     "points": [
+      -2.553763440860215,
+      -4.069068477045279,
+      -1.0189228529839884
+     ],
+     "mended": 10,
+     "broken": 29,
+     "both right": 551,
+     "both wrong": 154
+    },
+    "finnish, guided": [
+     0.7129543336439889,
+     0.6682955158180482,
+     0.7628742836215979
+    ],
+    "finnish, guided, minus published": {
+     "points": [
+      5.312208760484623,
+      3.5957079141968986,
+      7.436439650013746
+     ],
+     "mended": 73,
+     "broken": 16,
+     "both right": 692,
+     "both wrong": 292
+    },
+    "swedish, guided": [
+     0.8696236559139785,
+     0.8111880608661725,
+     0.9135140215403373
+    ],
+    "swedish, guided, minus published": {
+     "points": [
+      0.9408602150537635,
+      0.15479278020489903,
+      1.7783857729138166
+     ],
+     "mended": 11,
+     "broken": 4,
+     "both right": 636,
+     "both wrong": 93
+    }
+   },
+   "0.5": {
+    "text": {
+     "letter error rate": 6.822870615974065,
+     "word error rate": 24.426078971533517,
+     "rise": [
+      0.4862953138815209,
+      0.14302664477129953,
+      0.993596834581347
+     ]
+    },
+    "finnish, plain": [
+     0.7241379310344828,
+     0.6821526690797627,
+     0.7704606644919118
+    ],
+    "finnish, plain, minus published": {
+     "points": [
+      13.979496738117428,
+      11.009138752578053,
+      17.485153857838394
+     ],
+     "mended": 170,
+     "broken": 20,
+     "both right": 607,
+     "both wrong": 276
+    },
+    "swedish, plain": [
+     0.7043010752688172,
+     0.6473963052648024,
+     0.7551767322171243
+    ],
+    "swedish, plain, minus published": {
+     "points": [
+      -7.526881720430108,
+      -9.550582123286558,
+      -5.15016437567374
+     ],
+     "mended": 18,
+     "broken": 74,
+     "both right": 506,
+     "both wrong": 146
+    },
+    "finnish, guided": [
+     0.7222739981360671,
+     0.6787429549114332,
+     0.7711237659399424
+    ],
+    "finnish, guided, minus published": {
+     "points": [
+      6.244175209692451,
+      4.17043172690763,
+      8.677270033475887
+     ],
+     "mended": 92,
+     "broken": 25,
+     "both right": 683,
+     "both wrong": 273
+    },
+    "swedish, guided": [
+     0.8776881720430108,
+     0.8255984323640961,
+     0.9185900312325275
+    ],
+    "swedish, guided, minus published": {
+     "points": [
+      1.747311827956989,
+      0.39786480931719576,
+      3.2634205557054217
+     ],
+     "mended": 21,
+     "broken": 8,
+     "both right": 632,
+     "both wrong": 83
+    }
+   },
+   "0.75": {
+    "text": {
+     "letter error rate": 9.239610963748895,
+     "word error rate": 26.446280991735538,
+     "rise": [
+      2.903035661656351,
+      0.9046078206749616,
+      4.776993398754131
+     ]
+    },
+    "finnish, plain": [
+     0.7241379310344828,
+     0.6795643305141563,
+     0.7745780694691887
+    ],
+    "finnish, plain, minus published": {
+     "points": [
+      13.979496738117428,
+      10.602571584061687,
+      17.801572454782573
+     ],
+     "mended": 178,
+     "broken": 28,
+     "both right": 599,
+     "both wrong": 268
+    },
+    "swedish, plain": [
+     0.5551075268817204,
+     0.49149836377845074,
+     0.6141852678571428
+    ],
+    "swedish, plain, minus published": {
+     "points": [
+      -22.446236559139784,
+      -25.559993560421017,
+      -19.37901498929336
+     ],
+     "mended": 15,
+     "broken": 182,
+     "both right": 398,
+     "both wrong": 149
+    },
+    "finnish, guided": [
+     0.7213420316868593,
+     0.6761172080772608,
+     0.7711962653634827
+    ],
+    "finnish, guided, minus published": {
+     "points": [
+      6.150978564771668,
+      3.8255912715615015,
+      8.943997887988582
+     ],
+     "mended": 103,
+     "broken": 37,
+     "both right": 671,
+     "both wrong": 262
+    },
+    "swedish, guided": [
+     0.8400537634408602,
+     0.7800511508951407,
+     0.8894539518145151
+    ],
+    "swedish, guided, minus published": {
+     "points": [
+      -2.0161290322580645,
+      -3.7705032512134813,
+      -0.4195804195804196
+     ],
+     "mended": 24,
+     "broken": 39,
+     "both right": 601,
+     "both wrong": 80
+    }
+   },
+   "1.0": {
+    "text": {
+     "letter error rate": 13.52785145888594,
+     "word error rate": 30.67033976124885,
+     "rise": [
+      7.191276156793397,
+      3.352503348996122,
+      11.169435229193914
+     ]
+    },
+    "finnish, plain": [
+     0.7185461323392358,
+     0.6748027938320996,
+     0.7650363602618613
+    ],
+    "finnish, plain, minus published": {
+     "points": [
+      13.42031686859273,
+      9.922723295167433,
+      17.24137931034483
+     ],
+     "mended": 182,
+     "broken": 38,
+     "both right": 589,
+     "both wrong": 264
+    },
+    "swedish, plain": [
+     0.3239247311827957,
+     0.278580814717477,
+     0.36809918611049514
+    ],
+    "swedish, plain, minus published": {
+     "points": [
+      -45.564516129032256,
+      -49.41699412684329,
+      -41.09178695535953
+     ],
+     "mended": 12,
+     "broken": 351,
+     "both right": 229,
+     "both wrong": 152
+    },
+    "finnish, guided": [
+     0.7148182665424044,
+     0.6676493150917168,
+     0.7645374702961044
+    ],
+    "finnish, guided, minus published": {
+     "points": [
+      5.498602050326188,
+      2.7408324039426266,
+      8.292398950244152
+     ],
+     "mended": 109,
+     "broken": 50,
+     "both right": 658,
+     "both wrong": 256
+    },
+    "swedish, guided": [
+     0.7365591397849462,
+     0.6708651590158095,
+     0.7942648735304596
+    ],
+    "swedish, guided, minus published": {
+     "points": [
+      -12.365591397849462,
+      -15.539785582998597,
+      -9.523679274773368
+     ],
+     "mended": 13,
+     "broken": 105,
+     "both right": 535,
+     "both wrong": 91
+    }
+   }
+  },
+  "chosen share": 0.5
+ }
+}
