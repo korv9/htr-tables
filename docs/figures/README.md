@@ -85,6 +85,8 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `dates_trust.png` | `python -m htr_tables.experiments.date_views figures` | Confidence against dates right, both datasets |
 | `dates_examples.png` | `python -m htr_tables.experiments.date_views figures` | Real cells of DARE with input, label and three answers. CC BY 4.0, credit in the picture |
 | `dates_two_kinds.png` | `python -m htr_tables.experiments.date_views figures` | Two real cells of DARE, CC BY 4.0, credit in the picture, beside a drawn Finnish date |
+| `dates_quality_flags.png` | `python -m htr_tables.experiments.date_quality figures` | Real cells of DARE by flag, with label and answer. CC BY 4.0, credit in the picture |
+| `dates_quality.png` | `python -m htr_tables.experiments.date_quality figures` | Dates right by flag, and causes of wrong answers |
 | `models_evolution.png` | `python -m htr_tables.experiments.model_docs write` | M0 to M6b-P4, five folds of the training split |
 | `models_f1_structure.png` | `python -m htr_tables.experiments.model_docs write` | F1 against whole pages |
 | `models_cost.png` | `python -m htr_tables.experiments.model_docs write` | Whole pages against estimated cost of use |

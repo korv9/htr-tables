@@ -51,6 +51,7 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0033: reading dates](0033-reading-dates.md) | Done, `exploratory`. `fin` reads 64.1% of the dates right on annotated cells and delivers 51.8% through the automatic chain. The reader causes 55% of the losses, and columns cost more than rows |
 | [0034: confidence and review](0034-confidence-and-review.md) | Done, `exploratory`. **Two rules failed:** hardly any record can skip review at 95% right, and a vote of three is worse than the best reader |
 | [0035: dates across datasets](0035-dates-across-datasets.md) | Done, `exploratory`. Rules in [extension 1.5.10](extension-1.5.10.md). `fin` reads 78.0% of Swedish dates in DARE right, `lion` 72.6%, `ctc` 56.5%. Room for training about 15 points at most; no safe way to skip review |
+| [0036: quality of date cells](0036-quality-of-date-cells.md) | Done, `exploratory`. Blank, shifted or cut pictures and doubtful labels in about 10% of the Swedish cells, a sixth or more of the errors of `fin`. Flags for four faults hold, one was rejected |
 | [Fine-tuning a reader on dates](fine-tuning-design.md) | Proposal after 0035, with rules for gain, forgetting and annotation. Nothing trained |
 | [Adapting a reader to dates](date-adaptation-design.md) | Proposal with an annotation study. Nothing trained |
 | [A digit classifier against general readers](specialised-reader-design.md) | Feasibility. Nothing run |
