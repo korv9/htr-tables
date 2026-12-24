@@ -790,7 +790,6 @@ name = "htr-tables"
 version = "0.0.1"
 source = { editable = "." }
 dependencies = [
-    { name = "matplotlib" },
     { name = "numpy" },
     { name = "opencv-python-headless" },
     { name = "pillow" },
@@ -816,10 +815,14 @@ registers = [
     { name = "duckdb" },
     { name = "pypdf" },
 ]
+reports = [
+    { name = "matplotlib" },
+]
 
 [package.dev-dependencies]
 dev = [
     { name = "duckdb" },
+    { name = "matplotlib" },
     { name = "mypy" },
     { name = "pypdf" },
     { name = "pytest" },
@@ -829,7 +832,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "duckdb", marker = "extra == 'registers'", specifier = ">=1.4" },
-    { name = "matplotlib", specifier = ">=3.10" },
+    { name = "matplotlib", marker = "extra == 'reports'", specifier = ">=3.10" },
     { name = "modal", marker = "extra == 'cloud'", specifier = ">=1.7,<2" },
     { name = "numpy", specifier = ">=2" },
     { name = "onnxruntime", marker = "sys_platform != 'linux' and extra == 'reading'", specifier = ">=1.22" },
@@ -844,11 +847,12 @@ requires-dist = [
     { name = "torchvision", marker = "extra == 'neural'", specifier = ">=0.21" },
     { name = "transformers", marker = "extra == 'reading'", specifier = ">=5" },
 ]
-provides-extras = ["cloud", "neural", "reading", "registers"]
+provides-extras = ["cloud", "neural", "reading", "registers", "reports"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "duckdb", specifier = ">=1.4" },
+    { name = "matplotlib", specifier = ">=3.10" },
     { name = "mypy", specifier = ">=1.13" },
     { name = "pypdf", specifier = ">=6" },
     { name = "pytest", specifier = ">=8" },

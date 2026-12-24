@@ -87,6 +87,7 @@ def test_lines_are_found(dotted, angle):
         assert abs(found.columns[k](ey) - ex) <= 3
 
 
+@pytest.mark.slow
 def test_page_of_cells_with_flags():
     seen = L.read_page(page(), "made", "made-volume")
     assert len(seen.cells) == 27 * 7 and not seen.refused
@@ -97,6 +98,7 @@ def test_page_of_cells_with_flags():
     assert from_json(to_json(seen)) == seen
 
 
+@pytest.mark.slow
 def test_missing_rulings_are_placed_and_doubted():
     image = page(without=range(10, 14))
     found = L.find(image)
@@ -144,6 +146,7 @@ def test_cut_strokes():
     assert not L.cut_strokes(ink, (50, 50, 250, 250))
 
 
+@pytest.mark.slow
 def test_second_person_on_a_row():
     image = page()
     place = (COLS[3] + 2, ROWS[20] + 11)

@@ -20,7 +20,9 @@ PyTorch (BSD-3), torchvision (BSD-3) and safetensors (Apache-2.0) are the option
 
 DuckDB (`duckdb`, MIT) and pypdf (BSD-3) are the optional extra `registers`, for register files and for pictures in a PDF. They are also in the group `dev`, so that the tests run.
 
-Not added yet: CI, pre-commit hooks, HTRflow. The sprint that first needs one adds it and gives the reason.
+Matplotlib is the optional extra `reports`, for figures of the studies, and in the group `dev`.
+
+Not added: pre-commit hooks. HTRflow stays outside, in an environment of its own.
 
 ## Verification
 
@@ -29,17 +31,29 @@ Not added yet: CI, pre-commit hooks, HTRflow. The sprint that first needs one ad
 | `ruff check`, `ruff format --check` | x | x |
 | `scripts/check_docs_workflow.py` | x | x |
 | `scripts/check_public.py` | x | x |
-| `pytest -m "not slow"` | x | |
-| `uv lock --check`, `mypy`, all tests, `uv build` | | x |
+| Fast tests, in five parts | x | x |
+| Tests marked `slow` or `regression`, `uv lock --check`, `mypy`, `uv build` | | x |
 
-- `--plan` prints the steps without running them. A run stops at the first failure and saves logs in `tmp/checks/`.
+- `--plan` prints the steps without running them. Steps run side by side, every failure is shown, and logs lie in `tmp/checks/`.
+- Aim: `quick` below 10 seconds, `full` below 60, on the owner's computer. Measured on 2026-12-24: about 9.5 and 44 seconds; `full` takes 63 when the cache of mypy is empty.
+- **Neither starts a paid job, a graphics card or a download, nor reads private data.** What needs that has its own command:
+
+| Needs | Command |
+|---|---|
+| A real HTRflow | `verify.py htrflow` with `HTRFLOW_PYTHON` ([how](htrflow-cells.md#the-optional-test)) |
+| Modal | `python -m htr_tables.experiments.cloud`, with an estimate and the owner's confirmation |
+| A graphics card, long experiments | The commands named in each experiment |
+| Private datasets | `python -m htr_tables.registry status --hashes` |
+
+- **CI** (`.github/workflows/ci.yml`) runs `full` on Linux for pull requests and pushes to `main`, with the locked packages, reading rights only, and no secret.
+- Mark a test `slow` when it takes more than half a second, and `regression` when it guards tracked results.
 - Verification needs no dataset, GPU or model. After `uv sync` and one build it also runs offline: set `UV_OFFLINE=1`.
 - The publication check needs a Git repository, because Git decides what is tracked. It cannot tell what a figure shows, so list each figure in [docs/figures/README.md](figures/README.md) after looking at it.
 - Real-data experiments have their own commands and never run inside `verify.py`.
 
 **Covered.** Page reader, annotation checks, downloader, checkers, transforms, ground truth, scoring against hand-computed values, attempts to cheat the score, splits, intervals, that the frozen protocol is unchanged, M0 and M0+ on drawn pages, and that automatic code neither imports nor opens annotations.
 
-**Not covered yet.** HTRflow integration tests arrive in Sprint 1.7.
+**Not covered.** ALTO against its schema, HTRflow from its package index, and anything on a graphics card.
 
 ## Code and tests
 
@@ -48,6 +62,8 @@ Not added yet: CI, pre-commit hooks, HTRflow. The sprint that first needs one ad
 - Tests use synthetic pages and need no network. Metrics are tested against hand-computed values.
 - Experiment parameters are frozen dataclasses. Every run writes the full list of configurations and its choice to its folder.
 - Set `OPENBLAS_NUM_THREADS=1` for runs with several processes. Otherwise each one starts a thread per core.
+
+Where a new module goes: [ADR 0025](adr/0025-library-and-studies.md). Memory, disk and caches: [resources](resources.md).
 
 ## Local data
 
@@ -62,6 +78,8 @@ uv run python -m htr_tables.registry status --hashes   # compares files with kno
 | `ROTEMANSARKIVET_DATA_ROOT` | The two Stockholm PDFs | `data/rotemansarkivet` |
 | `SWEDPOP_DATA_ROOT` | Folder with the CSV files | `data/swedpop` |
 | `ARDIS_DATA_ROOT` | Folder with `raw/`, `extracted/` and `manifest.csv` | `data/ardis` |
+
+[Fetched datasets](datasets/acquisitions.md) follow the same rule: `<KEY>_DATA_ROOT`, else `data/<key>`.
 
 Set them in the environment, or in `data/roots.json`, which Git ignores: `{"SWEDPOP_DATA_ROOT": "..."}`. The environment wins. `FINNISH_DATA_ROOT` is read by the registry and the gallery only; older programs use the usual folder.
 

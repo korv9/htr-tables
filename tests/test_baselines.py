@@ -1,4 +1,3 @@
-import ast
 import inspect
 from dataclasses import fields, replace
 from pathlib import Path
@@ -8,7 +7,6 @@ import numpy as np
 import pytest
 from drawing import page, rule, table, truth, writing
 
-from htr_tables import baselines, rulings
 from htr_tables.baselines import M0Params, M0PlusParams, agreement, predict
 from htr_tables.contracts import GroundTruth, Prediction
 from htr_tables.metrics import PageScore, score_page
@@ -207,14 +205,7 @@ def test_agreement() -> None:
     assert agreement([0, 5, 10], [0, 1, 5, 10]) == pytest.approx(2 / 3)
 
 
-@pytest.mark.parametrize("module", [baselines, rulings])
-def test_automatic_path_cannot_reach_annotations(module) -> None:
-    """The modules behind `predict` import nothing that reads truth, pages, forms or folds."""
-    allowed = {"htr_tables.contracts", "htr_tables.rulings"}
-    tree = ast.parse(inspect.getsource(module))
-    names = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
-    names |= {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
-    assert {n for n in names if n.startswith("htr_tables")} <= allowed
+def test_automatic_path_takes_no_hint_about_the_page() -> None:
     assert list(inspect.signature(predict).parameters) == ["path", "page_id", "params"]
     settings = {f.name for c in (M0Params, M0PlusParams) for f in fields(c)}
     assert not settings & {"columns", "form", "material", "truth", "outline"}

@@ -3,9 +3,10 @@
 import numpy as np
 import pytest
 
-from htr_tables import cloud, readers, reading
+from htr_tables import readers
 from htr_tables.crops import Recipe
-from htr_tables.jobs import TASKS, write_whole
+from htr_tables.experiments import cloud_cost, cloud_data, reading
+from htr_tables.experiments.jobs import TASKS, write_whole
 
 SQUARE = [10.0, 10.0, 60.0, 10.0, 60.0, 40.0, 10.0, 40.0]
 AWAY = [v + 9000 for v in SQUARE]
@@ -24,9 +25,9 @@ def drawn(monkeypatch):
 
     page = cv2.imencode(".jpg", np.full((100, 100, 3), 200, np.uint8))[1].tobytes()
     monkeypatch.setattr(reading, "listed", lambda *a: [{"path": f"{k}.jpg"} for k in range(3)])
-    monkeypatch.setattr(reading.jobs, "data_file", lambda *a: page)
+    monkeypatch.setattr(reading.worker, "data_file", lambda *a: page)
     monkeypatch.setattr(readers, "load", lambda *a: Pretended())
-    monkeypatch.setattr(cloud, "allowlist", lambda name: [{"path": "a", "sha256": "b"}])
+    monkeypatch.setattr(cloud_data, "allowlist", lambda name: [{"path": "a", "sha256": "b"}])
 
 
 def _args(**more):
@@ -65,8 +66,8 @@ def test_pages_stay_whole():
 
 
 def test_reading_is_limited_to_europe_and_to_two_dollars():
-    assert TASKS["read-cells"].needs & cloud.EUROPE
-    assert cloud.limit_of("read-formal-lion-modal-gpu-12345678") == (2.0, ("read-",))
+    assert TASKS["read-cells"].needs & cloud_data.EUROPE
+    assert cloud_cost.limit_of("read-formal-lion-modal-gpu-12345678") == (2.0, ("read-",))
 
 
 def test_greedy_ctc():

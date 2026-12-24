@@ -1,14 +1,10 @@
-import ast
-import inspect
-from pathlib import Path
-
 import numpy as np
 import pytest
 from drawing import page, table, truth
 
-import htr_tables
 from htr_tables.baselines import M0PlusParams, m0_plus
 from htr_tables.contracts import Boundary, Prediction, Table
+from htr_tables.experiments.retrieval_study import allowed_rows, configurations, most_frequent
 from htr_tables.joint_retrieval import (
     Index,
     M1Params,
@@ -19,7 +15,6 @@ from htr_tables.joint_retrieval import (
 )
 from htr_tables.layouts import Layout, as_reference, read_layout
 from htr_tables.metrics import score_page
-from htr_tables.retrieval_study import allowed_rows, configurations, most_frequent
 from htr_tables.rulings import find_masks, shrink, summarise
 from htr_tables.splits import PageRecord, reference_pool
 
@@ -216,19 +211,3 @@ def test_from_pixels_to_columns_on_a_slanted_page() -> None:
     placed = transfer(found.best, index.references[1], query)
     guess = Prediction("synthetic", asked.width, asked.height, "M1", "R", tuple(placed))
     assert score_page(asked, guess).structure_right
-
-
-def imports(name: str) -> set[str]:
-    path = Path(inspect.getfile(htr_tables)).parent / f"{name}.py"
-    tree = ast.parse(path.read_text(encoding="utf-8"))
-    return {n.module or "" for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
-
-
-def test_automatic_path_cannot_reach_annotations_or_oracles() -> None:
-    allowed = {"contracts", "rulings", "baselines", "layouts"}
-    for name in ("layouts", "joint_retrieval"):
-        used = {m.removeprefix("htr_tables.") for m in imports(name) if "htr_tables" in m}
-        assert used <= allowed, name
-    folder = Path(inspect.getfile(htr_tables)).parent
-    for path in folder.glob("*.py"):
-        assert "htr_tables.retrieval_oracle" not in imports(path.stem), path.name

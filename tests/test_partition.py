@@ -1,12 +1,12 @@
 """Division into tables, a second look in bands, and the rules that choose. Invented pages."""
 
 from dataclasses import replace
-from pathlib import Path
 
 import numpy as np
 import pytest
 
-from htr_tables import bands, partition, partition_oracle, partition_report, partition_study
+from htr_tables import bands, partition
+from htr_tables.experiments import partition_oracle, partition_report, partition_study
 from htr_tables.fusion import best_path
 from htr_tables.partition import Advice, PartitionParams, choose, decoder, paths
 from htr_tables.separators import LINE, WIDE, heat_graph
@@ -140,12 +140,3 @@ def test_the_frozen_conditions_pick_the_winner() -> None:
     d["P4 minus P2"] = entry(0.006, 0.001)
     result = partition_report.verdict(d)
     assert result["replaces the division of M6b"] == "P4" and not result["P1"]["all"]
-
-
-def test_only_the_oracle_reads_the_truth_to_divide() -> None:
-    for path in Path("src/htr_tables").glob("*.py"):
-        if path.stem != "partition_oracle":
-            assert "partition_oracle" not in path.read_text(encoding="utf-8"), path.name
-    for name in ("partition", "bands"):
-        text = Path(f"src/htr_tables/{name}.py").read_text(encoding="utf-8")
-        assert "truths" not in text and "GroundTruth" not in text

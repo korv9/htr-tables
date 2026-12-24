@@ -1,39 +1,51 @@
-"""The verification runner exposes the documented levels and rejects unknown ones."""
+"""The verification runner leaves no test and no protection out, and starts nothing outside."""
 
-import os
-import subprocess
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+import pytest
 
-
-def _run(*args):
-    return subprocess.run(
-        [sys.executable, "scripts/verify.py", *args],
-        cwd=ROOT,
-        env={**os.environ, "UV": os.environ.get("UV", "uv")},  # only named in the plan
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+from scripts import verify
 
 
-def test_quick_plan_lists_steps():
-    result = _run("quick", "--plan")
-    assert result.returncode == 0
-    steps = [line.split(":", 1)[0] for line in result.stdout.splitlines()]
-    assert steps == ["ruff-check", "ruff-format", "docs-workflow", "publication", "pytest-fast"]
+def steps(monkeypatch, level):
+    monkeypatch.setenv("UV", "uv")  # only named in the plan
+    return dict(verify.plan(level))
 
 
-def test_full_covers_quick_and_more():
-    quick, full = (
-        {line.split(":", 1)[0] for line in _run(level, "--plan").stdout.splitlines()}
-        for level in ("quick", "full")
-    )
-    assert quick - {"pytest-fast"} < full
-    assert {"uv-lock", "mypy", "pytest-all", "build"} <= full
+def test_every_test_file_is_in_one_fast_and_one_slow_part(monkeypatch):
+    plan = steps(monkeypatch, "full")
+    there = sorted(f"tests/{p.name}" for p in (verify.ROOT / "tests").glob("test_*.py"))
+    for kind in ("tests-fast", "tests-slow"):
+        found = [f for n, c in plan.items() if n.startswith(kind) for f in c if f in there]
+        assert sorted(found) == there
 
 
-def test_unknown_level_is_rejected():
-    assert _run("everything").returncode == 2
+def test_full_does_all_of_quick_and_more(monkeypatch):
+    quick, full = (steps(monkeypatch, level) for level in ("quick", "full"))
+    assert quick.items() < full.items()
+    assert {"publication", "docs-workflow"} <= quick.keys()
+    assert {"uv-lock", "mypy", "tests-slow-1", "build"} <= full.keys()
+
+
+def test_ordinary_levels_start_no_cloud_job_and_no_optional_integration(monkeypatch):
+    for level in ("quick", "full"):
+        for name, command in steps(monkeypatch, level).items():
+            assert not [w for w in command if "modal" in w or ("cloud" in w and "/" not in w)], name
+            if name.startswith("tests"):
+                assert "not htrflow" in command[command.index("-m", 3) + 1]
+
+
+def test_a_failing_step_is_reported_and_the_others_still_run(monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(verify, "ROOT", tmp_path)
+    monkeypatch.setattr(verify, "LOG_DIR", tmp_path / "logs")
+    code = [sys.executable, "-c"]
+    made = [("bad", [*code, "raise SystemExit('broken')"]), ("good", [*code, "print(1)"])]
+    monkeypatch.setattr(verify, "plan", lambda level: made)
+    assert verify.main(["quick"]) == 1
+    said = capsys.readouterr().out
+    assert "[FAIL] bad" in said and "broken" in said and "[ok] good" in said
+
+
+@pytest.mark.parametrize("argv", [[], ["everything"]])
+def test_unknown_level_is_rejected(argv):
+    assert verify.main(argv) == 2

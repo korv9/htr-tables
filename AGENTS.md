@@ -18,6 +18,8 @@ Explicit user instructions override automatic mode selection. A mention of a pas
 
 - Reuse existing code and the standard library; make the smallest clear change that fixes the cause. No speculative modules, abstractions or dependencies.
 - Python 3.12+ with `uv`. Add dependencies with `uv add` so `uv.lock` stays the source of resolved versions.
+- `htr_tables` is the library, `htr_tables.experiments` the studies. The library never imports a study; no circles ([ADR 0025](docs/adr/0025-library-and-studies.md)).
+- Local pools of processes ask `common.at_once`. Memory, caches and cleaning: [docs/resources.md](docs/resources.md).
 - Type-annotate `src/` and `scripts/`. Raise specific exceptions with context; never swallow errors.
 - UTF-8 with LF line endings. Docs and code comments in English; talk to the owner in Swedish.
 - No runtime dependency on the owner's other local repositories. HTRflow stays an optional external dependency. Record copied code in [docs/engineering.md](docs/engineering.md#provenance-of-reused-code).
@@ -27,24 +29,26 @@ Explicit user instructions override automatic mode selection. A mention of a pas
 ## Research and Data Rules
 
 - Every new or changed model gets a card, a row in the registry and generated comparisons in [docs/models](docs/models/README.md), rejected ones too, in the same sprint.
+- **Every evaluation of a model that works on images includes pictures**: original, actual input, prediction, truth, successes, failures, doubtful cases, and versions side by side ([how](docs/figures/README.md#pictures-with-every-evaluation)). Restricted images only in local galleries.
 - Never fabricate, round away or cherry-pick results. Keep negative and inconclusive ones.
 - Automatic methods receive an image and a reference index. Never give them true table boxes, form identities, column counts or layout labels. Oracle runs are separate and labelled.
 - Protocol v1 and [docs/evaluation.md](docs/evaluation.md) are frozen. Never edit them; log deviations in `docs/experiments/README.md` or make a new version.
 - The test split is sealed. Never tune on it or look at it; open it once per frozen protocol, with the owner's approval.
 - Retrieval from annotated references is not unsupervised. Do not call it that.
 - Consensus templates, template matching and column correction from a known form are prior work ([docs/research/related-work.md](docs/research/related-work.md)). Do not claim them.
-- Datasets have separate purposes and are never pooled ([registry](docs/datasets/registry.md)). Rights come from `benchmark/datasets.json`.
+- Datasets have separate purposes and are never pooled ([registry](docs/datasets/registry.md)). Rights come from `benchmark/datasets.json`. DARE and SHIBR are split by volume, never by their makers' lists. `ra-ood-lines` is for evaluation only.
 - What is known about one source lies in `profiles.py` and `ledger.py`. General methods may not import them. Zero-shot and source-adapted results are reported apart.
 - SwedPop: this computer only. Never print, commit or publish records, ids, counts or results computed from them. A register value is never ground truth, and agreement never verifies a reading.
 - Finnish images may not be redistributed. Images, crops, thumbnails, overlays and features stay in ignored folders. Training and development images, and what is computed from them, may go to the private Modal volumes, on European machines, by an approved list ([ADR 0016](docs/adr/0016-images-in-private-cloud.md)). Never the test set, SwedPop, ARDIS or the Swedish scans. No public endpoint, no other service.
 - Approved: `timm/resnet18.a1_in1k` for M6 and R4, M5, M6 (pilot and five folds, done) and R4 (pilot, done); private use of three published readers at pinned revisions (`readers.py`), as published. Other weights, training of any reader, more training of M6 or R4, and M7 ([design](docs/experiments/m7-design.md)) need separate approval. Never commit weights or checkpoints. GPU runs are allowed on Modal within the owner's [budget](docs/cloud.md#budget), for approved experiments only.
 - Heavy work goes to Modal first; work of a few minutes stays local.
-- Use Modal only through `htr_tables.cloud`, which checks rights and cost ([docs/cloud.md](docs/cloud.md)). Never type in the owner's spending confirmation.
+- Use Modal only through `htr_tables.experiments.cloud`, which checks rights and cost ([docs/cloud.md](docs/cloud.md)). Never type in the owner's spending confirmation.
 
 ## Verification
 
 - While developing: `uv run python scripts/verify.py quick`.
 - Before handing over a sprint or changing dependencies: `uv run python scripts/verify.py full`.
+- A real HTRflow: `verify.py htrflow` ([how](docs/htrflow-cells.md#the-optional-test)). No verification costs money.
 - Report results as run, not as expected. Logs land in ignored `tmp/checks/`.
 
 ## Conditional Skills

@@ -7,14 +7,14 @@ Optional. Everything here also runs on this computer, and nothing needs Modal to
 ```
 uv sync --extra cloud
 uv run modal setup                                  # only if `check` says you are not signed in
-uv run python -m htr_tables.cloud check
+uv run python -m htr_tables.experiments.cloud check
 ```
 
 Then, **each calendar month**, open [Usage & Billing](https://modal.com/settings/usage), read the credit that is left, set the **spend limit to $0**, and write both down:
 
 ```
-uv run python -m htr_tables.cloud confirm --credit 30 --spend-limit 0
-uv run python -m htr_tables.cloud deploy            # after every change of the code
+uv run python -m htr_tables.experiments.cloud confirm --credit 30 --spend-limit 0
+uv run python -m htr_tables.experiments.cloud deploy            # after every change of the code
 ```
 
 According to [Modal's documentation](https://modal.com/docs/guide/budgets), the spend limit stops work that would cost money beyond the credit. Its default is not zero. Modal shows neither credit nor limit through its programs, so `confirm` is the only check there is.
@@ -47,7 +47,7 @@ Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.p
 
 ## Commands
 
-All start with `uv run python -m htr_tables.cloud`.
+All start with `uv run python -m htr_tables.experiments.cloud`.
 
 | Want | Command |
 |---|---|
@@ -78,7 +78,7 @@ Experiments: `smoke` (one machine check; also `--on modal-gpu`), `pages` (M0+, M
 
 For M6, all in Europe: `prepare` (pages brought to one size, once), `overfit`, `speed`, `pilot`, `targets`, `folds` (M6b on the four other folds) and `mild` (weaker augmentation) on a GPU, and `try` (four pages, on this computer). They need `uv sync --extra neural` only for `try`; the machines on Modal have their own image with PyTorch.
 
-For R4, rows, also in Europe: `rows-prepare` (single tables cut out, once, on processors), `rows-overfit` (nine tables by heart) and `rows-pilot` (two networks on one fold) on a GPU. The outlines of tables come from `python -m htr_tables.row_study outlines`.
+For R4, rows, also in Europe: `rows-prepare` (single tables cut out, once, on processors), `rows-overfit` (nine tables by heart) and `rows-pilot` (two networks on one fold) on a GPU. The outlines of tables come from `python -m htr_tables.experiments.row_study outlines`.
 
 ## When the computer is off
 

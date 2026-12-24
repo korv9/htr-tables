@@ -6,8 +6,8 @@ from pathlib import PurePosixPath
 import numpy as np
 import pytest
 
-from htr_tables import cloud, jobs, neural
-from htr_tables.neural_study import alone, heat_and_references, joined
+from htr_tables.experiments import cloud, cloud_cost, cloud_data, jobs, neural
+from htr_tables.experiments.neural_study import alone, heat_and_references, joined
 from htr_tables.separators import heat_graph
 from tests.test_separators import LAYOUT, heat, table, truth
 
@@ -18,16 +18,18 @@ def test_settings_are_few_and_plans_stay_within_two_dollars() -> None:
         job = jobs.Job("segment", {})
         count = 3 if name == "targets" else 2
         plan = jobs.Plan(name, "modal-gpu", ((job,) * count,), gpu="A10", **cloud.NEURAL[name])
-        assert plan.needs & cloud.EUROPE and not plan.needs & cloud.FORBIDDEN_REMOTE
-        assert cloud.to_book(plan) < cloud.EXPERIMENT_LIMIT
+        assert plan.needs & cloud_data.EUROPE and not plan.needs & cloud_data.FORBIDDEN_REMOTE
+        assert cloud_cost.to_book(plan) < cloud_cost.EXPERIMENT_LIMIT
 
 
-@pytest.mark.skipif(not cloud.ALLOWED["finnish-images"].exists(), reason="needs the local lists")
+@pytest.mark.skipif(
+    not cloud_data.ALLOWED["finnish-images"].exists(), reason="needs the local lists"
+)
 def test_no_source_group_is_shared_and_no_test_page_is_used() -> None:
     from htr_tables.benchmark import read_manifest
 
     known = {r.page_id: r for r in read_manifest()}
-    rows = cloud.allowlist("finnish-images")
+    rows = cloud_data.allowlist("finnish-images")
     records = [known[PurePosixPath(r["path"]).stem] for r in rows]
     outer = {r.group_id for r in records if r.split == "train" and r.fold == neural.HELD}
     for name in ("overfit", "speed", "pilot", "targets"):
@@ -42,12 +44,14 @@ def test_no_source_group_is_shared_and_no_test_page_is_used() -> None:
     assert not held & set(neural.plan_of("targets", True)[0].args["predict"])
 
 
-@pytest.mark.skipif(not cloud.ALLOWED["finnish-images"].exists(), reason="needs the local lists")
+@pytest.mark.skipif(
+    not cloud_data.ALLOWED["finnish-images"].exists(), reason="needs the local lists"
+)
 def test_the_five_folds_are_apart_and_trained_as_in_the_pilot() -> None:
     from htr_tables.benchmark import read_manifest
 
     known = {r.page_id: r for r in read_manifest()}
-    records = [known[PurePosixPath(r["path"]).stem] for r in cloud.allowlist("finnish-images")]
+    records = [known[PurePosixPath(r["path"]).stem] for r in cloud_data.allowlist("finnish-images")]
     pilot = neural.plan_of("pilot", True)[1].args["params"]
     held = []
     for job in neural.plan_of("folds", True):
@@ -65,7 +69,7 @@ def test_the_five_folds_are_apart_and_trained_as_in_the_pilot() -> None:
 
 def test_checkpoints_stay_in_the_volume(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(cloud, "HERE", tmp_path / "here")
-    store = cloud.FolderStore(tmp_path / "volume")
+    store = cloud_data.FolderStore(tmp_path / "volume")
     store.put([(json.dumps({"a": 1}).encode(), "run/jobs/k.json"),
                (b"map", "run/files/k/heats.npz"),
                (b"state", "run/checkpoints/k/last.bin")])  # fmt: skip

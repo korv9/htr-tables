@@ -24,13 +24,17 @@ Record: actual config, commit or source snapshot, `uv.lock` hash, hardware, runt
 In the same sprint, also when it was rejected:
 
 1. **Card** from `docs/models/model-card-template.md`, all fields. Write **not measured** rather than leave out or guess.
-2. **Registry and comparison:** add it to `MODELS` in `src/htr_tables/model_docs.py`, then run `uv run --extra neural python -m htr_tables.model_docs write`. Never type generated numbers.
+2. **Registry and comparison:** add it to `MODELS` in `src/htr_tables/experiments/model_docs.py`, then run `uv run --extra neural python -m htr_tables.experiments.model_docs write`. Never type generated numbers.
 3. **Cost** of training and of use, measured or marked as an estimate.
 4. **Failures** by the names in `docs/models/failure-taxonomy.md`, with pages corrected and broken.
 5. **Decision** in `docs/models/model-selection.md`, with the rule that was frozen.
 6. **Reproducibility:** what was run again, and whether bits, a stated tolerance or scores were equal.
 
 `scripts/check_docs_workflow.py` checks cards and registry; a test compares the numbers with the results.
+
+## When the model works on images
+
+The record has pictures, by the rule in `docs/figures/README.md#pictures-with-every-evaluation`. Decide before the run how examples are drawn.
 
 ## Label every result
 

@@ -1,14 +1,14 @@
 """M4 on invented lines."""
 
 import itertools
-from pathlib import Path
 
 import numpy as np
 import pytest
 
-from htr_tables import fusion, fusion_oracle, fusion_study, separators
+from htr_tables import fusion, separators
 from htr_tables.baselines import Diagnosis, Line
 from htr_tables.contracts import Boundary, GroundTruth, Prediction, Table
+from htr_tables.experiments import fusion_oracle, fusion_study
 from htr_tables.fusion import LEFT, RIGHT, Graph, M4Params, best_path, build, draw, fuse, value_of
 from htr_tables.layouts import Layout
 from htr_tables.metrics import score_page
@@ -174,13 +174,3 @@ def test_the_oracle_draws_the_page_only_if_every_line_is_in_the_pool() -> None:
     assert fusion_oracle.drawn_ceiling(truth, g, LAYOUT, [plain], everything, far)
     found = separators.partners(far[0], own)
     assert found.count(-1) == 1 and g.x[found[1]] == pytest.approx(0.3)
-
-
-def test_nothing_imports_the_oracle_and_the_method_reads_no_annotation() -> None:
-    folder = Path(fusion.__file__).parent
-    for path in folder.glob("*.py"):
-        if path.stem != "fusion_oracle":
-            assert "fusion_oracle" not in path.read_text(encoding="utf-8"), path.name
-    text = Path(fusion.__file__).read_text(encoding="utf-8")
-    for name in ("GroundTruth", "truths", "metrics", "forms", "benchmark"):
-        assert name not in text.split('"""', 2)[2]

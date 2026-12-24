@@ -4,90 +4,90 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 
 | File | Made by | Shows |
 |---|---|---|
-| `table_shapes.png` | `python -m htr_tables.quality` | Counts of rows and columns per table, training split |
-| `cell_types.png` | `python -m htr_tables.quality` | Share of cell types, training and development splits |
-| `baseline_comparison.png` | `python -m htr_tables.baseline_report` | M0 and M0+: F1, table count and column counts right, training split |
-| `baseline_f1_structure.png` | `python -m htr_tables.baseline_report` | Pages by F1, and how many have the whole structure right, training split |
-| `baseline_extra_missing.png` | `python -m htr_tables.baseline_report` | Missing and additional boundaries per page, training split |
-| `localisation_error.png` | `python -m htr_tables.baseline_report` | Error of the outer sides, training split |
-| `outline_loss.png` | `python -m htr_tables.baseline_report` | F1 lost by a copied layout with automatic outlines (oracle comparison), training split |
-| `outline_error_and_f1.png` | `python -m htr_tables.baseline_report` | F1 by error of the outer sides, printed pages, training split |
-| `baseline_time.png` | `python -m htr_tables.baseline_report` | Time per page, training split |
-| `baseline_steps_synthetic.png` | `python -m htr_tables.page_views demo` | Steps of M0+ on a drawn page. Not a measured result |
-| `m1_comparison.png` | `python -m htr_tables.retrieval_report` | M1, M0+ and controls, training split |
-| `m1_complementarity.png` | `python -m htr_tables.retrieval_report` | F1 of M1 against M0+ page by page, training split |
-| `m1_score_and_quality.png` | `python -m htr_tables.retrieval_report` | F1 and structure by retrieval score, training split |
-| `m1_potential.png` | `python -m htr_tables.retrieval_report` | Oracle choice between methods and true outlines, training split |
-| `m1_outline_gap.png` | `python -m htr_tables.retrieval_report` | F1 lost by not knowing the outline (oracle comparison), training split |
-| `m1_steps_synthetic.png` | `python -m htr_tables.retrieval_views demo` | Steps of M1 on drawn pages. Not a measured result |
-| `m2_comparison.png` | `python -m htr_tables.consensus_report` | M0+, M1 and M2, training split |
-| `m2_neighbours.png` | `python -m htr_tables.consensus_report` | Gain over M1 by number and kind of votes, with intervals, training split |
-| `m2_agreement.png` | `python -m htr_tables.consensus_report` | F1 and structure by votes for the winner, training split |
-| `m2_diversity.png` | `python -m htr_tables.consensus_report` | F1 and structure by number of source groups among five references, training split |
-| `m2_potential.png` | `python -m htr_tables.consensus_report` | Oracle choice between methods, training split |
-| `m2_unknown_forms.png` | `python -m htr_tables.consensus_report` | Low score as an alarm for unknown forms, training split |
-| `m2_disagreements.png` | `python -m htr_tables.consensus_report` | How pages differ from the usual annotation of their form, training split |
-| `m2_steps_synthetic.png` | `python -m htr_tables.consensus_views demo` | Steps of M2 on drawn pages. Not a measured result |
-| `m3_comparison.png` | `python -m htr_tables.routing_report` | M0+, M1, M2, M2-5, M3 and the best choice per page (oracle), training split |
-| `m3_routing.png` | `python -m htr_tables.routing_report` | Similarity, gain of M2-5 and the choice made, page by page without names, training split |
-| `m3_regret.png` | `python -m htr_tables.routing_report` | F1 lost by the choice, training split |
-| `m3_potential.png` | `python -m htr_tables.routing_report` | Router families against the oracle, training split |
-| `m3_inputs.png` | `python -m htr_tables.routing_report` | Loss when an input is shuffled, training split |
-| `m3_calibration.png` | `python -m htr_tables.routing_report` | Predicted and observed quality, training split |
-| `m3_review.png` | `python -m htr_tables.routing_report` | Errors found by share of pages reviewed, training split |
-| `m3_unknown_forms.png` | `python -m htr_tables.routing_report` | Signals for unknown and poorly placed forms, training split |
-| `m3_boundary_oracle.png` | `python -m htr_tables.routing_report` | Ceilings for combining lines (oracle), training split |
-| `m3_time.png` | `python -m htr_tables.routing_report` | F1 by time per page, training split |
-| `m3_steps_synthetic.png` | `python -m htr_tables.routing_views demo` | Two choices on drawn pages. Not a measured result |
-| `m4_results.png` | `python -m htr_tables.fusion_report` | M0+ to M4c, training split |
-| `m4_pages.png` | `python -m htr_tables.fusion_report` | Pages corrected and broken by M4c, training split |
-| `m4_ceiling.png` | `python -m htr_tables.fusion_report` | Structure reached, and possible with perfect choices (oracle), training split |
-| `m4_steps_synthetic.png` | `python -m htr_tables.fusion_report` | Steps of M4c on an invented page. Not a measured result |
-| `m6_results.png` | `python -m htr_tables.neural_report` | M0+ to M6b+R, outer fold 3 of the training split |
-| `m6_curves.png` | `python -m htr_tables.neural_report` | Training loss, and line F1 on the inner fold |
-| `m6_recovery.png` | `python -m htr_tables.neural_report` | Lines missed by M0+ and M2-5 that M4c and M6b find, outer fold 3 |
-| `m6_architecture.png` | `python -m htr_tables.neural_report` | Diagram of M6 |
-| `m6_invented_page.png` | `python -m htr_tables.neural_report` | The trained network on a page drawn by code. Not a measured result |
-| `m6_five_folds.png` | `python -m htr_tables.validation_report` | M6b minus M3 with intervals: pilot fold, four new folds, all five |
-| `m6_five_folds_methods.png` | `python -m htr_tables.validation_report` | M0+ to M6b, four new folds of the training split |
-| `m6_five_folds_curves.png` | `python -m htr_tables.validation_report` | Training loss, and line F1 on the inner fold, for five networks |
-| `m6_error_origin.png` | `python -m htr_tables.validation_report` | Where missing lines were lost, and what perfect choices would give (oracle) |
-| `m6_near_misses.png` | `python -m htr_tables.validation_report` | Lines 2 to 4% away: answer, annotation and visible ruling (oracle) |
-| `m6_division.png` | `python -m htr_tables.partition_report` | Variants of dividing tables minus M6b, with intervals, five folds |
-| `m6_division_counts.png` | `python -m htr_tables.partition_report` | Pages with tables merged and split, M6b and P4 |
-| `m6_bands.png` | `python -m htr_tables.partition_report` | F1 after a second look in 8 to 64 bands, minus M6b |
-| `m6_numerics.png` | `python -m htr_tables.partition_report` | The two pages where GPU and CPU disagree |
-| `cells_methods.png` | `python -m htr_tables.cell_report` | Correct cells with annotated rows (oracle) and whole pages, M0+ to M6b-P4, training split |
-| `cells_overlap.png` | `python -m htr_tables.cell_report` | Overlap of cells with annotated (oracle) and automatic rows, training split |
-| `cells_errors.png` | `python -m htr_tables.cell_report` | Cells lost to one error. Simulated in annotated grids of the training split |
-| `cells_trust.png` | `python -m htr_tables.cell_report` | Share wrong among accepted cells, surest first, training split |
-| `cells_steps_invented.png` | `python -m htr_tables.cell_report` | From page to cells, and one missed line, on an invented page. Not a measured result |
-| `cells_wrong_place_invented.png` | `python -m htr_tables.cell_report` | How values change variable or person, with invented persons. Not a measured result |
-| `rows_results.png` | `python -m htr_tables.row_figures` | Cells with rows and columns annotated (oracle) or automatic, with R3 and R4, outer fold 3 of the training split |
-| `rows_lost.png` | `python -m htr_tables.row_figures` | What right places, right counts or annotated columns would add to R4. Oracle and post-hoc, outer fold 3 |
-| `rows_maps_invented.png` | `python -m htr_tables.row_figures` | R4 on an invented page: its map and the rows. Not a measured result |
-| `text_contents.png` | `python -m htr_tables.row_figures` | What the transcribed cells hold: training split, development split and three extra volumes |
-| `chain_planned.png` | `python -m htr_tables.row_figures` | Diagram from page to record. Part built, part planned |
-| `read_models.png` | `python -m htr_tables.reading_figures` | Three readers on annotated cells (oracle), and by what is written, evaluation folds 2 and 3 |
-| `read_formats.png` | `python -m htr_tables.reading_figures` | How the transcribed dates are written, by role |
-| `read_confusion.png` | `python -m htr_tables.reading_figures` | Digits written against digits read, annotated cells (oracle), evaluation folds 2 and 3 |
-| `read_places.png` | `python -m htr_tables.reading_figures` | Digits read right by what they stand for, evaluation folds 2 and 3 |
-| `read_crops_invented.png` | `python -m htr_tables.reading_figures` | Crops of an invented column. Not a measured result |
-| `read_degradation.png` | `python -m htr_tables.reading_figures` | Reading with annotated (oracle) and automatic rows and columns, evaluation folds 2 and 3 |
-| `read_kinds.png` | `python -m htr_tables.reading_figures` | Why records are lost, three readers, automatic chain, evaluation folds 2 and 3 |
-| `read_confidence.png` | `python -m htr_tables.reading_figures` | Confidence against accuracy, and accuracy against coverage, evaluation folds 2 and 3 |
-| `read_cost.png` | `python -m htr_tables.reading_figures` | Price against accuracy, evaluation folds 2 and 3 |
-| `read_overlap.png` | `python -m htr_tables.reading_figures` | Overlap of the cell against accuracy, evaluation folds 2 and 3 |
-| `read_whole.png` | `python -m htr_tables.reading_figures` | From page to record, with what each step gives, evaluation folds 2 and 3 |
-| `models_evolution.png` | `python -m htr_tables.model_docs write` | M0 to M6b-P4, five folds of the training split |
-| `models_f1_structure.png` | `python -m htr_tables.model_docs write` | F1 against whole pages |
-| `models_cost.png` | `python -m htr_tables.model_docs write` | Whole pages against estimated cost of use |
-| `ledger_anatomy.jpg` | `python -m htr_tables.ledger_figures` | A real folio of ledger 07393 and its four panels. CC BY, credit in the picture |
-| `ledger_cells.jpg` | `python -m htr_tables.ledger_figures` | Part of the same folio, with cells found by ledger-v3. CC BY, credit in the picture. Nothing read or checked |
-| `ledger_versions.png` | `python -m htr_tables.ledger_figures` | Errors of v1 to v3 of the ledger reader, from the earlier project. Development results |
-| `ardis_years.png` | `python -m htr_tables.ledger_figures` | Years read right by three networks of the earlier project, on ARDIS |
-| `datasets_years.png` | `python -m htr_tables.ledger_figures` | Years covered by the datasets |
-| `m7_design.png` | `python -m htr_tables.neural_report` | Diagram of the proposed M7 |
+| `table_shapes.png` | `python -m htr_tables.experiments.quality` | Counts of rows and columns per table, training split |
+| `cell_types.png` | `python -m htr_tables.experiments.quality` | Share of cell types, training and development splits |
+| `baseline_comparison.png` | `python -m htr_tables.experiments.baseline_report` | M0 and M0+: F1, table count and column counts right, training split |
+| `baseline_f1_structure.png` | `python -m htr_tables.experiments.baseline_report` | Pages by F1, and how many have the whole structure right, training split |
+| `baseline_extra_missing.png` | `python -m htr_tables.experiments.baseline_report` | Missing and additional boundaries per page, training split |
+| `localisation_error.png` | `python -m htr_tables.experiments.baseline_report` | Error of the outer sides, training split |
+| `outline_loss.png` | `python -m htr_tables.experiments.baseline_report` | F1 lost by a copied layout with automatic outlines (oracle comparison), training split |
+| `outline_error_and_f1.png` | `python -m htr_tables.experiments.baseline_report` | F1 by error of the outer sides, printed pages, training split |
+| `baseline_time.png` | `python -m htr_tables.experiments.baseline_report` | Time per page, training split |
+| `baseline_steps_synthetic.png` | `python -m htr_tables.experiments.page_views demo` | Steps of M0+ on a drawn page. Not a measured result |
+| `m1_comparison.png` | `python -m htr_tables.experiments.retrieval_report` | M1, M0+ and controls, training split |
+| `m1_complementarity.png` | `python -m htr_tables.experiments.retrieval_report` | F1 of M1 against M0+ page by page, training split |
+| `m1_score_and_quality.png` | `python -m htr_tables.experiments.retrieval_report` | F1 and structure by retrieval score, training split |
+| `m1_potential.png` | `python -m htr_tables.experiments.retrieval_report` | Oracle choice between methods and true outlines, training split |
+| `m1_outline_gap.png` | `python -m htr_tables.experiments.retrieval_report` | F1 lost by not knowing the outline (oracle comparison), training split |
+| `m1_steps_synthetic.png` | `python -m htr_tables.experiments.retrieval_views demo` | Steps of M1 on drawn pages. Not a measured result |
+| `m2_comparison.png` | `python -m htr_tables.experiments.consensus_report` | M0+, M1 and M2, training split |
+| `m2_neighbours.png` | `python -m htr_tables.experiments.consensus_report` | Gain over M1 by number and kind of votes, with intervals, training split |
+| `m2_agreement.png` | `python -m htr_tables.experiments.consensus_report` | F1 and structure by votes for the winner, training split |
+| `m2_diversity.png` | `python -m htr_tables.experiments.consensus_report` | F1 and structure by number of source groups among five references, training split |
+| `m2_potential.png` | `python -m htr_tables.experiments.consensus_report` | Oracle choice between methods, training split |
+| `m2_unknown_forms.png` | `python -m htr_tables.experiments.consensus_report` | Low score as an alarm for unknown forms, training split |
+| `m2_disagreements.png` | `python -m htr_tables.experiments.consensus_report` | How pages differ from the usual annotation of their form, training split |
+| `m2_steps_synthetic.png` | `python -m htr_tables.experiments.consensus_views demo` | Steps of M2 on drawn pages. Not a measured result |
+| `m3_comparison.png` | `python -m htr_tables.experiments.routing_report` | M0+, M1, M2, M2-5, M3 and the best choice per page (oracle), training split |
+| `m3_routing.png` | `python -m htr_tables.experiments.routing_report` | Similarity, gain of M2-5 and the choice made, page by page without names, training split |
+| `m3_regret.png` | `python -m htr_tables.experiments.routing_report` | F1 lost by the choice, training split |
+| `m3_potential.png` | `python -m htr_tables.experiments.routing_report` | Router families against the oracle, training split |
+| `m3_inputs.png` | `python -m htr_tables.experiments.routing_report` | Loss when an input is shuffled, training split |
+| `m3_calibration.png` | `python -m htr_tables.experiments.routing_report` | Predicted and observed quality, training split |
+| `m3_review.png` | `python -m htr_tables.experiments.routing_report` | Errors found by share of pages reviewed, training split |
+| `m3_unknown_forms.png` | `python -m htr_tables.experiments.routing_report` | Signals for unknown and poorly placed forms, training split |
+| `m3_boundary_oracle.png` | `python -m htr_tables.experiments.routing_report` | Ceilings for combining lines (oracle), training split |
+| `m3_time.png` | `python -m htr_tables.experiments.routing_report` | F1 by time per page, training split |
+| `m3_steps_synthetic.png` | `python -m htr_tables.experiments.routing_views demo` | Two choices on drawn pages. Not a measured result |
+| `m4_results.png` | `python -m htr_tables.experiments.fusion_report` | M0+ to M4c, training split |
+| `m4_pages.png` | `python -m htr_tables.experiments.fusion_report` | Pages corrected and broken by M4c, training split |
+| `m4_ceiling.png` | `python -m htr_tables.experiments.fusion_report` | Structure reached, and possible with perfect choices (oracle), training split |
+| `m4_steps_synthetic.png` | `python -m htr_tables.experiments.fusion_report` | Steps of M4c on an invented page. Not a measured result |
+| `m6_results.png` | `python -m htr_tables.experiments.neural_report` | M0+ to M6b+R, outer fold 3 of the training split |
+| `m6_curves.png` | `python -m htr_tables.experiments.neural_report` | Training loss, and line F1 on the inner fold |
+| `m6_recovery.png` | `python -m htr_tables.experiments.neural_report` | Lines missed by M0+ and M2-5 that M4c and M6b find, outer fold 3 |
+| `m6_architecture.png` | `python -m htr_tables.experiments.neural_report` | Diagram of M6 |
+| `m6_invented_page.png` | `python -m htr_tables.experiments.neural_report` | The trained network on a page drawn by code. Not a measured result |
+| `m6_five_folds.png` | `python -m htr_tables.experiments.validation_report` | M6b minus M3 with intervals: pilot fold, four new folds, all five |
+| `m6_five_folds_methods.png` | `python -m htr_tables.experiments.validation_report` | M0+ to M6b, four new folds of the training split |
+| `m6_five_folds_curves.png` | `python -m htr_tables.experiments.validation_report` | Training loss, and line F1 on the inner fold, for five networks |
+| `m6_error_origin.png` | `python -m htr_tables.experiments.validation_report` | Where missing lines were lost, and what perfect choices would give (oracle) |
+| `m6_near_misses.png` | `python -m htr_tables.experiments.validation_report` | Lines 2 to 4% away: answer, annotation and visible ruling (oracle) |
+| `m6_division.png` | `python -m htr_tables.experiments.partition_report` | Variants of dividing tables minus M6b, with intervals, five folds |
+| `m6_division_counts.png` | `python -m htr_tables.experiments.partition_report` | Pages with tables merged and split, M6b and P4 |
+| `m6_bands.png` | `python -m htr_tables.experiments.partition_report` | F1 after a second look in 8 to 64 bands, minus M6b |
+| `m6_numerics.png` | `python -m htr_tables.experiments.partition_report` | The two pages where GPU and CPU disagree |
+| `cells_methods.png` | `python -m htr_tables.experiments.cell_report` | Correct cells with annotated rows (oracle) and whole pages, M0+ to M6b-P4, training split |
+| `cells_overlap.png` | `python -m htr_tables.experiments.cell_report` | Overlap of cells with annotated (oracle) and automatic rows, training split |
+| `cells_errors.png` | `python -m htr_tables.experiments.cell_report` | Cells lost to one error. Simulated in annotated grids of the training split |
+| `cells_trust.png` | `python -m htr_tables.experiments.cell_report` | Share wrong among accepted cells, surest first, training split |
+| `cells_steps_invented.png` | `python -m htr_tables.experiments.cell_report` | From page to cells, and one missed line, on an invented page. Not a measured result |
+| `cells_wrong_place_invented.png` | `python -m htr_tables.experiments.cell_report` | How values change variable or person, with invented persons. Not a measured result |
+| `rows_results.png` | `python -m htr_tables.experiments.row_figures` | Cells with rows and columns annotated (oracle) or automatic, with R3 and R4, outer fold 3 of the training split |
+| `rows_lost.png` | `python -m htr_tables.experiments.row_figures` | What right places, right counts or annotated columns would add to R4. Oracle and post-hoc, outer fold 3 |
+| `rows_maps_invented.png` | `python -m htr_tables.experiments.row_figures` | R4 on an invented page: its map and the rows. Not a measured result |
+| `text_contents.png` | `python -m htr_tables.experiments.row_figures` | What the transcribed cells hold: training split, development split and three extra volumes |
+| `chain_planned.png` | `python -m htr_tables.experiments.row_figures` | Diagram from page to record. Part built, part planned |
+| `read_models.png` | `python -m htr_tables.experiments.reading_figures` | Three readers on annotated cells (oracle), and by what is written, evaluation folds 2 and 3 |
+| `read_formats.png` | `python -m htr_tables.experiments.reading_figures` | How the transcribed dates are written, by role |
+| `read_confusion.png` | `python -m htr_tables.experiments.reading_figures` | Digits written against digits read, annotated cells (oracle), evaluation folds 2 and 3 |
+| `read_places.png` | `python -m htr_tables.experiments.reading_figures` | Digits read right by what they stand for, evaluation folds 2 and 3 |
+| `read_crops_invented.png` | `python -m htr_tables.experiments.reading_figures` | Crops of an invented column. Not a measured result |
+| `read_degradation.png` | `python -m htr_tables.experiments.reading_figures` | Reading with annotated (oracle) and automatic rows and columns, evaluation folds 2 and 3 |
+| `read_kinds.png` | `python -m htr_tables.experiments.reading_figures` | Why records are lost, three readers, automatic chain, evaluation folds 2 and 3 |
+| `read_confidence.png` | `python -m htr_tables.experiments.reading_figures` | Confidence against accuracy, and accuracy against coverage, evaluation folds 2 and 3 |
+| `read_cost.png` | `python -m htr_tables.experiments.reading_figures` | Price against accuracy, evaluation folds 2 and 3 |
+| `read_overlap.png` | `python -m htr_tables.experiments.reading_figures` | Overlap of the cell against accuracy, evaluation folds 2 and 3 |
+| `read_whole.png` | `python -m htr_tables.experiments.reading_figures` | From page to record, with what each step gives, evaluation folds 2 and 3 |
+| `models_evolution.png` | `python -m htr_tables.experiments.model_docs write` | M0 to M6b-P4, five folds of the training split |
+| `models_f1_structure.png` | `python -m htr_tables.experiments.model_docs write` | F1 against whole pages |
+| `models_cost.png` | `python -m htr_tables.experiments.model_docs write` | Whole pages against estimated cost of use |
+| `ledger_anatomy.jpg` | `python -m htr_tables.experiments.ledger_figures` | A real folio of ledger 07393 and its four panels. CC BY, credit in the picture |
+| `ledger_cells.jpg` | `python -m htr_tables.experiments.ledger_figures` | Part of the same folio, with cells found by ledger-v3. CC BY, credit in the picture. Nothing read or checked |
+| `ledger_versions.png` | `python -m htr_tables.experiments.ledger_figures` | Errors of v1 to v3 of the ledger reader, from the earlier project. Development results |
+| `ardis_years.png` | `python -m htr_tables.experiments.ledger_figures` | Years read right by three networks of the earlier project, on ARDIS |
+| `datasets_years.png` | `python -m htr_tables.experiments.ledger_figures` | Years covered by the datasets |
+| `m7_design.png` | `python -m htr_tables.experiments.neural_report` | Diagram of the proposed M7 |
 
 ## Credit for the ledger
 
@@ -95,7 +95,9 @@ Source: Stockholms stadsarkiv, Rotemansarkivet, via [Stockholmskällan, post 850
 
 ## Local gallery
 
-`uv run python -m htr_tables.gallery` writes `runs/gallery/index.html` in about 20 seconds: Finnish pages with annotated and found tables, read cells sorted by kind of failure, the ledger with its flags, the tax return, and years from ARDIS, each with its source and status. **It shows restricted pictures and must stay on this computer.** Sections whose data are missing say so.
+`uv run python -m htr_tables.experiments.gallery` writes `runs/gallery/index.html` in about 20 seconds: Finnish pages with annotated and found tables, read cells sorted by kind of failure, the ledger with its flags, the tax return, and years from ARDIS, each with its source and status. **It shows restricted pictures and must stay on this computer.** Sections whose data are missing say so.
+
+The [fetched datasets](../datasets/acquisitions.md) have two pages of their own, with choices by dataset, period, volume, length and kind: `python -m htr_tables.experiments.outside_gallery development` writes `runs/gallery-lines/index.html`, and `... evaluation` writes `runs/gallery-evaluation/index.html`. The second shows open lines only. Both must stay on this computer.
 
 ## Where to find which picture
 
@@ -115,3 +117,18 @@ Source: Stockholms stadsarkiv, Rotemansarkivet, via [Stockholmskällan, post 850
 | From model to model | `models_evolution.png` | – |
 | Limits | `read_whole.png`, [data gaps](../research/data-gaps.md) | Failures |
 | Whole chain | [Diagram](../source-profiles.md#stages) | – |
+
+## Pictures with every evaluation
+
+A permanent rule since Sprint 1.5.9, for every model that works on images. Numbers hide what a glance shows.
+
+| Shown | For |
+|---|---|
+| Original, and the **actual input** of the model after cutting, scaling and normalising | Every example |
+| Prediction and truth, on the same picture | Every example |
+| Successes, failures and doubtful cases | Drawn by a rule written down before looking, such as a hash of the name. Hand-picked ones are marked as such |
+| Versions side by side, on the same examples | When two versions are compared |
+
+- **Public:** drawn pages, or images whose entry in the [registry](../datasets/registry.md) says that they may be shown, with their credit. Listed above after being looked at.
+- **Restricted:** in a local gallery only (`python -m htr_tables.experiments.gallery`), below `runs/`. The record names the command and says what was seen, in words.
+- Never pages of the sealed test set, nor closed lines of an evaluation set.

@@ -1,6 +1,7 @@
 """Automatic cells of real pages, read by Swedish Lion inside HTRflow. What survives?
 
-First `uv run python -m htr_tables.reading_study handover`, then with the Python of HTRflow:
+First `uv run python -m htr_tables.experiments.reading_study handover`, then with the Python of
+HTRflow:
     PYTHONPATH=src <htrflow venv>/python scripts/htrflow_reading.py
 Needs the images, which may not be redistributed, and the weights in `models/readers`. Everything
 is written to `runs/`, which is ignored. The report holds counts only. See docs/htrflow-cells.md.

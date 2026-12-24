@@ -10,7 +10,6 @@ import pytest
 
 from htr_tables.cell_export import NAMESPACE, attach, collect, page_xml, records
 from htr_tables.cell_metrics import grits, match_cells, overlaps, page_grits, paired
-from htr_tables.cell_study import as_cells, outcome, simulate, with_true_rows
 from htr_tables.cell_truth import row_lines, true_cells, unused
 from htr_tables.cells import (
     CellPage,
@@ -27,6 +26,7 @@ from htr_tables.cells import (
     to_json,
 )
 from htr_tables.contracts import Boundary, GroundTruth, Table
+from htr_tables.experiments.cell_study import as_cells, outcome, simulate, with_true_rows
 from htr_tables.page2013 import Cell
 from htr_tables.rows import RowParams, find_rows, grid, read_rows, worth
 
@@ -346,7 +346,7 @@ def test_blank_table_becomes_one_flagged_row():
 
 def test_every_simulated_error_differs_from_the_truth():
     truth = page(table(LEFT, ROWS), table(RIGHT, ROWS))
-    from htr_tables.cell_study import HARMS
+    from htr_tables.experiments.cell_study import HARMS
 
     for name in HARMS:
         broken = simulate(name, truth, np.random.default_rng(1))

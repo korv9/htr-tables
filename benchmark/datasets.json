@@ -58,7 +58,15 @@
    "images/training-set": null,
    "images/development-set": null
   },
-  "page": "finnish-migration.md"
+  "page": "finnish-migration.md",
+  "language": "Swedish and Finnish",
+  "period": "1800 to 1920, mostly",
+  "documents": "Migration registers of parishes, printed and hand-drawn tables",
+  "truth": "labels",
+  "observations": 9445,
+  "unit": "transcribed training cells",
+  "splits": "The makers' training, development and test parts. Test part sealed",
+  "overlap": "Published readers: unknown, and cannot be checked by us"
  },
  "rotemansarkivet": {
   "title": "Rotemansarkivet, ward ledger 07393",
@@ -109,7 +117,15 @@
   "files": {
    "rotemansarkivet-78-79.pdf": "ee341fc15b8e22be979cef0df9ef5d7f1de68a893e2bcf3735cc6b14698dfdf3"
   },
-  "page": "rotemansarkivet.md"
+  "page": "rotemansarkivet.md",
+  "language": "Swedish",
+  "period": "1878 to 1884",
+  "documents": "Ward ledger, printed folios",
+  "truth": "weak",
+  "observations": 15,
+  "unit": "folios",
+  "splits": "None. Everything has been looked at",
+  "overlap": "None known"
  },
  "mantalsuppgift-1870": {
   "title": "Tax return for 1870, one page",
@@ -147,7 +163,15 @@
   "files": {
    "rotemansarkivet-78-79-en-sida.pdf": "77708460a4e0425a2441c71dcdebeecc1075015a759ce3d3f80aa37d83db4b58"
   },
-  "page": "rotemansarkivet.md"
+  "page": "rotemansarkivet.md",
+  "language": "Swedish",
+  "period": "1869",
+  "documents": "Tax return, printed form",
+  "truth": "none",
+  "observations": 1,
+  "unit": "page",
+  "splits": "None",
+  "overlap": "None known"
  },
  "swedpop": {
   "title": "SwedPop, Rotemannen",
@@ -216,7 +240,15 @@
     "ROTEMAN_ID"
    ]
   },
-  "page": "swedpop.md"
+  "page": "swedpop.md",
+  "language": "Swedish",
+  "period": "1878 to 1926",
+  "documents": "Database made from ward ledgers",
+  "truth": "weak",
+  "observations": null,
+  "unit": "not stated here: counts are not published",
+  "splits": "None. A split must keep each person on one side",
+  "overlap": "None known: no pictures"
  },
  "ardis": {
   "title": "ARDIS date strings",
@@ -273,6 +305,504 @@
    "raw/Date Strings Part II.zip": "7cdd1c08e404212e647e5ee3525494931a5519ec",
    "raw/Date Strings Part III.zip": "b350ee1f1fa280b7ef859b604faac22f9c915520"
   },
-  "page": "ardis.md"
+  "page": "ardis.md",
+  "language": "Swedish",
+  "period": "1891 to 1978",
+  "documents": "Church books, ready-cut years",
+  "truth": "labels",
+  "observations": 10000,
+  "unit": "pictures of years",
+  "splits": "The makers' training and test parts, joined again by volume and parish",
+  "overlap": "Published readers: unknown"
+ },
+ "ra-ood-lines": {
+  "title": "Riksarkivet, out-of-domain evaluation lines",
+  "role": "Evaluation of readers on Swedish running text. Never training",
+  "purposes": [
+   "evaluation of published readers",
+   "change over centuries",
+   "difficulty of volumes"
+  ],
+  "source": "huggingface.co/datasets/Riksarkivet/eval_htr_out_of_domain_lines",
+  "version": "9b71f0c96f64766374ea69810f2e10ad82c990b6",
+  "acquisition": "`python -m htr_tables.acquire fetch ra-ood-lines`, 2026-12-24, no login, checksums checked",
+  "citation": "Riksarkivet, eval_htr_out_of_domain_lines, Hugging Face, revision 9b71f0c",
+  "licence": "None stated: no card and no licence tag on 2026-12-24",
+  "processing": "This computer only. No terms are stated, so nothing more is assumed",
+  "publication": "Totals with the source named. No pictures and no transcriptions, as no licence is stated",
+  "cloud": "never",
+  "images_public": false,
+  "formats": [
+   "Parquet with PNG"
+  ],
+  "size": "6,358 lines in 19 volumes, 1654 to 1899; 993 MB",
+  "annotation": "One transcription per line",
+  "ground_truth": "Made by people at or for Riksarkivet. How it was checked is not stated",
+  "biases": [
+   "Lines of running text, no tables",
+   "Courts and authorities, mostly",
+   "One volume holds 12% of the lines",
+   "The way lines were chosen is not stated"
+  ],
+  "groups": "The volume, from the file name. No page or writer is given. 5.1% of the lines are open to be looked at, the others closed",
+  "models": [
+   "lion (results of its makers)"
+  ],
+  "suitable": [
+   "Readers on Swedish text"
+  ],
+  "unsuitable": [
+   "Training, tuning, choice of settings",
+   "RQ1",
+   "RQ4",
+   "RQ8"
+  ],
+  "env": "RA_OOD_LINES_DATA_ROOT",
+  "folder": "data/ra-ood-lines",
+  "files": {
+   "1654_R0001308_eval_lines_1.parquet": "561197c12b89bba8ac3a8e2df2d8985b18f2687914f24459191663b9a3de9244",
+   "1659-1674_R0000568_eval_lines_1.parquet": "b0d7d2b08624eb1c819d10a29d116d50e1f6dbdb4482747bcf0221fc96d32e62",
+   "1679_R0002397_eval_lines_1.parquet": "71b94e7db75267276fb53d501145f5cf6b693f87a884cd5a01a124d1df59e968",
+   "1690_A0066756_eval_lines_1.parquet": "781697d99ad308114316ac41fdf55e4a80ac697a6dc16c8515d917212de9d62b",
+   "1699-1700_C0113233_eval_lines_1.parquet": "a1b7b382b73951ce496aca862b83ae2594eac91913f9fc5b62fbe0aa96bffa72",
+   "1716_A0017151_eval_lines_1.parquet": "c5e33b1d42febd0faed7959f3d08cd59c7eee0f38da301dfb9c044a41ab65f36",
+   "1723_H0000374_eval_lines_1.parquet": "eb68f8e36b899a14044948d3e3104b04bcacc7debe8b3d9db46d7ff06e16de79",
+   "1755-1756_C0112394_eval_lines_1.parquet": "e4980128c521b81562846c9473a98eb3b236166d2339d5bb9947cd18210cde71",
+   "1775-1786_A0068551_eval_lines_1.parquet": "b6d0bc8e360e1f3ace6d2622336bddadce8fa091e2e545b1ff1be6feb0499df3",
+   "1792_R0002231_eval_lines_1.parquet": "c18cfc928efbf07328874c3b4187d0157ea2f2ea649a44e3fdfa82c7a8afe474",
+   "1794-1795_A0068546_eval_lines_1.parquet": "7fcba8d7782dd3a2b0f70b33862efab9a1a1efd7707f470f2be3b7a2195ff708",
+   "1800_C0101725_eval_lines_1.parquet": "9c9b542c62a816c1e4b0f23bd519f75d64f9f732874d237ad1086642de2d3ad3",
+   "1812_A0069332_eval_lines_1.parquet": "8123a67c4363c8917e6d3ff858d796d07abd2a5d5584246867ab53e5c6a4a631",
+   "1824_H0000743_eval_lines_1.parquet": "f78b364ef50c4d0f24b63d2e5716a8656c188c7f55f2075a2b3e319acd085fb2",
+   "1841_Z0000017_eval_lines_1.parquet": "d07c9bb58ca9f0c127ee562e4ca62f6b0ddfd56a1da7bccfcf08fd876347c9fe",
+   "1843-1899_mixed_1800_eval_lines_1.parquet": "ed32d7d65fd6a3957e8ba9e7fb9ec2b8a36cd8b7e0318960b64ea9b1375e6d64",
+   "1845-1857_B0000011_eval_lines_1.parquet": "dce648ae3a6731c44402617c4ab689a8b61b7169630a1ebb7111fe34e158c276",
+   "1871_K0017448_eval_lines_1.parquet": "5f5e47fa6c904dfa148dcef3abb3a0d06bd7409dfdcf964f6c04a836c6307ec1",
+   "1887-1892_A0002409_eval_lines_1.parquet": "b64816fb5a35afa18d7b9b90607fa5bb517599630c33a4f47b537bc77fcb2382"
+  },
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "1654 to 1899",
+  "documents": "Court and government records, running text",
+  "truth": "labels",
+  "observations": 6358,
+  "unit": "lines",
+  "splits": "None. The whole is for evaluation",
+  "overlap": "`lion`: no, say its makers. `fin`, `ctc`: unknown"
+ },
+ "ra-1887-1892": {
+  "title": "Riksarkivet, evaluation lines 1887 to 1892",
+  "role": "Named part of the evaluation lines, nearest to Rotemansarkivet in time",
+  "purposes": [
+   "a first look at late 1800s handwriting"
+  ],
+  "source": "huggingface.co/datasets/Riksarkivet/eval_htr_out_of_domain_lines",
+  "version": "9b71f0c96f64766374ea69810f2e10ad82c990b6",
+  "acquisition": "`python -m htr_tables.acquire fetch ra-ood-lines`, 2026-12-24, no login, checksums checked",
+  "citation": "Riksarkivet, eval_htr_out_of_domain_lines, Hugging Face, revision 9b71f0c",
+  "licence": "None stated: no card and no licence tag on 2026-12-24",
+  "processing": "This computer only. No terms are stated, so nothing more is assumed",
+  "publication": "Totals with the source named. No pictures and no transcriptions, as no licence is stated",
+  "cloud": "never",
+  "images_public": false,
+  "formats": [
+   "Parquet with PNG"
+  ],
+  "size": "784 lines of one volume; 80.9 MB, not stored twice",
+  "annotation": "One transcription per line",
+  "ground_truth": "Made by people at or for Riksarkivet. How it was checked is not stated",
+  "biases": [
+   "One volume, probably few hands",
+   "Running text, not a register",
+   "The archive id leads to a volume of 1844 to 1863 in the catalogue"
+  ],
+  "groups": "One volume is one source: no interval over volumes can be given",
+  "models": [
+   "lion (results of its makers)"
+  ],
+  "suitable": [
+   "Readers on text of the 1880s and 1890s"
+  ],
+  "unsuitable": [
+   "Training, tuning, choice of settings",
+   "RQ4",
+   "Claims about Rotemansarkivet"
+  ],
+  "env": "RA_OOD_LINES_DATA_ROOT",
+  "folder": "data/ra-ood-lines",
+  "files": {
+   "1887-1892_A0002409_eval_lines_1.parquet": "b64816fb5a35afa18d7b9b90607fa5bb517599630c33a4f47b537bc77fcb2382"
+  },
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "1887 to 1892",
+  "documents": "Running text of one volume",
+  "truth": "labels",
+  "observations": 784,
+  "unit": "lines, all of them also in `ra-ood-lines`",
+  "splits": "Evaluation only",
+  "overlap": "As `ra-ood-lines`"
+ },
+ "ra-alvsborgs-losen": {
+  "title": "Riksarkivet, Älvsborgs lösen, lines",
+  "role": "Development: old numerals and short entries in lists",
+  "purposes": [
+   "numbers in lists",
+   "notation of money and goods",
+   "preparation of experiments"
+  ],
+  "source": "huggingface.co/datasets/Riksarkivet/alvsborgs_losen_lines",
+  "version": "d63ed47f6b0deaa2005fcb35a066cc072f66c555",
+  "acquisition": "`python -m htr_tables.acquire fetch ra-alvsborgs-losen`, 2026-12-24, no login, checksums checked",
+  "citation": "Riksarkivet, alvsborgs_losen_lines, Hugging Face, revision d63ed47",
+  "licence": "None stated: no card and no licence tag on 2026-12-24",
+  "processing": "This computer only. No terms are stated, so nothing more is assumed",
+  "publication": "Totals with the source named. No pictures and no transcriptions, as no licence is stated",
+  "cloud": "never",
+  "images_public": false,
+  "formats": [
+   "Parquet with PNG"
+  ],
+  "size": "6,258 lines; 677 MB",
+  "annotation": "One transcription per line",
+  "ground_truth": "Made by people. Spelling as written, but some abbreviations are resolved",
+  "biases": [
+   "Tax lists of around 1600",
+   "Same words again and again: 1,248 repeated texts"
+  ],
+  "groups": "Volume and page are not given, so no split by volume is possible",
+  "models": [
+   "lion: trained on it"
+  ],
+  "suitable": [
+   "RQ2, as development"
+  ],
+  "unsuitable": [
+   "Any evaluation of Swedish Lion",
+   "Independent evaluation",
+   "RQ1"
+  ],
+  "env": "RA_ALVSBORGS_LOSEN_DATA_ROOT",
+  "folder": "data/ra-alvsborgs-losen",
+  "files": {
+   "alvsborgs_losen_lines_1.parquet": "22da28505e0c2dc3981d66b894b9bdb750045a2f0f0fde18c3be88211b63b639"
+  },
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "Around 1600",
+  "documents": "Tax lists, lines",
+  "truth": "labels",
+  "observations": 6258,
+  "unit": "lines",
+  "splits": "None",
+  "overlap": "`lion`: yes, trained on it. `fin`, `ctc`: unknown"
+ },
+ "finnish-court-500": {
+  "title": "Finnish Court Records, 500 pages",
+  "role": "Development: Swedish lines of the 1800s with their place on the page",
+  "purposes": [
+   "reading of Swedish running text",
+   "regions and lines",
+   "change of reader"
+  ],
+  "source": "zenodo.org/records/3945088",
+  "version": "record 3945088, 2020-07-14",
+  "acquisition": "`python -m htr_tables.acquire fetch finnish-court-500`, 2026-12-24, no login, checksums checked",
+  "citation": "Quirós, Kallio, Vidal: Finnish Court Records-sub500, 2020, doi.org/10.5281/zenodo.3945088",
+  "licence": "CC BY 4.0",
+  "processing": "The licence allows private cloud processing. Nothing has been sent, and no list is approved",
+  "publication": "Yes, with credit and a note of changes",
+  "cloud": "private-allowlist",
+  "images_public": true,
+  "formats": [
+   "tar.gz with JPEG and PAGE XML 2013"
+  ],
+  "size": "500 pages of 24 courts, 1850s to 1870s; 32,177 lines; 1.24 GB",
+  "annotation": "Six kinds of region, baselines, text of each line. Tables on 17 pages, as regions only",
+  "ground_truth": "Made by people. The files say `IN_PROGRESS`, so not all may be proofread",
+  "biases": [
+   "Finland only",
+   "About 21 pages are in Finnish, by a rough count of common words"
+  ],
+  "groups": "Court, from the file name",
+  "models": [],
+  "suitable": [
+   "RQ2, as development"
+  ],
+  "unsuitable": [
+   "RQ1: no rows, columns or cells",
+   "Independent evaluation of `fin` or `lion`: both may have seen it"
+  ],
+  "env": "FINNISH_COURT_500_DATA_ROOT",
+  "folder": "data/finnish-court-500",
+  "files": {
+   "FCR_500.tar.gz": null
+  },
+  "page": "acquisitions.md",
+  "language": "Swedish, a little Finnish",
+  "period": "1850s to 1870s",
+  "documents": "Court records, running text",
+  "truth": "labels",
+  "observations": 32177,
+  "unit": "lines",
+  "splits": "None from the makers",
+  "overlap": "`fin`, `lion` and `ctc`: possible"
+ },
+ "dare-swedish": {
+  "title": "DARE, pieces of the Swedish part: dates of birth and death, 1918 to 1920",
+  "role": "Development: dates in Swedish printed tables",
+  "purposes": [
+   "date recognition",
+   "ditto marks",
+   "empty cells",
+   "change of dataset"
+  ],
+  "source": "zenodo.org/records/17589563, eight pieces of 4 MB; labels from zenodo.org/records/19134652",
+  "version": "record 17589563, 2025-11-12",
+  "acquisition": "`python -m htr_tables.acquire fetch dare-swedish`, 2026-12-24, no login, checksums checked",
+  "citation": "Dahl, Johansen, Sørensen, Wittrock, Westermann: DARE Database, doi.org/10.5281/zenodo.17589563",
+  "licence": "CC BY 4.0",
+  "processing": "The licence allows private cloud processing. Nothing has been sent, and no list is approved",
+  "publication": "Yes, with credit and a note of changes",
+  "cloud": "private-allowlist",
+  "images_public": true,
+  "formats": [
+   "Pieces of a ZIP with JPEG",
+   "CSV"
+  ],
+  "size": "2,444 training cells of 26 volumes here; 1,145,569 Swedish training cells exist; 32 MB",
+  "annotation": "Day, month and year of birth, or day and month of death; ditto mark; empty",
+  "ground_truth": "Labels of the makers. How they were made and checked was not read. 27 of 28 looked at fit; one picture is blank",
+  "biases": [
+   "Deaths of 1918 to 1920 only",
+   "Eight places in the archive, not a random draw",
+   "Half of the cells are empty"
+  ],
+  "groups": "Volume, from the file name. The makers' test part shares volumes and pages with training",
+  "models": [],
+  "suitable": [
+   "RQ3",
+   "RQ2, as development"
+  ],
+  "unsuitable": [
+   "Independent evaluation by the makers' split",
+   "Whole tables: pages are not included"
+  ],
+  "env": "DARE_SWEDISH_DATA_ROOT",
+  "folder": "data/dare-swedish",
+  "files": {
+   "birth-a1.zippart": "479969f59ec032b6771f2d49190c16f116e2f6cb05c4d0311d25a2d8d4753c1c",
+   "birth-a3.zippart": "763ceb6a6333966fc4d61c573feceb4c3ef27a57f41f977352253bdec187a095",
+   "birth-a6.zippart": "c5563170078087e252fbc8c711fa741e4d52a0dd8c3eb70380142b4e42363693",
+   "birth-a9.zippart": "577dcd12712e1a38707dddd9ca217866098b8f72629afa7e8b0b61e7e9a4c92f",
+   "birth-b7.zippart": "817a9a95884e9c1fe0d1aa8adc8e78a15ec77af86fe8a3ee9f91473691316898",
+   "death-a1.zippart": "cfc2fbdea86bb2f18da30a8e3b90383b4dd307556662d1b0ed07840a344aa0a2",
+   "death-a3.zippart": "f88315656fa32dcf091ffa30a2468f3e3a7bd146c9ce0d4c299fe41c70c7e3b5",
+   "death-b1.zippart": "bf050c7268c95ca325bd8ea35f4f2ca344b3b19addadb192946d6f5fa615c9e3"
+  },
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "1918 to 1920",
+  "documents": "Death registers in tables, cells with dates",
+  "truth": "labels",
+  "observations": 2444,
+  "unit": "cells here",
+  "splits": "The makers' training and test parts share 20,453 pages: not to be used. Split by volume",
+  "overlap": "Published readers: unknown"
+ },
+ "shibr": {
+  "title": "SHIBR, Swedish birth records, sample of the training part",
+  "role": "Development: weak labels for Swedish birth records",
+  "purposes": [
+   "linking of rows to an index",
+   "weak supervision, as a study of feasibility"
+  ],
+  "source": "kaggle.com/datasets/cheddad/shibr-the-swedish-historical-birth-records",
+  "version": "version 1",
+  "acquisition": "`python -m htr_tables.acquire fetch shibr`, 2026-12-24, no login, checksums checked. 70 of 10,500 training pages, one per volume, seed 20261224",
+  "citation": "Cheddad, Kusetogullari, Hilmkil, Sundin, Yavariabdi, Aouache, Hall: SHIBR, Neural Computing and Applications, 2021. doi.org/10.1007/s00521-021-06207-z",
+  "licence": "Research only, no redistribution, cite the article",
+  "processing": "This computer only",
+  "publication": "Totals with the citation. No pictures, file names or index rows",
+  "cloud": "never",
+  "images_public": false,
+  "formats": [
+   "ZIP with JPEG",
+   "ZIP with CSV in Latin-1"
+  ],
+  "size": "Index of 133,941 rows for 10,500 training pages, and 70 pages; 274 MB. The whole is 52.7 GB",
+  "annotation": "Rows of a register per page: dates, names, places, titles. No places on the picture",
+  "ground_truth": "Weak: an index by people for searching, with years and months filled in. Not a transcription",
+  "biases": [
+   "Births of 1800 to 1840",
+   "Eight counties",
+   "Titles are missing in a third of the rows"
+  ],
+  "groups": "Volume, from the path. 702 of 712 volumes in the makers' test part are in training too",
+  "models": [],
+  "suitable": [
+   "RQ5, with public data"
+  ],
+  "unsuitable": [
+   "Ground truth for reading",
+   "Ground truth for geometry",
+   "Evaluation by the makers' split"
+  ],
+  "env": "SHIBR_DATA_ROOT",
+  "folder": "data/shibr",
+  "files": {
+   "Train/train/index-train.csv.zip": "2870a2d305d9bb40f92babd4dc44d40553c56d9e5d77167acf1dc6030d6fe614"
+  },
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "1800 to 1840",
+  "documents": "Birth and baptism books, whole pages",
+  "truth": "weak",
+  "observations": 133941,
+  "unit": "rows of the index; 70 pages here",
+  "splits": "The makers' parts share 702 of 712 volumes: not to be used. Split by volume",
+  "overlap": "Published readers: unknown"
+ },
+ "georg-older-maps": {
+  "title": "Geometrical maps of the 1600s: names and texts",
+  "role": "Names of places in old and present spelling",
+  "purposes": [
+   "spelling of place names",
+   "linking of places",
+   "support for reading place names"
+  ],
+  "source": "zenodo.org/records/15121019 (1630 to 1655) and zenodo.org/records/15118501 (1680 to 1700, key `georg-younger-maps`)",
+  "version": "record 15121019, 2025-04-01",
+  "acquisition": "`python -m htr_tables.acquire fetch georg-older-maps`, 2026-12-24, no login, checksums checked",
+  "citation": "Karsvall, O., Riksarkivet, doi.org/10.5281/zenodo.15121019 and doi.org/10.5281/zenodo.15118501",
+  "licence": "CC BY 4.0",
+  "processing": "The licence allows private cloud processing. Nothing has been sent, and no list is approved",
+  "publication": "Yes, with credit",
+  "cloud": "private-allowlist",
+  "images_public": false,
+  "formats": [
+   "CSV",
+   "HTML in ZIP"
+  ],
+  "size": "46,461 names; about 14,000 and 6,500 files with the text of maps; 66 MB",
+  "annotation": "Name as written, present name, parish, coordinates, TORA id, link to the map",
+  "ground_truth": "Read and located by a research project. No outline of any name on a map",
+  "biases": [
+   "1600s",
+   "Provinces are unevenly covered; none in Skåne, Blekinge or Bohuslän",
+   "A name can be a part of a village, while the present name is the village"
+  ],
+  "groups": "Map volume",
+  "models": [],
+  "suitable": [
+   "Place names, as text"
+  ],
+  "unsuitable": [
+   "Ground truth for reading pictures",
+   "RQ1",
+   "Parishes of Stockholm"
+  ],
+  "env": "GEORG_OLDER_MAPS_DATA_ROOT",
+  "folder": "data/georg-older-maps",
+  "files": {
+   "Map_object-boundary_mark_v1.0.csv": null,
+   "Map_object-windmill_v1.0.csv": null,
+   "Map_object-church_v1.0.csv": null,
+   "Map_object-watermill_v1.0.csv": null,
+   "Basic_outlying_land-fishing_water-settlement_unit_v1.0.csv": null,
+   "Map_object-building_v1.0.csv": null,
+   "Map_object-cadastral_farm_unit_v1.0.csv": null,
+   "Map_object-industry_v1.0.csv": null,
+   "Aggregated-crop-settlement_unit_v1.0.csv": null,
+   "Aggregated-meadow_land-settlement_unit_v1.0.csv": null,
+   "Place_and_personal_names_v1.1.csv": null,
+   "Map_object-fishing_ground_v1.0.csv": null,
+   "Map_object-hop_garden_v1.0.csv": null,
+   "Map_object-dam_v1.0.csv": null,
+   "Basic_assessment-cadastral_unit_v1.0.csv": null,
+   "Basic_boundary_mark_v1.0.csv": null,
+   "Basic_meadow_land-unspecified-settlement_unit_v1.0.csv": null,
+   "Aggregated-arable_land-cadastral_unit_v1.0.csv": null,
+   "Aggregated-meadow_land-cadastral_unit_v1.0.csv": null,
+   "Map_object-other_farm_unit_v1.0.csv": null,
+   "Aggregated-arable_land-settlement_unit_v1.0.csv": null,
+   "Basic_arable_land-unspecified-settlement_unit_v1.0.csv": null,
+   "Basic_cadastral_unit_v1.0.csv": null,
+   "Basic_hop_garden_v1.0.csv": null,
+   "Basic_settlement_unit_v1.0.csv": null,
+   "Map_object-ancient_monument_v1.0.csv": null,
+   "Map_object-cabbage_garden_v1.0.csv": null,
+   "Map_object-fruit_garden_v1.0.csv": null,
+   "Aggregated-assessment-byamål-settlement_unit_v1.0.csv": null,
+   "Aggregated-facility-settlement_unit_v1.0.csv": null,
+   "Basic_meadow-cadastral_unit_v1.0.csv": null,
+   "Map_object-pond_v1.0.csv": null,
+   "Basic_arable_land-cadastral_unit_v1.0.csv": null,
+   "Aggregated-assessment-jordetal-settlement_unit_v1.0.csv": null,
+   "Basic_relation-cadastral_unit_v1.0.csv": null,
+   "Basic_rent_v1.0.csv": null,
+   "Map_object-bridge_v1.0.csv": null,
+   "Basic_map_document_number_v1.0.csv": null,
+   "Map_object-other_v1.0.csv": null,
+   "Transcriptions-Oldest_Geometrical_Maps_1630-1655_v1.0.zip": null
+  },
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "1630 to 1700",
+  "documents": "Names and texts of maps, no pictures",
+  "truth": "labels",
+  "observations": 46461,
+  "unit": "place names",
+  "splits": "None",
+  "overlap": "None: no pictures"
+ },
+ "swener-1800": {
+  "title": "SWENER-1800, named entities in Swedish text",
+  "role": "Named entities in Swedish text",
+  "purposes": [
+   "finding persons, places, occupations and dates in text"
+  ],
+  "source": "huggingface.co/datasets/Riksarkivet/swener_1800",
+  "version": "eec7d239d7e4bd3e7961680739c0dbcb9cb8b55d",
+  "acquisition": "`python -m htr_tables.acquire fetch swener-1800`, 2026-12-24, no login, checksums checked",
+  "citation": "SWENER-1800, journals.uio.no/dhnbpub/article/view/11489",
+  "licence": "CC BY 4.0, in the text of the card",
+  "processing": "The licence allows private cloud processing. Nothing has been sent, and no list is approved",
+  "publication": "Yes, with credit",
+  "cloud": "private-allowlist",
+  "images_public": false,
+  "formats": [
+   "Parquet"
+  ],
+  "size": "677 training texts and 170 for evaluation, 1730 to 1900; 5 MB",
+  "annotation": "Nested entities: 9,387 persons, 4,552 places, 3,708 occupations and 2,768 dates in training",
+  "ground_truth": "Annotated by experts, as the card says",
+  "biases": [
+   "Running text, not registers"
+  ],
+  "groups": "Not given",
+  "models": [],
+  "suitable": [
+   "Text after reading"
+  ],
+  "unsuitable": [
+   "Every question about pictures"
+  ],
+  "env": "SWENER_1800_DATA_ROOT",
+  "folder": "data/swener-1800",
+  "files": {
+   "README.md": null,
+   "data/eval-00000-of-00001.parquet": "68dd9ec7975e4c629b0567dc3f5003f406ebc9ec5c50d3e164bde36a1dfea19f",
+   "data/train-00000-of-00001.parquet": "01581935d3bb23d0232bd47a863f1f6ca5ddbcbd35d24987f756a6a5adfb1f33"
+  },
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "1730 to 1900",
+  "documents": "Running text, no pictures",
+  "truth": "labels",
+  "observations": 847,
+  "unit": "texts",
+  "splits": "The makers' training and evaluation parts",
+  "overlap": "Not a reader's data. Language models: unknown"
  }
 }

@@ -38,19 +38,37 @@ HTRflow builds its list of steps on import. A small program must therefore call 
 
 ## What survives
 
-Checked by running it, with 15 cells of which 5 were sure enough to be read.
+An invented page with 15 cells, of which 5 were sure enough to be read. Pipeline, text recognition step and formats are HTRflow's; the reader is pretended, so no weights are needed. The table is compared with a real run by `tests/test_htrflow.py`.
 
-| | HTRflow JSON | HTRflow PAGE | HTRflow ALTO | Our PAGE 2019 | Our JSON rows |
+<!-- checked by tests/test_htrflow.py -->
+| | HTRflow JSON | HTRflow PAGE | HTRflow ALTO | our PAGE 2019 | our JSON rows |
 |---|---|---|---|---|---|
-| Text of the cells read | Yes | Yes | Yes | Yes | Yes |
-| Table, row and column number | Yes, as annotations | **No** | **No** | Yes | Yes |
-| Row and column span | Yes | No | No | Yes | Yes |
-| Four corners | Whole pixels, relative to the parent | Whole pixels | Whole pixels | Whole pixels | Exact |
-| Exact page coordinates | Yes, `page_polygon` | No | No | No | Yes |
-| Confidence of geometry, flags | Yes | No | No | In `custom` | Yes |
-| Model, version, origin | Yes | No | No | In `custom` | Yes |
-| Valid against PAGE 2019 | – | Yes | Not checked | Yes | – |
-| History of the coordinates | No | No | No | No | In the `CellPage` only |
+| document | Yes | **No** | **No** | **No** | Yes |
+| page | Yes | Yes | Yes | Yes | Yes |
+| table | Yes | **No** | **No** | Yes | Yes |
+| row | Yes | **No** | **No** | Yes | Yes |
+| column | Yes | **No** | **No** | Yes | Yes |
+| exact polygon | Yes | **No** | **No** | **No** | Yes |
+| transcription | Yes | Yes | Yes | Yes | Yes |
+| confidence of the text | Yes | Yes | **No** | Yes | Yes |
+| confidence of the place | Yes | **No** | **No** | Yes | Yes |
+| structure model | Yes | **No** | **No** | Yes | Yes |
+| reader | **No** | **No** | Yes | Yes | Yes |
+| origin of the geometry | Yes | **No** | **No** | Yes | Yes |
+
+Row and column spans follow the row and column numbers. Corners are whole pixels everywhere except in `page_polygon` and our JSON. Both PAGE files are valid against PAGE 2019; ALTO was not checked. No format keeps the history of the coordinates; the `CellPage` does.
+
+### The optional test
+
+HTRflow pins other versions of packages than this project, so it lives in an environment of its own:
+
+```sh
+uv venv <folder>
+uv pip install --python <folder> "htrflow @ git+https://github.com/AI-Riksarkivet/htrflow@ad686f5"
+HTRFLOW_PYTHON=<python of that folder> uv run python scripts/verify.py htrflow
+```
+
+Run on 2026-12-24 with HTRflow 0.2.7 from the clone at `ad686f5`. PyPI had 0.2.6, so the test installs from the commit. It is not part of `quick`, `full` or CI.
 
 **JSON is the only one of HTRflow's formats that keeps a table.** PAGE and ALTO turn cells into lines of text without a place in a grid.
 

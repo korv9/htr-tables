@@ -129,7 +129,7 @@ def test_lines_are_counted_against_the_annotated_ones():
     from htr_tables.cell_truth import row_lines
     from htr_tables.cells import Grid
     from htr_tables.contracts import GroundTruth
-    from htr_tables.row_report import line_counts
+    from htr_tables.experiments.row_report import line_counts
 
     table = drawn([40, 40, 40, 40])
     truth, lines = GroundTruth("p", 700, 400, (table,)), row_lines(table)
@@ -146,13 +146,13 @@ def test_lines_are_counted_against_the_annotated_ones():
      ("1889", "number")],
 )  # fmt: skip
 def test_kinds_of_text(text, kind):
-    from htr_tables.text_audit import kind_of
+    from htr_tables.experiments.text_audit import kind_of
 
     assert kind_of(text) == kind
 
 
 def test_dates():
-    from htr_tables.text_audit import date_shape, possible
+    from htr_tables.experiments.text_audit import date_shape, possible
 
     assert date_shape("1/11") == "day and month"
     assert date_shape("31/7 96") == "with year of two digits"
@@ -164,7 +164,7 @@ def test_dates():
 def test_right_places_and_right_counts_are_repaired_apart():
     from htr_tables.cells import Grid, RowLine
     from htr_tables.contracts import GroundTruth
-    from htr_tables.row_study import repaired
+    from htr_tables.experiments.row_study import repaired
 
     table = drawn([40] * 6)
     truth = GroundTruth("p", 700, 400, (table,))
@@ -179,7 +179,7 @@ def test_right_places_and_right_counts_are_repaired_apart():
 
 
 def test_stored_maps_are_read_a_few_at_a_time(tmp_path):
-    from htr_tables.row_study import _blocks
+    from htr_tables.experiments.row_study import _blocks
 
     maps_ = np.arange(7 * 3 * 4 * 5, dtype=np.uint8).reshape(7, 3, 4, 5)
     np.savez_compressed(tmp_path / "heats.npz", heats=maps_, kinds=np.array(["a"]))
