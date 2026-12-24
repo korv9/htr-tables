@@ -20,7 +20,7 @@ The methods are developed and measured on Finnish migration records. The Swedish
 |---|---:|---:|
 | Best published reader | 78% | 58% |
 | Allowed to write dates only, no training | 86% | 66% |
-| And half-way to weights trained on 4,063 Finnish dates | **88%** | **72%** |
+| And half-way to weights trained on 3,927 Finnish dates | **88%** | **72%** |
 
 A small network draws all columns right on 62% of printed and 40% of hand-drawn Finnish pages. **People must still check every record.** The whole story: [research report](docs/research/report.md).
 
@@ -52,6 +52,10 @@ Retrieval helps on printed forms and harms hand-drawn tables. A network trained 
 
 **Annotating and checking.** 203 cells chosen at random give two thirds of the gain of 4,063 ([0042](docs/experiments/0042-which-cells-to-annotate.md)). Where two readers disagree, errors are most common: the 10% most doubtful Swedish cells hold 55% of the errors ([0043](docs/experiments/0043-which-dates-to-check.md)).
 
+**Names, occupations and places.** The same reader gets 11% of the letters wrong in Finnish tables, better than a reader made for table cells. A list of known words mends closed columns and never names ([0046](docs/experiments/0046-names-occupations-places.md)). In the Stockholm ledger 80 of 101 words of names agree with one reading by eye, made by the assistant ([0048](docs/experiments/0048-names-in-the-ward-ledger.md)). A published model turns occupations into HISCO codes and bears one wrong letter in ten ([0047](docs/experiments/0047-occupations-to-codes.md)). How this stands beside earlier research: [methods compared](docs/research/methods-compared.md).
+
+![Names in the Stockholm ledger and three readers](docs/figures/ledger_text.jpg)
+
 **The Stockholm ledger.** Dates of birth on 15 folios go through HTRflow to records with place, reader and confidence, all marked unverified. Networks trained on Finnish pages find only part of its cells ([0041](docs/experiments/0041-the-chain-on-a-swedish-ledger.md)).
 
 ![From page to cells](docs/figures/cells_steps_invented.png)
@@ -68,7 +72,7 @@ Retrieval helps on printed forms and harms hand-drawn tables. A network trained 
 
 ## Limits
 
-- One collection carries all measurements of tables, two those of dates. Transcribed training cells are nearly all dates, so nothing is known about names, places or occupations.
+- One collection carries all measurements of tables, two those of dates. Transcribed training cells are nearly all dates; names, places and occupations rest on 695 cells, and on 36 rows of the ledger read by eye by the assistant.
 - Choices were made on the same training pages that results come from, though always on inner folds. The numbers are exploratory.
 - The Swedish part rests on one volume that has been looked at in full, and on rules made for its form.
 - Rights to the images forbid showing real Finnish pages. Pictures of pages here are drawn by code, except for the Stockholm ledger.

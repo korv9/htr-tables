@@ -6,7 +6,7 @@ State on 2026-12-24, after Sprints 1.5.17 to 1.5.21. Everything here is explorat
 
 1. **Tables:** a small network finds every column on 62% of printed and 40% of hand-drawn Finnish pages from unseen volumes. Rows are the weak part.
 2. **Text:** the best published reader gets 78% of Swedish and 58% to 61% of Finnish dates right as it is. **Allowed to write nothing but dates, it gets 86% and 64 to 66%, without training.**
-3. **Training** on 4,063 Finnish dates helps Finnish dates and ruins Swedish ones. **The mean of the trained and the published weights helps one and does not harm the other:** 72% and 88%.
+3. **Training** on 3,927 Finnish dates helps Finnish dates and ruins Swedish ones. **The mean of the trained and the published weights helps one and does not harm the other:** 72% and 88%.
 4. **Annotation:** a few hundred cells chosen at random give most of the gain that was found. No clever choice did better.
 5. **Review:** where two readers disagree, look first. No answer is shown to be safe unseen.
 6. **Words:** the same reader gets 11% of the letters wrong in names, places and occupations. A list of known words mends closed columns by 12 to 24 points and does nothing for names. **HISCO codes bear one wrong letter in ten.**
@@ -21,7 +21,7 @@ Whole dates right, in points, each step against the one before. Finnish: cells o
 | Published reader | – | 58.4% | 78.0% | [0035](../experiments/0035-dates-across-datasets.md), [0039](../experiments/0039-learning-from-finnish-dates.md) |
 | Cutting and cleaning the picture | Work, no gain | about 0 | about 0 | [0032](../experiments/0032-cutting-cells.md), [0037](../experiments/0037-dates-written-by-the-calendar.md) |
 | **Knowledge of the form:** only dates may be written | A list of possible texts | **+7.5** | **+8.1** | [0037](../experiments/0037-dates-written-by-the-calendar.md) |
-| **Training, half-way weights** | 4,063 annotated cells, ten minutes on a graphics card | **+6.2** | +1.7 | [0040](../experiments/0040-what-the-reader-forgets.md) |
+| **Training, half-way weights** | 3,927 annotated cells, ten minutes on a graphics card | **+6.2** | +1.7 | [0040](../experiments/0040-what-the-reader-forgets.md) |
 | Together | | 72.2% | 87.8% | |
 
 **Data quality** sets a ceiling: one Swedish cell in ten cannot give its label, since it is cut aside, blank or labelled otherwise ([0036](../experiments/0036-quality-of-date-cells.md)). Without such cells the published reader stands at 82% instead of 78%. Part of what looks like error of recognition is error of data.

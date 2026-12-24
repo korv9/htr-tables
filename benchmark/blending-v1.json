@@ -378,5 +378,385 @@
    }
   },
   "chosen share": 0.5
+ },
+ "whole": {
+  "development": {
+   "0.0": {
+    "text": {
+     "letter error rate": 6.336575302092544,
+     "word error rate": 22.405876951331496,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "finnish, plain": [
+     0.5843429636533085,
+     0.5361612759537728,
+     0.6305794622825408
+    ],
+    "finnish, plain, minus published": {
+     "points": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mended": 0,
+     "broken": 0,
+     "both right": 627,
+     "both wrong": 446
+    },
+    "swedish, plain": [
+     0.7795698924731183,
+     0.7178720511890263,
+     0.8314360676653315
+    ],
+    "swedish, plain, minus published": {
+     "points": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mended": 0,
+     "broken": 0,
+     "both right": 580,
+     "both wrong": 164
+    },
+    "finnish, guided": [
+     0.6598322460391426,
+     0.6148767981768979,
+     0.7089728632969441
+    ],
+    "finnish, guided, minus published": {
+     "points": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mended": 0,
+     "broken": 0,
+     "both right": 708,
+     "both wrong": 365
+    },
+    "swedish, guided": [
+     0.8602150537634409,
+     0.8014077221952405,
+     0.9055034937106013
+    ],
+    "swedish, guided, minus published": {
+     "points": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mended": 0,
+     "broken": 0,
+     "both right": 640,
+     "both wrong": 104
+    }
+   },
+   "0.25": {
+    "text": {
+     "letter error rate": 6.410256410256411,
+     "word error rate": 22.865013774104682,
+     "rise": [
+      0.07368110816386686,
+      -0.15591320318597562,
+      0.3910087540728289
+     ]
+    },
+    "finnish, plain": [
+     0.7688723205964585,
+     0.7303359130961816,
+     0.8108414293959214
+    ],
+    "finnish, plain, minus published": {
+     "points": [
+      18.452935694315002,
+      15.597654646274092,
+      21.888915470494418
+     ],
+     "mended": 214,
+     "broken": 16,
+     "both right": 611,
+     "both wrong": 232
+    },
+    "swedish, plain": [
+     0.7620967741935484,
+     0.7051826741996233,
+     0.8099521930865369
+    ],
+    "swedish, plain, minus published": {
+     "points": [
+      -1.747311827956989,
+      -4.123743556701031,
+      0.9396552632410725
+     ],
+     "mended": 28,
+     "broken": 41,
+     "both right": 539,
+     "both wrong": 136
+    },
+    "finnish, guided": [
+     0.7837837837837838,
+     0.7426064831337609,
+     0.8283836498403939
+    ],
+    "finnish, guided, minus published": {
+     "points": [
+      12.39515377446412,
+      10.359386976407267,
+      14.748290729118832
+     ],
+     "mended": 151,
+     "broken": 18,
+     "both right": 690,
+     "both wrong": 214
+    },
+    "swedish, guided": [
+     0.864247311827957,
+     0.8077882422920591,
+     0.9089918730408502
+    ],
+    "swedish, guided, minus published": {
+     "points": [
+      0.4032258064516129,
+      -0.7884882072164251,
+      1.6345333174131456
+     ],
+     "mended": 19,
+     "broken": 16,
+     "both right": 624,
+     "both wrong": 85
+    }
+   },
+   "0.5": {
+    "text": {
+     "letter error rate": 7.2796934865900385,
+     "word error rate": 25.619834710743802,
+     "rise": [
+      0.9431181844974947,
+      0.5028325586495354,
+      1.315406225685665
+     ]
+    },
+    "finnish, plain": [
+     0.821062441752097,
+     0.7900106630921316,
+     0.8536906118263643
+    ],
+    "finnish, plain, minus published": {
+     "points": [
+      23.671947809878844,
+      20.16962939985763,
+      27.605359410237458
+     ],
+     "mended": 280,
+     "broken": 26,
+     "both right": 601,
+     "both wrong": 166
+    },
+    "swedish, plain": [
+     0.635752688172043,
+     0.5714238158645615,
+     0.6934469684751915
+    ],
+    "swedish, plain, minus published": {
+     "points": [
+      -14.381720430107528,
+      -18.846715901550496,
+      -9.930045132172792
+     ],
+     "mended": 27,
+     "broken": 134,
+     "both right": 446,
+     "both wrong": 137
+    },
+    "finnish, guided": [
+     0.8201304753028891,
+     0.7879654873248428,
+     0.8552326004924458
+    ],
+    "finnish, guided, minus published": {
+     "points": [
+      16.029822926374653,
+      12.96489854656047,
+      19.04774165072826
+     ],
+     "mended": 197,
+     "broken": 25,
+     "both right": 683,
+     "both wrong": 168
+    },
+    "swedish, guided": [
+     0.8185483870967742,
+     0.7611726317270207,
+     0.867746586238897
+    ],
+    "swedish, guided, minus published": {
+     "points": [
+      -4.166666666666666,
+      -7.075487442375998,
+      -1.1841473606468174
+     ],
+     "mended": 27,
+     "broken": 58,
+     "both right": 582,
+     "both wrong": 77
+    }
+   },
+   "0.75": {
+    "text": {
+     "letter error rate": 9.549071618037136,
+     "word error rate": 30.02754820936639,
+     "rise": [
+      3.212496315944592,
+      2.112153834580272,
+      4.090823737031077
+     ]
+    },
+    "finnish, plain": [
+     0.821062441752097,
+     0.789839699725125,
+     0.8529118848765247
+    ],
+    "finnish, plain, minus published": {
+     "points": [
+      23.671947809878844,
+      20.14984224690505,
+      27.52595059838464
+     ],
+     "mended": 288,
+     "broken": 34,
+     "both right": 593,
+     "both wrong": 158
+    },
+    "swedish, plain": [
+     0.38844086021505375,
+     0.3233531065210403,
+     0.45197094807397237
+    ],
+    "swedish, plain, minus published": {
+     "points": [
+      -39.11290322580645,
+      -44.65184600423942,
+      -33.33333333333333
+     ],
+     "mended": 11,
+     "broken": 302,
+     "both right": 278,
+     "both wrong": 153
+    },
+    "finnish, guided": [
+     0.8219944082013048,
+     0.7900794966988925,
+     0.8554015190620161
+    ],
+    "finnish, guided, minus published": {
+     "points": [
+      16.216216216216218,
+      12.923815775609748,
+      19.226861476010047
+     ],
+     "mended": 207,
+     "broken": 33,
+     "both right": 675,
+     "both wrong": 158
+    },
+    "swedish, guided": [
+     0.706989247311828,
+     0.6386330599483437,
+     0.7698292354785355
+    ],
+    "swedish, guided, minus published": {
+     "points": [
+      -15.32258064516129,
+      -19.287566019849486,
+      -11.301262394681034
+     ],
+     "mended": 13,
+     "broken": 127,
+     "both right": 513,
+     "both wrong": 91
+    }
+   },
+   "1.0": {
+    "text": {
+     "letter error rate": 24.123194812849984,
+     "word error rate": 44.53627180899908,
+     "rise": [
+      17.78661951075744,
+      12.353663774744106,
+      22.341744986096188
+     ]
+    },
+    "finnish, plain": [
+     0.8070829450139795,
+     0.7714277340478982,
+     0.8427343288376353
+    ],
+    "finnish, plain, minus published": {
+     "points": [
+      22.273998136067103,
+      18.280735011004484,
+      26.503594334012913
+     ],
+     "mended": 281,
+     "broken": 42,
+     "both right": 585,
+     "both wrong": 165
+    },
+    "swedish, plain": [
+     0.1532258064516129,
+     0.12167790666306988,
+     0.18626155878467635
+    ],
+    "swedish, plain, minus published": {
+     "points": [
+      -62.634408602150536,
+      -67.25543478260869,
+      -57.042008620501996
+     ],
+     "mended": 5,
+     "broken": 471,
+     "both right": 109,
+     "both wrong": 159
+    },
+    "finnish, guided": [
+     0.8024231127679403,
+     0.765431115829205,
+     0.8403759691700693
+    ],
+    "finnish, guided, minus published": {
+     "points": [
+      14.259086672879775,
+      10.508083140877599,
+      17.67783116768417
+     ],
+     "mended": 198,
+     "broken": 45,
+     "both right": 663,
+     "both wrong": 167
+    },
+    "swedish, guided": [
+     0.5806451612903226,
+     0.5071220012626263,
+     0.6507398776439709
+    ],
+    "swedish, guided, minus published": {
+     "points": [
+      -27.956989247311824,
+      -33.46465990840214,
+      -22.585423787336232
+     ],
+     "mended": 9,
+     "broken": 217,
+     "both right": 423,
+     "both wrong": 95
+    }
+   }
+  },
+  "chosen share": 0.25
  }
 }
