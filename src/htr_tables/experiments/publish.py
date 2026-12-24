@@ -198,9 +198,11 @@ def handwriting() -> None:
     right["ctc, plain"] = [v.date for v in ctc.verdicts]
     table("handwriting/swedish-dates-by-reader.csv", (
         {"cell": cells()[k].id, "volume": cells()[k].volume, "kind": cells()[k].kind,
-         "label": cells()[k].label, "way": way, "text_raw": said(got[n][0]),
-         "confidence": got[n][1], "date_right": right[way][n]}
-        for way, got in ways.items() for n, k in enumerate(which)))  # fmt: skip
+         "label": cells()[k].label,
+         **{f"{way.replace(', ', '_').replace(' ', '_')}_{part}": v for way, got in ways.items()
+            for part, v in (("raw", said(got[n][0])), ("confidence", got[n][1]),
+                            ("right", right[way][n]))}}
+        for n, k in enumerate(which)))  # fmt: skip
 
     texts = read(BENCH / "text-v1.json")
     flattened("handwriting/words-in-finnish-tables.csv",

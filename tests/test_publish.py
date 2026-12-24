@@ -54,6 +54,10 @@ def test_single_readings_come_from_open_sources():
         assert all(r[column].startswith(start) for r in rows(name)), name
 
 
+def test_github_can_show_every_table():
+    assert not [f.name for f in FILES if f.stat().st_size > 512 * 1024]
+
+
 def test_records_are_unverified_and_unread_stays_unknown():
     found = rows("rotemansarkivet/records.csv")
     assert len(found) == 405

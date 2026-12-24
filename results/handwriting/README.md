@@ -4,7 +4,7 @@ Published readers of handwriting on cells and lines. Records: [0033](../../docs/
 
 | File | One row is | Source |
 |---|---|---|
-| [swedish-dates-by-reader.csv](swedish-dates-by-reader.csv) | One of 744 cells read in one of nine ways | DARE, CC BY 4.0 |
+| [swedish-dates-by-reader.csv](swedish-dates-by-reader.csv) | One of 744 cells, read in nine ways | DARE, CC BY 4.0 |
 | [occupations-in-court-records.csv](occupations-in-court-records.csv) | One of 175 lines with an occupation, as transcribed and as read by `fin` | Finnish Court Records, CC BY 4.0 |
 | [court-lines-by-mixture.csv](court-lines-by-mixture.csv) | One of 50 lines, read by `fin` before and after training on dates | The same |
 | [occupation-codes.csv](occupation-codes.csv) | One of 307 Swedish titles with codes by researchers and by OccCANINE | Swedish strikes, CC0 |
@@ -24,9 +24,9 @@ Published readers of handwriting on cells and lines. Records: [0033](../../docs/
 |---|---|
 | `cell` | Path in DARE, by which the picture can be found there |
 | `label` | Transcription by DARE, day-month-year as given there |
-| `way` | Reader, cut, and guide. `plain` is the reader as published; `free` a lower cut without guide; `any order` and `guided` allow only possible dates; the vote takes the answer of most readers |
-| `text_raw`, `confidence` | As the reader wrote it, and its mean confidence. For `ctc` the two are on another scale than for the others |
-| `date_right` | Every part of the label is met. How a label is compared: [0035](../../docs/experiments/0035-dates-across-datasets.md) |
+| `fin_lower_guided_raw` and so on | Reader, cut, and guide. `plain` is the reader as published; `free` a lower cut without guide; `any order` and `guided` allow only possible dates; the vote takes the answer of most readers |
+| `…_raw`, `…_confidence` | As the reader wrote it, and its mean confidence. For `ctc` the two are on another scale than for the others |
+| `…_right` | Every part of the label is met. How a label is compared: [0035](../../docs/experiments/0035-dates-across-datasets.md) |
 | `codes_by_researchers` | HISCO code and number of strikes, `;` between |
 | `strikes_right`, `right_for_strikes` | Strikes with that title whose code by researchers is the predicted one |
 | `<name>_raw` in the court lines | Reader by trained part and share of trained weights; `published_raw` is untouched, `decoder_raw` and `whole_raw` fully trained |
