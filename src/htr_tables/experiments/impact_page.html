@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:1180px;margin:0 auto;padding:24px;color:#1f2328;background:#fff}
+h1{font-size:24px;margin:0 0 4px} .note{color:#4a525a;max-width:85ch;margin:0 0 20px}
+.set{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;border:1px solid #d0d7de;border-radius:8px;padding:14px 18px;position:sticky;top:0;background:#fff;z-index:1}
+input[type=range]{width:min(340px,70vw)} select{font:inherit;padding:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:24px;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums} th,td{text-align:right;padding:5px 8px;border-bottom:1px solid #e4e8ec} th:first-child,td:first-child{text-align:left} th{font-weight:600;color:#4a525a}
+tr.on{background:#eaf3ff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:12px}
+.card{border:1px solid #d0d7de;border-radius:8px;padding:10px;font-size:13px} .card.out{opacity:.38}
+.pic{background-repeat:no-repeat;margin-bottom:6px} .big{font-size:18px;font-weight:600}
+.why{margin:4px 0;color:#8a3b00} .id{color:#4a525a;font-size:11.5px;overflow-wrap:anywhere}
+.bad{color:#b42318;font-weight:600} .ok{color:#0a6b3d;font-weight:600} code{font-size:12.5px}
+svg text{font-size:11px;fill:#4a525a}
+</style>
+<h1>__TITLE__</h1>
+<p class="note">__NOTE__</p>
+<div class="set">
+ <label>Check <output id="share"></output> of the records<br><input id="budget" type="range" min="0" max="50" value="5"></label>
+ <label>Order by<br><select id="by"></select></label>
+ <label><input id="truth" type="checkbox"> show the right answers</label>
+</div>
+<div class="two">
+ <section><h2>Errors that matter</h2><table id="found"></table></section>
+ <section><h2>What research would count</h2><table id="asked"></table></section>
+</div>
+<svg id="curve" viewBox="0 0 700 250" width="100%" role="img" aria-label="Errors found by share checked"></svg>
+<h2>First in the queue</h2>
+<p class="note">Faded cells are outside the budget. The answer is hidden until you ask for it.</p>
+<div class="cards" id="cards"></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById("data").textContent),$=i=>document.getElementById(i);
+const n=D.wrong.length,all=D.wrong.reduce((a,b)=>a+b,0),names=Object.keys(D.orders),
+ colours=["#f47230","#8a6d00","#00a884","#257de0","#8250df","#6b7280"];
+const el=(t,text,c)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(c)e.className=c;return e};
+names.forEach(s=>$("by").append(new Option(s,s)));$("by").value=names.find(s=>/^B6/.test(s))||names.find(s=>/^B5/.test(s));
+const sums={};names.forEach(s=>{let t=0;sums[s]=[0,...D.orders[s].map(k=>t+=D.wrong[k])]});
+const row=(t,cells,head)=>{const r=el("tr");cells.forEach(c=>r.append(el(head?"th":"td",c)));t.append(r);return r};
+function draw(){
+ const p=+$("budget").value,b=Math.round(n*p/100),by=$("by").value,seen=new Set(D.orders[by].slice(0,b));
+ $("share").textContent=`${p}% (${b})`;
+ const f=$("found");f.replaceChildren();row(f,["order","found","left","of all"],1);
+ row(f,["random, on average",(all*b/n).toFixed(1),(all-all*b/n).toFixed(1),p+"%"]);
+ names.forEach(s=>{const v=sums[s][b];if(s===by)row(f,[s,v,all-v,Math.round(100*v/all)+"%"]).className="on";else row(f,[s,v,all-v,Math.round(100*v/all)+"%"])});
+ const a=$("asked");a.replaceChildren();row(a,["question","unchecked","after checking","annotation"],1);
+ Object.entries(D.asked).forEach(([q,v])=>{let x=0,y=0,z=0;v.forEach(([s,t],k)=>{x+=s;z+=t;y+=seen.has(k)?t:s});row(a,[q,x,y,z])});
+ const X=v=>46+v*12.6,Y=v=>220-2*v,L=[];
+ [0,25,50,75,100].forEach(v=>L.push(`<line x1="46" x2="676" y1="${Y(v)}" y2="${Y(v)}" stroke="#e4e8ec"/><text x="40" y="${Y(v)+4}" text-anchor="end">${v}%</text>`));
+ [0,10,20,30,40,50].forEach(v=>L.push(`<text x="${X(v)}" y="238" text-anchor="middle">${v}%</text>`));
+ names.forEach((s,i)=>{const d=[];for(let v=0;v<=50;v++)d.push(`${X(v)},${Y(100*sums[s][Math.round(n*v/100)]/all)}`);
+  L.push(`<polyline points="${d.join(" ")}" fill="none" stroke="${colours[i]}" stroke-width="${s===by?3.5:1.5}"/><text x="470" y="${206-16*(names.length-1-i)}" style="fill:${colours[i]};font-weight:${s===by?700:400}">${s}</text>`)});
+ L.push(`<line x1="${X(p)}" x2="${X(p)}" y1="20" y2="220" stroke="#1f2328" stroke-dasharray="4 3"/>`);
+ $("curve").innerHTML=L.join("");
+ const c=$("cards");c.replaceChildren();const [w,h,across,tall]=D.size;
+ D.orders[by].slice(0,D.shown).forEach((k,i)=>{const r=D.cards[k],e=el("div",null,"card"+(i<b?"":" out"));
+  if(!r){e.append(el("div",`${i+1}. No cell was found, so there is no picture.`));c.append(e);return}
+  const g=el("div",null,"pic"),at=D.at[k];g.style.cssText=`width:${w}px;height:${h}px;background-image:url("__SPRITE__");background-position:-${at%across*w}px -${Math.floor(at/across)*h}px`;
+  g.setAttribute("role","img");g.setAttribute("aria-label","Cell "+r.from);
+  e.append(g,el("div",`${i+1}. ${r.part}: ${r.value??"none"}`,"big"),el("div",r.reasons.join("; "),"why"));
+  e.append(el("div",`risk ${r.risk.toFixed(2)} · value ${r.chance.value.toFixed(2)} · place ${r.chance.place.toFixed(2)}`));
+  r.texts.forEach(([a,t,s])=>{const d=el("div");d.append(el("code",`${a}: ${t||"–"} (${s.toFixed(2)})`));e.append(d)});
+  if(r.alternatives.length)e.append(el("div","could be "+r.alternatives.map(v=>`${v.value} (${v.chance.toFixed(2)})`).join(", ")));
+  e.append(el("div",r.action),el("div",r.from,"id"));
+  if($("truth").checked)e.append(el("div",`annotation: ${r.label} – ${D.wrong[k]?"this record was wrong":"this record was right"}`,D.wrong[k]?"bad":"ok"));
+  c.append(e)})}
+["budget","by","truth"].forEach(i=>$(i).addEventListener("input",draw));draw();
+</script>
+</html>

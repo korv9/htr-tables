@@ -5,6 +5,7 @@ results    benchmark/impact-review-v1.json, by the rules of protocol IR-1
 """
 
 import json
+import os
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable, Hashable, Mapping, Sequence
@@ -166,6 +167,11 @@ def consequential(rows: Sequence[Record]) -> np.ndarray:
 def silent(rows: Sequence[Record]) -> np.ndarray:
     """A value was delivered, so nothing shows that it may be wrong. The others show themselves."""
     return np.array([part(r.said, r.kind) != UNREADABLE for r in rows])
+
+
+def with_cell(rows: Sequence[Record]) -> np.ndarray:
+    """A reviewer who looks at cells cannot see that one is missing."""
+    return np.array([r.cell for r in rows])
 
 
 def date_wrong(r: Record) -> bool:
@@ -408,12 +414,14 @@ def _aurocs(value: np.ndarray, wrong: np.ndarray, w: np.ndarray) -> np.ndarray:
     return np.asarray((bad * below).sum(1) / np.where(pairs == 0, np.nan, pairs))
 
 
-def compared(name: str, only_silent: bool = False) -> dict[str, Any]:
-    """Every strategy at every budget on the same records."""
+def compared(
+    name: str, only: Callable[[Sequence[Record]], np.ndarray] | None = None
+) -> dict[str, Any]:
+    """Every strategy at every budget on the same records, or on some of them."""
     old, rows = SETS[name]("development"), SETS[name]("evaluation")
     made = risks(name, old, rows)
-    if only_silent:
-        use = silent(rows)
+    if only:
+        use = only(rows)
         rows = tuple(r for r, u in zip(rows, use, strict=True) if u)
         made = {n: v[use] for n, v in made.items()}
     wrong, groups, n = consequential(rows), [r.group for r in rows], len(rows)
@@ -525,7 +533,7 @@ def within_reader(name: str) -> dict[str, Any]:
     merged = 0
     for level, of in levels.items():
         use = np.array([level != "decade" or r.kind == "birth" for r in rows])
-        entropy, support, wrong = [], [], []
+        entropy, support, wrong, among = [], [], [], []
         for r, v in zip(rows, lists, strict=True):
             to = of(r)
 
@@ -534,6 +542,9 @@ def within_reader(name: str) -> dict[str, Any]:
 
             p, mine = impact.grouped(v, g), g(v[0][0])
             entropy.append(impact.entropy(p))
+            held_by = sum(c for _, c in v)  # 0 if every text is below the six places kept
+            only = [(t, c / held_by if held_by else 1 / len(v)) for t, c in v]
+            among.append([impact.entropy(impact.grouped(only, f)) for f in (impact.literal, g)])
             support.append(1.0 if mine == UNREADABLE else 1 - p[mine])
             truth = to(r.truth)
             if level == "date" and isinstance(mine, Value):  # parts that are not written pass
@@ -553,6 +564,14 @@ def within_reader(name: str) -> dict[str, Any]:
             "AUROC": {n: drawn_auroc(v, w, None, some) for n, v in signals.items()},
             "over text entropy": {n: drawn_auroc(v, w, text[use], some)
                                   for n, v in signals.items() if n != "text entropy"},
+            "post hoc, chances among the 20 texts only": {
+                "text entropy": drawn_auroc(np.array(among)[use, 0], w, None, some),
+                "semantic entropy": drawn_auroc(np.array(among)[use, 1], w, None, some),
+                "semantic over text entropy": drawn_auroc(
+                    np.array(among)[use, 1], w, np.array(among)[use, 0], some),
+                "where the first text is a date": drawn_auroc(
+                    np.array(among)[use, 1][read], w[read], np.array(among)[use, 0][read],
+                    [g for g, u in zip(some, read, strict=True) if u])},
             "support over confidence": drawn_auroc(s, w, -sure[use], some),
             "only where the first text is a date": {
                 "records": int(read.sum()), "wrong": int(w[read].sum()),
@@ -706,6 +725,9 @@ def answered() -> dict[str, Any]:
                     "question": q.text, "records": len(rows), "groups": len(names),
                     "reference": _answer(q, truth), "without review": _answer(q, now),
                     "off without review": _three(before), "budgets": {}}  # fmt: skip
+                if q.steps:
+                    row["distances without review"] = _distances(
+                        row["without review"], row["reference"])  # fmt: skip
                 if q.counted:
                     pairs = [(q.counted(a), q.counted(t)) for a, t in zip(now, truth, strict=True)]
                     row["wrongly counted"] = sum(a > t for a, t in pairs)
@@ -724,6 +746,8 @@ def answered() -> dict[str, Any]:
                                                                / letters[:, 0].sum()), 4),
                                    "less than B6 by": None}  # fmt: skip
                     for s in cell:
+                        if q.steps:
+                            cell[s] |= _distances(cell[s]["answer"], row["reference"])
                         cell[s]["less than B6 by"] = _three(
                             kept[n, "B6", share] - kept[n, s, share]
                         )
@@ -759,6 +783,14 @@ def answered() -> dict[str, Any]:
         for n, q in QUESTIONS.items() for a in AIMED
         if a != n and (QUESTIONS[a].set, QUESTIONS[a].kind) == (q.set, q.kind)}  # fmt: skip
     return report
+
+
+def _distances(answer: Sequence[int], truth: Sequence[int]) -> dict[str, float]:
+    """Of two distributions: in steps, decades or months, and in nats."""
+    a, b = np.array(answer, float), np.array(truth, float)
+    shares: list[impact.Distribution] = [dict(enumerate((x / x.sum()).tolist())) for x in (a, b)]
+    return {"Wasserstein": round(impact.moved(a, b), 4),
+            "Jensen-Shannon": round(impact.divergence(shares, [1, 1]), 5)}  # fmt: skip
 
 
 def _three(v: np.ndarray, digits: int = 5) -> list[float]:
@@ -896,12 +928,94 @@ def causes() -> dict[str, Any]:
     return report
 
 
+def letters_and_meaning() -> dict[str, Any]:
+    """H6: do wrong letters tell of wrong values, and does repairing the one repair the other?"""
+    from scipy.stats import spearmanr  # type: ignore[import-untyped]
+
+    report: dict[str, Any] = {}
+    for name, of in SETS.items():
+        rows = [r for r in of("evaluation") if r.cell]
+        both = np.array([edits(r) for r in rows], float)
+        bad, read, groups = both[:, 0] > 0, np.array([misread(r) for r in rows]), [
+            r.group for r in rows]  # fmt: skip
+        place, quiet = np.array([r.misplaced for r in rows]), silent(rows)
+        wide = Counter(groups)
+        some = [g for g, n in wide.items() if n >= 10]
+        at = np.array(groups)
+        cer = [both[at == g, 0].sum() / both[at == g, 1].sum() for g in some]
+        value = [read[at == g].mean() for g in some]
+        whole = [(read | place)[at == g].mean() for g in some]
+        report[name] = {
+            "records with a cell": len(rows), "letters wrong": int(bad.sum()),
+            "letters wrong, value right": int((bad & ~read).sum()),
+            "one letter wrong": int((both[:, 0] == 1).sum()),
+            "one letter wrong, value wrong": int(((both[:, 0] == 1) & read).sum()),
+            "text exact, misplaced": int((~bad & place).sum()), "text exact": int((~bad).sum()),
+            "AUROC of letters wrong for a wrong value": drawn_auroc(both[:, 0], read, None, groups),
+            "the same where a value was given": drawn_auroc(
+                both[quiet, 0], read[quiet], None, at[quiet].tolist()),
+            "groups with 10 records": len(some),
+            "rank correlation over groups, CER and wrong values": round(
+                float(spearmanr(cer, value).statistic), 3),
+            "rank correlation over groups, CER and consequential": round(
+                float(spearmanr(cer, whole).statistic), 3)}  # fmt: skip
+    asked = json.loads(OUT.read_bytes())["questions"]
+    gone = {}
+    for n in QUESTIONS:
+        first = asked[n]["off without review"][0]
+        gone[n] = {b: {"letters repaired": round(1 - v["letters left"], 3),
+                       "error of the answer repaired": round(1 - v["off"][0] / first, 3)}
+                   for b in ("0.1", "0.2") if (v := asked[n]["budgets"][b]["B6"])}  # fmt: skip
+    report["repaired by B6"] = gone
+    report["questions that differ by 10 points"] = {
+        b: sum(abs(v[b]["letters repaired"] - v[b]["error of the answer repaired"]) >= 0.1
+               for v in gone.values()) for b in ("0.1", "0.2")}  # fmt: skip
+    return report
+
+
+def swedish_causes() -> dict[str, Any]:
+    """Wrong Swedish values by the flags and causes of Sprint 1.5.10.1."""
+    from htr_tables.experiments import date_quality, date_study
+
+    os.chdir(impact_data.source())
+    at = {date_study.cells()[k].id: k for k in date_study.of("evaluation")}
+    rows = swedish("evaluation")
+    flag = np.array([bool(date_quality.flagged(at[r.id])) for r in rows])
+    wrong = consequential(rows)
+    why = Counter(c for r, w in zip(rows, wrong, strict=True) if w
+                  for c in date_quality.causes(at[r.id], r.reads["fin"][0]))  # fmt: skip
+    return {
+        "cells": len(rows),
+        "flagged": int(flag.sum()),
+        "wrong": int(wrong.sum()),
+        "wrong and flagged": int((wrong & flag).sum()),
+        "causes, several may hold": dict(why),
+    }
+
+
+def forms() -> dict[str, Any]:
+    """Every form of the signals, the ones that were not chosen too."""
+    report = {}
+    for name, of in SETS.items():
+        rows = of("evaluation")
+        faith, wrong = beliefs(name, of("development"), rows), consequential(rows)
+        groups = [r.group for r in rows]
+        report[name] = {f"{what}: {form}": drawn_auroc(
+            uncertainty(name, rows, faith, what, form), wrong, None, groups)
+            for what, some in FORMS.items() for form in some}  # fmt: skip
+    return report
+
+
 PARTS: dict[str, Callable[[], Any]] = {
     "register": lambda: compared("register"),
-    "register, silent": lambda: compared("register", True),
+    "register, silent": lambda: compared("register", silent),
+    "register, with a cell (post hoc)": lambda: compared("register", with_cell),
     "swedish": lambda: compared("swedish"),
+    "swedish, causes (post hoc)": swedish_causes,
+    "all forms": forms,
     "questions": answered,
     "causes": causes,
+    "letters and meaning": letters_and_meaning,
     "within one reader": lambda: {n: within_reader(n) for n in SETS},
 }
 

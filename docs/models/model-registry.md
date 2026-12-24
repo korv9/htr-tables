@@ -59,6 +59,8 @@ A check of the number of columns against similar pages was tried too ([0030](../
 
 [Cell trust](cards/cell-trust.md) judges how sure each cell is. **Rejected** for skipping review: no cell is safe enough by the frozen rule.
 
+[Review risk](cards/review-risk.md) orders dates for checking by meaning and place. **Not adopted** over a one-line rule; kept as an option for silent errors.
+
 ## Readers of handwriting
 
 Published models, **not trained by us**. Dates only: 4,063 cells of evaluation folds 2 and 3. The first two scores use annotated cells and say what the reader can do; *delivered* is the automatic chain with the right person and variable ([0033](../experiments/0033-reading-dates.md)).

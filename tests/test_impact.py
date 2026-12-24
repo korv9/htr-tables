@@ -105,3 +105,34 @@ def test_weighted_auroc_counts_ties_as_half() -> None:
     # Pairs of wrong over right: 2>1, 2=2, 3>1, 3>2 make 3.5 of 4. Second row leaves out the tie.
     w = np.array([[1, 1, 1, 1], [1, 0, 1, 1]])
     assert _aurocs(value, wrong, w).tolist() == [0.875, 1.0]
+
+
+def test_no_priority_knows_the_annotation() -> None:
+    """Truth, variable and person of the ranked records may change without moving the queue."""
+    from dataclasses import replace
+
+    from htr_tables.experiments import impact_study as study
+    from htr_tables.experiments import impact_views as views
+
+    rng = np.random.default_rng(1)
+
+    def one(k: int) -> study.Record:
+        year, ok = 1850 + int(rng.integers(40)), rng.random(3) < 0.7
+        reads = {n: (f"1/2 {year + (0 if good else 7)}" if rng.random() > 0.1 else "Anna",
+                     float(rng.uniform(0.3, 1)), 0.5)
+                 for n, good in zip(("fin", "lion", "ctc"), ok, strict=True)}  # fmt: skip
+        return study.Record(str(k), f"g{k % 9}", "p", "birth", 1908, FINNISH, reads, k % 11 > 0,
+                            float(rng.random()), bool(k % 3), f"1/2 {year}", Value(1, 2, year),
+                            bool(k % 5), bool(k % 7))  # fmt: skip
+
+    rows = [one(k) for k in range(240)]
+    old, new = rows[:120], rows[120:]
+    lied = [replace(r, text="", truth=Value(9, 9, 1700), variable=False, person=False) for r in new]
+    made = views.queue("register", old, new)
+    assert made == views.queue("register", old, lied)
+    assert [r["rank"] for r in made] == list(range(1, 121))
+    a, b = study.risks("register", old, new), study.risks("register", old, lied)
+    assert all(np.array_equal(a[s], b[s]) for s in a)
+    faith = study.beliefs("register", old, new)
+    aimed = [study.aimed("register", some, faith, study.QUESTIONS["Q1"]) for some in (new, lied)]
+    assert np.array_equal(*aimed)
