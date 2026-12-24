@@ -104,6 +104,8 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 | `readers`, `reading` | Pinned weights and the two kinds of reader; jobs that read cells, here or on Modal |
 | `reading_study`, `reading_results`, `reading_posthoc`, `reading_figures` | Manifest and links between annotated and found cells; frozen analyses; later questions; figures |
 | `registry` | [Datasets](datasets/registry.md): rights, place, readiness |
+| `acquire` | [Fetched datasets](datasets/acquisitions.md): pinned versions, checksums, limits of size and disk |
+| `outside`, `outside_gallery` | Readers of these datasets from their packed files; two local pages, with evaluation lines apart |
 | `profiles`, `fields` | What is known about a source; [field records](register-linkage.md) with reading, register value and review apart |
 | `ledger` | Cells of the Stockholm ward ledger, by rules made for its form. **General methods may not import it, `profiles` or `roteman`** |
 | `roteman` | Register ids and linking of records to rows. Local only |

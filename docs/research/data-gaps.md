@@ -44,7 +44,7 @@ What is missing, how we know, and what it would take. *Observed* rests on someth
 
 **Our ideas from public material. Not needs that Riksarkivet, Stockholms stadsarkiv or SwedPop have confirmed.**
 
-1. **Cells with a place.** Public Swedish training sets are lines of running text. We found no public Swedish set of table cells with verified text. The search was not exhaustive.
+1. **Cells with a place.** Public Swedish training sets are lines of running text. We found no public Swedish set of whole tables with the text of their cells. Nearest comes [DARE](../datasets/acquisitions.md#dare-dates-in-swedish-tables), found on 2026-12-24: over a million labelled cells for dates from Swedish tables of 1918 to 1920, without the pages. The search was not exhaustive.
 2. **A few pages twice.** Two annotators on a small share of pages would give every table method a ceiling to be judged against.
 3. **What is written, beside what is registered.** Registers were often made from the same pages that are now scanned. Keeping page, row and written text with the harmonised value would make errors on both sides visible.
 4. **Forms once, volumes many times.** One description of a printed form, with headings and columns, serves every book that uses it. For Finnish records, 37 forms cover most printed pages.

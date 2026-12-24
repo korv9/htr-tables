@@ -97,6 +97,8 @@ Source: Stockholms stadsarkiv, Rotemansarkivet, via [Stockholmskällan, post 850
 
 `uv run python -m htr_tables.gallery` writes `runs/gallery/index.html` in about 20 seconds: Finnish pages with annotated and found tables, read cells sorted by kind of failure, the ledger with its flags, the tax return, and years from ARDIS, each with its source and status. **It shows restricted pictures and must stay on this computer.** Sections whose data are missing say so.
 
+The [fetched datasets](../datasets/acquisitions.md) have two pages of their own, with choices by dataset, period, volume, length and kind: `python -m htr_tables.outside_gallery development` writes `runs/gallery-lines/index.html`, and `... evaluation` writes `runs/gallery-evaluation/index.html`. The second shows open lines only. Both must stay on this computer.
+
 ## Where to find which picture
 
 | Subject | Public | Local gallery |

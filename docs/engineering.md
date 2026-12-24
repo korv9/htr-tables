@@ -63,6 +63,8 @@ uv run python -m htr_tables.registry status --hashes   # compares files with kno
 | `SWEDPOP_DATA_ROOT` | Folder with the CSV files | `data/swedpop` |
 | `ARDIS_DATA_ROOT` | Folder with `raw/`, `extracted/` and `manifest.csv` | `data/ardis` |
 
+[Fetched datasets](datasets/acquisitions.md) follow the same rule: `<KEY>_DATA_ROOT`, else `data/<key>`.
+
 Set them in the environment, or in `data/roots.json`, which Git ignores: `{"SWEDPOP_DATA_ROOT": "..."}`. The environment wins. `FINNISH_DATA_ROOT` is read by the registry and the gallery only; older programs use the usual folder.
 
 `status` prints states and versions, never a path or a value. Large files are read where they lie; nothing is copied, moved or changed.

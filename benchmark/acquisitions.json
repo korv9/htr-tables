@@ -1,0 +1,458 @@
+{
+ "ra-ood-lines": {
+  "title": "Riksarkivet, out-of-domain evaluation lines",
+  "kind": "huggingface",
+  "ref": "Riksarkivet/eval_htr_out_of_domain_lines",
+  "licence": "None stated: no card and no licence tag on 2026-12-24",
+  "cloud": "never",
+  "images_public": false,
+  "use": "Evaluation only. Never for training, tuning or choice of settings",
+  "subsets": {
+   "ra-1887-1892": [
+    "1887-1892_A0002409_eval_lines_1.parquet"
+   ]
+  },
+  "revision": "9b71f0c96f64766374ea69810f2e10ad82c990b6",
+  "files": {
+   "1654_R0001308_eval_lines_1.parquet": {
+    "bytes": 58456050,
+    "sha256": "561197c12b89bba8ac3a8e2df2d8985b18f2687914f24459191663b9a3de9244"
+   },
+   "1659-1674_R0000568_eval_lines_1.parquet": {
+    "bytes": 40006763,
+    "sha256": "b0d7d2b08624eb1c819d10a29d116d50e1f6dbdb4482747bcf0221fc96d32e62"
+   },
+   "1679_R0002397_eval_lines_1.parquet": {
+    "bytes": 18505935,
+    "sha256": "71b94e7db75267276fb53d501145f5cf6b693f87a884cd5a01a124d1df59e968"
+   },
+   "1690_A0066756_eval_lines_1.parquet": {
+    "bytes": 41898770,
+    "sha256": "781697d99ad308114316ac41fdf55e4a80ac697a6dc16c8515d917212de9d62b"
+   },
+   "1699-1700_C0113233_eval_lines_1.parquet": {
+    "bytes": 75041060,
+    "sha256": "a1b7b382b73951ce496aca862b83ae2594eac91913f9fc5b62fbe0aa96bffa72"
+   },
+   "1716_A0017151_eval_lines_1.parquet": {
+    "bytes": 64886091,
+    "sha256": "c5e33b1d42febd0faed7959f3d08cd59c7eee0f38da301dfb9c044a41ab65f36"
+   },
+   "1723_H0000374_eval_lines_1.parquet": {
+    "bytes": 54219316,
+    "sha256": "eb68f8e36b899a14044948d3e3104b04bcacc7debe8b3d9db46d7ff06e16de79"
+   },
+   "1755-1756_C0112394_eval_lines_1.parquet": {
+    "bytes": 44105525,
+    "sha256": "e4980128c521b81562846c9473a98eb3b236166d2339d5bb9947cd18210cde71"
+   },
+   "1775-1786_A0068551_eval_lines_1.parquet": {
+    "bytes": 70261186,
+    "sha256": "b6d0bc8e360e1f3ace6d2622336bddadce8fa091e2e545b1ff1be6feb0499df3"
+   },
+   "1792_R0002231_eval_lines_1.parquet": {
+    "bytes": 89235868,
+    "sha256": "c18cfc928efbf07328874c3b4187d0157ea2f2ea649a44e3fdfa82c7a8afe474"
+   },
+   "1794-1795_A0068546_eval_lines_1.parquet": {
+    "bytes": 82689609,
+    "sha256": "7fcba8d7782dd3a2b0f70b33862efab9a1a1efd7707f470f2be3b7a2195ff708"
+   },
+   "1800_C0101725_eval_lines_1.parquet": {
+    "bytes": 3460170,
+    "sha256": "9c9b542c62a816c1e4b0f23bd519f75d64f9f732874d237ad1086642de2d3ad3"
+   },
+   "1812_A0069332_eval_lines_1.parquet": {
+    "bytes": 8824561,
+    "sha256": "8123a67c4363c8917e6d3ff858d796d07abd2a5d5584246867ab53e5c6a4a631"
+   },
+   "1824_H0000743_eval_lines_1.parquet": {
+    "bytes": 50646276,
+    "sha256": "f78b364ef50c4d0f24b63d2e5716a8656c188c7f55f2075a2b3e319acd085fb2"
+   },
+   "1841_Z0000017_eval_lines_1.parquet": {
+    "bytes": 69974260,
+    "sha256": "d07c9bb58ca9f0c127ee562e4ca62f6b0ddfd56a1da7bccfcf08fd876347c9fe"
+   },
+   "1843-1899_mixed_1800_eval_lines_1.parquet": {
+    "bytes": 42636024,
+    "sha256": "ed32d7d65fd6a3957e8ba9e7fb9ec2b8a36cd8b7e0318960b64ea9b1375e6d64"
+   },
+   "1845-1857_B0000011_eval_lines_1.parquet": {
+    "bytes": 18878895,
+    "sha256": "dce648ae3a6731c44402617c4ab689a8b61b7169630a1ebb7111fe34e158c276"
+   },
+   "1871_K0017448_eval_lines_1.parquet": {
+    "bytes": 78374425,
+    "sha256": "5f5e47fa6c904dfa148dcef3abb3a0d06bd7409dfdcf964f6c04a836c6307ec1"
+   },
+   "1887-1892_A0002409_eval_lines_1.parquet": {
+    "bytes": 80919313,
+    "sha256": "b64816fb5a35afa18d7b9b90607fa5bb517599630c33a4f47b537bc77fcb2382"
+   }
+  }
+ },
+ "ra-alvsborgs-losen": {
+  "title": "Riksarkivet, Älvsborgs lösen, lines",
+  "kind": "huggingface",
+  "ref": "Riksarkivet/alvsborgs_losen_lines",
+  "licence": "None stated: no card and no licence tag on 2026-12-24",
+  "cloud": "never",
+  "images_public": false,
+  "use": "Development. Training data of Swedish Lion: never evidence about `lion`",
+  "revision": "d63ed47f6b0deaa2005fcb35a066cc072f66c555",
+  "files": {
+   "alvsborgs_losen_lines_1.parquet": {
+    "bytes": 677356727,
+    "sha256": "22da28505e0c2dc3981d66b894b9bdb750045a2f0f0fde18c3be88211b63b639"
+   }
+  }
+ },
+ "finnish-court-500": {
+  "title": "Finnish Court Records, 500 pages",
+  "kind": "zenodo",
+  "ref": "3945088",
+  "licence": "CC BY 4.0",
+  "cloud": "private-allowlist",
+  "images_public": true,
+  "use": "Development: Swedish lines, regions and baselines. May be known to `fin`",
+  "revision": "record 3945088, 2020-07-14",
+  "files": {
+   "FCR_500.tar.gz": {
+    "bytes": 1241829663,
+    "md5": "461dcba83e99e3fb665ab8dd68e8cc47"
+   }
+  }
+ },
+ "georg-older-maps": {
+  "title": "The older geometrical maps, 1630 to 1655, database",
+  "kind": "zenodo",
+  "ref": "15121019",
+  "licence": "CC BY 4.0",
+  "cloud": "private-allowlist",
+  "images_public": false,
+  "use": "Names, spellings and places. No pictures",
+  "revision": "record 15121019, 2025-04-01",
+  "files": {
+   "Map_object-boundary_mark_v1.0.csv": {
+    "bytes": 26414,
+    "md5": "fe9a4554e90481330ad5bd05e13fbfbf"
+   },
+   "Map_object-windmill_v1.0.csv": {
+    "bytes": 48882,
+    "md5": "84f0c64b8d896d40aedc2e4de4803211"
+   },
+   "Map_object-church_v1.0.csv": {
+    "bytes": 96785,
+    "md5": "0bfacf58bd6d0e386490df961ddf1323"
+   },
+   "Map_object-watermill_v1.0.csv": {
+    "bytes": 271155,
+    "md5": "6397c2f99685118500553cb9914cc5ad"
+   },
+   "Basic_outlying_land-fishing_water-settlement_unit_v1.0.csv": {
+    "bytes": 2547924,
+    "md5": "ebf663a8220010bf3d151aaf9d426813"
+   },
+   "Map_object-building_v1.0.csv": {
+    "bytes": 173611,
+    "md5": "ff65be4893029767ded494f3fd648890"
+   },
+   "Map_object-cadastral_farm_unit_v1.0.csv": {
+    "bytes": 4158106,
+    "md5": "696ed061485a03a12ba3b7ae4634ae5b"
+   },
+   "Map_object-industry_v1.0.csv": {
+    "bytes": 26822,
+    "md5": "e3c37663ebbdd95b9461ba6ae8af4d07"
+   },
+   "Aggregated-crop-settlement_unit_v1.0.csv": {
+    "bytes": 580393,
+    "md5": "30ffcc7e43b067b8b4d4c7f2b9fb5c61"
+   },
+   "Aggregated-meadow_land-settlement_unit_v1.0.csv": {
+    "bytes": 2745685,
+    "md5": "0a2002bbc5e15dbb2b237c4f31ea142e"
+   },
+   "Place_and_personal_names_v1.1.csv": {
+    "bytes": 8741545,
+    "md5": "667ca7545fb07977a59381bc7c10e71a"
+   },
+   "Map_object-fishing_ground_v1.0.csv": {
+    "bytes": 15073,
+    "md5": "8fcfc499812c8a8cdd1040bab5701f53"
+   },
+   "Map_object-hop_garden_v1.0.csv": {
+    "bytes": 167833,
+    "md5": "b91ffc88f1efcebb460806c3d9b58e9c"
+   },
+   "Map_object-dam_v1.0.csv": {
+    "bytes": 9626,
+    "md5": "789bf9017f39be2577ceab474785e91d"
+   },
+   "Basic_assessment-cadastral_unit_v1.0.csv": {
+    "bytes": 329223,
+    "md5": "b8426122254ac4c78a93ba410fcdcb25"
+   },
+   "Basic_boundary_mark_v1.0.csv": {
+    "bytes": 104325,
+    "md5": "58eebd9b65ca4ea70259fdead5527c43"
+   },
+   "Basic_meadow_land-unspecified-settlement_unit_v1.0.csv": {
+    "bytes": 79183,
+    "md5": "e3acb039d89115f4d9863cc2aa3da7a8"
+   },
+   "Aggregated-arable_land-cadastral_unit_v1.0.csv": {
+    "bytes": 1463902,
+    "md5": "54fb9f49496079e10acee94ffd908d47"
+   },
+   "Aggregated-meadow_land-cadastral_unit_v1.0.csv": {
+    "bytes": 1365691,
+    "md5": "3b8c54730c7019da2f6709dbb97b1bd7"
+   },
+   "Map_object-other_farm_unit_v1.0.csv": {
+    "bytes": 248073,
+    "md5": "49748dee6c12543572038a5e86586f19"
+   },
+   "Aggregated-arable_land-settlement_unit_v1.0.csv": {
+    "bytes": 2781247,
+    "md5": "baf06028ce1afcede2b66f60c176cb22"
+   },
+   "Basic_arable_land-unspecified-settlement_unit_v1.0.csv": {
+    "bytes": 89965,
+    "md5": "21df48595b5717cd0faee43dafde0ebe"
+   },
+   "Basic_cadastral_unit_v1.0.csv": {
+    "bytes": 6126185,
+    "md5": "8f6917fd69ede1410d907314e01ca9e7"
+   },
+   "Basic_hop_garden_v1.0.csv": {
+    "bytes": 73833,
+    "md5": "c4689b22165083ac5f7f8b93b6985469"
+   },
+   "Basic_settlement_unit_v1.0.csv": {
+    "bytes": 2893792,
+    "md5": "4d63204634396c68d5cae86b41c19583"
+   },
+   "Map_object-ancient_monument_v1.0.csv": {
+    "bytes": 6776,
+    "md5": "4e4338757ac1c2acb216756f4f67a777"
+   },
+   "Map_object-cabbage_garden_v1.0.csv": {
+    "bytes": 22150,
+    "md5": "8c46ca02a3fbbe9ac4a06ae8f7ee9438"
+   },
+   "Map_object-fruit_garden_v1.0.csv": {
+    "bytes": 22747,
+    "md5": "1328b528c84b5913e69c193d363a42a0"
+   },
+   "Aggregated-assessment-byamål-settlement_unit_v1.0.csv": {
+    "bytes": 306776,
+    "md5": "4ddf63f25c01781725235887aee1eced"
+   },
+   "Aggregated-facility-settlement_unit_v1.0.csv": {
+    "bytes": 495616,
+    "md5": "dcba8dbdce1b1bdec77433df8522bd05"
+   },
+   "Basic_meadow-cadastral_unit_v1.0.csv": {
+    "bytes": 1066480,
+    "md5": "4999eb118500ac115e46c9e50e3c5610"
+   },
+   "Map_object-pond_v1.0.csv": {
+    "bytes": 11093,
+    "md5": "75f7aec98314fb85261a08a57c0572ee"
+   },
+   "Basic_arable_land-cadastral_unit_v1.0.csv": {
+    "bytes": 1608571,
+    "md5": "64a96eb5709ce5733ce338ac5366509c"
+   },
+   "Aggregated-assessment-jordetal-settlement_unit_v1.0.csv": {
+    "bytes": 523465,
+    "md5": "9ae37f019b9197baf692ca6345149904"
+   },
+   "Basic_relation-cadastral_unit_v1.0.csv": {
+    "bytes": 136383,
+    "md5": "73cd0dacabb5eb1e43dd2a537c929ba5"
+   },
+   "Basic_rent_v1.0.csv": {
+    "bytes": 57341,
+    "md5": "8c9d3d2db33a0c32bea9980092932821"
+   },
+   "Map_object-bridge_v1.0.csv": {
+    "bytes": 231237,
+    "md5": "3e31711138a02480d268f60dbeb5886f"
+   },
+   "Basic_map_document_number_v1.0.csv": {
+    "bytes": 1480606,
+    "md5": "d58b4669c70a21e4b58fbaf6adddba01"
+   },
+   "Map_object-other_v1.0.csv": {
+    "bytes": 51240,
+    "md5": "8aa2380499273d285ecaa841c9c9c506"
+   },
+   "Transcriptions-Oldest_Geometrical_Maps_1630-1655_v1.0.zip": {
+    "bytes": 16671135,
+    "md5": "67d5fb85d58a59f5d9aba96b64f1f4f9"
+   }
+  }
+ },
+ "georg-younger-maps": {
+  "title": "The younger geometrical maps, 1680 to 1700, transcriptions",
+  "kind": "zenodo",
+  "ref": "15118501",
+  "licence": "CC BY 4.0",
+  "cloud": "private-allowlist",
+  "images_public": false,
+  "use": "Text of maps, for names and language. No pictures",
+  "revision": "record 15118501, 2025-04-01",
+  "files": {
+   "Transcriptions-Younger_Geometrical_Maps_1680-1700_v1.0.zip": {
+    "bytes": 8500526,
+    "md5": "a12a28d84fb60af5ad09814692383a75"
+   }
+  }
+ },
+ "dare-sample": {
+  "title": "DARE, handwritten dates from Denmark and Sweden, sample",
+  "kind": "zenodo",
+  "ref": "19134652",
+  "licence": "CC BY 4.0",
+  "cloud": "private-allowlist",
+  "images_public": true,
+  "use": "Development: dates",
+  "revision": "record 19134652, 2026-03-20",
+  "files": {
+   "DARE-sample.zip": {
+    "bytes": 20399897,
+    "md5": "fec22f3dfbcc8074e0cebcb8349af6a9"
+   }
+  }
+ },
+ "swener-1800": {
+  "title": "SWENER-1800, named entities in Swedish text",
+  "kind": "huggingface",
+  "ref": "Riksarkivet/swener_1800",
+  "licence": "CC BY 4.0, in the text of the card",
+  "cloud": "private-allowlist",
+  "images_public": false,
+  "use": "Text only: names, places, occupations",
+  "revision": "eec7d239d7e4bd3e7961680739c0dbcb9cb8b55d",
+  "files": {
+   "README.md": {
+    "bytes": 10987
+   },
+   "data/eval-00000-of-00001.parquet": {
+    "bytes": 934941,
+    "sha256": "68dd9ec7975e4c629b0567dc3f5003f406ebc9ec5c50d3e164bde36a1dfea19f"
+   },
+   "data/train-00000-of-00001.parquet": {
+    "bytes": 4228905,
+    "sha256": "01581935d3bb23d0232bd47a863f1f6ca5ddbcbd35d24987f756a6a5adfb1f33"
+   }
+  }
+ },
+ "shibr": {
+  "title": "SHIBR, Swedish birth records, sample of the training part",
+  "kind": "kaggle",
+  "ref": "cheddad/shibr-the-swedish-historical-birth-records",
+  "only": [
+   "Train/train/index-train.csv.zip"
+  ],
+  "selection": true,
+  "licence": "Research only, no redistribution, cite the article",
+  "cloud": "never",
+  "images_public": false,
+  "use": "Development, training part only. The index is not a transcription",
+  "revision": "version 1",
+  "files": {
+   "Train/train/index-train.csv.zip": {
+    "bytes": 4158474,
+    "sha256": "2870a2d305d9bb40f92babd4dc44d40553c56d9e5d77167acf1dc6030d6fe614"
+   }
+  }
+ },
+ "dare-swedish": {
+  "title": "DARE, pieces of the Swedish part: dates of birth and death, 1918 to 1920",
+  "kind": "zenodo",
+  "ref": "17589563",
+  "licence": "CC BY 4.0",
+  "cloud": "private-allowlist",
+  "images_public": true,
+  "use": "Development: dates in Swedish tables, with ditto marks and empty cells",
+  "revision": "record 17589563, 2025-11-12",
+  "files": {
+   "birth-a1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25549054922,
+     25553054922
+    ],
+    "bytes": 4000000,
+    "sha256": "479969f59ec032b6771f2d49190c16f116e2f6cb05c4d0311d25a2d8d4753c1c"
+   },
+   "birth-a3.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     27908063755,
+     27912063755
+    ],
+    "bytes": 4000000,
+    "sha256": "763ceb6a6333966fc4d61c573feceb4c3ef27a57f41f977352253bdec187a095"
+   },
+   "birth-a6.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     29680482277,
+     29684482277
+    ],
+    "bytes": 4000000,
+    "sha256": "c5563170078087e252fbc8c711fa741e4d52a0dd8c3eb70380142b4e42363693"
+   },
+   "birth-a9.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     31277629348,
+     31281629348
+    ],
+    "bytes": 4000000,
+    "sha256": "577dcd12712e1a38707dddd9ca217866098b8f72629afa7e8b0b61e7e9a4c92f"
+   },
+   "birth-b7.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32428861382,
+     32432861382
+    ],
+    "bytes": 4000000,
+    "sha256": "817a9a95884e9c1fe0d1aa8adc8e78a15ec77af86fe8a3ee9f91473691316898"
+   },
+   "death-a1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33080284467,
+     33084284467
+    ],
+    "bytes": 4000000,
+    "sha256": "cfc2fbdea86bb2f18da30a8e3b90383b4dd307556662d1b0ed07840a344aa0a2"
+   },
+   "death-a3.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     35172675423,
+     35176675423
+    ],
+    "bytes": 4000000,
+    "sha256": "f88315656fa32dcf091ffa30a2468f3e3a7bd146c9ce0d4c299fe41c70c7e3b5"
+   },
+   "death-b1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     38185833586,
+     38189833586
+    ],
+    "bytes": 4000000,
+    "sha256": "bf050c7268c95ca325bd8ea35f4f2ca344b3b19addadb192946d6f5fa615c9e3"
+   }
+  }
+ }
+}
