@@ -454,5 +454,2045 @@
     "sha256": "bf050c7268c95ca325bd8ea35f4f2ca344b3b19addadb192946d6f5fa615c9e3"
    }
   }
+ },
+ "dare-spread": {
+  "title": "DARE, 100 small pieces at even steps through the Swedish part: first person of each page",
+  "kind": "zenodo",
+  "ref": "17589563",
+  "licence": "CC BY 4.0",
+  "cloud": "private-allowlist",
+  "images_public": true,
+  "use": "Evaluation of readers on Swedish dates, by volume",
+  "revision": "record 17589563, 2025-11-12",
+  "files": {
+   "birth-a00.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25159107142,
+     25159357142
+    ],
+    "bytes": 250000,
+    "sha256": "7a9a4a224424eb98edacec018d7697b38dfe578d17a47c373f023a55dd15fe94"
+   },
+   "birth-a01.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25177321428,
+     25177571428
+    ],
+    "bytes": 250000,
+    "sha256": "aea1645bee8f3b196df5b845e6be200d0125950efb45f53b812edb61287036e2"
+   },
+   "birth-a02.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25195535714,
+     25195785714
+    ],
+    "bytes": 250000,
+    "sha256": "cea15d2cf64099cd3ec072e9338097aa6156b884ea349318684ddd325ff67c78"
+   },
+   "birth-a03.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25213750000,
+     25214000000
+    ],
+    "bytes": 250000,
+    "sha256": "813db7681f99e6f1a1c763ef6c8c0555ce55df7c421be29a5fc44ca06747f651"
+   },
+   "birth-a04.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25231964285,
+     25232214285
+    ],
+    "bytes": 250000,
+    "sha256": "c58e25240f499f87ccbea5e948bde48c1305c552fda6035ce42c7a342327be9e"
+   },
+   "birth-a05.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25250178571,
+     25250428571
+    ],
+    "bytes": 250000,
+    "sha256": "0cb5f697f6abcf17cf3e4661501176ac8f6aa49d3590c9845744b41ab94d0c7d"
+   },
+   "birth-a06.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25268392857,
+     25268642857
+    ],
+    "bytes": 250000,
+    "sha256": "d4ade5dbbbbc9ed826b9c8b6398fa51c0d82a73dfd8ebe88734af70c0fc474a5"
+   },
+   "birth-a07.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25286607142,
+     25286857142
+    ],
+    "bytes": 250000,
+    "sha256": "3e8c21c2f452852eaaf6c52c68ebb28a25d2599fdba65e3ad2b47e9cbd371720"
+   },
+   "birth-a08.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25304821428,
+     25305071428
+    ],
+    "bytes": 250000,
+    "sha256": "64aa50f7525145920639b365256f60109a086be9bedea4d9efd33cd5ce21ddd6"
+   },
+   "birth-a09.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25323035714,
+     25323285714
+    ],
+    "bytes": 250000,
+    "sha256": "3aa10e79e09ce44692b1bb8161aa2ee86bb77d7efbe3e9a648c823da6b4f9560"
+   },
+   "birth-a10.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25341250000,
+     25341500000
+    ],
+    "bytes": 250000,
+    "sha256": "3abdf8e2bb85acf94ed29d8977888234fa70017c10c983c32230b63a49f6cba2"
+   },
+   "birth-a11.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25359464285,
+     25359714285
+    ],
+    "bytes": 250000,
+    "sha256": "e3963399a5d30686079823998f2d0859f0165b175810c09782e4743f17db521b"
+   },
+   "birth-a12.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25377678571,
+     25377928571
+    ],
+    "bytes": 250000,
+    "sha256": "836dbceea0668d23ee5fe14f395cd9a6c07a89277eb72aec38b444473f5601c0"
+   },
+   "birth-a13.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25395892857,
+     25396142857
+    ],
+    "bytes": 250000,
+    "sha256": "2ac763b8eff218440049e7e4a5b9a74e0aa54ca8c30d437ca9262060ad3ac49d"
+   },
+   "birth-a14.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25414107142,
+     25414357142
+    ],
+    "bytes": 250000,
+    "sha256": "6eb4fa7090c0311077a2afcaa3716aedc968760ccc37ab489dd99a0955c196da"
+   },
+   "birth-a15.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25432321428,
+     25432571428
+    ],
+    "bytes": 250000,
+    "sha256": "91e3d3efd52bdc5cb071823af9bb98e44f7eaa90aa551773e0a696bcee7b5c9e"
+   },
+   "birth-a16.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25450535714,
+     25450785714
+    ],
+    "bytes": 250000,
+    "sha256": "4189571ed2ad586675259f2f167f70f155de796572c641729728d9ee49c6b9e4"
+   },
+   "birth-a17.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25468750000,
+     25469000000
+    ],
+    "bytes": 250000,
+    "sha256": "d2f7b3bbed8282c1e040cf8380b01f550abf0062a661c738947565275ccd6edc"
+   },
+   "birth-a18.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25486964285,
+     25487214285
+    ],
+    "bytes": 250000,
+    "sha256": "2832446245ea8bb44dce7a99f5f899a06f03c207be202951e856c71d6fa8f00d"
+   },
+   "birth-a19.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25505178571,
+     25505428571
+    ],
+    "bytes": 250000,
+    "sha256": "7f1eba3e482c35d4d1d11e1aedeb94a9b50183d941ce34d729d51e54ecf23800"
+   },
+   "birth-a20.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25523392857,
+     25523642857
+    ],
+    "bytes": 250000,
+    "sha256": "be177022ad1c968e8a7ff800073cd60594c3ad7a0e49deb3c327ee06ffbd93ec"
+   },
+   "birth-a21.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25541607142,
+     25541857142
+    ],
+    "bytes": 250000,
+    "sha256": "3b545610ef7d48ff39055650eaf0b866df99712df778cfe39dd21fb658dacf83"
+   },
+   "birth-a22.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25559821428,
+     25560071428
+    ],
+    "bytes": 250000,
+    "sha256": "345fd68492646cc0a9743ed9d874379a2630672fe3c95a99ed16e13f4a4a570c"
+   },
+   "birth-a23.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25578035714,
+     25578285714
+    ],
+    "bytes": 250000,
+    "sha256": "3be6d5ecfe6913acd2ba4c8085619d84a85c2d1c776329fe13ab0f4a17da9c5d"
+   },
+   "birth-a24.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25596250000,
+     25596500000
+    ],
+    "bytes": 250000,
+    "sha256": "2fbcc38757dd988feed3b50651fefd6523fa6e36c1bf8a21ed6e70c5b91bd109"
+   },
+   "birth-a25.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25614464285,
+     25614714285
+    ],
+    "bytes": 250000,
+    "sha256": "259623766af4612721a36d4399ecb5c2d5bf061bb975aaaa48bf35e13073972c"
+   },
+   "birth-a26.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25632678571,
+     25632928571
+    ],
+    "bytes": 250000,
+    "sha256": "6a4633a21c34c977f3212682c5c86b1ee95d7f8219060752a37522aa17253786"
+   },
+   "birth-a27.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25650892857,
+     25651142857
+    ],
+    "bytes": 250000,
+    "sha256": "68400d64e0aa8482bf280c334dd802c6f7590393c531334116d4ac4cebe05087"
+   },
+   "birth-a28.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25669107142,
+     25669357142
+    ],
+    "bytes": 250000,
+    "sha256": "fd82e1a5ce9f62974ad7e467523db3379a702d75326981023eaebf6635105b02"
+   },
+   "birth-a29.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25687321428,
+     25687571428
+    ],
+    "bytes": 250000,
+    "sha256": "0792f52e9c34a86ef61bec5bf120b305e1fde2ed2b03845a8d952b347b6bc22b"
+   },
+   "birth-a30.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25705535714,
+     25705785714
+    ],
+    "bytes": 250000,
+    "sha256": "533540b327a67ce4bde6e3074d200b942fa81f5e62b037417598817874cbf655"
+   },
+   "birth-a31.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25723750000,
+     25724000000
+    ],
+    "bytes": 250000,
+    "sha256": "6998d12a5f53e603c368d8b1c77aa8a5ccfb2354fac4e16295d9ec6abc2053b6"
+   },
+   "birth-a32.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25741964285,
+     25742214285
+    ],
+    "bytes": 250000,
+    "sha256": "e8f9eaba8ecb83bb3b8c14e429990fcfe8616ed804d71996b3067cf7e4dcded4"
+   },
+   "birth-a33.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25760178571,
+     25760428571
+    ],
+    "bytes": 250000,
+    "sha256": "83c999476b5b7ce67a4acfeec963aef5986a00d11f6182ea3de77402f1079bf1"
+   },
+   "birth-a34.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25778392857,
+     25778642857
+    ],
+    "bytes": 250000,
+    "sha256": "2ef9149e4cfaee45bb9af894b2a77737706bff378f22869f175da9f3019fd98a"
+   },
+   "birth-a35.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25796607142,
+     25796857142
+    ],
+    "bytes": 250000,
+    "sha256": "4aa5f838a1a30ba30822ee50cac3721d9c12ac42e55670b5ad51383d607afe4e"
+   },
+   "birth-a36.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25814821428,
+     25815071428
+    ],
+    "bytes": 250000,
+    "sha256": "4cb3e051a3835b0d9f0cdacfc28fc2573f6047338ee3aa738d66ddcc53f3cb48"
+   },
+   "birth-a37.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25833035714,
+     25833285714
+    ],
+    "bytes": 250000,
+    "sha256": "08d08b70d9f00e237f22bff01b012433cd1f8e395fb6178a20032d032f8f9e2e"
+   },
+   "birth-a38.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25851250000,
+     25851500000
+    ],
+    "bytes": 250000,
+    "sha256": "d962c5f4742436cee5d22788862953c1fdcaaaed8963ed5ae0798d2fe7b5f578"
+   },
+   "birth-a39.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25869464285,
+     25869714285
+    ],
+    "bytes": 250000,
+    "sha256": "9f4abc480800054f054c6cb8aa257c8155ab863736cb172c05a9b086876a08db"
+   },
+   "birth-a40.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25887678571,
+     25887928571
+    ],
+    "bytes": 250000,
+    "sha256": "48aa0509fb9312b273c29c713125a1f389bb4764fae5695171c55431ff5bb9bc"
+   },
+   "birth-a41.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25905892857,
+     25906142857
+    ],
+    "bytes": 250000,
+    "sha256": "d84f236600ddb99532fe2f4c50675667e288464116c9b3f0e0fb4ab82a5df505"
+   },
+   "death-a00.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32567500000,
+     32567750000
+    ],
+    "bytes": 250000,
+    "sha256": "4263e95491a8023e96ee9be837855c8ffe86570bf68265e301250de8586bd038"
+   },
+   "death-a01.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32582500000,
+     32582750000
+    ],
+    "bytes": 250000,
+    "sha256": "200bfeeb2ec047b8a062155c8c3093739d5ac6b1abcde3913f7f79c0880640d0"
+   },
+   "death-a02.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32597500000,
+     32597750000
+    ],
+    "bytes": 250000,
+    "sha256": "72e25cd160630694e077f2cd76357dec096f4542346bcb25f09d429997b62647"
+   },
+   "death-a03.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32612500000,
+     32612750000
+    ],
+    "bytes": 250000,
+    "sha256": "6f54b7754ffd22401b7240a876133a600c04e63d5e0545f2fcf663e7184980df"
+   },
+   "death-a04.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32627500000,
+     32627750000
+    ],
+    "bytes": 250000,
+    "sha256": "a5edfc6bd716ea2dd615660086ab3988c6e1bd75e76392039f80f7c9e117e382"
+   },
+   "death-a05.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32642500000,
+     32642750000
+    ],
+    "bytes": 250000,
+    "sha256": "40a19c732e24ba44995d483528120de20c515ab62772a8967893417e7d7d80d1"
+   },
+   "death-a06.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32657500000,
+     32657750000
+    ],
+    "bytes": 250000,
+    "sha256": "e74a546f0c4a9b50eedfb9b909376bda822de67ff1a9ce0d6cfcfd1809720487"
+   },
+   "death-a07.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32672500000,
+     32672750000
+    ],
+    "bytes": 250000,
+    "sha256": "9d927af2abcde919f53726d2e53f6a3ddcf7b5cd4ab49770e9ed45ed0a313ad7"
+   },
+   "death-a08.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32687500000,
+     32687750000
+    ],
+    "bytes": 250000,
+    "sha256": "306049503236c432c4e68a5a34d7b5a467d0a58ed831145539e49db093fb66b6"
+   },
+   "death-a09.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32702500000,
+     32702750000
+    ],
+    "bytes": 250000,
+    "sha256": "81b059aa404121b9b09d5558d469e5baa2eb4ea743a38f8908284d2b72ced8ac"
+   },
+   "death-a10.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32717500000,
+     32717750000
+    ],
+    "bytes": 250000,
+    "sha256": "be0683f88a44b07a785c8177d7532d7ba12fe23d92077d9f4257d92295292bb7"
+   },
+   "death-a11.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32732500000,
+     32732750000
+    ],
+    "bytes": 250000,
+    "sha256": "ea924b25232118664b49db64d9dd6f487c350967a8294bcf19ecd8ed2ddf8de4"
+   },
+   "death-a12.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32747500000,
+     32747750000
+    ],
+    "bytes": 250000,
+    "sha256": "d11a2f2d19a1a8c620112ca4ece8d8ca7b454cf8ab612d1ca7172d35719ea198"
+   },
+   "death-a13.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32762500000,
+     32762750000
+    ],
+    "bytes": 250000,
+    "sha256": "18e066f9a56a177b2fdf6d7cd4172665ed2613e3075c3030db3ca9d4dd2c3eb5"
+   },
+   "death-a14.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32777500000,
+     32777750000
+    ],
+    "bytes": 250000,
+    "sha256": "5e5698acb5ba441d95fb29ac09ace071b56552a7a3592ce50e2dda276de6ccb6"
+   },
+   "death-a15.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32792500000,
+     32792750000
+    ],
+    "bytes": 250000,
+    "sha256": "3bf457909da924ecd9a224e394d89f73d8d8c42db318638ced8b8e74e29c303d"
+   },
+   "death-a16.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32807500000,
+     32807750000
+    ],
+    "bytes": 250000,
+    "sha256": "c17a0ba7ae37dac8678d371e73655d00d81b185c9045985c6398d80f12563523"
+   },
+   "death-a17.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32822500000,
+     32822750000
+    ],
+    "bytes": 250000,
+    "sha256": "9e64f5879f26cf21d7f336c6fd0bf11d301b539b006a9aedff37eea635ca41ad"
+   },
+   "death-a18.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32837500000,
+     32837750000
+    ],
+    "bytes": 250000,
+    "sha256": "5de66f39f056294c6c04e97fac732acb19eececcfab584cf5e291578f4d9786f"
+   },
+   "death-a19.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32852500000,
+     32852750000
+    ],
+    "bytes": 250000,
+    "sha256": "c246809c0d93dbaebd6bd11d20bc12ca261a0e833e5aaf807b1044886f6cef3f"
+   },
+   "death-a20.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32867500000,
+     32867750000
+    ],
+    "bytes": 250000,
+    "sha256": "36c8864bcd87148151c625c34021029d51f39a4b7b1ff1c5f1e74811b518c672"
+   },
+   "death-a21.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32882500000,
+     32882750000
+    ],
+    "bytes": 250000,
+    "sha256": "39faa1267becaf0ee56386708229e0cf2cbe5cb42cfbce2fcaede79301cf9ddc"
+   },
+   "death-a22.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32897500000,
+     32897750000
+    ],
+    "bytes": 250000,
+    "sha256": "b6553779a553aaaa03c8aeb8f2bd263fdc32915e5f39de94052577eb2ef3693e"
+   },
+   "death-a23.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32912500000,
+     32912750000
+    ],
+    "bytes": 250000,
+    "sha256": "48155cc1ec98d0bb531a1327e34f07a4196c8901a19d6273fee1e9c39fbab85b"
+   },
+   "death-a24.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32927500000,
+     32927750000
+    ],
+    "bytes": 250000,
+    "sha256": "7d8c3cb8003608229511de7cd69cb32917c4e27358b9f1d102fc4ba6054b8aed"
+   },
+   "death-a25.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32942500000,
+     32942750000
+    ],
+    "bytes": 250000,
+    "sha256": "a588f907b60ec8ecfc2af9de38284b33d804be4b75ca6785e16938781bfa4144"
+   },
+   "death-a26.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32957500000,
+     32957750000
+    ],
+    "bytes": 250000,
+    "sha256": "03e211f7f8171607c7fb4bcb3b7ae5fd25debac025ab486815ffff4643e8ed95"
+   },
+   "death-a27.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32972500000,
+     32972750000
+    ],
+    "bytes": 250000,
+    "sha256": "7db0a2a84820c350f7b12c23c49ea3a51326b3f0ae22b072d55d03e0cf597bbf"
+   },
+   "death-a28.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32987500000,
+     32987750000
+    ],
+    "bytes": 250000,
+    "sha256": "b76bd047c2c2aaa7649fa02f0951777a88b87abc38e79c9ef6872718b1dd3da4"
+   },
+   "death-a29.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33002500000,
+     33002750000
+    ],
+    "bytes": 250000,
+    "sha256": "45da8f200f4dac3a8b02e3a8b704ecfd2b4d359ba3b040ce052f970abfc964c7"
+   },
+   "death-a30.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33017500000,
+     33017750000
+    ],
+    "bytes": 250000,
+    "sha256": "3ecd7875b46faac0081c32aa039be5736505c0b10d397a4b47212c0c734b57bb"
+   },
+   "death-a31.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33032500000,
+     33032750000
+    ],
+    "bytes": 250000,
+    "sha256": "652724a07836d5f36e9ab852af8532cb58ccd742f51528350400357ca41aa122"
+   },
+   "death-a32.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33047500000,
+     33047750000
+    ],
+    "bytes": 250000,
+    "sha256": "624928cc4b8a9b66e5342d6321d9094791d6828ae78d2646148cd8749e8eafe2"
+   },
+   "death-a33.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33062500000,
+     33062750000
+    ],
+    "bytes": 250000,
+    "sha256": "d4b800e5b81df2b823bdd532ca28bab3120945112a25c4e902954d76f6189ea9"
+   },
+   "death-a34.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33077500000,
+     33077750000
+    ],
+    "bytes": 250000,
+    "sha256": "6cac739e266a6be7cfe6f6c3c8ee0155c6afa83a8e36f6494ebd456d80ed6359"
+   },
+   "death-a35.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33092500000,
+     33092750000
+    ],
+    "bytes": 250000,
+    "sha256": "4864852e5e652e8992a5bd0c8303b48e59af06c2a00f16d70d3edc7e7c68483e"
+   },
+   "death-a36.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33107500000,
+     33107750000
+    ],
+    "bytes": 250000,
+    "sha256": "72ccd8497707df10c29fcaa4aefc1ff481d939080103dfa1e216a8de78e7aa76"
+   },
+   "death-a37.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33122500000,
+     33122750000
+    ],
+    "bytes": 250000,
+    "sha256": "144c6d48f3187b2d275898a7db0a16f27d22087f159e4998a9a1db26f71a579e"
+   },
+   "death-a38.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33137500000,
+     33137750000
+    ],
+    "bytes": 250000,
+    "sha256": "be8e18406edfe7984ad1f031cf847713a400bb721269103f4bca415ed16a1216"
+   },
+   "death-a39.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33152500000,
+     33152750000
+    ],
+    "bytes": 250000,
+    "sha256": "929468e0af45022fb8009c4269e0cf534607c1d37cba0358966f20b5f00da350"
+   },
+   "death-a40.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33167500000,
+     33167750000
+    ],
+    "bytes": 250000,
+    "sha256": "17cbee9a1a1c0397cfab3f24dd47f24a8f22c60be68675cd57213bc4508e7d3c"
+   },
+   "death-a41.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33182500000,
+     33182750000
+    ],
+    "bytes": 250000,
+    "sha256": "d7ee26bc7e684a8f27524e0fcae4893968635a2b958d9c684fca694bc6fe3244"
+   },
+   "birth-b00.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     31804250000,
+     31804500000
+    ],
+    "bytes": 250000,
+    "sha256": "25e95c6ae47e94cfc80bfbe6ccd711c0dbfb39d46e78152168c716849bc6046f"
+   },
+   "birth-b01.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     31812750000,
+     31813000000
+    ],
+    "bytes": 250000,
+    "sha256": "87dc80d157d107006ae10a03a72c0ba8be5c3f68359ce6a3cca0894d9e601bc1"
+   },
+   "birth-b02.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     31821250000,
+     31821500000
+    ],
+    "bytes": 250000,
+    "sha256": "a4d600eb1c1f27ccdaeeeea174249c07ef058bcf2551a26e087a9823c0ff7212"
+   },
+   "birth-b03.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     31829750000,
+     31830000000
+    ],
+    "bytes": 250000,
+    "sha256": "35a955fd1787d0f689049c6edfe3080de1c95d7979538afa60f9cb9ba0215549"
+   },
+   "birth-b04.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     31838250000,
+     31838500000
+    ],
+    "bytes": 250000,
+    "sha256": "244c9b4fea6a0c3cced9bcf316bd1a822cfe86cf061cf1d16858c37e1cd82e2c"
+   },
+   "birth-b05.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     31846750000,
+     31847000000
+    ],
+    "bytes": 250000,
+    "sha256": "dd6cae2d2a9d9d00c764b7db47b9309e1f0424ee52fb9b9bb20c35bbb7815fe6"
+   },
+   "birth-b06.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     31855250000,
+     31855500000
+    ],
+    "bytes": 250000,
+    "sha256": "fe8340ac4801a2d268c03ce72cbfb29e50972d4b0f24eb67ac24540d17a65c80"
+   },
+   "birth-b07.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     31863750000,
+     31864000000
+    ],
+    "bytes": 250000,
+    "sha256": "b85b1d0042c1bae08a4a2a6a1544cb411f79daea9d7c2f1e4623c048c212c705"
+   },
+   "death-b00.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     38144062500,
+     38144312500
+    ],
+    "bytes": 250000,
+    "sha256": "95831d4edd56d25ee919c9a05f9e9fcfc2718c76860101f08eea2bbb4f3b1c7a"
+   },
+   "death-b01.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     38152187500,
+     38152437500
+    ],
+    "bytes": 250000,
+    "sha256": "b65ac672ba22de6ff1c0b7c460a77b8cc6998a543e71abe9eab4bbc6c9d2f2ce"
+   },
+   "death-b02.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     38160312500,
+     38160562500
+    ],
+    "bytes": 250000,
+    "sha256": "dddb3c58607338ab3afae79040a763649cf87191f09c365add21cb01d202e71a"
+   },
+   "death-b03.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     38168437500,
+     38168687500
+    ],
+    "bytes": 250000,
+    "sha256": "3b6b7107f6548328b379c37f17bf81ab84b418cb63f46e99cb667880b0691341"
+   },
+   "death-b04.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     38176562500,
+     38176812500
+    ],
+    "bytes": 250000,
+    "sha256": "fd96fe6266451a12acb97ab85790e8dd32df65856b43edb7314d4e7392ee3773"
+   },
+   "death-b05.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     38184687500,
+     38184937500
+    ],
+    "bytes": 250000,
+    "sha256": "75bd10b49c3292a237e6d7b43884ea8d396d3f7cb6e2401d7e7c38768237b3c0"
+   },
+   "death-b06.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     38192812500,
+     38193062500
+    ],
+    "bytes": 250000,
+    "sha256": "a5ffa335eb6a7e048f3d757995ab5161a4a0410454685fc7d400e884f6f4d14d"
+   },
+   "death-b07.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     38200937500,
+     38201187500
+    ],
+    "bytes": 250000,
+    "sha256": "56cfdcc945cdf03be0b08755984bae143ac906233cd694165e559c8d52969862"
+   }
+  }
+ },
+ "dare-reserve": {
+  "title": "DARE, four small pieces of each of 31 volumes kept unread: first person of a page",
+  "kind": "zenodo",
+  "ref": "17589563",
+  "licence": "CC BY 4.0",
+  "cloud": "private-allowlist",
+  "images_public": true,
+  "use": "One confirmation of a reader of Swedish dates, by volume",
+  "revision": "record 17589563, 2025-11-12",
+  "files": {
+   "A0031357-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25181315272,
+     25181565272
+    ],
+    "bytes": 250000,
+    "sha256": "67adebac4d34a9a4b511d244e6fea2285fd8205e8a1c2a1f38928b01b60618e5"
+   },
+   "A0031357-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25183371089,
+     25183621089
+    ],
+    "bytes": 250000,
+    "sha256": "7a0ef0cc157db47a497120ed0cc5404f02e4f4a1a9d592a5ac2ab6d26de73f25"
+   },
+   "A0031357-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32607557561,
+     32607807561
+    ],
+    "bytes": 250000,
+    "sha256": "0c073464535c603fbc86ba351484a61a110c0118d280dd6332beffa44f05ac04"
+   },
+   "A0031357-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32609148232,
+     32609398232
+    ],
+    "bytes": 250000,
+    "sha256": "6c958ebb272d8586946bb3c63c3ed3713261b69d53713ecf3049b22c3347ef7c"
+   },
+   "A0031358-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25187294515,
+     25187544515
+    ],
+    "bytes": 250000,
+    "sha256": "5eb0550a2bd0e375bfd16c093f09f6cc0903ffef9bc280f6e42be39caab86168"
+   },
+   "A0031358-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25189162123,
+     25189412123
+    ],
+    "bytes": 250000,
+    "sha256": "5801bb279a50f91dfe5afa26a95439cd4e10a7c4382c68d90e8b61ec50f7de40"
+   },
+   "A0031358-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32612357481,
+     32612607481
+    ],
+    "bytes": 250000,
+    "sha256": "bbfc0cb4b539e53c7d12f24a307f1eaad8907397848594f748dac3ff90d9443c"
+   },
+   "A0031358-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32613923260,
+     32614173260
+    ],
+    "bytes": 250000,
+    "sha256": "e57620685767c2555b0ad13438d51d5a9869bb32693c2f44c2acb79d295762cb"
+   },
+   "A0031371-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25235903064,
+     25236153064
+    ],
+    "bytes": 250000,
+    "sha256": "dff5bc703e5a52de16bfcb4d5db33886532b07de3cd159e8a5c95eab2d6485e0"
+   },
+   "A0031371-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25238074795,
+     25238324795
+    ],
+    "bytes": 250000,
+    "sha256": "ea75c27427ecbc79606e0837f2bdc487a92f444381d506c1c1489684e87a6874"
+   },
+   "A0031371-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32652102065,
+     32652352065
+    ],
+    "bytes": 250000,
+    "sha256": "feb880e37ac9de1ea6ef90eb84bf19f6fc246edc1b40e2206aec8ccac0f18f15"
+   },
+   "A0031371-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32653942180,
+     32654192180
+    ],
+    "bytes": 250000,
+    "sha256": "32b4599e28717b20a78832292c5b85a30f98602845068f4745e73016965663a7"
+   },
+   "A0031379-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25269680212,
+     25269930212
+    ],
+    "bytes": 250000,
+    "sha256": "375eb711005504ef7d89f41f3ebfc9452908eda6fe74a84204ed57ab87297698"
+   },
+   "A0031379-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25272484480,
+     25272734480
+    ],
+    "bytes": 250000,
+    "sha256": "1182c4fc430c5c6c664b1f875a0776f29a01805a0e75d42bd23ac37109cef7af"
+   },
+   "A0031379-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32680582144,
+     32680832144
+    ],
+    "bytes": 250000,
+    "sha256": "c6011e73f8a77dca0c1e6ea3a137136ca5177f44e8a6a236057246fc0c13da13"
+   },
+   "A0031379-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32682727151,
+     32682977151
+    ],
+    "bytes": 250000,
+    "sha256": "fa2facb7abaf35d036b8c892e13a39f1a1c1e3b1124aa5e9150beb801ffbadf9"
+   },
+   "A0031384-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25291534187,
+     25291784187
+    ],
+    "bytes": 250000,
+    "sha256": "bfb392b2745ba067bb82a7492f2fadc40b8fb9688108c3e52f60306140977a12"
+   },
+   "A0031384-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25294555334,
+     25294805334
+    ],
+    "bytes": 250000,
+    "sha256": "f8e7f6830c8c42cff2e9f89390a567bdf63e92729c578a82da5d76c1e72e3f58"
+   },
+   "A0031384-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32696997074,
+     32697247074
+    ],
+    "bytes": 250000,
+    "sha256": "bb63fcf051cad019150d20363c0d7c27527b8b81e525fd78811e9d3515b9a06a"
+   },
+   "A0031384-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32699228358,
+     32699478358
+    ],
+    "bytes": 250000,
+    "sha256": "0e55fa5abaef7db46531f9175f07871b246b9406a51f78a2b319ca92f28435e6"
+   },
+   "A0031385-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25300280407,
+     25300530407
+    ],
+    "bytes": 250000,
+    "sha256": "998c99a888788af6b26469ec3010b8861ff775e3d39fe86653bc04defdd50b34"
+   },
+   "A0031385-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25302984334,
+     25303234334
+    ],
+    "bytes": 250000,
+    "sha256": "4c4bea1045a0d387962e13a39a8e3b4a79545d86310b41e940e3e7371eb76508"
+   },
+   "A0031385-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32703535041,
+     32703785041
+    ],
+    "bytes": 250000,
+    "sha256": "a0cd67e810939210ad2f0549d2d263e22a9d1629f54c928c42b1c26b4778cd53"
+   },
+   "A0031385-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32705638030,
+     32705888030
+    ],
+    "bytes": 250000,
+    "sha256": "c26a368f84d3964bf70d543564b4190cd02c6c2efd533e6d8a37ecee6f0a36c3"
+   },
+   "A0031386-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25308643077,
+     25308893077
+    ],
+    "bytes": 250000,
+    "sha256": "5cd08ef07440d56b40c614d4ce7acc4d2c81a5d5bda1d3d58b6336264cca0fac"
+   },
+   "A0031386-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25311590955,
+     25311840955
+    ],
+    "bytes": 250000,
+    "sha256": "473c652e447431ea5c4663dcbea43ae5a01ba552724fa2f014ceae8f88ae6c39"
+   },
+   "A0031386-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32710061092,
+     32710311092
+    ],
+    "bytes": 250000,
+    "sha256": "9912a7e0e4ef2e054a35f1d0490220ab2b3dfabf0b37a711711a3fe8868aca88"
+   },
+   "A0031386-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32712381164,
+     32712631164
+    ],
+    "bytes": 250000,
+    "sha256": "fed7fe49f83e525fb993fd0e63cb4ff6840c35248ab30b698e683379d786323f"
+   },
+   "A0031389-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25327015885,
+     25327265885
+    ],
+    "bytes": 250000,
+    "sha256": "7ff93ba583e8fa662a2d57728e764d71bee79510765565246e18d08b01b68482"
+   },
+   "A0031389-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25329004800,
+     25329254800
+    ],
+    "bytes": 250000,
+    "sha256": "c63309417854b5dd36010bcbcafa7c588eac2695709f062b55e9787013cc2272"
+   },
+   "A0031389-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32724788223,
+     32725038223
+    ],
+    "bytes": 250000,
+    "sha256": "4cb84477a9835b76b5f4137a8b0a1fc088ed3921afa3353d0bfedb0ed83a483b"
+   },
+   "A0031389-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32726543164,
+     32726793164
+    ],
+    "bytes": 250000,
+    "sha256": "a9002353155d58837612967b6d2bbed3d529a98a765fe550810b96360855307c"
+   },
+   "A0031397-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25340343063,
+     25340593063
+    ],
+    "bytes": 250000,
+    "sha256": "8c62f32fb36316776ebabe4b485711b7f08ce98284bbef602bc0ccb236711834"
+   },
+   "A0031397-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25342796040,
+     25343046040
+    ],
+    "bytes": 250000,
+    "sha256": "6b6528647c45587304aef1f69675c086c0a4b201340ff5395ec3658dfa2abe4b"
+   },
+   "A0031397-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32736588384,
+     32736838384
+    ],
+    "bytes": 250000,
+    "sha256": "33e9c05c78db889a593c2d1f977e162175523581f0bb8a52cb062ae63e4d0880"
+   },
+   "A0031397-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32738779388,
+     32739029388
+    ],
+    "bytes": 250000,
+    "sha256": "df1a289560f6d9f2904a2e05aaafc29bfba79a49d1f158d503cdc75e65d41563"
+   },
+   "A0031398-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25347397543,
+     25347647543
+    ],
+    "bytes": 250000,
+    "sha256": "074493eb48a399a77cfeb7ad30adc1746e235483fd10eb3ac6bacd87a7d28751"
+   },
+   "A0031398-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25349508464,
+     25349758464
+    ],
+    "bytes": 250000,
+    "sha256": "c4774a6e549593d99584e5487ad508938fa9a5fec39fad910d8faa0805870118"
+   },
+   "A0031398-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32742703783,
+     32742953783
+    ],
+    "bytes": 250000,
+    "sha256": "de61736df8f53d5cd8d8f165bf9cc37c1f978a0c1f3fd7c8e4d8a07a73282fb1"
+   },
+   "A0031398-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32744451040,
+     32744701040
+    ],
+    "bytes": 250000,
+    "sha256": "1015c56f8697867fd32bda3bf9eca29a1ab5b5ebfcbd8c238a97db1d45781c92"
+   },
+   "A0031403-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25367835728,
+     25368085728
+    ],
+    "bytes": 250000,
+    "sha256": "6194b20aa518e6be858186f1b2944c1d48c91e6ceb6adc7ab1912956bd92f9a9"
+   },
+   "A0031403-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25370153129,
+     25370403129
+    ],
+    "bytes": 250000,
+    "sha256": "ef144ad7bfec0f3a259f7cdad1b3715dd97e62752ecc9d9430bab24e807d71c2"
+   },
+   "A0031403-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32757779888,
+     32758029888
+    ],
+    "bytes": 250000,
+    "sha256": "90147cafbca46e277816ca593379ab6d140664b5fed72efb214f2b09aeee62f1"
+   },
+   "A0031403-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32759579608,
+     32759829608
+    ],
+    "bytes": 250000,
+    "sha256": "1506ff255a16ac945daddd3e4d8bd65792df2fdc54d0b6b23f755f3097c47f95"
+   },
+   "A0031406-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25385417574,
+     25385667574
+    ],
+    "bytes": 250000,
+    "sha256": "511b6fe3472011109efd2605926555bbd724f7218b1b6218bddd9686c2a98110"
+   },
+   "A0031406-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25388268323,
+     25388518323
+    ],
+    "bytes": 250000,
+    "sha256": "ff4ae698da767e81064549895a43c769dc75ab6a2b1ca41d7fbb856d788adaaf"
+   },
+   "A0031406-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32771767531,
+     32772017531
+    ],
+    "bytes": 250000,
+    "sha256": "1ea5e7e412ae73b6edff41774496c9536777a63170ba5b4e98420044f9f561f4"
+   },
+   "A0031406-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32774077154,
+     32774327154
+    ],
+    "bytes": 250000,
+    "sha256": "e388931dfa3aab9e0d3e4dab21593ed7e324ff34308332589e9d960db00caa02"
+   },
+   "A0031412-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25402081244,
+     25402331244
+    ],
+    "bytes": 250000,
+    "sha256": "2c7023c4b04964d9bf43fc4e719116a6df2534423ed93e6a59291400a9598805"
+   },
+   "A0031412-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25404132771,
+     25404382771
+    ],
+    "bytes": 250000,
+    "sha256": "82547f0d1b291c488d9b841dfe05c746b4952d5b901254a0fd5244addc1b4ec3"
+   },
+   "A0031412-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32785178284,
+     32785428284
+    ],
+    "bytes": 250000,
+    "sha256": "bc66db0c360576b6a99586613c472c80d04e59975226959a1fc629be44173bf0"
+   },
+   "A0031412-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32786816235,
+     32787066235
+    ],
+    "bytes": 250000,
+    "sha256": "4c55bb8207b0e145652d8740dbaa3f8b515628872897e6b2cc3c41d4939fed91"
+   },
+   "A0031417-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25409933130,
+     25410183130
+    ],
+    "bytes": 250000,
+    "sha256": "0bbb4bd7f764e8a89a9c1e924a5ed10942dd77608a8edce95f34bbd1771b4595"
+   },
+   "A0031417-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25413696721,
+     25413946721
+    ],
+    "bytes": 250000,
+    "sha256": "c6969ea85d5eab149a596b762923da2398a7d4e43d62c6ff416f0c6d72b10053"
+   },
+   "A0031417-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32791459354,
+     32791709354
+    ],
+    "bytes": 250000,
+    "sha256": "e9eb1b8f75b906b5f2730e27d9bb6e8b850273436d217b6687c9b34a2902d287"
+   },
+   "A0031417-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32794551668,
+     32794801668
+    ],
+    "bytes": 250000,
+    "sha256": "c27d22bfbdb9238c10ae6ddffa8e961f1d0e244132422c8ac9ce143aa195bc65"
+   },
+   "A0031424-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25434146750,
+     25434396750
+    ],
+    "bytes": 250000,
+    "sha256": "68ccfe3deea680540eb5206b2fc5e5953b52d7c6595ffce4b24803b95745f4a0"
+   },
+   "A0031424-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25436267350,
+     25436517350
+    ],
+    "bytes": 250000,
+    "sha256": "115fe2090a46afe5a8ce1e8437ad87fa6235019b7f5c095cfa0dce768ce1ee48"
+   },
+   "A0031424-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32809964858,
+     32810214858
+    ],
+    "bytes": 250000,
+    "sha256": "80c0ea3bc57665c58b0c5b56f2988fa3658846a3c089bc0721f8c7036a992c34"
+   },
+   "A0031424-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32811635056,
+     32811885056
+    ],
+    "bytes": 250000,
+    "sha256": "a3271d450f3ad4f74807c08dee7f357aef43c67a0c122b494aeb46dd39a8114a"
+   },
+   "A0031447-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25511203457,
+     25511453457
+    ],
+    "bytes": 250000,
+    "sha256": "6767603f8cff74bf8c6320b823d0e256a22f9214ad79b6a7d504a726e08fc188"
+   },
+   "A0031447-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25513477669,
+     25513727669
+    ],
+    "bytes": 250000,
+    "sha256": "f5e80086a1e77206abd2392dfafeff1a256963f6f97c83783c46f6544dc7fb3a"
+   },
+   "A0031447-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32870535340,
+     32870785340
+    ],
+    "bytes": 250000,
+    "sha256": "43295841d615f07460db2ae6277bf5bae054f70faf2627b736b0014cfe7fc448"
+   },
+   "A0031447-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32872388693,
+     32872638693
+    ],
+    "bytes": 250000,
+    "sha256": "e5d1abf336190a56c3f1e69f78b16d0566b8fb4461e41e876768f6376612ccea"
+   },
+   "A0031457-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25536304024,
+     25536554024
+    ],
+    "bytes": 250000,
+    "sha256": "aea6c90c32ece476f1d2b2578f6c38fa8a853c67dc12ed54d1acdef72fcdb312"
+   },
+   "A0031457-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25538890694,
+     25539140694
+    ],
+    "bytes": 250000,
+    "sha256": "2b00db5fa8d766b41b01d9c38a398b5d17077f2e69b29f907d40dcd147e897fc"
+   },
+   "A0031457-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32890839726,
+     32891089726
+    ],
+    "bytes": 250000,
+    "sha256": "a9aadf2e193cc56a42857578d72911f665ba2e63a3215a915fb9b59cbf404131"
+   },
+   "A0031457-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32892921350,
+     32893171350
+    ],
+    "bytes": 250000,
+    "sha256": "39072527f9ea5882208c82d2f57d9327e33d10ff35b64c4831997815f511ed14"
+   },
+   "A0031464-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25573415862,
+     25573665862
+    ],
+    "bytes": 250000,
+    "sha256": "e523124abbf91b25689bf73c5e0ba0f8977b876c36d6261524c8b60a372eaa88"
+   },
+   "A0031464-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25576356545,
+     25576606545
+    ],
+    "bytes": 250000,
+    "sha256": "eea05bab22619e9c555fc9574b002a1b14111cc044ac96e268c96c8bf2dddc12"
+   },
+   "A0031464-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32919056992,
+     32919306992
+    ],
+    "bytes": 250000,
+    "sha256": "9ae5abc402186b80bfe8e451ef0ecf7afe67c1b246fb9da6369afa4ef579fc83"
+   },
+   "A0031464-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32921305567,
+     32921555567
+    ],
+    "bytes": 250000,
+    "sha256": "d7acd286707008149a105c8d7aee9f1e15f6df84f2302edb393460d175630099"
+   },
+   "A0031465-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25582352677,
+     25582602677
+    ],
+    "bytes": 250000,
+    "sha256": "401b02f49e69ccdebf263d8f3a5d500cd5645d59e975104df7a86f7be86904dd"
+   },
+   "A0031465-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25585415751,
+     25585665751
+    ],
+    "bytes": 250000,
+    "sha256": "f1711fbe00abaf450dfa37e4ca2c6a24a4ff922afea3e60b41636b8ac0a25515"
+   },
+   "A0031465-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32925963330,
+     32926213330
+    ],
+    "bytes": 250000,
+    "sha256": "0473294b047a4b90dd3d1cc022a1e17fa122952ab0c56409eafb8c9613a987b7"
+   },
+   "A0031465-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32928392175,
+     32928642175
+    ],
+    "bytes": 250000,
+    "sha256": "087ceb7983e45a4eb99083d7a987726855d4a5990f84a6889ae3d46527e7d7f5"
+   },
+   "A0031467-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25590482162,
+     25590732162
+    ],
+    "bytes": 250000,
+    "sha256": "9a2a77d3f510fe0e1abc9b90f4a02327dbecd9ee1c3270bf25ca4f074f03bb10"
+   },
+   "A0031467-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25592485500,
+     25592735500
+    ],
+    "bytes": 250000,
+    "sha256": "65a45b2270b37142731625f28b519fe190012b48a97695c4f386d79450338406"
+   },
+   "A0031467-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32932454564,
+     32932704564
+    ],
+    "bytes": 250000,
+    "sha256": "6cb9794feb9d43bd60c9d3dda81d71e871989e18aecef738c8f4fe9882df476c"
+   },
+   "A0031467-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32934084955,
+     32934334955
+    ],
+    "bytes": 250000,
+    "sha256": "616cc699a4489edcd0c8b375a92072162aabd8217e335871d9154eff4e6179da"
+   },
+   "A0031476-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25609092930,
+     25609342930
+    ],
+    "bytes": 250000,
+    "sha256": "61700a80ab2a6992fa6093a45f64d32711b45f689937b0a200f986badced4de0"
+   },
+   "A0031476-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25611020055,
+     25611270055
+    ],
+    "bytes": 250000,
+    "sha256": "c96ccbe7def77e8d3722ba9f181f4ebbd1f3551d2b17da1fe95e7d83d5282262"
+   },
+   "A0031476-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32945772469,
+     32946022469
+    ],
+    "bytes": 250000,
+    "sha256": "3bc2dcda695574c83c8327d16c9984a34ba2d5e67206091bf06047bb93860d8f"
+   },
+   "A0031476-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32947290044,
+     32947540044
+    ],
+    "bytes": 250000,
+    "sha256": "eec0d44f2c42331709c280e3dd2040179830f3af37d31752bdafd412530abaa2"
+   },
+   "A0031485-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25654874827,
+     25655124827
+    ],
+    "bytes": 250000,
+    "sha256": "6c8bc85dc755f05c8c8cf3bab82a94a072c2cc0b101f5e8f8322bcd9b9d5be8c"
+   },
+   "A0031485-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25657570503,
+     25657820503
+    ],
+    "bytes": 250000,
+    "sha256": "c06a62bdccd8b3922409b3f432136ae7bbc7b1396c7ea91628e1e4113834fb65"
+   },
+   "A0031485-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32982407178,
+     32982657178
+    ],
+    "bytes": 250000,
+    "sha256": "c9b980f295895b0ab9fa62ed40e925d0a82a9a555a78c520431575b5b2407739"
+   },
+   "A0031485-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     32984618016,
+     32984868016
+    ],
+    "bytes": 250000,
+    "sha256": "2d1fbf67e487e7e7c7ae9862c6c25ead96302f6ca98eea7b1b55ef09c61e677d"
+   },
+   "A0031510-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25729259257,
+     25729509257
+    ],
+    "bytes": 250000,
+    "sha256": "035ff147bbab50a37139e4f3d7b346b6c26b944c3de9d78eb48fd35f822bac75"
+   },
+   "A0031510-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25732266136,
+     25732516136
+    ],
+    "bytes": 250000,
+    "sha256": "ccc2d1b8cc55b3b881d169ee848a7ced63e51bfa1b9402dd88ede824ada1b129"
+   },
+   "A0031510-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33040755015,
+     33041005015
+    ],
+    "bytes": 250000,
+    "sha256": "3a19729b6b9889a638ae0eae59f20f7ae6aa1e6f578732fddb8386eeff8af9b1"
+   },
+   "A0031510-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33043106367,
+     33043356367
+    ],
+    "bytes": 250000,
+    "sha256": "fb6c4030f5b0ea663aa49fb4fd0733735850b46f1d081425029cf6fe5da5725c"
+   },
+   "A0031512-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25738717790,
+     25738967790
+    ],
+    "bytes": 250000,
+    "sha256": "3ab7feeb0a158da250cceb64f98dc600411602f5dbb84adf0359c111554d71fd"
+   },
+   "A0031512-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25742167320,
+     25742417320
+    ],
+    "bytes": 250000,
+    "sha256": "ec9470b88b1e1fa2f3be52322f44817d4e1aa65f34a182ef0f62c2759e85cd14"
+   },
+   "A0031512-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33048129787,
+     33048379787
+    ],
+    "bytes": 250000,
+    "sha256": "3703c116ea402a9a99bbd22316dedc3562d263ade5e096094e821ce7d6b21f23"
+   },
+   "A0031512-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33050701134,
+     33050951134
+    ],
+    "bytes": 250000,
+    "sha256": "d6cf02fd7cce988de0eac913cbb2a7f11df93f2240e8d0aad6c3952d589a0a35"
+   },
+   "A0031518-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25769377517,
+     25769627517
+    ],
+    "bytes": 250000,
+    "sha256": "069f57a86043f79c2cbdb66d742a690f31de79910fbc52c5a49bb9374cbed77f"
+   },
+   "A0031518-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25772471621,
+     25772721621
+    ],
+    "bytes": 250000,
+    "sha256": "d7be99e77a0e5da65c92a8ea1b42ccd9902b492cfbae81abab3f5fdd0d495dd9"
+   },
+   "A0031518-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33071539572,
+     33071789572
+    ],
+    "bytes": 250000,
+    "sha256": "e1c5a70491d2d57f2fcb55e392763ef7941a49b2f46ff689e686f11e0bcd987d"
+   },
+   "A0031518-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33073938250,
+     33074188250
+    ],
+    "bytes": 250000,
+    "sha256": "fba7f2f006ddbef3fe769f67dd04de8cbf929c35c4d9749823843e13403e8fcd"
+   },
+   "A0031535-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25791545375,
+     25791795375
+    ],
+    "bytes": 250000,
+    "sha256": "aae560e100feef7ae50d507e7a8e7294f16ca03ebf73a704ff3a0be5c1cc800d"
+   },
+   "A0031535-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25793966460,
+     25794216460
+    ],
+    "bytes": 250000,
+    "sha256": "90a0b12e7f05b19525f0d2a1bcddb1edbfd3e93fb8d31105dcaaf9a6cc44babd"
+   },
+   "A0031535-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33088381364,
+     33088631364
+    ],
+    "bytes": 250000,
+    "sha256": "fb95ea0f5df2f9efd119b4373b003c0a26729763fb50455bfc7994f288bc540c"
+   },
+   "A0031535-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33089959370,
+     33090209370
+    ],
+    "bytes": 250000,
+    "sha256": "787a6678f9973b7abec6cf82ed5c422106915788ec76003ba00178304ecfe0b9"
+   },
+   "A0031539-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25805330945,
+     25805580945
+    ],
+    "bytes": 250000,
+    "sha256": "fc7bd0338563d1151bd5bf47402c56a4b0e7643df76f5e9bf83b3f3a874dd527"
+   },
+   "A0031539-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25807603657,
+     25807853657
+    ],
+    "bytes": 250000,
+    "sha256": "4df70d8056f423e33fefbde88367b0584ad61bb99742d9f2e9eccfd9078a592a"
+   },
+   "A0031539-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33098063694,
+     33098313694
+    ],
+    "bytes": 250000,
+    "sha256": "36ae2fe17850b8dcc6f2afc470c9e98035a312f257c592b99d7057cc38dad821"
+   },
+   "A0031539-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33099680268,
+     33099930268
+    ],
+    "bytes": 250000,
+    "sha256": "f0038d7c9feac7231671c881b21dfd2f8762cfc5596fac697f446c14306d0463"
+   },
+   "A0031540-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25812742590,
+     25812992590
+    ],
+    "bytes": 250000,
+    "sha256": "3c8115e8165a0c658a82b0fa85aa6b71fe72d1bc5a9aa118e53d66fbe6229d57"
+   },
+   "A0031540-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25815614068,
+     25815864068
+    ],
+    "bytes": 250000,
+    "sha256": "d236db4f856a527e31275b55cf22f20bd769d8f5e492a9a10aea8aa720af7e38"
+   },
+   "A0031540-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33103483192,
+     33103733192
+    ],
+    "bytes": 250000,
+    "sha256": "47848696d184d2db37ca8adf6e14205a730cb06c9b045262ca9a4f9a12bf31c4"
+   },
+   "A0031540-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33105669542,
+     33105919542
+    ],
+    "bytes": 250000,
+    "sha256": "68a8458f1c903093055b58f53d7ac155f55f354df3bd176c367cab2710e9163a"
+   },
+   "A0031543-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25829077413,
+     25829327413
+    ],
+    "bytes": 250000,
+    "sha256": "755955b65c10023d7d977fae4f43d7204fbe3c174eee3261bbd0cf8b075adfe5"
+   },
+   "A0031543-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25831026055,
+     25831276055
+    ],
+    "bytes": 250000,
+    "sha256": "e27bb530f2e60719094527e793ae4604698eb24392d55aadf7dbd09b5726aa0a"
+   },
+   "A0031543-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33115795231,
+     33116045231
+    ],
+    "bytes": 250000,
+    "sha256": "5f2bff816fc061c649b32f884a3913c5b5944c52d7b37cebe5683621558c06b6"
+   },
+   "A0031543-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33117220131,
+     33117470131
+    ],
+    "bytes": 250000,
+    "sha256": "7123e92000b1950226a597a4e8c5e77048ac95ab0d7872d9b2fa756b67bbe4b7"
+   },
+   "A0031552-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25842601387,
+     25842851387
+    ],
+    "bytes": 250000,
+    "sha256": "0a2ed69cdad3664d7a547cbe7dfc31d248086d68733eda46df63079624c8a6d7"
+   },
+   "A0031552-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25844781606,
+     25845031606
+    ],
+    "bytes": 250000,
+    "sha256": "8fc596abe4601a62284b986d7d437142b1b6721dbdce446afb20027e16ac44cd"
+   },
+   "A0031552-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33125860377,
+     33126110377
+    ],
+    "bytes": 250000,
+    "sha256": "40afb7a6c082e77aa01a56c18fc17331a68ee1ed57c8c679c2363d088f0d6fa0"
+   },
+   "A0031552-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33127551099,
+     33127801099
+    ],
+    "bytes": 250000,
+    "sha256": "b92bde8c7121039c03705f180e1be4effde59413f0818961e856cb2855612e14"
+   },
+   "A0031560-birth-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25865458287,
+     25865708287
+    ],
+    "bytes": 250000,
+    "sha256": "00454c1f76862385144455e531c174f241497c83a443c9b1d2180a11b24303be"
+   },
+   "A0031560-birth-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     25868225249,
+     25868475249
+    ],
+    "bytes": 250000,
+    "sha256": "607d7bf5df1525ff06b64fe40105754aac1c9608549bf4a8d41e7195582078ec"
+   },
+   "A0031560-death-0.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33143342762,
+     33143592762
+    ],
+    "bytes": 250000,
+    "sha256": "9f945faa866a19caf20077997cc01cf398dacc13ce7c0354616ee93a3b057678"
+   },
+   "A0031560-death-1.zippart": {
+    "of": "DARE.zip",
+    "span": [
+     33145277874,
+     33145527874
+    ],
+    "bytes": 250000,
+    "sha256": "4e8d7843b7262a3aa087ae465ce23a2c931ae49e58885a1c56b079965556c147"
+   }
+  }
  }
 }

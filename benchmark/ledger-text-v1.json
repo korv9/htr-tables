@@ -1,0 +1,221 @@
+{
+ "strips": 60,
+ "read whole by eye": 36,
+ "blank": 11,
+ "struck through": 31,
+ "readers": {
+  "fin": {
+   "blank strips with text": 0,
+   "all": {
+    "strips": 36,
+    "letter error rate": [
+     0.1472795497185741,
+     0.08758355029428332,
+     0.22245244327522498
+    ],
+    "whole strips right": 11,
+    "persons with every field right": 4,
+    "words right": {
+     "relation": [
+      9,
+      6
+     ],
+     "names": [
+      101,
+      80
+     ],
+     "occupation": [
+      27,
+      14
+     ]
+    }
+   },
+   "clean": {
+    "strips": 5,
+    "letter error rate": [
+     0.06896551724137931,
+     0.006211180124223602,
+     0.12299465240641712
+    ],
+    "whole strips right": 2,
+    "persons with every field right": 1,
+    "words right": {
+     "names": [
+      14,
+      14
+     ],
+     "occupation": [
+      5,
+      2
+     ]
+    }
+   },
+   "struck through": {
+    "strips": 31,
+    "letter error rate": [
+     0.1625560538116592,
+     0.09299781181619256,
+     0.2509136319114076
+    ],
+    "whole strips right": 9,
+    "persons with every field right": 3,
+    "words right": {
+     "relation": [
+      9,
+      6
+     ],
+     "names": [
+      87,
+      66
+     ],
+     "occupation": [
+      22,
+      12
+     ]
+    }
+   }
+  },
+  "lion": {
+   "blank strips with text": 3,
+   "all": {
+    "strips": 36,
+    "letter error rate": [
+     0.20825515947467166,
+     0.16237527324160989,
+     0.25825936637744756
+    ],
+    "whole strips right": 2,
+    "persons with every field right": 1,
+    "words right": {
+     "relation": [
+      9,
+      6
+     ],
+     "names": [
+      101,
+      68
+     ],
+     "occupation": [
+      27,
+      10
+     ]
+    }
+   },
+   "clean": {
+    "strips": 5,
+    "letter error rate": [
+     0.08045977011494253,
+     0.025806451612903226,
+     0.1346153846153846
+    ],
+    "whole strips right": 1,
+    "persons with every field right": 0,
+    "words right": {
+     "names": [
+      14,
+      14
+     ],
+     "occupation": [
+      5,
+      2
+     ]
+    }
+   },
+   "struck through": {
+    "strips": 31,
+    "letter error rate": [
+     0.23318385650224216,
+     0.18410030446395204,
+     0.28704839497765244
+    ],
+    "whole strips right": 1,
+    "persons with every field right": 1,
+    "words right": {
+     "relation": [
+      9,
+      6
+     ],
+     "names": [
+      87,
+      54
+     ],
+     "occupation": [
+      22,
+      8
+     ]
+    }
+   }
+  },
+  "tab": {
+   "blank strips with text": 1,
+   "all": {
+    "strips": 36,
+    "letter error rate": [
+     0.24859287054409004,
+     0.19315152180275097,
+     0.3038098122753295
+    ],
+    "whole strips right": 2,
+    "persons with every field right": 1,
+    "words right": {
+     "relation": [
+      9,
+      2
+     ],
+     "names": [
+      101,
+      56
+     ],
+     "occupation": [
+      27,
+      1
+     ]
+    }
+   },
+   "clean": {
+    "strips": 5,
+    "letter error rate": [
+     0.14367816091954022,
+     0.06060606060606061,
+     0.20618556701030927
+    ],
+    "whole strips right": 1,
+    "persons with every field right": 0,
+    "words right": {
+     "names": [
+      14,
+      12
+     ],
+     "occupation": [
+      5,
+      1
+     ]
+    }
+   },
+   "struck through": {
+    "strips": 31,
+    "letter error rate": [
+     0.26905829596412556,
+     0.20842708584702774,
+     0.32921902250786195
+    ],
+    "whole strips right": 1,
+    "persons with every field right": 1,
+    "words right": {
+     "relation": [
+      9,
+      2
+     ],
+     "names": [
+      87,
+      44
+     ],
+     "occupation": [
+      22,
+      0
+     ]
+    }
+   }
+  }
+ }
+}

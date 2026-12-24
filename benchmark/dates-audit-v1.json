@@ -1,0 +1,485 @@
+{
+ "how": "120 evaluation cells by hash, read once by the assistant without label or answer. ? not in the picture or not legible. E blank, M wrong columns in the picture, C signs cut by the edge, S a line crosses the writing, T other writing above, I illegible, A ambiguous, P printed, 4 year of four digits",
+ "cells": {
+  "TypeA_death-dates-1/A0031396_00364.jpg": [
+   "15-12",
+   "T"
+  ],
+  "TypeA_death-dates-1/A0031475_00300.jpg": [
+   "01-11",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031399_00219.jpg": [
+   "04-03",
+   "T"
+  ],
+  "TypeB_death-dates-1/A0031515_00508.jpg": [
+   "07-06",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031551_00372.jpg": [
+   "29-09",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031361_00596.jpg": [
+   "07-07",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031561_00520.jpg": [
+   "?-09",
+   "M"
+  ],
+  "TypeA_death-dates-1/A0031376_00135.jpg": [
+   "14-02",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031557_00246.jpg": [
+   "?-05",
+   "M"
+  ],
+  "TypeA_death-dates-1/A0031420_00450.jpg": [
+   "12-11",
+   ""
+  ],
+  "TypeB_death-dates-1/A0031364_00393.jpg": [
+   "31-12",
+   "T"
+  ],
+  "TypeA_death-dates-1/A0031387_00240.jpg": [
+   "05-12",
+   "T"
+  ],
+  "TypeA_death-dates-1/A0031387_00237.jpg": [
+   "28-07",
+   ""
+  ],
+  "TypeB_birth-dates-1/A0031363_00385.jpg": [
+   "?",
+   "E"
+  ],
+  "TypeA_death-dates-1/A0031420_00500.jpg": [
+   "01-01",
+   "T"
+  ],
+  "TypeA_birth-dates-1/A0031402_00028.jpg": [
+   "06-11-83",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031387_00250.jpg": [
+   "06-03",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031481_00386.jpg": [
+   "25-10-56",
+   "S"
+  ],
+  "TypeA_birth-dates-1/A0031363_00519.jpg": [
+   "16-05-33",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031551_00382.jpg": [
+   "13-07",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031370_00357.jpg": [
+   "?",
+   "SI"
+  ],
+  "TypeA_birth-dates-1/A0031481_00371.jpg": [
+   "18-06-18",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031538_00117.jpg": [
+   "12-05",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031551_00374.jpg": [
+   "06-11",
+   ""
+  ],
+  "TypeB_death-dates-1/A0031494_00729.jpg": [
+   "18-01",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031561_00491.jpg": [
+   "07-03",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031484_00506.jpg": [
+   "19-09-34",
+   "SA"
+  ],
+  "TypeA_birth-dates-1/A0031571_00634.jpg": [
+   "13-02-34",
+   "S"
+  ],
+  "TypeB_death-dates-1/A0031494_00713.jpg": [
+   "25-03",
+   ""
+  ],
+  "TypeB_death-dates-1/A0031419_00403.jpg": [
+   "29-08",
+   "T"
+  ],
+  "TypeA_death-dates-1/A0031494_00688.jpg": [
+   "02-05",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031387_00245.jpg": [
+   "03-11",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031494_00684.jpg": [
+   "01-01",
+   "S"
+  ],
+  "TypeA_birth-dates-1/A0031402_00032.jpg": [
+   "31-10-35",
+   "S"
+  ],
+  "TypeA_birth-dates-1/A0031517_00192.jpg": [
+   "15-07-78",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031557_00240.jpg": [
+   "02-11",
+   "S"
+  ],
+  "TypeA_death-dates-1/A0031482_00518.jpg": [
+   "05-05",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031373_00151.jpg": [
+   "11-09",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031458_00018.jpg": [
+   "26-04-73",
+   ""
+  ],
+  "TypeB_death-dates-1/A0031419_00401.jpg": [
+   "19-07",
+   ""
+  ],
+  "TypeB_death-dates-1/A0031494_00746.jpg": [
+   "20-07",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031420_00487.jpg": [
+   "03-11",
+   "P"
+  ],
+  "TypeA_death-dates-1/A0031373_00158.jpg": [
+   "18-07",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031373_00155.jpg": [
+   "12-03",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031450_00519.jpg": [
+   "20-05-36",
+   "4"
+  ],
+  "TypeB_death-dates-1/A0031515_00510.jpg": [
+   "07-07",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031404_00355.jpg": [
+   "03-08-47",
+   ""
+  ],
+  "TypeB_death-dates-1/A0031494_00736.jpg": [
+   "11-03",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031538_00038.jpg": [
+   "11-08-19",
+   "S"
+  ],
+  "TypeA_birth-dates-1/A0031374_00085.jpg": [
+   "25-?-87",
+   "C"
+  ],
+  "TypeA_death-dates-1/A0031463_00182.jpg": [
+   "07-01",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031571_00645.jpg": [
+   "03-02-44",
+   ""
+  ],
+  "TypeB_birth-dates-1/A0031387_00581.jpg": [
+   "15-02-70",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031363_00530.jpg": [
+   "25-04-36",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031458_00021.jpg": [
+   "06-01-45",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031361_00591.jpg": [
+   "06-02",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031489_00618.jpg": [
+   "28-02-28",
+   ""
+  ],
+  "TypeB_birth-dates-1/A0031363_00337.jpg": [
+   "27-09-28",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031481_00378.jpg": [
+   "02-08-27",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031477_00120.jpg": [
+   "22-08-48",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031404_00099.jpg": [
+   "27-06",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031551_00008.jpg": [
+   "08-03-78",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031551_00380.jpg": [
+   "14-05",
+   "S"
+  ],
+  "TypeB_death-dates-1/A0031364_00522.jpg": [
+   "10-11",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031365_00377.jpg": [
+   "01-?",
+   "MS"
+  ],
+  "TypeA_birth-dates-1/A0031474_00172.jpg": [
+   "16-05-39",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031458_00023.jpg": [
+   "04-04-08",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031458_00024.jpg": [
+   "16-02-35",
+   ""
+  ],
+  "TypeB_death-dates-1/A0031494_00739.jpg": [
+   "12-05",
+   ""
+  ],
+  "TypeB_death-dates-1/A0031494_00723.jpg": [
+   "26-11",
+   "T"
+  ],
+  "TypeA_birth-dates-1/A0031387_00745.jpg": [
+   "18-01-40",
+   "S"
+  ],
+  "TypeA_death-dates-1/A0031515_00536.jpg": [
+   "17-06",
+   "S"
+  ],
+  "TypeB_birth-dates-1/A0031364_00036.jpg": [
+   "25-06-93",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031480_00162.jpg": [
+   "09-09",
+   "T"
+  ],
+  "TypeA_birth-dates-1/A0031477_00116.jpg": [
+   "28-04-56",
+   ""
+  ],
+  "TypeB_birth-dates-1/A0031387_00585.jpg": [
+   "09-02-38",
+   ""
+  ],
+  "TypeB_death-dates-1/A0031419_00413.jpg": [
+   "15-11",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031557_00233.jpg": [
+   "17-04",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031571_00646.jpg": [
+   "02-02-18",
+   ""
+  ],
+  "TypeB_birth-dates-1/A0031494_00794.jpg": [
+   "13-10-44",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031561_00489.jpg": [
+   "05-12",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031361_00597.jpg": [
+   "24-08",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031482_00524.jpg": [
+   "05-02",
+   ""
+  ],
+  "TypeB_death-dates-1/A0031387_00977.jpg": [
+   "22-10",
+   "S"
+  ],
+  "TypeA_birth-dates-1/A0031477_00112.jpg": [
+   "10-06-28",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031399_00223.jpg": [
+   "24-07",
+   "T"
+  ],
+  "TypeA_birth-dates-1/A0031489_00626.jpg": [
+   "20-12-18",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031396_00354.jpg": [
+   "25-04",
+   "T"
+  ],
+  "TypeA_birth-dates-1/A0031517_00195.jpg": [
+   "25-08-57",
+   ""
+  ],
+  "TypeB_birth-dates-1/A0031387_00593.jpg": [
+   "25-10-70",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031481_00380.jpg": [
+   "14-04-04",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031571_00648.jpg": [
+   "29-06-47",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031573_00410.jpg": [
+   "08-12",
+   "T"
+  ],
+  "TypeA_death-dates-1/A0031538_00115.jpg": [
+   "?-06",
+   "MS"
+  ],
+  "TypeB_birth-dates-1/A0031363_00249.jpg": [
+   "30-10-01",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031450_00524.jpg": [
+   "29-12-38",
+   "4"
+  ],
+  "TypeA_death-dates-1/A0031396_00352.jpg": [
+   "08-01",
+   "T"
+  ],
+  "TypeB_death-dates-1/A0031419_00410.jpg": [
+   "19-10",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031402_00022.jpg": [
+   "28-11-07",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031551_00376.jpg": [
+   "04-01",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031450_00526.jpg": [
+   "11-05-50",
+   "4"
+  ],
+  "TypeA_birth-dates-1/A0031477_00115.jpg": [
+   "23-11-49",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031458_00265.jpg": [
+   "26-01",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031387_00757.jpg": [
+   "22-03-18",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031458_00254.jpg": [
+   "08-12",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031489_00621.jpg": [
+   "20-05-86",
+   "4S"
+  ],
+  "TypeA_death-dates-1/A0031561_00493.jpg": [
+   "21-05",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031420_00442.jpg": [
+   "02-10",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031370_00364.jpg": [
+   "14-06-40",
+   "C"
+  ],
+  "TypeB_birth-dates-1/A0031387_00562.jpg": [
+   "31-01-11",
+   ""
+  ],
+  "TypeB_birth-dates-1/A0031387_00583.jpg": [
+   "08-01-45",
+   "T"
+  ],
+  "TypeA_death-dates-1/A0031458_00259.jpg": [
+   "30-05",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031450_00517.jpg": [
+   "30-07-48",
+   "A"
+  ],
+  "TypeA_birth-dates-1/A0031481_00385.jpg": [
+   "26-08-97",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031373_00157.jpg": [
+   "20-05",
+   ""
+  ],
+  "TypeA_death-dates-1/A0031365_00373.jpg": [
+   "26-?",
+   "M"
+  ],
+  "TypeB_death-dates-1/A0031515_00483.jpg": [
+   "28-07",
+   ""
+  ],
+  "TypeB_death-dates-1/A0031419_00397.jpg": [
+   "12-04",
+   "TS"
+  ],
+  "TypeB_birth-dates-9/A0031541_00683.jpg": [
+   "08-06-60",
+   ""
+  ],
+  "TypeA_birth-dates-1/A0031387_00760.jpg": [
+   "17-01-17",
+   ""
+  ]
+ }
+}

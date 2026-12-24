@@ -103,7 +103,8 @@ Arrows point at what is imported; dotted ones are optional. The library never im
 | `separators`, `segmenter` | Lines and tables read from maps, without PyTorch; networks and training of M6 and R4. **`segmenter` alone trains with PyTorch** |
 | `partition`, `bands` | Division into tables; second look at lines in bands |
 | `rows`, `row_maps`, `forms` | R0 to R3; R4 without PyTorch; expected number of columns by votes |
-| `crops`, `readers`, `dates` | Ways of cutting a cell; pinned readers; comparison of dates |
+| `crops`, `readers`, `dates`, `date_norm` | Ways of cutting a cell; pinned readers, also guided to write dates only; comparison of dates; from text to day, month and year |
+| `cell_layout` | Printed rules, writing and faults in the picture of one cell |
 | `cell_export` | JSON rows, PAGE 2019 and an optional [HTRflow step](htrflow-cells.md) |
 | `truth`, `cell_truth`, `metrics`, `cell_metrics`, `bootstrap` | Annotated boundaries and cells; [scores](cell-evaluation.md); grouped, paired intervals |
 | `splits`, `benchmark` | Source groups, folds, pools, cohorts; manifest, study and freeze |

@@ -79,15 +79,45 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `read_cost.png` | `python -m htr_tables.experiments.reading_figures` | Price against accuracy, evaluation folds 2 and 3 |
 | `read_overlap.png` | `python -m htr_tables.experiments.reading_figures` | Overlap of the cell against accuracy, evaluation folds 2 and 3 |
 | `read_whole.png` | `python -m htr_tables.experiments.reading_figures` | From page to record, with what each step gives, evaluation folds 2 and 3 |
+| `dates_datasets.png` | `python -m htr_tables.experiments.date_views figures` | Three readers on Swedish (DARE) and Finnish dates, and by what is written |
+| `dates_kinds.png` | `python -m htr_tables.experiments.date_views figures` | Kinds of wrong dates, both datasets |
+| `dates_confusion.png` | `python -m htr_tables.experiments.date_views figures` | Digits written against digits read by `fin`, both datasets |
+| `dates_trust.png` | `python -m htr_tables.experiments.date_views figures` | Confidence against dates right, both datasets |
+| `dates_examples.png` | `python -m htr_tables.experiments.date_views figures` | Real cells of DARE with input, label and three answers. CC BY 4.0, credit in the picture |
+| `dates_two_kinds.png` | `python -m htr_tables.experiments.date_views figures` | Two real cells of DARE, CC BY 4.0, credit in the picture, beside a drawn Finnish date |
+| `dates_quality_flags.png` | `python -m htr_tables.experiments.date_quality figures` | Real cells of DARE by flag, with label and answer. CC BY 4.0, credit in the picture |
+| `dates_quality.png` | `python -m htr_tables.experiments.date_quality figures` | Dates right by flag, and causes of wrong answers |
+| `dates_layout.png` | `python -m htr_tables.experiments.date_layout figures` | Dates right as published and guided by the calendar, evaluation cells |
+| `dates_layout_examples.png` | `python -m htr_tables.experiments.date_layout figures` | Real cells of DARE: mended, still wrong, invented. First by hash. CC BY 4.0 |
+| `dates_clusters.png` | `python -m htr_tables.experiments.date_clusters figures` | Groups of alike cells of DARE: typical ones and the oddest. CC BY 4.0 |
+| `dates_clusters_use.png` | `python -m htr_tables.experiments.date_clusters figures` | Embeddings in two directions; wrong answers among odd and unsure cells |
+| `tuning.png` | `python -m htr_tables.experiments.tuning_results figures` | Training curve; dates right before and after training, two countries |
+| `tuning_examples.png` | `python -m htr_tables.experiments.tuning_results figures` | Real cells of DARE before and after training. First by hash. CC BY 4.0 |
+| `forgetting.png` | `python -m htr_tables.experiments.forgetting figures` | Letter errors in running text, published, half-way and trained. Totals only |
+| `annotation.png` | `python -m htr_tables.experiments.annotation_results figures` | Dates right by number and choice of annotated cells |
+| `dates_review.png` | `python -m htr_tables.experiments.date_review figures` | Dates right among those kept without review, surest first |
+| `ledger_zero_shot.jpg` | `python -m htr_tables.experiments.ledger_dates figures` | Folio 7 of ledger 07393 with cells by networks trained on Finnish records. CC BY, credit in the picture. Not checked |
+| `ledger_records.jpg` | `python -m htr_tables.experiments.ledger_dates examples` | Strips with a date of birth from ledger 07393, the record made of them and one reading by eye. All that differ among 60 are shown. CC BY, credit in the picture. Unverified |
+| `final_rehearsal.png` | `python -m htr_tables.experiments.final figures` | Whole pages right by method, development split |
 | `models_evolution.png` | `python -m htr_tables.experiments.model_docs write` | M0 to M6b-P4, five folds of the training split |
 | `models_f1_structure.png` | `python -m htr_tables.experiments.model_docs write` | F1 against whole pages |
 | `models_cost.png` | `python -m htr_tables.experiments.model_docs write` | Whole pages against estimated cost of use |
 | `ledger_anatomy.jpg` | `python -m htr_tables.experiments.ledger_figures` | A real folio of ledger 07393 and its four panels. CC BY, credit in the picture |
+| `ledger_text.jpg` | `python -m htr_tables.experiments.text_figures ledger` | First 14 rows with writing, in an order drawn by hash, of column 1 in ledger 07393: one reading by eye and three readers. CC BY, credit in the picture. Unverified |
+| `text_readers.png` | `python -m htr_tables.experiments.text_figures readers` | Words in Finnish cells: letters wrong of four readers, and what a list of known words does |
+| `spotting.png` | `python -m htr_tables.experiments.text_figures search` | Finding the same word again by string, reading and picture; one reading by a person given to many cells |
+| `occupations.png` | `python -m htr_tables.experiments.text_figures codes` | HISCO codes right against simulated errors in the titles |
+| `blending.png` | `python -m htr_tables.experiments.blending figures` | Dates and running text by share of the trained weights, known cells and 31 new volumes |
+| `blending_examples.png` | `python -m htr_tables.experiments.blending figures` | Cells of DARE (CC BY 4.0) from the new volumes, read by the published and the half-way weights |
 | `ledger_cells.jpg` | `python -m htr_tables.experiments.ledger_figures` | Part of the same folio, with cells found by ledger-v3. CC BY, credit in the picture. Nothing read or checked |
 | `ledger_versions.png` | `python -m htr_tables.experiments.ledger_figures` | Errors of v1 to v3 of the ledger reader, from the earlier project. Development results |
 | `ardis_years.png` | `python -m htr_tables.experiments.ledger_figures` | Years read right by three networks of the earlier project, on ARDIS |
 | `datasets_years.png` | `python -m htr_tables.experiments.ledger_figures` | Years covered by the datasets |
 | `m7_design.png` | `python -m htr_tables.experiments.neural_report` | Diagram of the proposed M7 |
+
+## Credit for DARE
+
+Dahl, Johansen, Sørensen, Wittrock and Westermann, DARE Database, [doi.org/10.5281/zenodo.17589563](https://doi.org/10.5281/zenodo.17589563), CC BY 4.0. Changes: scaled, cut as the readers see them, labels and answers added.
 
 ## Credit for the ledger
 
@@ -132,3 +162,11 @@ A permanent rule since Sprint 1.5.9, for every model that works on images. Numbe
 - **Public:** drawn pages, or images whose entry in the [registry](../datasets/registry.md) says that they may be shown, with their credit. Listed above after being looked at.
 - **Restricted:** in a local gallery only (`python -m htr_tables.experiments.gallery`), below `runs/`. The record names the command and says what was seen, in words.
 - Never pages of the sealed test set, nor closed lines of an evaluation set.
+| `impact_budget.png` | `python -m htr_tables.experiments.impact_views figures` | Consequential errors found by share of records checked, eight orders. Totals only |
+| `impact_coverage.png` | `python -m htr_tables.experiments.impact_views figures` | Risk-coverage curves of four orders. Totals only |
+| `impact_confidence.png` | `python -m htr_tables.experiments.impact_views figures` | Missing, wrong and misplaced values by confidence. Totals only |
+| `impact_meaning.png` | `python -m htr_tables.experiments.impact_views figures` | Wrong letters against wrong meaning; two entropies of Swedish cells |
+| `impact_statistics.png` | `python -m htr_tables.experiments.impact_views figures` | Error of ten research questions by share checked. Totals only |
+| `impact_causes.png` | `python -m htr_tables.experiments.impact_views figures` | Records won by putting the columns of pages right. Totals only |
+| `impact_examples.png` | `python -m htr_tables.experiments.impact_views figures` | Real cells of DARE, chosen by rule: sure but wrong, unsure but right, found, missed. CC BY 4.0, credit in the picture |
+| `impact_demo_cells.jpg` | `python -m htr_tables.experiments.impact_views demo` | Real cells of DARE for the [demo](../research/impact-review/demo.html), which has the credit. CC BY 4.0 |

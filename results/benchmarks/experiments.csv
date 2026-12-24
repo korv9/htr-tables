@@ -1,0 +1,50 @@
+experiment,title,outcome,record
+0001,M0,"Done, exploratory, reproduced. F1 0.47 printed, 0.50 hand-drawn",docs/experiments/0001-m0.md
+0002,M0+,"Done, exploratory, reproduced. F1 0.83 printed, 0.79 hand-drawn; whole structure right on 9% and 11%",docs/experiments/0002-m0-plus.md
+0003,outline study,"Done, oracle, reproduced. Gate missed: a copied layout loses 0.30 F1 with automatic outlines, limit 0.05",docs/experiments/0003-outline-study.md
+0004,M1,"Done, exploratory. Printed: F1 0.88, structure 46%, better than M0+. Hand-drawn: F1 0.59, structure 0%, worse than M0+",docs/experiments/0004-m1.md
+0005,limits of M1,"Done, oracle. Cost of an unknown outline 0.04 on printed pages",docs/experiments/0005-m1-limits.md
+0006,complementarity,"Done, exploratory and oracle. The retrieval score tells well when M1 is better than M0+",docs/experiments/0006-complementarity.md
+0007,M2,"Done, exploratory. Consensus raises whole structure on printed pages from 46% to 49% (50% with five equal votes). No help on hand-drawn pages",docs/experiments/0007-m2.md
+0008,ambiguity,"Done, post-hoc. Limits per source group change nothing. 29% of printed pages deviate from the usual annotation of their form",docs/experiments/0008-consensus-ambiguity.md
+0009,"choosing, unknown forms","Done, exploratory and oracle. Choosing between M0+ and M2 could add up to 0.036 F1 on printed pages",docs/experiments/0009-choosing-and-unknown-forms.md
+0010,M3,"Done, exploratory. F1 0.867 over all pages, hand-drawn protected. On known printed forms worse than always M2-5. Learning not clearly better than one threshold",docs/experiments/0010-m3-router.md
+0011,"quality, unknown forms","Done, exploratory. 10% review finds 66% of the severe failures; wrong structures are too common to rank",docs/experiments/0011-quality-and-unknown-forms.md
+0012,boundary oracle,"Done, oracle. Ceiling for combining lines: structure 73% on printed pages",docs/experiments/0012-boundary-oracle.md
+0013,Modal,"Done, exploratory, synthetic. Same answers as here; slower than four local processes for work of this size",docs/experiments/0013-modal-backend.md
+0014,M4,"Done, exploratory. Gate missed. Printed F1 0.920, the best so far, but whole structure 49.6% against 50.2% for M2-5",docs/experiments/0014-m4-fusion.md
+0015,line errors,"Done, oracle and post-hoc. The ceiling of 73% holds when lines are really drawn; part of it is chance",docs/experiments/0015-line-errors.md
+0016,M5,"Done, exploratory. Right about 81% of disputed printed lines (M3 67%); printed F1 0.922, no more whole pages",docs/experiments/0016-m5-learned-lines.md
+0017,M6 pilot,"Done, exploratory, one fold, one seed. Go. F1 0.965 printed and 0.909 hand-drawn; whole structure 62.6% and 39.2%. References add nothing on top",docs/experiments/0017-m6-pilot.md
+0018,M6b on five folds,"Done, exploratory, one seed. Five of six conditions met, the sixth on 1,000 of 1,002 pages: averaged F1 +0.064 over M3 on four new folds, structure +18.5 points. Number of tables right less often",docs/experiments/0018-m6-five-folds.md
+0019,weaker augmentation,"Done, exploratory, inner fold. No gain (0.900 against 0.914)",docs/experiments/0019-weaker-augmentation.md
+0020,where errors arise,"Done, oracle and post-hoc. Resolution of the maps costs nothing. Corrected by 0022: the division into tables costs about three points of structure, not ten",docs/experiments/0020-where-errors-arise.md
+0021,dividing lines into tables,"Done, exploratory. P2, P3 and P4 meet all five conditions. P4: whole pages +2.6 points, F1 +0.031, number of tables +7.3 points. References help with the number of tables",docs/experiments/0021-table-division.md
+0022,why tables are divided wrongly,"Done, oracle and post-hoc. Corrects 0020. Ceiling +2.8 points with the true number of tables",docs/experiments/0022-division-errors.md
+0023,bands,"Done, exploratory. No gain with 8, 16, 32 or 64 bands",docs/experiments/0023-bands.md
+0024,GPU and CPU,"Done, post-hoc. Half precision on one page, 8-bit rounding on the other. Explained, not resolved",docs/experiments/0024-gpu-and-cpu.md
+0025,cells with annotated rows,"Done, oracle. 81.9% / 75.9% of the cells correct with M6b-P4; 61% on pages that are not whole",docs/experiments/0025-cells-with-annotated-rows.md
+0026,automatic rows,"Done, exploratory. End to end 45.1% / 37.2% of the cells have the right person and variable. Rows are the weak part",docs/experiments/0026-automatic-rows.md
+0027,what one error costs,"Done, simulated and oracle. A lost column line spoils four cells in ten, almost silently; a lost row line hardly any",docs/experiments/0027-what-one-error-costs.md
+0028,can cells be trusted?,"Done, exploratory. Rule failed: no cell can skip review",docs/experiments/0028-can-cells-be-trusted.md
+0029,a network for rows,"Done, exploratory, one fold, one seed. Three of five rules failed. Linked cells +3.2 points over R3 [0.5, 5.7], 8% of the distance to annotated rows. R3 stays",docs/experiments/0029-neural-rows.md
+0030,number of columns,"Done, exploratory. Similar pages can flag printed pages with a wrong number of columns (62% right). The repair is rejected",docs/experiments/0030-number-of-columns.md
+0031,audit of cell scores,"Done, audit. The 53.1 points and the 207,765 cells of 1.5.5 hold",docs/experiments/0031-audit-of-cell-scores.md
+0032,cutting cells,"Done, development. White outside the polygon and no margin, as HTRflow does, is as good as anything for large readers. Margins from 20% harm",docs/experiments/0032-cutting-cells.md
+0033,reading dates,"Done, exploratory. fin reads 64.1% of the dates right on annotated cells and delivers 51.8% through the automatic chain. The reader causes 55% of the losses, and columns cost more than rows",docs/experiments/0033-reading-dates.md
+0034,confidence and review,"Done, exploratory. Two rules failed: hardly any record can skip review at 95% right, and a vote of three is worse than the best reader",docs/experiments/0034-confidence-and-review.md
+0035,dates across datasets,"Done, exploratory. Rules in [extension 1.5.10](extension-1.5.10.md). fin reads 78.0% of Swedish dates in DARE right, lion 72.6%, ctc 56.5%. Room for training about 15 points at most; no safe way to skip review",docs/experiments/0035-dates-across-datasets.md
+0036,quality of date cells,"Done, exploratory. Blank, shifted or cut pictures and doubtful labels in about 10% of the Swedish cells, a sixth or more of the errors of fin. Flags for four faults hold, one was rejected",docs/experiments/0036-quality-of-date-cells.md
+0037,dates written by the calendar,"Done, exploratory, [rules frozen first](extension-1.5.10.2.md). Guided writing +8.1 points on Swedish and +6.8 on Finnish dates. Fields apart, cleaning, tighter cuts and a vote rejected",docs/experiments/0037-dates-written-by-the-calendar.md
+0038,groups of alike cells,"Done, exploratory, [rules frozen first](extension-1.5.10.3.md). Negative: groups are unstable and add nothing to confidence. Distances find faulty pictures",docs/experiments/0038-groups-of-alike-cells.md
+0039,learning from Finnish dates,"Done, exploratory, [rules frozen first](extension-1.5.11.md). Training: +5.5 points on Finnish, −12.4 on Swedish dates. Rejected",docs/experiments/0039-learning-from-finnish-dates.md
+0040,what the reader forgets,"Done, exploratory, [rules frozen first](extension-1.5.12.md). Half-way weights: +6.2 on Finnish, +1.7 on Swedish dates, +0.5 points of letter errors in text. Proposed",docs/experiments/0040-what-the-reader-forgets.md
+0041,the chain on a Swedish ledger,"Done, exploratory, [rules frozen first](extension-1.5.14.md). No truth by people. Finnish networks do not carry over by themselves; dates of birth go through HTRflow to records",docs/experiments/0041-the-chain-on-a-swedish-ledger.md
+0042,which cells to annotate,"Done, exploratory, [rules frozen first](extension-1.5.13.md), cut short. No way of choosing beats chance",docs/experiments/0042-which-cells-to-annotate.md
+0043,which dates to check first,"Done, exploratory, [rules frozen first](extension-1.5.15.md). A second reader is the best alarm; single cells before whole pages",docs/experiments/0043-which-dates-to-check.md
+0044,rehearsal of the final test,"Done, validation, development pages only, by [protocol v2](protocol-v2.md) (PROPOSED). M6b-P4 57% whole pages, M3 32%. The test set stays sealed",docs/experiments/0044-rehearsal-of-the-final-test.md
+0045,weights on the way,"Done, exploratory, [rules frozen first](extension-1.5.17.md). On 31 new volumes half-way weights gain nothing on Swedish dates (+0.3), a quarter of the fully trained ones +1.5, the guide +8.8",docs/experiments/0045-weights-on-the-way.md
+0046,"names, occupations and places in tables","Done, exploratory, [rules frozen first](extension-1.5.18.md). fin best, 11.1% of the letters wrong. Lists mend closed columns and never names",docs/experiments/0046-names-occupations-places.md
+0047,occupations to codes,"Done, exploratory, [rules frozen first](extension-1.5.19.md). OccCANINE bears one wrong letter in ten; 79.7% on correct text, just under the limit",docs/experiments/0047-occupations-to-codes.md
+0048,names in the ward ledger,"Done, exploratory, [rules frozen first](extension-1.5.20.md). 80 of 101 words in names agree with one reading by eye, 14 of 27 in occupations",docs/experiments/0048-names-in-the-ward-ledger.md
+0049,"one reading, many cells","Done, exploratory, [rules frozen first](extension-1.5.21.md). Search in the reader's text beats pictures. 17 readings settle 112 of 113 occupations",docs/experiments/0049-finding-the-same-word.md

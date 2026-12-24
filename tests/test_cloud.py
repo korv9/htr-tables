@@ -210,6 +210,16 @@ def test_the_real_allowlist_holds_no_test_page() -> None:
     assert len(stems & split.keys()) > 1400
 
 
+def test_the_swedish_cells_sent_come_from_no_kept_volume() -> None:
+    root = Path(__file__).parents[1]
+    role = read(root / "benchmark/dates-volumes-v1.json")
+    listed = (root / "benchmark/cloud/dare-cells.csv").read_text(encoding="utf-8")
+    sent = {v for v in role if f"{v}_" in listed or f"{v}-" in listed}
+    assert {role[v] for v in sent} == {"development", "evaluation"}
+    assert sum(r == "reserve" for r in role.values()) == 31
+    assert jobs.TASKS["read-open-cells"].needs == {"dare-cells"}
+
+
 # --- money and rights ----------------------------------------------------------------------------
 
 
@@ -243,31 +253,38 @@ def test_nothing_billable_without_confirmed_protection(tmp_path: Path) -> None:
 
 
 def test_the_budget_of_the_owner() -> None:
-    assert (cloud_cost.PROJECT_LIMIT, cloud_cost.EXPERIMENT_LIMIT, cloud_cost.RESERVE) == (25, 2, 5)
+    assert (cloud_cost.MORE, cloud_cost.EXPERIMENT_LIMIT, cloud_cost.RESERVE) == (16, 6, 4)
+    assert pytest.approx(25.96) == cloud_cost.PROJECT_LIMIT
     assert cloud_cost.SAFETY == 2
 
 
 def test_booking_stops_at_each_limit(tmp_path: Path) -> None:
     confirm(tmp_path)
-    with pytest.raises(Refused, match="owner's approval"):
-        cloud_cost.book("big", 1.1, 2.2, NONE, tmp_path)
-    assert cloud_cost.book("run", 0.6, 1.5, NONE, tmp_path) == pytest.approx(23.5)
-    with pytest.raises(Refused, match="owner's approval"):  # a resumed run is the same experiment
-        cloud_cost.book("run", 0.3, 0.6, NONE, tmp_path)
-    for n in range(11):
-        cloud_cost.book(f"other {n}", 1, 2, NONE, tmp_path)
-    with pytest.raises(Refused, match=r"only \$1.500 is left"):
-        cloud_cost.book("last", 1, 2, NONE, tmp_path)
-    cloud_cost.settle("run", 0.1, tmp_path)
-    assert cloud_cost.book("last", 1, 2, NONE, tmp_path) == pytest.approx(0.8)
+    write_whole(tmp_path / "ledger.json", [  # ended before the budget: the meter stands for it
+        {"what": "run", "cap": 4.0, "status": "booked", "at": "2026-12-24T16:00:00"}])  # fmt: skip
+    use = cloud_cost.Use(9.96, 9.96)
+    assert cloud_cost.book("other", 1, 5.5, use, tmp_path) == pytest.approx(10.5)
+    with pytest.raises(Refused, match="owner's approval"):  # its earlier booking still counts
+        cloud_cost.book("run", 1, 2.1, use, tmp_path)
+    cloud_cost.book("third", 1, 5.5, use, tmp_path)
+    with pytest.raises(Refused, match=r"only \$5.000 is left"):
+        cloud_cost.book("fourth", 1, 5.5, use, tmp_path)
+    cloud_cost.settle("third", 0.5, tmp_path)
+    assert cloud_cost.book("fourth", 1, 5.5, use, tmp_path) == pytest.approx(4.0)
     # What Modal has metered counts when it is more than the ledger knows.
     with pytest.raises(Refused, match="is left"):
-        cloud_cost.book("x", 0.1, 0.2, cloud_cost.Use(24.9, 0.0), tmp_path)
+        cloud_cost.book("x", 0.1, 0.2, cloud_cost.Use(25.9, 25.9), tmp_path)
+
+
+def test_the_reserve_of_the_credit_is_never_booked(tmp_path: Path) -> None:
+    confirm(tmp_path, credit=20.0)
+    with pytest.raises(Refused, match="is left"):
+        cloud_cost.book("x", 1, 1.0, cloud_cost.Use(15.5, 15.5), tmp_path)
 
 
 def test_a_changed_program_does_not_start_a_new_limit(tmp_path: Path) -> None:
     confirm(tmp_path)
-    cloud_cost.book("maps-modal-gpu-f6dc32fa", 0.7, 1.4, NONE, tmp_path)
+    cloud_cost.book("maps-modal-gpu-f6dc32fa", 2.7, 5.4, NONE, tmp_path)
     with pytest.raises(Refused, match="owner's approval"):
         cloud_cost.book("maps-modal-gpu-0968c3b1", 0.4, 0.8, NONE, tmp_path)
     cloud_cost.book("other-modal-gpu-0968c3b1", 0.4, 0.8, NONE, tmp_path)
@@ -281,16 +298,20 @@ def test_experiments_of_the_sprint_share_six_dollars(tmp_path: Path) -> None:
     cloud_cost.book("mild-modal-gpu-b", 0.7, 1.4, NONE, tmp_path)
 
 
+def test_reading_dates_is_one_experiment(tmp_path: Path) -> None:
+    confirm(tmp_path)
+    cloud_cost.book("dates-smoke-modal-gpu-a", 2.2, 4.5, NONE, tmp_path)
+    with pytest.raises(Refused, match="owner's approval"):
+        cloud_cost.book("dates-formal-modal-gpu-b", 0.8, 1.6, NONE, tmp_path)
+
+
 def test_the_reserve_of_the_credit_is_kept(tmp_path: Path) -> None:
-    confirm(tmp_path, credit=6.0, **{"metered then": 3.0})
-    assert cloud_cost.remaining(
-        [], cloud_cost.Use(3.0, 3.0), cloud_cost.spending(tmp_path)
-    ) == pytest.approx(1)
+    confirm(tmp_path, credit=6.0, **{"metered then": 10.0})
+    known = cloud_cost.spending(tmp_path)
+    assert cloud_cost.remaining([], cloud_cost.Use(10, 10), known) == pytest.approx(2)
     # Half a dollar metered since, and another half booked but not metered yet.
-    rows = [{"what": "a", "cap": 4.0}]
-    assert cloud_cost.remaining(
-        rows, cloud_cost.Use(3.5, 3.5), cloud_cost.spending(tmp_path)
-    ) == pytest.approx(0)
+    rows = [{"what": "a", "cap": 1.04, "at": "2026-12-25T00:00:00"}]
+    assert cloud_cost.remaining(rows, cloud_cost.Use(10.5, 10.5), known) == pytest.approx(1)
 
 
 def test_two_programs_cannot_book_at_once(tmp_path: Path, monkeypatch) -> None:

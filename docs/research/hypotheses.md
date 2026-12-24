@@ -1,6 +1,6 @@
 # Hypotheses and what became of them
 
-Status after Sprint 1.5.5. Success rules are those written before each test and are not changed afterwards. All results are exploratory, on training folds; none is confirmed on the sealed test split.
+Status after Sprint 1.5.15. Success rules are those written before each test and are not changed afterwards. All results are exploratory, on training folds; none is confirmed on the sealed test split.
 
 ## The original line: retrieval
 
@@ -37,8 +37,14 @@ Status after Sprint 1.5.5. Success rules are those written before each test and 
 | N18 | Overlap tells whether the crop spoils the reading | **Supported,** AUROC 0.757, 0.70 asked for. The limit of 0.75 is too strict | 0033 |
 | N19 | Sure readings can skip review | **Refuted:** at most 3% of the records at 95% right, 20% asked for | [0034](../experiments/0034-confidence-and-review.md) |
 | N20 | Three readers together beat the best one | **Refuted** for a vote, −2.0 points [−2.7, −1.3]. A better way to choose could give up to 8 | 0034 |
-| N21 | Adapting `fin` to dates gives at least 5 points | **Open** | [Design](../experiments/date-adaptation-design.md) |
+| N21 | Adapting `fin` to dates gives at least 5 points | **Supported for Finnish dates as an estimate,** +5.5 [2.7, 8.3] against the guided reader; the interval reaches below 5. **Refuted for Swedish,** −12.4 | [0039](../experiments/0039-learning-from-finnish-dates.md) |
+| N22 | A reader that may only write what the column can hold reads better without training | **Supported** in both countries, +8.1 and +6.8 points | [0037](../experiments/0037-dates-written-by-the-calendar.md) |
+| N23 | Weights half-way keep the gain of training and lose nothing elsewhere | **Supported,** on cells that had been used for judging once | [0040](../experiments/0040-what-the-reader-forgets.md) |
+| N24 | Cells chosen by doubt or variety teach more than random ones | **Not supported** by any of four ways | [0042](../experiments/0042-which-cells-to-annotate.md) |
+| N25 | A second reader finds errors that confidence misses | **Supported** in both countries | [0043](../experiments/0043-which-dates-to-check.md) |
+| N26 | Checking whole pages finds as many errors as checking single cells | **Not supported:** 19% against 24% of the errors at 10% checked | 0043 |
+| N27 | Groups of alike cells are formats of use | **Refuted** | [0038](../experiments/0038-groups-of-alike-cells.md) |
 
 Hypotheses for the Swedish part, S-H1 to S-H5, are in [objectives](project-objectives.md#hypotheses-for-the-swedish-part). None is tested.
 
-N7 and N8 need their success rules frozen before they are tested. N15 and N21 have none yet. N16 and N17 were questions without a rule; the rules for N18 to N20 were frozen in [extension 1.5.7](../experiments/extension-1.5.7.md). The rules for N13 and N14 were frozen in [extension 1.5.6](../experiments/extension-1.5.6.md). The rules for N10 to N12 were frozen in [extension 1.5.5](../experiments/extension-1.5.5.md), those for N5, N6 and N9 in [extension 1.5.4](../experiments/extension-1.5.4.md); it asked for 1 point.
+N7 and N8 need their success rules frozen before they are tested. N15 has none yet; those for N21 to N27 were frozen in the extensions from [1.5.10.2](../experiments/extension-1.5.10.2.md) to [1.5.15](../experiments/extension-1.5.15.md), and N21's 5 points were a hope, not a rule. N16 and N17 were questions without a rule; the rules for N18 to N20 were frozen in [extension 1.5.7](../experiments/extension-1.5.7.md). The rules for N13 and N14 were frozen in [extension 1.5.6](../experiments/extension-1.5.6.md). The rules for N10 to N12 were frozen in [extension 1.5.5](../experiments/extension-1.5.5.md), those for N5, N6 and N9 in [extension 1.5.4](../experiments/extension-1.5.4.md); it asked for 1 point.

@@ -268,6 +268,24 @@ def segment_rows(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     return neural.segment_rows(args, seed)
 
 
+def embed_cells(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables.experiments import reading
+
+    return reading.embed_cells(args, seed)
+
+
+def tune(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables.experiments import tuning
+
+    return tuning.tune(args, seed)
+
+
+def learn(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables.experiments import tuning
+
+    return tuning.learn(args, seed)
+
+
 def read_cells(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     from htr_tables.experiments import reading
 
@@ -278,6 +296,12 @@ def read_speed(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     from htr_tables.experiments import reading
 
     return reading.read_speed(args, seed)
+
+
+def read_drawn(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables.experiments import reading
+
+    return reading.read_drawn(args, seed)
 
 
 @dataclass(frozen=True)
@@ -298,6 +322,12 @@ TASKS = {
     "prepare-tables": Task(prepare_tables, frozenset({"finnish-annotations", "finnish-images"})),
     "segment-rows": Task(segment_rows, frozenset({"finnish-annotations", "finnish-images"})),
     "read-cells": Task(read_cells, frozenset({"finnish-images"})),
+    "read-open-cells": Task(read_cells, frozenset({"dare-cells"})),
+    "tune": Task(tune, frozenset({"finnish-annotations", "finnish-images", "dare-cells"})),
+    "learn": Task(learn, frozenset({"finnish-annotations", "finnish-images", "dare-cells"})),
+    "embed-cells": Task(embed_cells, frozenset({"finnish-images", "finnish-images-extra"})),
+    "embed-open-cells": Task(embed_cells, frozenset({"dare-cells"})),
+    "read-drawn": Task(read_drawn, frozenset()),
     "read-speed": Task(read_speed, frozenset({"finnish-images"})),
     "router": Task(router, frozenset({"finnish-features"})),
     "study": Task(study, frozenset({"finnish-annotations", "finnish-images"})),

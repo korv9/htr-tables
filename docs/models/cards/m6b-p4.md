@@ -38,3 +38,7 @@ Five outer folds of the training split, 855 printed and 397 hand-drawn pages. Pr
 - **Experiment and commit references:** [0021](../../experiments/0021-table-division.md), [0022](../../experiments/0022-division-errors.md), Sprint 1.5.4, [ADR 0020](../../adr/0020-divide-by-whole-hypotheses.md).
 - **Model-selection decision:** **Incumbent** by the owner's decision. It came first by the frozen order, which had a flaw; it is not shown to be better than P3.
 - **Lessons learned:** It is as good as being told the true number of tables. The rest lies elsewhere.
+
+## The mean of five networks
+
+Added 2026-12-24 for the final test. The maps of the five networks are averaged and read with one set of settings (`benchmark/v2/system.json`); nothing was trained. On the 188 development pages: F1 0.920 printed and 0.937 hand-drawn, whole pages 68% and 46% ([0044](../../experiments/0044-rehearsal-of-the-final-test.md)). Not comparable with the numbers above, which come from other pages and single networks.

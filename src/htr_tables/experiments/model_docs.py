@@ -228,6 +228,23 @@ def table_of_trust() -> str:
     return "\n".join(lines)
 
 
+def table_of_review() -> str:
+    """Orders for checking dates, protocol IR-1."""
+    found = json.loads(Path("benchmark/impact-review-v1.json").read_text("utf-8"))
+    sets = {"register": "All", "register, silent": "Silent", "swedish": "Swedish"}
+    lines = ["| Order | " + " | ".join(f"{t}, {q}%" for t in sets.values() for q in (10, 20))
+             + " |", "|---|" + 6 * "---|"]  # fmt: skip
+    for s, name in {"B1": "Confidence", "B1+": "Confidence with the rule", "B6": "B6",
+                    "B7": "B7", "B8": "Oracle"}.items():  # fmt: skip
+        cells = []
+        for k in sets:
+            row = found[k]["strategies"].get(s)
+            for q in ("0.1", "0.2"):
+                cells.append(f"{100 * row['budgets'][q]['share found'][0]:.1f}" if row else "–")
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    return "Consequential errors found, %.\n\n" + "\n".join(lines)
+
+
 def table_of_ledger() -> str:
     """v1 to v3 of the reader made for the ward ledger. Another kind of truth than all above."""
     found = json.loads(Path("benchmark/recovered-1.5.8.json").read_text("utf-8"))["ledger 07393"]
@@ -269,6 +286,80 @@ def table_of_readers(folder: str = "cards/") -> str:
     return "\n".join(lines)
 
 
+def table_of_dates(folder: str = "cards/") -> str:
+    """Readers on whole dates of two datasets, side by side and never averaged."""
+    found = json.loads(Path("benchmark/dates-1.5.10.json").read_text("utf-8"))
+
+    def share(v: list[float]) -> str:
+        return f"{100 * v[0]:.1f}% [{100 * v[1]:.1f}, {100 * v[2]:.1f}]"
+
+    lines = ["| Reader | Swedish dates right (DARE) | Characters / digits wrong | "
+             "Finnish dates right (folds 2 and 3, `oracle` cells) | Characters / digits wrong | "
+             "$ per 1,000 Swedish cells, L4, loading left out |",
+             "|---|---|---|---|---|---:|"]  # fmt: skip
+    for name, (card, _, _) in TEXT.items():
+        cells = [f"[{name}]({folder}{card}.md)"]
+        for part in ("swedish", "finnish"):
+            one = found[part][name]
+            wrong = (one["character error rate"], one["digit error rate"])
+            cells += [share(one["date"]), " / ".join(f"{100 * v:.1f}%" for v in wrong)]
+        cells.append(f"{found['cost'][name]['dollars per 1,000 cells, loading left out']:.4f}")
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def table_of_guided(folder: str = "cards/") -> str:
+    """Readers that may write dates only, beside themselves as published."""
+    found = json.loads(Path("benchmark/dates-layout-v1.json").read_text("utf-8"))
+
+    def share(part: str, name: str) -> str:
+        v = found[part]["ways"].get(name, {}).get("date")
+        return f"{100 * v[0]:.1f}% [{100 * v[1]:.1f}, {100 * v[2]:.1f}]" if v else "not read"
+
+    lines = ["| Reader | Swedish, as published | Swedish, guided | Finnish, as published | "
+             "Finnish, guided |", "|---|---|---|---|---|"]  # fmt: skip
+    for name in ("fin", "lion", "tab"):
+        cells = [f"[{name}]({folder}read-{name}.md)"]
+        cells += [share(part, f"{name}, {way}") for part in ("swedish", "finnish")
+                  for way in ("plain", "lower, guided")]  # fmt: skip
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def table_of_tuned(folder: str = "cards/") -> str:
+    """`fin` as published, trained on Finnish dates, and half-way between."""
+    found = json.loads(Path("benchmark/tuning-v2.json").read_text("utf-8"))
+    names = {"published": f"[fin]({folder}read-fin.md), as published",
+             "decoder": f"[fin-dates]({folder}read-fin-dates.md), trained",
+             "decoder, half": f"[fin-dates]({folder}read-fin-dates.md), half-way",
+             "whole": f"[fin-dates]({folder}read-fin-dates.md), all weights trained"}  # fmt: skip
+    lines = ["| Reader | Finnish, plain | Finnish, guided | Swedish, plain | Swedish, guided |",
+             "|---|---|---|---|---|"]  # fmt: skip
+    for arm, name in names.items():
+        cells = [name]
+        for part in ("finnish", "swedish"):
+            for way in ("plain", "guided"):
+                v = [100 * x for x in found[part]["arms"][f"{arm}, {way}"]["date"]]
+                cells.append(f"{v[0]:.1f}% [{v[1]:.1f}, {v[2]:.1f}]")
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def table_of_codes() -> str:
+    """Strikes with the right HISCO code, on correct and on spoiled titles."""
+    found = json.loads(Path("benchmark/occupations-v1.json").read_text("utf-8"))
+    rows = [("correct text", {d: found["correct text"]["flat"][d[0]]
+                              for d in ("5 digits", "1 digit")})]  # fmt: skip
+    rows += [
+        (f"{100 * float(k):g}% (simulated)", v) for k, v in found["simulated"]["as read"].items()
+    ]
+    lines = ["| Letters wrong | 5 digits right | 1 digit right |", "|---|---|---|"]
+    for name, row in rows:
+        cells = ["{:.1f}% [{:.1f}, {:.1f}]".format(*row[d]) for d in ("5 digits", "1 digit")]
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def pilot(name: str) -> dict[str, Any]:
     result: dict[str, Any] = read("1.5.2")["means on fold 3"][name]
     return result
@@ -299,7 +390,10 @@ def parts() -> dict[Path, dict[str, str]]:
     result = {
         DOCS / "model-registry.md": {"registry": registry(), "rows": table_of_rows(),
                                      "rows-pilot": table_of_row_pilot(),
-                                     "readers": table_of_readers()},
+                                     "readers": table_of_readers(),
+                                     "dates": table_of_dates(),
+                                     "guided": table_of_guided(),
+                                     "tuned": table_of_tuned()},
         DOCS / "model-comparison.md": {"methods": table_of_methods(), "errors": table_of_errors(),
                                        "costs": table_of_costs()},
     }  # fmt: skip
@@ -309,8 +403,18 @@ def parts() -> dict[Path, dict[str, str]]:
         result[DOCS / "cards" / f"{card}.md"] = {"results": table_of_rows(card)}
     result[DOCS / "cards" / "rows-r4.md"] = {"results": table_of_row_pilot("rows-r4")}
     for card, _, _ in TEXT.values():
-        result[DOCS / "cards" / f"{card}.md"] = {"results": table_of_readers("")}
+        result[DOCS / "cards" / f"{card}.md"] = {
+            "results": table_of_readers(""), "dates": table_of_dates("")}  # fmt: skip
+    for name in ("fin", "lion", "tab"):
+        card_ = DOCS / "cards" / f"read-{name}.md"
+        result[card_] = {
+            **result.get(card_, {}),
+            "results" if name == "tab" else "guided": table_of_guided(""),
+        }
+    result[DOCS / "cards" / "read-fin-dates.md"] = {"results": table_of_tuned("")}
     result[DOCS / "cards" / "cell-trust.md"] = {"results": table_of_trust()}
+    result[DOCS / "cards" / "occ-canine.md"] = {"results": table_of_codes()}
+    result[DOCS / "cards" / "review-risk.md"] = {"results": table_of_review()}
     result[DOCS / "cards" / "ledger-v3.md"] = {"results": table_of_ledger()}
     return result
 

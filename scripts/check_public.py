@@ -2,7 +2,7 @@
 
 Looks at tracked files and at untracked files that are not ignored. Standard library only.
 It cannot see whether a figure shows a restricted page, so every image must be listed with its
-source in docs/figures/README.md, and a person must have looked at it.
+source in the README named in `PICTURES`, and somebody must have looked at it.
 
 Usage: python scripts/check_public.py
 """
@@ -21,6 +21,9 @@ DATA = {
     *(".npz", ".npy", ".pt", ".pth", ".ckpt", ".onnx", ".safetensors", ".pkl", ".parquet"),
     *(".arrow", ".lance", ".zip", ".gz", ".tar", ".7z", ".xml", ".xlsx", ".sqlite", ".db"),
 }
+# Folders of pictures, each with the file that must name every picture in it and its source.
+PICTURES = {"docs/figures": "docs/figures/README.md",
+            "results/rotemansarkivet/images": "results/rotemansarkivet/README.md"}  # fmt: skip
 PRIVATE_FOLDERS = {"data", "runs", "models", "restricted", ".venv", "tmp"}
 PATTERNS = {
     "absolute local path": re.compile(
@@ -48,8 +51,8 @@ def candidates(root: Path) -> list[str]:
 
 def check(root: Path, names: list[str]) -> list[str]:
     errors = []
-    manifest = root / "docs" / "figures" / "README.md"
-    listed = manifest.read_text(encoding="utf-8") if manifest.is_file() else ""
+    listed = {folder: (root / file).read_text(encoding="utf-8") if (root / file).is_file() else ""
+              for folder, file in PICTURES.items()}  # fmt: skip
     for name in names:
         path = PurePosixPath(name)
         suffix = path.suffix.lower()
@@ -60,10 +63,11 @@ def check(root: Path, names: list[str]) -> list[str]:
             errors.append(f"{name}: in a folder that must stay local")
         if suffix in DATA:
             errors.append(f"{name}: data or model file")
-        if suffix in IMAGES and path.parent != PurePosixPath("docs/figures"):
+        folder = path.parent.as_posix()
+        if suffix in IMAGES and folder not in PICTURES:
             errors.append(f"{name}: image outside docs/figures/")
-        elif suffix in IMAGES and f"`{path.name}`" not in listed:
-            errors.append(f"{name}: image not listed in docs/figures/README.md")
+        elif suffix in IMAGES and f"`{path.name}`" not in listed[folder]:
+            errors.append(f"{name}: image not listed in {PICTURES[folder]}")
         raw = (root / name).read_bytes()
         if len(raw) > MAX_BYTES:
             errors.append(f"{name}: larger than {MAX_BYTES} bytes")

@@ -48,6 +48,7 @@ Not added: pre-commit hooks. HTRflow stays outside, in an environment of its own
 - **CI** (`.github/workflows/ci.yml`) runs `full` on Linux for pull requests and pushes to `main`, with the locked packages, reading rights only, and no secret.
 - Mark a test `slow` when it takes more than half a second, and `regression` when it guards tracked results.
 - Verification needs no dataset, GPU or model. After `uv sync` and one build it also runs offline: set `UV_OFFLINE=1`.
+- Figures lie in `docs/figures/`, scans of the open ledger in `results/rotemansarkivet/images/`, and no picture anywhere else.
 - The publication check needs a Git repository, because Git decides what is tracked. It cannot tell what a figure shows, so list each figure in [docs/figures/README.md](figures/README.md) after looking at it.
 - Real-data experiments have their own commands and never run inside `verify.py`.
 

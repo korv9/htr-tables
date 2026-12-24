@@ -65,9 +65,9 @@ def test_pages_stay_whole():
     assert [sum(len(p) for _, p in part) for part in parts] == [20, 20, 10]
 
 
-def test_reading_is_limited_to_europe_and_to_two_dollars():
+def test_reading_is_limited_to_europe_and_to_its_budget():
     assert TASKS["read-cells"].needs & cloud_data.EUROPE
-    assert cloud_cost.limit_of("read-formal-lion-modal-gpu-12345678") == (2.0, ("read-",))
+    assert cloud_cost.limit_of("read-formal-lion-modal-gpu-12345678") == (6.0, ("read-",))
 
 
 def test_greedy_ctc():

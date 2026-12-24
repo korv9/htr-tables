@@ -1,0 +1,1440 @@
+level_1,level_2,level_3,level_4,level_5,level_6,value,low_95,high_95
+questions,Q5,question,,,,moved October to December,,
+questions,Q5,records,,,,2408,,
+questions,Q5,groups,,,,56,,
+questions,Q5,reference,,,,1084,,
+questions,Q5,without review,,,,661,,
+questions,Q5,off without review,,,,0.1757,0.1125,0.2673
+questions,Q5,budgets,0.05,B1,off,0.1507,0.0978,0.2287
+questions,Q5,budgets,0.05,B1,answer,721,,
+questions,Q5,budgets,0.05,B1,letters left,0.7876,,
+questions,Q5,budgets,0.05,B1,less than B6 by,-0.0004,-0.0027,0.0014
+questions,Q5,budgets,0.05,B1+,off,0.1503,0.0975,0.2284
+questions,Q5,budgets,0.05,B1+,answer,722,,
+questions,Q5,budgets,0.05,B1+,letters left,0.7856,,
+questions,Q5,budgets,0.05,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q5,budgets,0.05,B5,off,0.1503,0.0975,0.2284
+questions,Q5,budgets,0.05,B5,answer,722,,
+questions,Q5,budgets,0.05,B5,letters left,0.7856,,
+questions,Q5,budgets,0.05,B5,less than B6 by,0.0,0.0,0.0
+questions,Q5,budgets,0.05,B6,off,0.1503,0.0975,0.2284
+questions,Q5,budgets,0.05,B6,answer,722,,
+questions,Q5,budgets,0.05,B6,letters left,0.7856,,
+questions,Q5,budgets,0.05,B6,less than B6 by,0.0,0.0,0.0
+questions,Q5,budgets,0.05,B7,off,0.1524,0.0986,0.232
+questions,Q5,budgets,0.05,B7,answer,717,,
+questions,Q5,budgets,0.05,B7,letters left,0.7774,,
+questions,Q5,budgets,0.05,B7,less than B6 by,-0.0021,-0.0085,0.004
+questions,Q5,budgets,0.05,aimed at Q5,off,0.1383,0.0863,0.2167
+questions,Q5,budgets,0.05,aimed at Q5,answer,751,,
+questions,Q5,budgets,0.05,aimed at Q5,letters left,0.8262,,
+questions,Q5,budgets,0.05,aimed at Q5,less than B6 by,0.012,-0.0065,0.0398
+questions,Q5,budgets,0.05,B0,off,0.1668,0.1636,0.1699
+questions,Q5,budgets,0.1,B1,off,0.1333,0.0856,0.2039
+questions,Q5,budgets,0.1,B1,answer,763,,
+questions,Q5,budgets,0.1,B1,letters left,0.6785,,
+questions,Q5,budgets,0.1,B1,less than B6 by,-0.0046,-0.0119,0.0012
+questions,Q5,budgets,0.1,B1+,off,0.1287,0.0823,0.1997
+questions,Q5,budgets,0.1,B1+,answer,774,,
+questions,Q5,budgets,0.1,B1+,letters left,0.6423,,
+questions,Q5,budgets,0.1,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q5,budgets,0.1,B5,off,0.1287,0.0823,0.1997
+questions,Q5,budgets,0.1,B5,answer,774,,
+questions,Q5,budgets,0.1,B5,letters left,0.6423,,
+questions,Q5,budgets,0.1,B5,less than B6 by,0.0,0.0,0.0
+questions,Q5,budgets,0.1,B6,off,0.1287,0.0823,0.1997
+questions,Q5,budgets,0.1,B6,answer,774,,
+questions,Q5,budgets,0.1,B6,letters left,0.6423,,
+questions,Q5,budgets,0.1,B6,less than B6 by,0.0,0.0,0.0
+questions,Q5,budgets,0.1,B7,off,0.1362,0.0885,0.2071
+questions,Q5,budgets,0.1,B7,answer,756,,
+questions,Q5,budgets,0.1,B7,letters left,0.6355,,
+questions,Q5,budgets,0.1,B7,less than B6 by,-0.0075,-0.0209,0.0062
+questions,Q5,budgets,0.1,aimed at Q5,off,0.1071,0.0696,0.1656
+questions,Q5,budgets,0.1,aimed at Q5,answer,826,,
+questions,Q5,budgets,0.1,aimed at Q5,letters left,0.6938,,
+questions,Q5,budgets,0.1,aimed at Q5,less than B6 by,0.0216,0.0026,0.0517
+questions,Q5,budgets,0.1,B0,off,0.1579,0.1532,0.162
+questions,Q5,budgets,0.2,B1,off,0.1026,0.0652,0.1571
+questions,Q5,budgets,0.2,B1,answer,837,,
+questions,Q5,budgets,0.2,B1,letters left,0.5176,,
+questions,Q5,budgets,0.2,B1,less than B6 by,-0.0145,-0.0327,-0.0011
+questions,Q5,budgets,0.2,B1+,off,0.088,0.0523,0.1431
+questions,Q5,budgets,0.2,B1+,answer,872,,
+questions,Q5,budgets,0.2,B1+,letters left,0.3696,,
+questions,Q5,budgets,0.2,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q5,budgets,0.2,B5,off,0.088,0.0523,0.1431
+questions,Q5,budgets,0.2,B5,answer,872,,
+questions,Q5,budgets,0.2,B5,letters left,0.3696,,
+questions,Q5,budgets,0.2,B5,less than B6 by,0.0,0.0,0.0
+questions,Q5,budgets,0.2,B6,off,0.088,0.0523,0.1431
+questions,Q5,budgets,0.2,B6,answer,872,,
+questions,Q5,budgets,0.2,B6,letters left,0.3696,,
+questions,Q5,budgets,0.2,B6,less than B6 by,0.0,0.0,0.0
+questions,Q5,budgets,0.2,B7,off,0.0947,0.057,0.1529
+questions,Q5,budgets,0.2,B7,answer,856,,
+questions,Q5,budgets,0.2,B7,letters left,0.3411,,
+questions,Q5,budgets,0.2,B7,less than B6 by,-0.0066,-0.0189,0.0011
+questions,Q5,budgets,0.2,aimed at Q5,off,0.0635,0.0415,0.098
+questions,Q5,budgets,0.2,aimed at Q5,answer,931,,
+questions,Q5,budgets,0.2,aimed at Q5,letters left,0.5132,,
+questions,Q5,budgets,0.2,aimed at Q5,less than B6 by,0.0245,0.0053,0.0545
+questions,Q5,budgets,0.2,B0,off,0.1405,0.1341,0.147
+questions,Q5,budgets,0.3,B1,off,0.0756,0.0466,0.1187
+questions,Q5,budgets,0.3,B1,answer,902,,
+questions,Q5,budgets,0.3,B1,letters left,0.4018,,
+questions,Q5,budgets,0.3,B1,less than B6 by,-0.0137,-0.0376,0.0021
+questions,Q5,budgets,0.3,B1+,off,0.0631,0.0367,0.1047
+questions,Q5,budgets,0.3,B1+,answer,932,,
+questions,Q5,budgets,0.3,B1+,letters left,0.1745,,
+questions,Q5,budgets,0.3,B1+,less than B6 by,-0.0013,-0.0134,0.0076
+questions,Q5,budgets,0.3,B5,off,0.059,0.032,0.1015
+questions,Q5,budgets,0.3,B5,answer,942,,
+questions,Q5,budgets,0.3,B5,letters left,0.1762,,
+questions,Q5,budgets,0.3,B5,less than B6 by,0.0029,-0.0083,0.0103
+questions,Q5,budgets,0.3,B6,off,0.0619,0.0357,0.1053
+questions,Q5,budgets,0.3,B6,answer,935,,
+questions,Q5,budgets,0.3,B6,letters left,0.1785,,
+questions,Q5,budgets,0.3,B6,less than B6 by,0.0,0.0,0.0
+questions,Q5,budgets,0.3,B7,off,0.0627,0.0362,0.1043
+questions,Q5,budgets,0.3,B7,answer,933,,
+questions,Q5,budgets,0.3,B7,letters left,0.1907,,
+questions,Q5,budgets,0.3,B7,less than B6 by,-0.0008,-0.0087,0.008
+questions,Q5,budgets,0.3,aimed at Q5,off,0.0378,0.0238,0.0596
+questions,Q5,budgets,0.3,aimed at Q5,answer,993,,
+questions,Q5,budgets,0.3,aimed at Q5,letters left,0.4306,,
+questions,Q5,budgets,0.3,aimed at Q5,less than B6 by,0.0241,0.0091,0.0481
+questions,Q5,budgets,0.3,B0,off,0.1233,0.1152,0.1316
+questions,Q5,wrongly counted,,,,4,,
+questions,Q5,wrongly left out,,,,427,,
+questions,Q5,estimated,0.05,repair by B6,,0.1503,,
+questions,Q5,estimated,0.05,even chances,,0.0371,,
+questions,Q5,estimated,0.05,"even chances, bias",,-0.0008,,
+questions,Q5,estimated,0.05,chances by risk,,0.0348,,
+questions,Q5,estimated,0.05,"chances by risk, bias",,-0.0016,,
+questions,Q5,estimated,0.05,repair at random,,0.167,,
+questions,Q5,estimated,0.1,repair by B6,,0.1287,,
+questions,Q5,estimated,0.1,even chances,,0.0261,,
+questions,Q5,estimated,0.1,"even chances, bias",,-0.0001,,
+questions,Q5,estimated,0.1,chances by risk,,0.0233,,
+questions,Q5,estimated,0.1,"chances by risk, bias",,0.0001,,
+questions,Q5,estimated,0.1,repair at random,,0.1581,,
+questions,Q5,estimated,0.2,repair by B6,,0.088,,
+questions,Q5,estimated,0.2,even chances,,0.0175,,
+questions,Q5,estimated,0.2,"even chances, bias",,0.0004,,
+questions,Q5,estimated,0.2,chances by risk,,0.0152,,
+questions,Q5,estimated,0.2,"chances by risk, bias",,-0.0004,,
+questions,Q5,estimated,0.2,repair at random,,0.1406,,
+questions,Q6,question,,,,moves by month,,
+questions,Q6,records,,,,2408,,
+questions,Q6,groups,,,,56,,
+questions,Q6,reference,,,,"[194, 149, 169, 190, 121, 132, 124, 128, 117, 213, 542, 329]",,
+questions,Q6,without review,,,,"[120, 98, 134, 173, 86, 61, 82, 93, 84, 167, 277, 217]",,
+questions,Q6,off without review,,,,0.0734,0.0634,0.1226
+questions,Q6,budgets,0.05,B1,off,0.0601,0.052,0.0995
+questions,Q6,budgets,0.05,B1,answer,"[125, 104, 137, 178, 90, 74, 91, 95, 91, 173, 318, 230]",,
+questions,Q6,budgets,0.05,B1,letters left,0.7876,,
+questions,Q6,budgets,0.05,B1,less than B6 by,-0.0,-0.0023,0.003
+questions,Q6,budgets,0.05,B1,Wasserstein,0.2059,,
+questions,Q6,budgets,0.05,B1,Jensen-Shannon,0.0027,,
+questions,Q6,budgets,0.05,B1+,off,0.0601,0.0517,0.1007
+questions,Q6,budgets,0.05,B1+,answer,"[127, 104, 137, 179, 92, 74, 91, 94, 92, 173, 318, 231]",,
+questions,Q6,budgets,0.05,B1+,letters left,0.7856,,
+questions,Q6,budgets,0.05,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q6,budgets,0.05,B1+,Wasserstein,0.2115,,
+questions,Q6,budgets,0.05,B1+,Jensen-Shannon,0.0027,,
+questions,Q6,budgets,0.05,B5,off,0.0601,0.0517,0.1007
+questions,Q6,budgets,0.05,B5,answer,"[127, 104, 137, 179, 92, 74, 91, 94, 92, 173, 318, 231]",,
+questions,Q6,budgets,0.05,B5,letters left,0.7856,,
+questions,Q6,budgets,0.05,B5,less than B6 by,0.0,0.0,0.0
+questions,Q6,budgets,0.05,B5,Wasserstein,0.2115,,
+questions,Q6,budgets,0.05,B5,Jensen-Shannon,0.0027,,
+questions,Q6,budgets,0.05,B6,off,0.0601,0.0517,0.1007
+questions,Q6,budgets,0.05,B6,answer,"[127, 104, 137, 179, 92, 74, 91, 94, 92, 173, 318, 231]",,
+questions,Q6,budgets,0.05,B6,letters left,0.7856,,
+questions,Q6,budgets,0.05,B6,less than B6 by,0.0,0.0,0.0
+questions,Q6,budgets,0.05,B6,Wasserstein,0.2115,,
+questions,Q6,budgets,0.05,B6,Jensen-Shannon,0.0027,,
+questions,Q6,budgets,0.05,B7,off,0.0637,0.0563,0.1064
+questions,Q6,budgets,0.05,B7,answer,"[127, 104, 145, 178, 93, 73, 88, 94, 93, 173, 311, 233]",,
+questions,Q6,budgets,0.05,B7,letters left,0.7774,,
+questions,Q6,budgets,0.05,B7,less than B6 by,-0.0036,-0.0117,0.0015
+questions,Q6,budgets,0.05,B7,Wasserstein,0.2384,,
+questions,Q6,budgets,0.05,B7,Jensen-Shannon,0.0032,,
+questions,Q6,budgets,0.05,aimed at Q5,off,0.0591,0.0505,0.0972
+questions,Q6,budgets,0.05,aimed at Q5,answer,"[134, 100, 136, 174, 88, 66, 85, 93, 85, 176, 325, 250]",,
+questions,Q6,budgets,0.05,aimed at Q5,letters left,0.8262,,
+questions,Q6,budgets,0.05,aimed at Q5,less than B6 by,0.001,-0.0124,0.0188
+questions,Q6,budgets,0.05,aimed at Q5,Wasserstein,0.1427,,
+questions,Q6,budgets,0.05,aimed at Q5,Jensen-Shannon,0.0027,,
+questions,Q6,budgets,0.05,B0,off,0.0691,0.0653,0.0726
+questions,Q6,budgets,0.1,B1,off,0.05,0.0442,0.085
+questions,Q6,budgets,0.1,B1,answer,"[136, 107, 140, 179, 94, 77, 92, 97, 95, 177, 347, 239]",,
+questions,Q6,budgets,0.1,B1,letters left,0.6785,,
+questions,Q6,budgets,0.1,B1,less than B6 by,0.0027,-0.0055,0.0096
+questions,Q6,budgets,0.1,B1,Wasserstein,0.1673,,
+questions,Q6,budgets,0.1,B1,Jensen-Shannon,0.0019,,
+questions,Q6,budgets,0.1,B1+,off,0.0527,0.0462,0.0868
+questions,Q6,budgets,0.1,B1+,answer,"[140, 116, 144, 188, 101, 78, 95, 97, 100, 177, 351, 246]",,
+questions,Q6,budgets,0.1,B1+,letters left,0.6423,,
+questions,Q6,budgets,0.1,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q6,budgets,0.1,B1+,Wasserstein,0.2082,,
+questions,Q6,budgets,0.1,B1+,Jensen-Shannon,0.0022,,
+questions,Q6,budgets,0.1,B5,off,0.0527,0.0462,0.0868
+questions,Q6,budgets,0.1,B5,answer,"[140, 116, 144, 188, 101, 78, 95, 97, 100, 177, 351, 246]",,
+questions,Q6,budgets,0.1,B5,letters left,0.6423,,
+questions,Q6,budgets,0.1,B5,less than B6 by,0.0,0.0,0.0
+questions,Q6,budgets,0.1,B5,Wasserstein,0.2082,,
+questions,Q6,budgets,0.1,B5,Jensen-Shannon,0.0022,,
+questions,Q6,budgets,0.1,B6,off,0.0527,0.0462,0.0868
+questions,Q6,budgets,0.1,B6,answer,"[140, 116, 144, 188, 101, 78, 95, 97, 100, 177, 351, 246]",,
+questions,Q6,budgets,0.1,B6,letters left,0.6423,,
+questions,Q6,budgets,0.1,B6,less than B6 by,0.0,0.0,0.0
+questions,Q6,budgets,0.1,B6,Wasserstein,0.2082,,
+questions,Q6,budgets,0.1,B6,Jensen-Shannon,0.0022,,
+questions,Q6,budgets,0.1,B7,off,0.0599,0.052,0.0993
+questions,Q6,budgets,0.1,B7,answer,"[150, 113, 153, 192, 106, 80, 94, 96, 93, 180, 333, 243]",,
+questions,Q6,budgets,0.1,B7,letters left,0.6355,,
+questions,Q6,budgets,0.1,B7,less than B6 by,-0.0072,-0.0218,0.0026
+questions,Q6,budgets,0.1,B7,Wasserstein,0.3023,,
+questions,Q6,budgets,0.1,B7,Jensen-Shannon,0.003,,
+questions,Q6,budgets,0.1,aimed at Q5,off,0.0483,0.0398,0.0762
+questions,Q6,budgets,0.1,aimed at Q5,answer,"[135, 103, 138, 171, 94, 69, 89, 93, 89, 180, 376, 270]",,
+questions,Q6,budgets,0.1,aimed at Q5,letters left,0.6938,,
+questions,Q6,budgets,0.1,aimed at Q5,less than B6 by,0.0044,-0.0094,0.028
+questions,Q6,budgets,0.1,aimed at Q5,Wasserstein,0.0864,,
+questions,Q6,budgets,0.1,aimed at Q5,Jensen-Shannon,0.0018,,
+questions,Q6,budgets,0.1,B0,off,0.0644,0.0591,0.0698
+questions,Q6,budgets,0.2,B1,off,0.0402,0.0335,0.0656
+questions,Q6,budgets,0.2,B1,answer,"[149, 118, 143, 181, 103, 79, 99, 104, 105, 188, 391, 258]",,
+questions,Q6,budgets,0.2,B1,letters left,0.5176,,
+questions,Q6,budgets,0.2,B1,less than B6 by,0.0069,-0.0066,0.02
+questions,Q6,budgets,0.2,B1,Wasserstein,0.1037,,
+questions,Q6,budgets,0.2,B1,Jensen-Shannon,0.0014,,
+questions,Q6,budgets,0.2,B1+,off,0.0471,0.0397,0.0726
+questions,Q6,budgets,0.2,B1+,answer,"[170, 131, 163, 211, 115, 84, 106, 112, 110, 189, 405, 278]",,
+questions,Q6,budgets,0.2,B1+,letters left,0.3696,,
+questions,Q6,budgets,0.2,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q6,budgets,0.2,B1+,Wasserstein,0.2275,,
+questions,Q6,budgets,0.2,B1+,Jensen-Shannon,0.0021,,
+questions,Q6,budgets,0.2,B5,off,0.0471,0.0397,0.0726
+questions,Q6,budgets,0.2,B5,answer,"[170, 131, 163, 211, 115, 84, 106, 112, 110, 189, 405, 278]",,
+questions,Q6,budgets,0.2,B5,letters left,0.3696,,
+questions,Q6,budgets,0.2,B5,less than B6 by,0.0,0.0,0.0
+questions,Q6,budgets,0.2,B5,Wasserstein,0.2275,,
+questions,Q6,budgets,0.2,B5,Jensen-Shannon,0.0021,,
+questions,Q6,budgets,0.2,B6,off,0.0471,0.0397,0.0726
+questions,Q6,budgets,0.2,B6,answer,"[170, 131, 163, 211, 115, 84, 106, 112, 110, 189, 405, 278]",,
+questions,Q6,budgets,0.2,B6,letters left,0.3696,,
+questions,Q6,budgets,0.2,B6,less than B6 by,0.0,0.0,0.0
+questions,Q6,budgets,0.2,B6,Wasserstein,0.2275,,
+questions,Q6,budgets,0.2,B6,Jensen-Shannon,0.0021,,
+questions,Q6,budgets,0.2,B7,off,0.0559,0.0485,0.0833
+questions,Q6,budgets,0.2,B7,answer,"[173, 131, 166, 224, 122, 90, 101, 107, 104, 189, 394, 273]",,
+questions,Q6,budgets,0.2,B7,letters left,0.3411,,
+questions,Q6,budgets,0.2,B7,less than B6 by,-0.0088,-0.0208,0.0004
+questions,Q6,budgets,0.2,B7,Wasserstein,0.3118,,
+questions,Q6,budgets,0.2,B7,Jensen-Shannon,0.0026,,
+questions,Q6,budgets,0.2,aimed at Q5,off,0.0387,0.0319,0.0625
+questions,Q6,budgets,0.2,aimed at Q5,answer,"[140, 108, 141, 174, 96, 74, 98, 98, 93, 194, 450, 287]",,
+questions,Q6,budgets,0.2,aimed at Q5,letters left,0.5132,,
+questions,Q6,budgets,0.2,aimed at Q5,less than B6 by,0.0084,-0.0132,0.0342
+questions,Q6,budgets,0.2,aimed at Q5,Wasserstein,0.1673,,
+questions,Q6,budgets,0.2,aimed at Q5,Jensen-Shannon,0.0015,,
+questions,Q6,budgets,0.2,B0,off,0.0557,0.0475,0.0635
+questions,Q6,budgets,0.3,B1,off,0.0271,0.0207,0.0471
+questions,Q6,budgets,0.3,B1,answer,"[155, 123, 151, 176, 103, 82, 101, 109, 107, 191, 437, 274]",,
+questions,Q6,budgets,0.3,B1,letters left,0.4018,,
+questions,Q6,budgets,0.3,B1,less than B6 by,0.0168,-0.0006,0.0313
+questions,Q6,budgets,0.3,B1,Wasserstein,0.0493,,
+questions,Q6,budgets,0.3,B1,Jensen-Shannon,0.0008,,
+questions,Q6,budgets,0.3,B1+,off,0.044,0.034,0.0622
+questions,Q6,budgets,0.3,B1+,answer,"[189, 139, 170, 215, 124, 92, 107, 114, 114, 197, 447, 288]",,
+questions,Q6,budgets,0.3,B1+,letters left,0.1745,,
+questions,Q6,budgets,0.3,B1+,less than B6 by,-0.0,-0.0089,0.0075
+questions,Q6,budgets,0.3,B1+,Wasserstein,0.2299,,
+questions,Q6,budgets,0.3,B1+,Jensen-Shannon,0.0015,,
+questions,Q6,budgets,0.3,B5,off,0.0392,0.03,0.0577
+questions,Q6,budgets,0.3,B5,answer,"[189, 140, 171, 209, 121, 90, 108, 114, 113, 195, 460, 287]",,
+questions,Q6,budgets,0.3,B5,letters left,0.1762,,
+questions,Q6,budgets,0.3,B5,less than B6 by,0.0047,-0.0031,0.0111
+questions,Q6,budgets,0.3,B5,Wasserstein,0.2046,,
+questions,Q6,budgets,0.3,B5,Jensen-Shannon,0.0013,,
+questions,Q6,budgets,0.3,B6,off,0.0439,0.0329,0.064
+questions,Q6,budgets,0.3,B6,answer,"[193, 141, 176, 218, 121, 92, 107, 114, 109, 194, 452, 289]",,
+questions,Q6,budgets,0.3,B6,letters left,0.1785,,
+questions,Q6,budgets,0.3,B6,less than B6 by,0.0,0.0,0.0
+questions,Q6,budgets,0.3,B6,Wasserstein,0.2562,,
+questions,Q6,budgets,0.3,B6,Jensen-Shannon,0.0016,,
+questions,Q6,budgets,0.3,B7,off,0.0434,0.0339,0.0646
+questions,Q6,budgets,0.3,B7,answer,"[190, 140, 173, 224, 121, 100, 106, 114, 112, 193, 446, 294]",,
+questions,Q6,budgets,0.3,B7,letters left,0.1907,,
+questions,Q6,budgets,0.3,B7,less than B6 by,0.0005,-0.0069,0.0064
+questions,Q6,budgets,0.3,B7,Wasserstein,0.2512,,
+questions,Q6,budgets,0.3,B7,Jensen-Shannon,0.0015,,
+questions,Q6,budgets,0.3,aimed at Q5,off,0.0459,0.0292,0.0683
+questions,Q6,budgets,0.3,aimed at Q5,answer,"[142, 109, 140, 166, 95, 74, 99, 100, 98, 198, 495, 300]",,
+questions,Q6,budgets,0.3,aimed at Q5,letters left,0.4306,,
+questions,Q6,budgets,0.3,aimed at Q5,less than B6 by,-0.0019,-0.024,0.0249
+questions,Q6,budgets,0.3,aimed at Q5,Wasserstein,0.2853,,
+questions,Q6,budgets,0.3,aimed at Q5,Jensen-Shannon,0.0018,,
+questions,Q6,budgets,0.3,B0,off,0.0474,0.0399,0.0549
+questions,Q6,distances without review,Wasserstein,,,0.268,,
+questions,Q6,distances without review,Jensen-Shannon,,,0.0044,,
+questions,Q1,question,,,,born 1870 to 1879,,
+questions,Q1,records,,,,1460,,
+questions,Q1,groups,,,,29,,
+questions,Q1,reference,,,,321,,
+questions,Q1,without review,,,,214,,
+questions,Q1,off without review,,,,0.0733,0.0481,0.1046
+questions,Q1,budgets,0.05,B1,off,0.063,0.0411,0.0904
+questions,Q1,budgets,0.05,B1,answer,229,,
+questions,Q1,budgets,0.05,B1,letters left,0.7676,,
+questions,Q1,budgets,0.05,B1,less than B6 by,0.0021,-0.0012,0.0059
+questions,Q1,budgets,0.05,B1+,off,0.0651,0.0428,0.0926
+questions,Q1,budgets,0.05,B1+,answer,226,,
+questions,Q1,budgets,0.05,B1+,letters left,0.7562,,
+questions,Q1,budgets,0.05,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q1,budgets,0.05,B5,off,0.0651,0.0428,0.0926
+questions,Q1,budgets,0.05,B5,answer,226,,
+questions,Q1,budgets,0.05,B5,letters left,0.7562,,
+questions,Q1,budgets,0.05,B5,less than B6 by,0.0,0.0,0.0
+questions,Q1,budgets,0.05,B6,off,0.0651,0.0428,0.0926
+questions,Q1,budgets,0.05,B6,answer,226,,
+questions,Q1,budgets,0.05,B6,letters left,0.7562,,
+questions,Q1,budgets,0.05,B6,less than B6 by,0.0,0.0,0.0
+questions,Q1,budgets,0.05,B7,off,0.0637,0.0423,0.0891
+questions,Q1,budgets,0.05,B7,answer,228,,
+questions,Q1,budgets,0.05,B7,letters left,0.7477,,
+questions,Q1,budgets,0.05,B7,less than B6 by,0.0014,-0.0049,0.0091
+questions,Q1,budgets,0.05,aimed at Q1,off,0.0644,0.0394,0.0964
+questions,Q1,budgets,0.05,aimed at Q1,answer,227,,
+questions,Q1,budgets,0.05,aimed at Q1,letters left,0.9682,,
+questions,Q1,budgets,0.05,aimed at Q1,less than B6 by,0.0007,-0.0094,0.0094
+questions,Q1,budgets,0.05,aimed at Q2,off,0.0712,0.0467,0.1034
+questions,Q1,budgets,0.05,aimed at Q2,answer,217,,
+questions,Q1,budgets,0.05,aimed at Q2,letters left,0.8859,,
+questions,Q1,budgets,0.05,aimed at Q2,less than B6 by,-0.0062,-0.0139,0.0006
+questions,Q1,budgets,0.05,B0,off,0.0697,0.0664,0.0726
+questions,Q1,budgets,0.1,B1,off,0.0575,0.0353,0.0841
+questions,Q1,budgets,0.1,B1,answer,237,,
+questions,Q1,budgets,0.1,B1,letters left,0.6667,,
+questions,Q1,budgets,0.1,B1,less than B6 by,-0.0062,-0.0112,-0.0014
+questions,Q1,budgets,0.1,B1+,off,0.0514,0.0289,0.0786
+questions,Q1,budgets,0.1,B1+,answer,246,,
+questions,Q1,budgets,0.1,B1+,letters left,0.633,,
+questions,Q1,budgets,0.1,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q1,budgets,0.1,B5,off,0.0514,0.0289,0.0786
+questions,Q1,budgets,0.1,B5,answer,246,,
+questions,Q1,budgets,0.1,B5,letters left,0.633,,
+questions,Q1,budgets,0.1,B5,less than B6 by,0.0,0.0,0.0
+questions,Q1,budgets,0.1,B6,off,0.0514,0.0289,0.0786
+questions,Q1,budgets,0.1,B6,answer,246,,
+questions,Q1,budgets,0.1,B6,letters left,0.633,,
+questions,Q1,budgets,0.1,B6,less than B6 by,0.0,0.0,0.0
+questions,Q1,budgets,0.1,B7,off,0.0541,0.0344,0.0778
+questions,Q1,budgets,0.1,B7,answer,242,,
+questions,Q1,budgets,0.1,B7,letters left,0.5982,,
+questions,Q1,budgets,0.1,B7,less than B6 by,-0.0027,-0.0154,0.0122
+questions,Q1,budgets,0.1,aimed at Q1,off,0.0479,0.0275,0.0753
+questions,Q1,budgets,0.1,aimed at Q1,answer,251,,
+questions,Q1,budgets,0.1,aimed at Q1,letters left,0.9093,,
+questions,Q1,budgets,0.1,aimed at Q1,less than B6 by,0.0034,-0.0162,0.0254
+questions,Q1,budgets,0.1,aimed at Q2,off,0.0644,0.0403,0.0956
+questions,Q1,budgets,0.1,aimed at Q2,answer,227,,
+questions,Q1,budgets,0.1,aimed at Q2,letters left,0.7892,,
+questions,Q1,budgets,0.1,aimed at Q2,less than B6 by,-0.013,-0.0278,0.0022
+questions,Q1,budgets,0.1,B0,off,0.0661,0.0623,0.0699
+questions,Q1,budgets,0.2,B1,off,0.0418,0.0228,0.065
+questions,Q1,budgets,0.2,B1,answer,260,,
+questions,Q1,budgets,0.2,B1,letters left,0.5177,,
+questions,Q1,budgets,0.2,B1,less than B6 by,-0.0103,-0.0264,0.0029
+questions,Q1,budgets,0.2,B1+,off,0.0315,0.0133,0.0535
+questions,Q1,budgets,0.2,B1+,answer,275,,
+questions,Q1,budgets,0.2,B1+,letters left,0.3856,,
+questions,Q1,budgets,0.2,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q1,budgets,0.2,B5,off,0.0315,0.0133,0.0535
+questions,Q1,budgets,0.2,B5,answer,275,,
+questions,Q1,budgets,0.2,B5,letters left,0.3856,,
+questions,Q1,budgets,0.2,B5,less than B6 by,0.0,0.0,0.0
+questions,Q1,budgets,0.2,B6,off,0.0315,0.0133,0.0535
+questions,Q1,budgets,0.2,B6,answer,275,,
+questions,Q1,budgets,0.2,B6,letters left,0.3856,,
+questions,Q1,budgets,0.2,B6,less than B6 by,0.0,0.0,0.0
+questions,Q1,budgets,0.2,B7,off,0.0308,0.0138,0.0527
+questions,Q1,budgets,0.2,B7,answer,276,,
+questions,Q1,budgets,0.2,B7,letters left,0.3261,,
+questions,Q1,budgets,0.2,B7,less than B6 by,0.0007,-0.0061,0.0085
+questions,Q1,budgets,0.2,aimed at Q1,off,0.0322,0.0141,0.059
+questions,Q1,budgets,0.2,aimed at Q1,answer,274,,
+questions,Q1,budgets,0.2,aimed at Q1,letters left,0.7321,,
+questions,Q1,budgets,0.2,aimed at Q1,less than B6 by,-0.0007,-0.0292,0.0246
+questions,Q1,budgets,0.2,aimed at Q2,off,0.0486,0.0233,0.079
+questions,Q1,budgets,0.2,aimed at Q2,answer,250,,
+questions,Q1,budgets,0.2,aimed at Q2,letters left,0.5634,,
+questions,Q1,budgets,0.2,aimed at Q2,less than B6 by,-0.0171,-0.0397,0.0015
+questions,Q1,budgets,0.2,B0,off,0.0587,0.0537,0.0637
+questions,Q1,budgets,0.3,B1,off,0.0336,0.0161,0.0539
+questions,Q1,budgets,0.3,B1,answer,272,,
+questions,Q1,budgets,0.3,B1,letters left,0.4162,,
+questions,Q1,budgets,0.3,B1,less than B6 by,-0.013,-0.0353,0.0028
+questions,Q1,budgets,0.3,B1+,off,0.0178,0.0019,0.0372
+questions,Q1,budgets,0.3,B1+,answer,295,,
+questions,Q1,budgets,0.3,B1+,letters left,0.176,,
+questions,Q1,budgets,0.3,B1+,less than B6 by,0.0027,0.0,0.0056
+questions,Q1,budgets,0.3,B5,off,0.0192,0.0021,0.0402
+questions,Q1,budgets,0.3,B5,answer,293,,
+questions,Q1,budgets,0.3,B5,letters left,0.1766,,
+questions,Q1,budgets,0.3,B5,less than B6 by,0.0014,-0.0013,0.0037
+questions,Q1,budgets,0.3,B6,off,0.0205,0.0037,0.0408
+questions,Q1,budgets,0.3,B6,answer,291,,
+questions,Q1,budgets,0.3,B6,letters left,0.2048,,
+questions,Q1,budgets,0.3,B6,less than B6 by,0.0,0.0,0.0
+questions,Q1,budgets,0.3,B7,off,0.0205,0.0037,0.0401
+questions,Q1,budgets,0.3,B7,answer,291,,
+questions,Q1,budgets,0.3,B7,letters left,0.215,,
+questions,Q1,budgets,0.3,B7,less than B6 by,0.0,-0.0016,0.0024
+questions,Q1,budgets,0.3,aimed at Q1,off,0.0219,0.0053,0.0495
+questions,Q1,budgets,0.3,aimed at Q1,answer,289,,
+questions,Q1,budgets,0.3,aimed at Q1,letters left,0.5832,,
+questions,Q1,budgets,0.3,aimed at Q1,less than B6 by,-0.0014,-0.0399,0.0273
+questions,Q1,budgets,0.3,aimed at Q2,off,0.039,0.014,0.0711
+questions,Q1,budgets,0.3,aimed at Q2,answer,264,,
+questions,Q1,budgets,0.3,aimed at Q2,letters left,0.4709,,
+questions,Q1,budgets,0.3,aimed at Q2,less than B6 by,-0.0185,-0.0499,0.0027
+questions,Q1,budgets,0.3,B0,off,0.0513,0.0459,0.0575
+questions,Q1,wrongly counted,,,,1,,
+questions,Q1,wrongly left out,,,,108,,
+questions,Q1,estimated,0.05,repair by B6,,0.0651,,
+questions,Q1,estimated,0.05,even chances,,0.0303,,
+questions,Q1,estimated,0.05,"even chances, bias",,-0.0001,,
+questions,Q1,estimated,0.05,chances by risk,,0.0283,,
+questions,Q1,estimated,0.05,"chances by risk, bias",,-0.0018,,
+questions,Q1,estimated,0.05,repair at random,,0.0696,,
+questions,Q1,estimated,0.1,repair by B6,,0.0514,,
+questions,Q1,estimated,0.1,even chances,,0.0212,,
+questions,Q1,estimated,0.1,"even chances, bias",,0.001,,
+questions,Q1,estimated,0.1,chances by risk,,0.0192,,
+questions,Q1,estimated,0.1,"chances by risk, bias",,-0.0003,,
+questions,Q1,estimated,0.1,repair at random,,0.066,,
+questions,Q1,estimated,0.2,repair by B6,,0.0315,,
+questions,Q1,estimated,0.2,even chances,,0.014,,
+questions,Q1,estimated,0.2,"even chances, bias",,-0.0003,,
+questions,Q1,estimated,0.2,chances by risk,,0.0126,,
+questions,Q1,estimated,0.2,"chances by risk, bias",,-0.0001,,
+questions,Q1,estimated,0.2,repair at random,,0.0587,,
+questions,Q2,question,,,,born 1840 to 1849,,
+questions,Q2,records,,,,1460,,
+questions,Q2,groups,,,,29,,
+questions,Q2,reference,,,,53,,
+questions,Q2,without review,,,,23,,
+questions,Q2,off without review,,,,0.0205,0.0047,0.0466
+questions,Q2,budgets,0.05,B1,off,0.0199,0.0047,0.0442
+questions,Q2,budgets,0.05,B1,answer,24,,
+questions,Q2,budgets,0.05,B1,letters left,0.7676,,
+questions,Q2,budgets,0.05,B1,less than B6 by,-0.0014,-0.0047,0.0
+questions,Q2,budgets,0.05,B1+,off,0.0185,0.0047,0.04
+questions,Q2,budgets,0.05,B1+,answer,26,,
+questions,Q2,budgets,0.05,B1+,letters left,0.7562,,
+questions,Q2,budgets,0.05,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q2,budgets,0.05,B5,off,0.0185,0.0047,0.04
+questions,Q2,budgets,0.05,B5,answer,26,,
+questions,Q2,budgets,0.05,B5,letters left,0.7562,,
+questions,Q2,budgets,0.05,B5,less than B6 by,0.0,0.0,0.0
+questions,Q2,budgets,0.05,B6,off,0.0185,0.0047,0.04
+questions,Q2,budgets,0.05,B6,answer,26,,
+questions,Q2,budgets,0.05,B6,letters left,0.7562,,
+questions,Q2,budgets,0.05,B6,less than B6 by,0.0,0.0,0.0
+questions,Q2,budgets,0.05,B7,off,0.0185,0.0047,0.04
+questions,Q2,budgets,0.05,B7,answer,26,,
+questions,Q2,budgets,0.05,B7,letters left,0.7477,,
+questions,Q2,budgets,0.05,B7,less than B6 by,0.0,0.0,0.0
+questions,Q2,budgets,0.05,aimed at Q1,off,0.0205,0.0047,0.0466
+questions,Q2,budgets,0.05,aimed at Q1,answer,23,,
+questions,Q2,budgets,0.05,aimed at Q1,letters left,0.9682,,
+questions,Q2,budgets,0.05,aimed at Q1,less than B6 by,-0.0021,-0.007,0.0
+questions,Q2,budgets,0.05,aimed at Q2,off,0.0075,0.0019,0.017
+questions,Q2,budgets,0.05,aimed at Q2,answer,42,,
+questions,Q2,budgets,0.05,aimed at Q2,letters left,0.8859,,
+questions,Q2,budgets,0.05,aimed at Q2,less than B6 by,0.011,0.0007,0.0323
+questions,Q2,budgets,0.05,B0,off,0.0195,0.0178,0.0205
+questions,Q2,budgets,0.1,B1,off,0.0164,0.0042,0.0353
+questions,Q2,budgets,0.1,B1,answer,29,,
+questions,Q2,budgets,0.1,B1,letters left,0.6667,,
+questions,Q2,budgets,0.1,B1,less than B6 by,-0.0007,-0.0023,0.0
+questions,Q2,budgets,0.1,B1+,off,0.0158,0.0042,0.0338
+questions,Q2,budgets,0.1,B1+,answer,30,,
+questions,Q2,budgets,0.1,B1+,letters left,0.633,,
+questions,Q2,budgets,0.1,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q2,budgets,0.1,B5,off,0.0158,0.0042,0.0338
+questions,Q2,budgets,0.1,B5,answer,30,,
+questions,Q2,budgets,0.1,B5,letters left,0.633,,
+questions,Q2,budgets,0.1,B5,less than B6 by,0.0,0.0,0.0
+questions,Q2,budgets,0.1,B6,off,0.0158,0.0042,0.0338
+questions,Q2,budgets,0.1,B6,answer,30,,
+questions,Q2,budgets,0.1,B6,letters left,0.633,,
+questions,Q2,budgets,0.1,B6,less than B6 by,0.0,0.0,0.0
+questions,Q2,budgets,0.1,B7,off,0.0123,0.0034,0.0261
+questions,Q2,budgets,0.1,B7,answer,35,,
+questions,Q2,budgets,0.1,B7,letters left,0.5982,,
+questions,Q2,budgets,0.1,B7,less than B6 by,0.0034,0.0,0.0093
+questions,Q2,budgets,0.1,aimed at Q1,off,0.0205,0.0047,0.0466
+questions,Q2,budgets,0.1,aimed at Q1,answer,23,,
+questions,Q2,budgets,0.1,aimed at Q1,letters left,0.9093,,
+questions,Q2,budgets,0.1,aimed at Q1,less than B6 by,-0.0048,-0.0131,0.0
+questions,Q2,budgets,0.1,aimed at Q2,off,0.0075,0.0019,0.017
+questions,Q2,budgets,0.1,aimed at Q2,answer,42,,
+questions,Q2,budgets,0.1,aimed at Q2,letters left,0.7892,,
+questions,Q2,budgets,0.1,aimed at Q2,less than B6 by,0.0082,-0.001,0.0264
+questions,Q2,budgets,0.1,B0,off,0.0186,0.0164,0.0205
+questions,Q2,budgets,0.2,B1,off,0.0137,0.0036,0.0292
+questions,Q2,budgets,0.2,B1,answer,33,,
+questions,Q2,budgets,0.2,B1,letters left,0.5177,,
+questions,Q2,budgets,0.2,B1,less than B6 by,-0.0027,-0.0068,0.0
+questions,Q2,budgets,0.2,B1+,off,0.011,0.0025,0.0243
+questions,Q2,budgets,0.2,B1+,answer,37,,
+questions,Q2,budgets,0.2,B1+,letters left,0.3856,,
+questions,Q2,budgets,0.2,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q2,budgets,0.2,B5,off,0.011,0.0025,0.0243
+questions,Q2,budgets,0.2,B5,answer,37,,
+questions,Q2,budgets,0.2,B5,letters left,0.3856,,
+questions,Q2,budgets,0.2,B5,less than B6 by,0.0,0.0,0.0
+questions,Q2,budgets,0.2,B6,off,0.011,0.0025,0.0243
+questions,Q2,budgets,0.2,B6,answer,37,,
+questions,Q2,budgets,0.2,B6,letters left,0.3856,,
+questions,Q2,budgets,0.2,B6,less than B6 by,0.0,0.0,0.0
+questions,Q2,budgets,0.2,B7,off,0.011,0.0027,0.0246
+questions,Q2,budgets,0.2,B7,answer,37,,
+questions,Q2,budgets,0.2,B7,letters left,0.3261,,
+questions,Q2,budgets,0.2,B7,less than B6 by,0.0,-0.0022,0.0019
+questions,Q2,budgets,0.2,aimed at Q1,off,0.0199,0.0038,0.0461
+questions,Q2,budgets,0.2,aimed at Q1,answer,24,,
+questions,Q2,budgets,0.2,aimed at Q1,letters left,0.7321,,
+questions,Q2,budgets,0.2,aimed at Q1,less than B6 by,-0.0089,-0.0228,-0.0006
+questions,Q2,budgets,0.2,aimed at Q2,off,0.0048,0.0,0.013
+questions,Q2,budgets,0.2,aimed at Q2,answer,46,,
+questions,Q2,budgets,0.2,aimed at Q2,letters left,0.5634,,
+questions,Q2,budgets,0.2,aimed at Q2,less than B6 by,0.0062,-0.002,0.0198
+questions,Q2,budgets,0.2,B0,off,0.0167,0.0137,0.0192
+questions,Q2,budgets,0.3,B1,off,0.0103,0.0027,0.0209
+questions,Q2,budgets,0.3,B1,answer,38,,
+questions,Q2,budgets,0.3,B1,letters left,0.4162,,
+questions,Q2,budgets,0.3,B1,less than B6 by,-0.0069,-0.0143,-0.0013
+questions,Q2,budgets,0.3,B1+,off,0.0062,0.0007,0.0157
+questions,Q2,budgets,0.3,B1+,answer,44,,
+questions,Q2,budgets,0.3,B1+,letters left,0.176,,
+questions,Q2,budgets,0.3,B1+,less than B6 by,-0.0027,-0.0078,0.0
+questions,Q2,budgets,0.3,B5,off,0.0062,0.0,0.0178
+questions,Q2,budgets,0.3,B5,answer,44,,
+questions,Q2,budgets,0.3,B5,letters left,0.1766,,
+questions,Q2,budgets,0.3,B5,less than B6 by,-0.0027,-0.0094,0.0
+questions,Q2,budgets,0.3,B6,off,0.0034,0.0,0.0084
+questions,Q2,budgets,0.3,B6,answer,48,,
+questions,Q2,budgets,0.3,B6,letters left,0.2048,,
+questions,Q2,budgets,0.3,B6,less than B6 by,0.0,0.0,0.0
+questions,Q2,budgets,0.3,B7,off,0.0048,0.0007,0.0113
+questions,Q2,budgets,0.3,B7,answer,46,,
+questions,Q2,budgets,0.3,B7,letters left,0.215,,
+questions,Q2,budgets,0.3,B7,less than B6 by,-0.0014,-0.0036,0.0
+questions,Q2,budgets,0.3,aimed at Q1,off,0.0171,0.0016,0.0435
+questions,Q2,budgets,0.3,aimed at Q1,answer,28,,
+questions,Q2,budgets,0.3,aimed at Q1,letters left,0.5832,,
+questions,Q2,budgets,0.3,aimed at Q1,less than B6 by,-0.0137,-0.0355,0.0
+questions,Q2,budgets,0.3,aimed at Q2,off,0.0034,0.0,0.0113
+questions,Q2,budgets,0.3,aimed at Q2,answer,48,,
+questions,Q2,budgets,0.3,aimed at Q2,letters left,0.4709,,
+questions,Q2,budgets,0.3,aimed at Q2,less than B6 by,0.0,-0.0094,0.0074
+questions,Q2,budgets,0.3,B0,off,0.0145,0.011,0.0171
+questions,Q2,wrongly counted,,,,0,,
+questions,Q2,wrongly left out,,,,30,,
+questions,Q2,estimated,0.05,repair by B6,,0.0185,,
+questions,Q2,estimated,0.05,even chances,,0.0166,,
+questions,Q2,estimated,0.05,"even chances, bias",,0.0004,,
+questions,Q2,estimated,0.05,chances by risk,,0.0155,,
+questions,Q2,estimated,0.05,"chances by risk, bias",,0.0006,,
+questions,Q2,estimated,0.05,repair at random,,0.0196,,
+questions,Q2,estimated,0.1,repair by B6,,0.0158,,
+questions,Q2,estimated,0.1,even chances,,0.0111,,
+questions,Q2,estimated,0.1,"even chances, bias",,-0.0004,,
+questions,Q2,estimated,0.1,chances by risk,,0.0099,,
+questions,Q2,estimated,0.1,"chances by risk, bias",,-0.0004,,
+questions,Q2,estimated,0.1,repair at random,,0.0186,,
+questions,Q2,estimated,0.2,repair by B6,,0.011,,
+questions,Q2,estimated,0.2,even chances,,0.0073,,
+questions,Q2,estimated,0.2,"even chances, bias",,-0.0002,,
+questions,Q2,estimated,0.2,chances by risk,,0.0064,,
+questions,Q2,estimated,0.2,"chances by risk, bias",,-0.0003,,
+questions,Q2,estimated,0.2,repair at random,,0.0165,,
+questions,Q3,question,,,,mean year of birth,,
+questions,Q3,records,,,,1460,,
+questions,Q3,groups,,,,29,,
+questions,Q3,reference,,,,1878.399,,
+questions,Q3,without review,,,,1879.79,,
+questions,Q3,off without review,,,,1.3909,0.0768,4.6437
+questions,Q3,budgets,0.05,B1,off,1.0067,0.0573,3.4025
+questions,Q3,budgets,0.05,B1,answer,1879.405,,
+questions,Q3,budgets,0.05,B1,letters left,0.7676,,
+questions,Q3,budgets,0.05,B1,less than B6 by,-0.3401,-0.8964,0.5835
+questions,Q3,budgets,0.05,B1+,off,0.6665,0.041,3.0476
+questions,Q3,budgets,0.05,B1+,answer,1879.065,,
+questions,Q3,budgets,0.05,B1+,letters left,0.7562,,
+questions,Q3,budgets,0.05,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q3,budgets,0.05,B5,off,0.6665,0.041,3.0476
+questions,Q3,budgets,0.05,B5,answer,1879.065,,
+questions,Q3,budgets,0.05,B5,letters left,0.7562,,
+questions,Q3,budgets,0.05,B5,less than B6 by,0.0,0.0,0.0
+questions,Q3,budgets,0.05,B6,off,0.6665,0.041,3.0476
+questions,Q3,budgets,0.05,B6,answer,1879.065,,
+questions,Q3,budgets,0.05,B6,letters left,0.7562,,
+questions,Q3,budgets,0.05,B6,less than B6 by,0.0,0.0,0.0
+questions,Q3,budgets,0.05,B7,off,0.4914,0.0459,2.8299
+questions,Q3,budgets,0.05,B7,answer,1878.89,,
+questions,Q3,budgets,0.05,B7,letters left,0.7477,,
+questions,Q3,budgets,0.05,B7,less than B6 by,0.1751,-0.6825,0.9947
+questions,Q3,budgets,0.05,aimed at Q1,off,2.4625,0.3441,5.6089
+questions,Q3,budgets,0.05,aimed at Q1,answer,1880.861,,
+questions,Q3,budgets,0.05,aimed at Q1,letters left,0.9682,,
+questions,Q3,budgets,0.05,aimed at Q1,less than B6 by,-1.7959,-4.114,0.5462
+questions,Q3,budgets,0.05,aimed at Q2,off,0.063,0.0263,2.7744
+questions,Q3,budgets,0.05,aimed at Q2,answer,1878.336,,
+questions,Q3,budgets,0.05,aimed at Q2,letters left,0.8859,,
+questions,Q3,budgets,0.05,aimed at Q2,less than B6 by,0.6036,-1.4852,1.9908
+questions,Q3,budgets,0.05,B0,off,1.3162,0.9229,2.4763
+questions,Q3,budgets,0.1,B1,off,0.2643,0.0291,2.5444
+questions,Q3,budgets,0.1,B1,answer,1878.663,,
+questions,Q3,budgets,0.1,B1,letters left,0.6667,,
+questions,Q3,budgets,0.1,B1,less than B6 by,0.0882,-0.353,0.4494
+questions,Q3,budgets,0.1,B1+,off,0.3525,0.0329,2.4974
+questions,Q3,budgets,0.1,B1+,answer,1878.751,,
+questions,Q3,budgets,0.1,B1+,letters left,0.633,,
+questions,Q3,budgets,0.1,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q3,budgets,0.1,B5,off,0.3525,0.0329,2.4974
+questions,Q3,budgets,0.1,B5,answer,1878.751,,
+questions,Q3,budgets,0.1,B5,letters left,0.633,,
+questions,Q3,budgets,0.1,B5,less than B6 by,0.0,0.0,0.0
+questions,Q3,budgets,0.1,B6,off,0.3525,0.0329,2.4974
+questions,Q3,budgets,0.1,B6,answer,1878.751,,
+questions,Q3,budgets,0.1,B6,letters left,0.633,,
+questions,Q3,budgets,0.1,B6,less than B6 by,0.0,0.0,0.0
+questions,Q3,budgets,0.1,B7,off,0.2671,0.0365,2.4454
+questions,Q3,budgets,0.1,B7,answer,1878.666,,
+questions,Q3,budgets,0.1,B7,letters left,0.5982,,
+questions,Q3,budgets,0.1,B7,less than B6 by,0.0854,-0.7288,0.8795
+questions,Q3,budgets,0.1,aimed at Q1,off,2.2591,0.2083,5.268
+questions,Q3,budgets,0.1,aimed at Q1,answer,1880.658,,
+questions,Q3,budgets,0.1,aimed at Q1,letters left,0.9093,,
+questions,Q3,budgets,0.1,aimed at Q1,less than B6 by,-1.9066,-4.0858,0.7179
+questions,Q3,budgets,0.1,aimed at Q2,off,0.1937,0.0394,2.7254
+questions,Q3,budgets,0.1,aimed at Q2,answer,1878.205,,
+questions,Q3,budgets,0.1,aimed at Q2,letters left,0.7892,,
+questions,Q3,budgets,0.1,aimed at Q2,less than B6 by,0.1588,-1.4722,1.4393
+questions,Q3,budgets,0.1,B0,off,1.2209,0.7067,2.3254
+questions,Q3,budgets,0.2,B1,off,0.1053,0.0325,2.2579
+questions,Q3,budgets,0.2,B1,answer,1878.504,,
+questions,Q3,budgets,0.2,B1,letters left,0.5177,,
+questions,Q3,budgets,0.2,B1,less than B6 by,0.0415,-0.8411,0.7348
+questions,Q3,budgets,0.2,B1+,off,0.1468,0.0257,2.3752
+questions,Q3,budgets,0.2,B1+,answer,1878.252,,
+questions,Q3,budgets,0.2,B1+,letters left,0.3856,,
+questions,Q3,budgets,0.2,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q3,budgets,0.2,B5,off,0.1468,0.0257,2.3752
+questions,Q3,budgets,0.2,B5,answer,1878.252,,
+questions,Q3,budgets,0.2,B5,letters left,0.3856,,
+questions,Q3,budgets,0.2,B5,less than B6 by,0.0,0.0,0.0
+questions,Q3,budgets,0.2,B6,off,0.1468,0.0257,2.3752
+questions,Q3,budgets,0.2,B6,answer,1878.252,,
+questions,Q3,budgets,0.2,B6,letters left,0.3856,,
+questions,Q3,budgets,0.2,B6,less than B6 by,0.0,0.0,0.0
+questions,Q3,budgets,0.2,B7,off,0.0312,0.0305,2.3263
+questions,Q3,budgets,0.2,B7,answer,1878.43,,
+questions,Q3,budgets,0.2,B7,letters left,0.3261,,
+questions,Q3,budgets,0.2,B7,less than B6 by,0.1156,-0.7595,0.7211
+questions,Q3,budgets,0.2,aimed at Q1,off,2.1203,0.185,5.2683
+questions,Q3,budgets,0.2,aimed at Q1,answer,1880.519,,
+questions,Q3,budgets,0.2,aimed at Q1,letters left,0.7321,,
+questions,Q3,budgets,0.2,aimed at Q1,less than B6 by,-1.9735,-4.2613,1.202
+questions,Q3,budgets,0.2,aimed at Q2,off,1.1071,0.0625,3.3007
+questions,Q3,budgets,0.2,aimed at Q2,answer,1877.292,,
+questions,Q3,budgets,0.2,aimed at Q2,letters left,0.5634,,
+questions,Q3,budgets,0.2,aimed at Q2,less than B6 by,-0.9603,-1.9443,1.0342
+questions,Q3,budgets,0.2,B0,off,1.044,0.402,2.1533
+questions,Q3,budgets,0.3,B1,off,0.075,0.0262,2.245
+questions,Q3,budgets,0.3,B1,answer,1878.324,,
+questions,Q3,budgets,0.3,B1,letters left,0.4162,,
+questions,Q3,budgets,0.3,B1,less than B6 by,0.3041,-1.8963,0.7614
+questions,Q3,budgets,0.3,B1+,off,0.1887,0.0117,0.9526
+questions,Q3,budgets,0.3,B1+,answer,1878.587,,
+questions,Q3,budgets,0.3,B1+,letters left,0.176,,
+questions,Q3,budgets,0.3,B1+,less than B6 by,0.1904,-0.2346,0.4657
+questions,Q3,budgets,0.3,B5,off,0.4384,0.0184,1.3122
+questions,Q3,budgets,0.3,B5,answer,1878.837,,
+questions,Q3,budgets,0.3,B5,letters left,0.1766,,
+questions,Q3,budgets,0.3,B5,less than B6 by,-0.0592,-0.3806,0.258
+questions,Q3,budgets,0.3,B6,off,0.3791,0.0204,1.1943
+questions,Q3,budgets,0.3,B6,answer,1878.778,,
+questions,Q3,budgets,0.3,B6,letters left,0.2048,,
+questions,Q3,budgets,0.3,B6,less than B6 by,0.0,0.0,0.0
+questions,Q3,budgets,0.3,B7,off,0.4045,0.0184,1.2007
+questions,Q3,budgets,0.3,B7,answer,1878.803,,
+questions,Q3,budgets,0.3,B7,letters left,0.215,,
+questions,Q3,budgets,0.3,B7,less than B6 by,-0.0254,-0.1537,0.088
+questions,Q3,budgets,0.3,aimed at Q1,off,1.5997,0.0761,4.3639
+questions,Q3,budgets,0.3,aimed at Q1,answer,1879.998,,
+questions,Q3,budgets,0.3,aimed at Q1,letters left,0.5832,,
+questions,Q3,budgets,0.3,aimed at Q1,less than B6 by,-1.2205,-3.4241,0.1349
+questions,Q3,budgets,0.3,aimed at Q2,off,0.6942,0.0444,2.9695
+questions,Q3,budgets,0.3,aimed at Q2,answer,1877.704,,
+questions,Q3,budgets,0.3,aimed at Q2,letters left,0.4709,,
+questions,Q3,budgets,0.3,aimed at Q2,less than B6 by,-0.315,-2.6124,0.7345
+questions,Q3,budgets,0.3,B0,off,0.9004,0.1341,1.9906
+questions,Q3,estimated,0.05,repair by B6,,0.8809,,
+questions,Q3,estimated,0.05,even chances,,3.8589,,
+questions,Q3,estimated,0.05,"even chances, bias",,-0.0222,,
+questions,Q3,estimated,0.05,chances by risk,,3.1905,,
+questions,Q3,estimated,0.05,"chances by risk, bias",,-0.0177,,
+questions,Q3,estimated,0.05,repair at random,,1.3414,,
+questions,Q3,estimated,0.1,repair by B6,,0.6078,,
+questions,Q3,estimated,0.1,even chances,,2.8225,,
+questions,Q3,estimated,0.1,"even chances, bias",,0.1176,,
+questions,Q3,estimated,0.1,chances by risk,,2.1949,,
+questions,Q3,estimated,0.1,"chances by risk, bias",,0.0006,,
+questions,Q3,estimated,0.1,repair at random,,1.2933,,
+questions,Q3,estimated,0.2,repair by B6,,0.0775,,
+questions,Q3,estimated,0.2,even chances,,1.8229,,
+questions,Q3,estimated,0.2,"even chances, bias",,0.0908,,
+questions,Q3,estimated,0.2,chances by risk,,1.4504,,
+questions,Q3,estimated,0.2,"chances by risk, bias",,0.0323,,
+questions,Q3,estimated,0.2,repair at random,,1.168,,
+questions,Q4,question,,,,births by decade,,
+questions,Q4,records,,,,1460,,
+questions,Q4,groups,,,,29,,
+questions,Q4,reference,,,,"[2, 1, 2, 0, 0, 2, 4, 9, 28, 53, 134, 201, 321, 317, 229, 103, 49, 0, 0, 5]",,
+questions,Q4,without review,,,,"[1, 0, 1, 0, 1, 2, 2, 6, 12, 23, 70, 123, 214, 212, 165, 77, 46, 0, 0, 0]",,
+questions,Q4,off without review,,,,0.0516,0.0241,0.1306
+questions,Q4,budgets,0.05,B1,off,0.0413,0.0239,0.095
+questions,Q4,budgets,0.05,B1,answer,"[1, 0, 1, 0, 1, 2, 2, 7, 14, 24, 80, 135, 229, 222, 175, 79, 46, 0, 0, 1]",,
+questions,Q4,budgets,0.05,B1,letters left,0.7676,,
+questions,Q4,budgets,0.05,B1,less than B6 by,-0.0046,-0.0101,0.0048
+questions,Q4,budgets,0.05,B1,Wasserstein,0.1926,,
+questions,Q4,budgets,0.05,B1,Jensen-Shannon,0.0029,,
+questions,Q4,budgets,0.05,B1+,off,0.0367,0.0236,0.0898
+questions,Q4,budgets,0.05,B1+,answer,"[2, 0, 1, 0, 1, 2, 3, 7, 14, 26, 80, 139, 226, 223, 176, 79, 48, 0, 0, 1]",,
+questions,Q4,budgets,0.05,B1+,letters left,0.7562,,
+questions,Q4,budgets,0.05,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q4,budgets,0.05,B1+,Wasserstein,0.182,,
+questions,Q4,budgets,0.05,B1+,Jensen-Shannon,0.0028,,
+questions,Q4,budgets,0.05,B5,off,0.0367,0.0236,0.0898
+questions,Q4,budgets,0.05,B5,answer,"[2, 0, 1, 0, 1, 2, 3, 7, 14, 26, 80, 139, 226, 223, 176, 79, 48, 0, 0, 1]",,
+questions,Q4,budgets,0.05,B5,letters left,0.7562,,
+questions,Q4,budgets,0.05,B5,less than B6 by,0.0,0.0,0.0
+questions,Q4,budgets,0.05,B5,Wasserstein,0.182,,
+questions,Q4,budgets,0.05,B5,Jensen-Shannon,0.0028,,
+questions,Q4,budgets,0.05,B6,off,0.0367,0.0236,0.0898
+questions,Q4,budgets,0.05,B6,answer,"[2, 0, 1, 0, 1, 2, 3, 7, 14, 26, 80, 139, 226, 223, 176, 79, 48, 0, 0, 1]",,
+questions,Q4,budgets,0.05,B6,letters left,0.7562,,
+questions,Q4,budgets,0.05,B6,less than B6 by,0.0,0.0,0.0
+questions,Q4,budgets,0.05,B6,Wasserstein,0.182,,
+questions,Q4,budgets,0.05,B6,Jensen-Shannon,0.0028,,
+questions,Q4,budgets,0.05,B7,off,0.0389,0.0242,0.0882
+questions,Q4,budgets,0.05,B7,answer,"[1, 1, 2, 0, 1, 2, 3, 7, 17, 26, 82, 136, 228, 219, 175, 81, 47, 0, 0, 0]",,
+questions,Q4,budgets,0.05,B7,letters left,0.7477,,
+questions,Q4,budgets,0.05,B7,less than B6 by,-0.0022,-0.0084,0.0112
+questions,Q4,budgets,0.05,B7,Wasserstein,0.1646,,
+questions,Q4,budgets,0.05,B7,Jensen-Shannon,0.0031,,
+questions,Q4,budgets,0.05,aimed at Q1,off,0.0527,0.0254,0.1322
+questions,Q4,budgets,0.05,aimed at Q1,answer,"[1, 0, 1, 0, 1, 2, 2, 6, 12, 23, 71, 124, 227, 213, 165, 77, 46, 0, 0, 1]",,
+questions,Q4,budgets,0.05,aimed at Q1,letters left,0.9682,,
+questions,Q4,budgets,0.05,aimed at Q1,less than B6 by,-0.016,-0.0475,0.0067
+questions,Q4,budgets,0.05,aimed at Q1,Wasserstein,0.226,,
+questions,Q4,budgets,0.05,aimed at Q1,Jensen-Shannon,0.0036,,
+questions,Q4,budgets,0.05,aimed at Q2,off,0.0331,0.0236,0.0823
+questions,Q4,budgets,0.05,aimed at Q2,answer,"[1, 0, 1, 0, 1, 2, 3, 7, 17, 42, 78, 138, 217, 212, 165, 77, 46, 0, 0, 0]",,
+questions,Q4,budgets,0.05,aimed at Q2,letters left,0.8859,,
+questions,Q4,budgets,0.05,aimed at Q2,less than B6 by,0.0037,-0.0111,0.0233
+questions,Q4,budgets,0.05,aimed at Q2,Wasserstein,0.1028,,
+questions,Q4,budgets,0.05,aimed at Q2,Jensen-Shannon,0.0029,,
+questions,Q4,budgets,0.05,B0,off,0.0482,0.0435,0.0522
+questions,Q4,budgets,0.1,B1,off,0.029,0.0195,0.0719
+questions,Q4,budgets,0.1,B1,answer,"[2, 0, 2, 0, 0, 2, 2, 7, 18, 29, 86, 147, 237, 231, 178, 82, 47, 0, 0, 1]",,
+questions,Q4,budgets,0.1,B1,letters left,0.6667,,
+questions,Q4,budgets,0.1,B1,less than B6 by,0.0022,-0.0068,0.0065
+questions,Q4,budgets,0.1,B1,Wasserstein,0.1362,,
+questions,Q4,budgets,0.1,B1,Jensen-Shannon,0.0018,,
+questions,Q4,budgets,0.1,B1+,off,0.0312,0.0192,0.072
+questions,Q4,budgets,0.1,B1+,answer,"[2, 0, 2, 0, 1, 2, 3, 8, 16, 30, 90, 147, 246, 238, 180, 86, 48, 0, 0, 2]",,
+questions,Q4,budgets,0.1,B1+,letters left,0.633,,
+questions,Q4,budgets,0.1,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q4,budgets,0.1,B1+,Wasserstein,0.1409,,
+questions,Q4,budgets,0.1,B1+,Jensen-Shannon,0.0019,,
+questions,Q4,budgets,0.1,B5,off,0.0312,0.0192,0.072
+questions,Q4,budgets,0.1,B5,answer,"[2, 0, 2, 0, 1, 2, 3, 8, 16, 30, 90, 147, 246, 238, 180, 86, 48, 0, 0, 2]",,
+questions,Q4,budgets,0.1,B5,letters left,0.633,,
+questions,Q4,budgets,0.1,B5,less than B6 by,0.0,0.0,0.0
+questions,Q4,budgets,0.1,B5,Wasserstein,0.1409,,
+questions,Q4,budgets,0.1,B5,Jensen-Shannon,0.0019,,
+questions,Q4,budgets,0.1,B6,off,0.0312,0.0192,0.072
+questions,Q4,budgets,0.1,B6,answer,"[2, 0, 2, 0, 1, 2, 3, 8, 16, 30, 90, 147, 246, 238, 180, 86, 48, 0, 0, 2]",,
+questions,Q4,budgets,0.1,B6,letters left,0.633,,
+questions,Q4,budgets,0.1,B6,less than B6 by,0.0,0.0,0.0
+questions,Q4,budgets,0.1,B6,Wasserstein,0.1409,,
+questions,Q4,budgets,0.1,B6,Jensen-Shannon,0.0019,,
+questions,Q4,budgets,0.1,B7,off,0.0319,0.0203,0.0714
+questions,Q4,budgets,0.1,B7,answer,"[1, 1, 2, 0, 1, 2, 3, 7, 18, 35, 91, 143, 242, 235, 187, 83, 50, 0, 0, 0]",,
+questions,Q4,budgets,0.1,B7,letters left,0.5982,,
+questions,Q4,budgets,0.1,B7,less than B6 by,-0.0008,-0.013,0.0141
+questions,Q4,budgets,0.1,B7,Wasserstein,0.1318,,
+questions,Q4,budgets,0.1,B7,Jensen-Shannon,0.0025,,
+questions,Q4,budgets,0.1,aimed at Q1,off,0.0591,0.0279,0.1391
+questions,Q4,budgets,0.1,aimed at Q1,answer,"[1, 0, 1, 0, 1, 2, 2, 7, 12, 23, 73, 125, 251, 221, 167, 78, 46, 0, 0, 1]",,
+questions,Q4,budgets,0.1,aimed at Q1,letters left,0.9093,,
+questions,Q4,budgets,0.1,aimed at Q1,less than B6 by,-0.0279,-0.0738,0.0005
+questions,Q4,budgets,0.1,aimed at Q1,Wasserstein,0.2114,,
+questions,Q4,budgets,0.1,aimed at Q1,Jensen-Shannon,0.004,,
+questions,Q4,budgets,0.1,aimed at Q2,off,0.0258,0.0196,0.0744
+questions,Q4,budgets,0.1,aimed at Q2,answer,"[1, 0, 1, 0, 0, 2, 3, 8, 19, 42, 89, 144, 227, 225, 171, 81, 46, 0, 0, 0]",,
+questions,Q4,budgets,0.1,aimed at Q2,letters left,0.7892,,
+questions,Q4,budgets,0.1,aimed at Q2,less than B6 by,0.0054,-0.0205,0.0248
+questions,Q4,budgets,0.1,aimed at Q2,Wasserstein,0.0824,,
+questions,Q4,budgets,0.1,aimed at Q2,Jensen-Shannon,0.0021,,
+questions,Q4,budgets,0.1,B0,off,0.0451,0.0384,0.0509
+questions,Q4,budgets,0.2,B1,off,0.0223,0.0169,0.0526
+questions,Q4,budgets,0.2,B1,answer,"[2, 0, 2, 0, 0, 2, 2, 7, 19, 33, 94, 159, 260, 249, 180, 88, 45, 0, 0, 3]",,
+questions,Q4,budgets,0.2,B1,letters left,0.5177,,
+questions,Q4,budgets,0.2,B1,less than B6 by,0.0002,-0.0143,0.0085
+questions,Q4,budgets,0.2,B1,Wasserstein,0.098,,
+questions,Q4,budgets,0.2,B1,Jensen-Shannon,0.001,,
+questions,Q4,budgets,0.2,B1+,off,0.0225,0.0153,0.0484
+questions,Q4,budgets,0.2,B1+,answer,"[2, 1, 2, 0, 1, 2, 3, 8, 22, 37, 104, 176, 275, 266, 202, 92, 52, 0, 0, 2]",,
+questions,Q4,budgets,0.2,B1+,letters left,0.3856,,
+questions,Q4,budgets,0.2,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q4,budgets,0.2,B1+,Wasserstein,0.0877,,
+questions,Q4,budgets,0.2,B1+,Jensen-Shannon,0.001,,
+questions,Q4,budgets,0.2,B5,off,0.0225,0.0153,0.0484
+questions,Q4,budgets,0.2,B5,answer,"[2, 1, 2, 0, 1, 2, 3, 8, 22, 37, 104, 176, 275, 266, 202, 92, 52, 0, 0, 2]",,
+questions,Q4,budgets,0.2,B5,letters left,0.3856,,
+questions,Q4,budgets,0.2,B5,less than B6 by,0.0,0.0,0.0
+questions,Q4,budgets,0.2,B5,Wasserstein,0.0877,,
+questions,Q4,budgets,0.2,B5,Jensen-Shannon,0.001,,
+questions,Q4,budgets,0.2,B6,off,0.0225,0.0153,0.0484
+questions,Q4,budgets,0.2,B6,answer,"[2, 1, 2, 0, 1, 2, 3, 8, 22, 37, 104, 176, 275, 266, 202, 92, 52, 0, 0, 2]",,
+questions,Q4,budgets,0.2,B6,letters left,0.3856,,
+questions,Q4,budgets,0.2,B6,less than B6 by,0.0,0.0,0.0
+questions,Q4,budgets,0.2,B6,Wasserstein,0.0877,,
+questions,Q4,budgets,0.2,B6,Jensen-Shannon,0.001,,
+questions,Q4,budgets,0.2,B7,off,0.0255,0.017,0.0519
+questions,Q4,budgets,0.2,B7,answer,"[1, 1, 2, 0, 1, 2, 3, 8, 22, 37, 107, 173, 276, 261, 206, 93, 53, 0, 0, 1]",,
+questions,Q4,budgets,0.2,B7,letters left,0.3261,,
+questions,Q4,budgets,0.2,B7,less than B6 by,-0.003,-0.0113,0.0079
+questions,Q4,budgets,0.2,B7,Wasserstein,0.0922,,
+questions,Q4,budgets,0.2,B7,Jensen-Shannon,0.0014,,
+questions,Q4,budgets,0.2,aimed at Q1,off,0.0589,0.0256,0.1394
+questions,Q4,budgets,0.2,aimed at Q1,answer,"[2, 0, 1, 0, 1, 2, 2, 7, 12, 24, 82, 137, 274, 243, 187, 88, 46, 0, 0, 2]",,
+questions,Q4,budgets,0.2,aimed at Q1,letters left,0.7321,,
+questions,Q4,budgets,0.2,aimed at Q1,less than B6 by,-0.0364,-0.0953,-0.0028
+questions,Q4,budgets,0.2,aimed at Q1,Wasserstein,0.2129,,
+questions,Q4,budgets,0.2,aimed at Q1,Jensen-Shannon,0.0038,,
+questions,Q4,budgets,0.2,aimed at Q2,off,0.0169,0.0154,0.0596
+questions,Q4,budgets,0.2,aimed at Q2,answer,"[2, 1, 2, 0, 0, 2, 3, 9, 22, 46, 105, 160, 250, 241, 182, 85, 46, 0, 0, 0]",,
+questions,Q4,budgets,0.2,aimed at Q2,letters left,0.5634,,
+questions,Q4,budgets,0.2,aimed at Q2,less than B6 by,0.0056,-0.024,0.0149
+questions,Q4,budgets,0.2,aimed at Q2,Wasserstein,0.0559,,
+questions,Q4,budgets,0.2,aimed at Q2,Jensen-Shannon,0.0015,,
+questions,Q4,budgets,0.2,B0,off,0.0392,0.0323,0.0462
+questions,Q4,budgets,0.3,B1,off,0.0221,0.0171,0.0439
+questions,Q4,budgets,0.3,B1,answer,"[2, 0, 2, 0, 0, 2, 1, 7, 22, 38, 97, 170, 272, 260, 186, 90, 47, 0, 0, 3]",,
+questions,Q4,budgets,0.3,B1,letters left,0.4162,,
+questions,Q4,budgets,0.3,B1,less than B6 by,-0.0061,-0.0211,0.0052
+questions,Q4,budgets,0.3,B1,Wasserstein,0.0792,,
+questions,Q4,budgets,0.3,B1,Jensen-Shannon,0.001,,
+questions,Q4,budgets,0.3,B1+,off,0.0148,0.0103,0.0336
+questions,Q4,budgets,0.3,B1+,answer,"[2, 1, 2, 0, 0, 2, 2, 9, 26, 44, 120, 188, 295, 278, 211, 95, 50, 0, 0, 3]",,
+questions,Q4,budgets,0.3,B1+,letters left,0.176,,
+questions,Q4,budgets,0.3,B1+,less than B6 by,0.0013,-0.0067,0.007
+questions,Q4,budgets,0.3,B1+,Wasserstein,0.0288,,
+questions,Q4,budgets,0.3,B1+,Jensen-Shannon,0.0003,,
+questions,Q4,budgets,0.3,B5,off,0.0152,0.0095,0.0359
+questions,Q4,budgets,0.3,B5,answer,"[2, 1, 2, 0, 0, 2, 2, 8, 25, 44, 117, 189, 293, 279, 211, 95, 51, 0, 0, 4]",,
+questions,Q4,budgets,0.3,B5,letters left,0.1766,,
+questions,Q4,budgets,0.3,B5,less than B6 by,0.0009,-0.0063,0.0066
+questions,Q4,budgets,0.3,B5,Wasserstein,0.0405,,
+questions,Q4,budgets,0.3,B5,Jensen-Shannon,0.0003,,
+questions,Q4,budgets,0.3,B6,off,0.0161,0.0111,0.035
+questions,Q4,budgets,0.3,B6,answer,"[2, 1, 2, 0, 0, 2, 3, 9, 24, 48, 118, 186, 291, 278, 214, 97, 54, 0, 0, 3]",,
+questions,Q4,budgets,0.3,B6,letters left,0.2048,,
+questions,Q4,budgets,0.3,B6,less than B6 by,0.0,0.0,0.0
+questions,Q4,budgets,0.3,B6,Wasserstein,0.0427,,
+questions,Q4,budgets,0.3,B6,Jensen-Shannon,0.0003,,
+questions,Q4,budgets,0.3,B7,off,0.0162,0.0109,0.0355
+questions,Q4,budgets,0.3,B7,answer,"[2, 1, 2, 0, 1, 2, 3, 9, 24, 46, 118, 186, 291, 285, 218, 97, 53, 0, 0, 3]",,
+questions,Q4,budgets,0.3,B7,letters left,0.215,,
+questions,Q4,budgets,0.3,B7,less than B6 by,-0.0001,-0.0049,0.0048
+questions,Q4,budgets,0.3,B7,Wasserstein,0.0527,,
+questions,Q4,budgets,0.3,B7,Jensen-Shannon,0.0006,,
+questions,Q4,budgets,0.3,aimed at Q1,off,0.0483,0.0196,0.1262
+questions,Q4,budgets,0.3,aimed at Q1,answer,"[2, 1, 2, 0, 1, 2, 1, 7, 14, 28, 94, 149, 289, 258, 197, 90, 48, 0, 0, 2]",,
+questions,Q4,budgets,0.3,aimed at Q1,letters left,0.5832,,
+questions,Q4,budgets,0.3,aimed at Q1,less than B6 by,-0.0322,-0.0971,-0.0008
+questions,Q4,budgets,0.3,aimed at Q1,Wasserstein,0.173,,
+questions,Q4,budgets,0.3,aimed at Q1,Jensen-Shannon,0.0028,,
+questions,Q4,budgets,0.3,aimed at Q2,off,0.0142,0.0128,0.055
+questions,Q4,budgets,0.3,aimed at Q2,answer,"[2, 1, 2, 0, 0, 2, 2, 8, 22, 48, 109, 165, 264, 256, 188, 89, 48, 0, 0, 2]",,
+questions,Q4,budgets,0.3,aimed at Q2,letters left,0.4709,,
+questions,Q4,budgets,0.3,aimed at Q2,less than B6 by,0.0019,-0.0312,0.0057
+questions,Q4,budgets,0.3,aimed at Q2,Wasserstein,0.0339,,
+questions,Q4,budgets,0.3,aimed at Q2,Jensen-Shannon,0.0005,,
+questions,Q4,budgets,0.3,B0,off,0.0337,0.0263,0.042
+questions,Q4,distances without review,Wasserstein,,,0.2363,,
+questions,Q4,distances without review,Jensen-Shannon,,,0.0045,,
+questions,Q7,question,,,,born 1879 to 1898,,
+questions,Q7,records,,,,332,,
+questions,Q7,groups,,,,25,,
+questions,Q7,reference,,,,58,,
+questions,Q7,without review,,,,60,,
+questions,Q7,off without review,,,,0.006,0.0,0.0157
+questions,Q7,budgets,0.05,B1,off,0.003,0.0,0.0099
+questions,Q7,budgets,0.05,B1,answer,59,,
+questions,Q7,budgets,0.05,B1,letters left,0.7778,,
+questions,Q7,budgets,0.05,B1,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.05,B1+,off,0.003,0.0,0.0099
+questions,Q7,budgets,0.05,B1+,answer,59,,
+questions,Q7,budgets,0.05,B1+,letters left,0.7778,,
+questions,Q7,budgets,0.05,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.05,B5,off,0.003,0.0,0.0099
+questions,Q7,budgets,0.05,B5,answer,59,,
+questions,Q7,budgets,0.05,B5,letters left,0.8182,,
+questions,Q7,budgets,0.05,B5,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.05,B7,off,0.003,0.0,0.0099
+questions,Q7,budgets,0.05,B7,answer,59,,
+questions,Q7,budgets,0.05,B7,letters left,0.8182,,
+questions,Q7,budgets,0.05,B7,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.05,B6,off,0.003,0.0,0.0099
+questions,Q7,budgets,0.05,B6,answer,59,,
+questions,Q7,budgets,0.05,B6,letters left,0.8182,,
+questions,Q7,budgets,0.05,B6,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.05,aimed at Q7,off,0.0,0.0,0.0
+questions,Q7,budgets,0.05,aimed at Q7,answer,58,,
+questions,Q7,budgets,0.05,aimed at Q7,letters left,0.7879,,
+questions,Q7,budgets,0.05,aimed at Q7,less than B6 by,0.003,0.0,0.0099
+questions,Q7,budgets,0.05,B0,off,0.0056,0.003,0.009
+questions,Q7,budgets,0.1,B1,off,0.006,0.0,0.0156
+questions,Q7,budgets,0.1,B1,answer,60,,
+questions,Q7,budgets,0.1,B1,letters left,0.6061,,
+questions,Q7,budgets,0.1,B1,less than B6 by,-0.003,-0.0098,0.0
+questions,Q7,budgets,0.1,B1+,off,0.006,0.0,0.0156
+questions,Q7,budgets,0.1,B1+,answer,60,,
+questions,Q7,budgets,0.1,B1+,letters left,0.6061,,
+questions,Q7,budgets,0.1,B1+,less than B6 by,-0.003,-0.0098,0.0
+questions,Q7,budgets,0.1,B5,off,0.003,0.0,0.0099
+questions,Q7,budgets,0.1,B5,answer,59,,
+questions,Q7,budgets,0.1,B5,letters left,0.7273,,
+questions,Q7,budgets,0.1,B5,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.1,B7,off,0.003,0.0,0.0099
+questions,Q7,budgets,0.1,B7,answer,59,,
+questions,Q7,budgets,0.1,B7,letters left,0.7273,,
+questions,Q7,budgets,0.1,B7,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.1,B6,off,0.003,0.0,0.0099
+questions,Q7,budgets,0.1,B6,answer,59,,
+questions,Q7,budgets,0.1,B6,letters left,0.7273,,
+questions,Q7,budgets,0.1,B6,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.1,aimed at Q7,off,0.0,0.0,0.0
+questions,Q7,budgets,0.1,aimed at Q7,answer,58,,
+questions,Q7,budgets,0.1,aimed at Q7,letters left,0.7172,,
+questions,Q7,budgets,0.1,aimed at Q7,less than B6 by,0.003,0.0,0.0099
+questions,Q7,budgets,0.1,B0,off,0.0053,0.0,0.009
+questions,Q7,budgets,0.2,B1,off,0.006,0.0,0.0156
+questions,Q7,budgets,0.2,B1,answer,60,,
+questions,Q7,budgets,0.2,B1,letters left,0.4141,,
+questions,Q7,budgets,0.2,B1,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.2,B1+,off,0.006,0.0,0.0156
+questions,Q7,budgets,0.2,B1+,answer,60,,
+questions,Q7,budgets,0.2,B1+,letters left,0.4141,,
+questions,Q7,budgets,0.2,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.2,B5,off,0.006,0.0,0.0156
+questions,Q7,budgets,0.2,B5,answer,60,,
+questions,Q7,budgets,0.2,B5,letters left,0.4444,,
+questions,Q7,budgets,0.2,B5,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.2,B7,off,0.006,0.0,0.0156
+questions,Q7,budgets,0.2,B7,answer,60,,
+questions,Q7,budgets,0.2,B7,letters left,0.4545,,
+questions,Q7,budgets,0.2,B7,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.2,B6,off,0.006,0.0,0.0156
+questions,Q7,budgets,0.2,B6,answer,60,,
+questions,Q7,budgets,0.2,B6,letters left,0.4444,,
+questions,Q7,budgets,0.2,B6,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.2,aimed at Q7,off,0.0,0.0,0.0
+questions,Q7,budgets,0.2,aimed at Q7,answer,58,,
+questions,Q7,budgets,0.2,aimed at Q7,letters left,0.5556,,
+questions,Q7,budgets,0.2,aimed at Q7,less than B6 by,0.006,0.0,0.0156
+questions,Q7,budgets,0.2,B0,off,0.005,0.0,0.009
+questions,Q7,budgets,0.3,B1,off,0.006,0.0,0.0156
+questions,Q7,budgets,0.3,B1,answer,60,,
+questions,Q7,budgets,0.3,B1,letters left,0.2828,,
+questions,Q7,budgets,0.3,B1,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.3,B1+,off,0.006,0.0,0.0156
+questions,Q7,budgets,0.3,B1+,answer,60,,
+questions,Q7,budgets,0.3,B1+,letters left,0.2828,,
+questions,Q7,budgets,0.3,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.3,B5,off,0.006,0.0,0.0156
+questions,Q7,budgets,0.3,B5,answer,60,,
+questions,Q7,budgets,0.3,B5,letters left,0.2929,,
+questions,Q7,budgets,0.3,B5,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.3,B7,off,0.006,0.0,0.0156
+questions,Q7,budgets,0.3,B7,answer,60,,
+questions,Q7,budgets,0.3,B7,letters left,0.303,,
+questions,Q7,budgets,0.3,B7,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.3,B6,off,0.006,0.0,0.0156
+questions,Q7,budgets,0.3,B6,answer,60,,
+questions,Q7,budgets,0.3,B6,letters left,0.2929,,
+questions,Q7,budgets,0.3,B6,less than B6 by,0.0,0.0,0.0
+questions,Q7,budgets,0.3,aimed at Q7,off,0.0,0.0,0.0
+questions,Q7,budgets,0.3,aimed at Q7,answer,58,,
+questions,Q7,budgets,0.3,aimed at Q7,letters left,0.4545,,
+questions,Q7,budgets,0.3,aimed at Q7,less than B6 by,0.006,0.0,0.0156
+questions,Q7,budgets,0.3,B0,off,0.0044,0.0,0.009
+questions,Q7,wrongly counted,,,,3,,
+questions,Q7,wrongly left out,,,,1,,
+questions,Q7,estimated,0.05,repair by B6,,0.003,,
+questions,Q7,estimated,0.05,even chances,,0.0263,,
+questions,Q7,estimated,0.05,"even chances, bias",,-0.0003,,
+questions,Q7,estimated,0.05,chances by risk,,0.0308,,
+questions,Q7,estimated,0.05,"chances by risk, bias",,-0.0005,,
+questions,Q7,estimated,0.05,repair at random,,0.0059,,
+questions,Q7,estimated,0.1,repair by B6,,0.003,,
+questions,Q7,estimated,0.1,even chances,,0.0173,,
+questions,Q7,estimated,0.1,"even chances, bias",,0.0001,,
+questions,Q7,estimated,0.1,chances by risk,,0.0231,,
+questions,Q7,estimated,0.1,"chances by risk, bias",,-0.0008,,
+questions,Q7,estimated,0.1,repair at random,,0.0057,,
+questions,Q7,estimated,0.2,repair by B6,,0.006,,
+questions,Q7,estimated,0.2,even chances,,0.0123,,
+questions,Q7,estimated,0.2,"even chances, bias",,0.0004,,
+questions,Q7,estimated,0.2,chances by risk,,0.0144,,
+questions,Q7,estimated,0.2,"chances by risk, bias",,-0.0006,,
+questions,Q7,estimated,0.2,repair at random,,0.0054,,
+questions,Q8,question,,,,mean year of birth,,
+questions,Q8,records,,,,332,,
+questions,Q8,groups,,,,25,,
+questions,Q8,reference,,,,1866.702,,
+questions,Q8,without review,,,,1866.373,,
+questions,Q8,off without review,,,,0.3283,0.018,0.9017
+questions,Q8,budgets,0.05,B1,off,0.6295,0.0942,1.2345
+questions,Q8,budgets,0.05,B1,answer,1866.072,,
+questions,Q8,budgets,0.05,B1,letters left,0.7778,,
+questions,Q8,budgets,0.05,B1,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.05,B1+,off,0.6295,0.0942,1.2345
+questions,Q8,budgets,0.05,B1+,answer,1866.072,,
+questions,Q8,budgets,0.05,B1+,letters left,0.7778,,
+questions,Q8,budgets,0.05,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.05,B5,off,0.6295,0.0942,1.2345
+questions,Q8,budgets,0.05,B5,answer,1866.072,,
+questions,Q8,budgets,0.05,B5,letters left,0.8182,,
+questions,Q8,budgets,0.05,B5,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.05,B7,off,0.6295,0.0942,1.2345
+questions,Q8,budgets,0.05,B7,answer,1866.072,,
+questions,Q8,budgets,0.05,B7,letters left,0.8182,,
+questions,Q8,budgets,0.05,B7,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.05,B6,off,0.6295,0.0942,1.2345
+questions,Q8,budgets,0.05,B6,answer,1866.072,,
+questions,Q8,budgets,0.05,B6,letters left,0.8182,,
+questions,Q8,budgets,0.05,B6,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.05,aimed at Q7,off,0.6596,0.1238,1.2533
+questions,Q8,budgets,0.05,aimed at Q7,answer,1866.042,,
+questions,Q8,budgets,0.05,aimed at Q7,letters left,0.7879,,
+questions,Q8,budgets,0.05,aimed at Q7,less than B6 by,-0.0301,-0.0987,0.0
+questions,Q8,budgets,0.05,B0,off,0.31,0.0538,0.509
+questions,Q8,budgets,0.1,B1,off,0.4277,0.0204,1.0542
+questions,Q8,budgets,0.1,B1,answer,1866.274,,
+questions,Q8,budgets,0.1,B1,letters left,0.6061,,
+questions,Q8,budgets,0.1,B1,less than B6 by,0.0211,-0.3509,0.4421
+questions,Q8,budgets,0.1,B1+,off,0.4277,0.0204,1.0542
+questions,Q8,budgets,0.1,B1+,answer,1866.274,,
+questions,Q8,budgets,0.1,B1+,letters left,0.6061,,
+questions,Q8,budgets,0.1,B1+,less than B6 by,0.0211,-0.3509,0.4421
+questions,Q8,budgets,0.1,B5,off,0.4488,0.0255,1.0674
+questions,Q8,budgets,0.1,B5,answer,1866.253,,
+questions,Q8,budgets,0.1,B5,letters left,0.7273,,
+questions,Q8,budgets,0.1,B5,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.1,B7,off,0.509,0.0377,1.1493
+questions,Q8,budgets,0.1,B7,answer,1866.193,,
+questions,Q8,budgets,0.1,B7,letters left,0.7273,,
+questions,Q8,budgets,0.1,B7,less than B6 by,-0.0602,-0.2,0.0
+questions,Q8,budgets,0.1,B6,off,0.4488,0.0255,1.0674
+questions,Q8,budgets,0.1,B6,answer,1866.253,,
+questions,Q8,budgets,0.1,B6,letters left,0.7273,,
+questions,Q8,budgets,0.1,B6,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.1,aimed at Q7,off,0.6596,0.1238,1.2533
+questions,Q8,budgets,0.1,aimed at Q7,answer,1866.042,,
+questions,Q8,budgets,0.1,aimed at Q7,letters left,0.7172,,
+questions,Q8,budgets,0.1,aimed at Q7,less than B6 by,-0.2108,-0.4651,0.0
+questions,Q8,budgets,0.1,B0,off,0.305,0.0419,0.5151
+questions,Q8,budgets,0.2,B1,off,0.247,0.0133,0.6957
+questions,Q8,budgets,0.2,B1,answer,1866.455,,
+questions,Q8,budgets,0.2,B1,letters left,0.4141,,
+questions,Q8,budgets,0.2,B1,less than B6 by,0.0,-0.4167,0.5752
+questions,Q8,budgets,0.2,B1+,off,0.247,0.0133,0.6957
+questions,Q8,budgets,0.2,B1+,answer,1866.455,,
+questions,Q8,budgets,0.2,B1+,letters left,0.4141,,
+questions,Q8,budgets,0.2,B1+,less than B6 by,0.0,-0.4167,0.5752
+questions,Q8,budgets,0.2,B5,off,0.247,0.0098,0.8688
+questions,Q8,budgets,0.2,B5,answer,1866.455,,
+questions,Q8,budgets,0.2,B5,letters left,0.4444,,
+questions,Q8,budgets,0.2,B5,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.2,B7,off,0.247,0.0098,0.8688
+questions,Q8,budgets,0.2,B7,answer,1866.455,,
+questions,Q8,budgets,0.2,B7,letters left,0.4545,,
+questions,Q8,budgets,0.2,B7,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.2,B6,off,0.247,0.0098,0.8688
+questions,Q8,budgets,0.2,B6,answer,1866.455,,
+questions,Q8,budgets,0.2,B6,letters left,0.4444,,
+questions,Q8,budgets,0.2,B6,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.2,aimed at Q7,off,0.6657,0.125,1.2533
+questions,Q8,budgets,0.2,aimed at Q7,answer,1866.036,,
+questions,Q8,budgets,0.2,aimed at Q7,letters left,0.5556,,
+questions,Q8,budgets,0.2,aimed at Q7,less than B6 by,-0.4187,-0.7742,0.0204
+questions,Q8,budgets,0.2,B0,off,0.2813,0.0151,0.6325
+questions,Q8,budgets,0.3,B1,off,0.2379,0.0066,0.678
+questions,Q8,budgets,0.3,B1,answer,1866.464,,
+questions,Q8,budgets,0.3,B1,letters left,0.2828,,
+questions,Q8,budgets,0.3,B1,less than B6 by,-0.1657,-0.4018,0.1198
+questions,Q8,budgets,0.3,B1+,off,0.2379,0.0066,0.678
+questions,Q8,budgets,0.3,B1+,answer,1866.464,,
+questions,Q8,budgets,0.3,B1+,letters left,0.2828,,
+questions,Q8,budgets,0.3,B1+,less than B6 by,-0.1657,-0.4018,0.1198
+questions,Q8,budgets,0.3,B5,off,0.0723,0.0029,0.4573
+questions,Q8,budgets,0.3,B5,answer,1866.63,,
+questions,Q8,budgets,0.3,B5,letters left,0.2929,,
+questions,Q8,budgets,0.3,B5,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.3,B7,off,0.0723,0.0029,0.4573
+questions,Q8,budgets,0.3,B7,answer,1866.63,,
+questions,Q8,budgets,0.3,B7,letters left,0.303,,
+questions,Q8,budgets,0.3,B7,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.3,B6,off,0.0723,0.0029,0.4573
+questions,Q8,budgets,0.3,B6,answer,1866.63,,
+questions,Q8,budgets,0.3,B6,letters left,0.2929,,
+questions,Q8,budgets,0.3,B6,less than B6 by,0.0,0.0,0.0
+questions,Q8,budgets,0.3,aimed at Q7,off,0.5904,0.0639,1.1891
+questions,Q8,budgets,0.3,aimed at Q7,answer,1866.111,,
+questions,Q8,budgets,0.3,aimed at Q7,letters left,0.4545,,
+questions,Q8,budgets,0.3,aimed at Q7,less than B6 by,-0.5181,-1.0001,0.0313
+questions,Q8,budgets,0.3,B0,off,0.2516,0.009,0.6209
+questions,Q8,estimated,0.05,repair by B6,,0.6295,,
+questions,Q8,estimated,0.05,even chances,,1.9884,,
+questions,Q8,estimated,0.05,"even chances, bias",,-0.0054,,
+questions,Q8,estimated,0.05,chances by risk,,2.2428,,
+questions,Q8,estimated,0.05,"chances by risk, bias",,-0.0534,,
+questions,Q8,estimated,0.05,repair at random,,0.3312,,
+questions,Q8,estimated,0.1,repair by B6,,0.4488,,
+questions,Q8,estimated,0.1,even chances,,1.3872,,
+questions,Q8,estimated,0.1,"even chances, bias",,-0.0246,,
+questions,Q8,estimated,0.1,chances by risk,,1.5727,,
+questions,Q8,estimated,0.1,"chances by risk, bias",,-0.052,,
+questions,Q8,estimated,0.1,repair at random,,0.3244,,
+questions,Q8,estimated,0.2,repair by B6,,0.247,,
+questions,Q8,estimated,0.2,even chances,,0.9597,,
+questions,Q8,estimated,0.2,"even chances, bias",,0.0548,,
+questions,Q8,estimated,0.2,chances by risk,,0.9787,,
+questions,Q8,estimated,0.2,"chances by risk, bias",,-0.0567,,
+questions,Q8,estimated,0.2,repair at random,,0.3242,,
+questions,Q9,question,,,,died in October and November,,
+questions,Q9,records,,,,411,,
+questions,Q9,groups,,,,26,,
+questions,Q9,reference,,,,84,,
+questions,Q9,without review,,,,82,,
+questions,Q9,off without review,,,,0.0049,0.0,0.0153
+questions,Q9,budgets,0.05,B1,off,0.0,0.0,0.0
+questions,Q9,budgets,0.05,B1,answer,84,,
+questions,Q9,budgets,0.05,B1,letters left,0.5957,,
+questions,Q9,budgets,0.05,B1,less than B6 by,0.0024,0.0,0.0076
+questions,Q9,budgets,0.05,B1+,off,0.0,0.0,0.0
+questions,Q9,budgets,0.05,B1+,answer,84,,
+questions,Q9,budgets,0.05,B1+,letters left,0.4149,,
+questions,Q9,budgets,0.05,B1+,less than B6 by,0.0024,0.0,0.0076
+questions,Q9,budgets,0.05,B5,off,0.0024,0.0,0.0076
+questions,Q9,budgets,0.05,B5,answer,85,,
+questions,Q9,budgets,0.05,B5,letters left,0.2553,,
+questions,Q9,budgets,0.05,B5,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.05,B7,off,0.0,0.0,0.0
+questions,Q9,budgets,0.05,B7,answer,84,,
+questions,Q9,budgets,0.05,B7,letters left,0.383,,
+questions,Q9,budgets,0.05,B7,less than B6 by,0.0024,0.0,0.0076
+questions,Q9,budgets,0.05,B6,off,0.0024,0.0,0.0076
+questions,Q9,budgets,0.05,B6,answer,85,,
+questions,Q9,budgets,0.05,B6,letters left,0.2553,,
+questions,Q9,budgets,0.05,B6,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.05,aimed at Q9,off,0.0024,0.0,0.0076
+questions,Q9,budgets,0.05,aimed at Q9,answer,83,,
+questions,Q9,budgets,0.05,aimed at Q9,letters left,0.5745,,
+questions,Q9,budgets,0.05,aimed at Q9,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.05,B0,off,0.0047,0.0024,0.0073
+questions,Q9,budgets,0.1,B1,off,0.0024,0.0,0.0076
+questions,Q9,budgets,0.1,B1,answer,83,,
+questions,Q9,budgets,0.1,B1,letters left,0.4149,,
+questions,Q9,budgets,0.1,B1,less than B6 by,-0.0024,-0.0076,0.0
+questions,Q9,budgets,0.1,B1+,off,0.0,0.0,0.0
+questions,Q9,budgets,0.1,B1+,answer,84,,
+questions,Q9,budgets,0.1,B1+,letters left,0.1702,,
+questions,Q9,budgets,0.1,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.1,B5,off,0.0,0.0,0.0
+questions,Q9,budgets,0.1,B5,answer,84,,
+questions,Q9,budgets,0.1,B5,letters left,0.1277,,
+questions,Q9,budgets,0.1,B5,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.1,B7,off,0.0,0.0,0.0
+questions,Q9,budgets,0.1,B7,answer,84,,
+questions,Q9,budgets,0.1,B7,letters left,0.1915,,
+questions,Q9,budgets,0.1,B7,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.1,B6,off,0.0,0.0,0.0
+questions,Q9,budgets,0.1,B6,answer,84,,
+questions,Q9,budgets,0.1,B6,letters left,0.1277,,
+questions,Q9,budgets,0.1,B6,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.1,aimed at Q9,off,0.0024,0.0,0.0076
+questions,Q9,budgets,0.1,aimed at Q9,answer,83,,
+questions,Q9,budgets,0.1,aimed at Q9,letters left,0.4362,,
+questions,Q9,budgets,0.1,aimed at Q9,less than B6 by,-0.0024,-0.0076,0.0
+questions,Q9,budgets,0.1,B0,off,0.0044,0.0,0.0073
+questions,Q9,budgets,0.2,B1,off,0.0,0.0,0.0
+questions,Q9,budgets,0.2,B1,answer,84,,
+questions,Q9,budgets,0.2,B1,letters left,0.2766,,
+questions,Q9,budgets,0.2,B1,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.2,B1+,off,0.0,0.0,0.0
+questions,Q9,budgets,0.2,B1+,answer,84,,
+questions,Q9,budgets,0.2,B1+,letters left,0.0851,,
+questions,Q9,budgets,0.2,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.2,B5,off,0.0,0.0,0.0
+questions,Q9,budgets,0.2,B5,answer,84,,
+questions,Q9,budgets,0.2,B5,letters left,0.0957,,
+questions,Q9,budgets,0.2,B5,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.2,B7,off,0.0,0.0,0.0
+questions,Q9,budgets,0.2,B7,answer,84,,
+questions,Q9,budgets,0.2,B7,letters left,0.1277,,
+questions,Q9,budgets,0.2,B7,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.2,B6,off,0.0,0.0,0.0
+questions,Q9,budgets,0.2,B6,answer,84,,
+questions,Q9,budgets,0.2,B6,letters left,0.0957,,
+questions,Q9,budgets,0.2,B6,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.2,aimed at Q9,off,0.0,0.0,0.0
+questions,Q9,budgets,0.2,aimed at Q9,answer,84,,
+questions,Q9,budgets,0.2,aimed at Q9,letters left,0.1809,,
+questions,Q9,budgets,0.2,aimed at Q9,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.2,B0,off,0.0038,0.0,0.0073
+questions,Q9,budgets,0.3,B1,off,0.0,0.0,0.0
+questions,Q9,budgets,0.3,B1,answer,84,,
+questions,Q9,budgets,0.3,B1,letters left,0.1809,,
+questions,Q9,budgets,0.3,B1,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.3,B1+,off,0.0,0.0,0.0
+questions,Q9,budgets,0.3,B1+,answer,84,,
+questions,Q9,budgets,0.3,B1+,letters left,0.0532,,
+questions,Q9,budgets,0.3,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.3,B5,off,0.0,0.0,0.0
+questions,Q9,budgets,0.3,B5,answer,84,,
+questions,Q9,budgets,0.3,B5,letters left,0.0532,,
+questions,Q9,budgets,0.3,B5,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.3,B7,off,0.0,0.0,0.0
+questions,Q9,budgets,0.3,B7,answer,84,,
+questions,Q9,budgets,0.3,B7,letters left,0.0851,,
+questions,Q9,budgets,0.3,B7,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.3,B6,off,0.0,0.0,0.0
+questions,Q9,budgets,0.3,B6,answer,84,,
+questions,Q9,budgets,0.3,B6,letters left,0.0532,,
+questions,Q9,budgets,0.3,B6,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.3,aimed at Q9,off,0.0,0.0,0.0
+questions,Q9,budgets,0.3,aimed at Q9,answer,84,,
+questions,Q9,budgets,0.3,aimed at Q9,letters left,0.1383,,
+questions,Q9,budgets,0.3,aimed at Q9,less than B6 by,0.0,0.0,0.0
+questions,Q9,budgets,0.3,B0,off,0.0034,0.0,0.0073
+questions,Q9,wrongly counted,,,,1,,
+questions,Q9,wrongly left out,,,,3,,
+questions,Q9,estimated,0.05,repair by B6,,0.0024,,
+questions,Q9,estimated,0.05,even chances,,0.0208,,
+questions,Q9,estimated,0.05,"even chances, bias",,0.0003,,
+questions,Q9,estimated,0.05,chances by risk,,0.0076,,
+questions,Q9,estimated,0.05,"chances by risk, bias",,0.0,,
+questions,Q9,estimated,0.05,repair at random,,0.0047,,
+questions,Q9,estimated,0.1,repair by B6,,0.0,,
+questions,Q9,estimated,0.1,even chances,,0.0144,,
+questions,Q9,estimated,0.1,"even chances, bias",,-0.001,,
+questions,Q9,estimated,0.1,chances by risk,,0.0042,,
+questions,Q9,estimated,0.1,"chances by risk, bias",,0.0002,,
+questions,Q9,estimated,0.1,repair at random,,0.0046,,
+questions,Q9,estimated,0.2,repair by B6,,0.0,,
+questions,Q9,estimated,0.2,even chances,,0.0096,,
+questions,Q9,estimated,0.2,"even chances, bias",,-0.0001,,
+questions,Q9,estimated,0.2,chances by risk,,0.0,,
+questions,Q9,estimated,0.2,"chances by risk, bias",,0.0,,
+questions,Q9,estimated,0.2,repair at random,,0.0043,,
+questions,Q10,question,,,,deaths by month,,
+questions,Q10,records,,,,411,,
+questions,Q10,groups,,,,26,,
+questions,Q10,reference,,,,"[36, 42, 36, 32, 33, 25, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,without review,,,,"[32, 43, 34, 33, 31, 23, 29, 22, 27, 39, 43, 41]",,
+questions,Q10,off without review,,,,0.0226,0.0095,0.0501
+questions,Q10,budgets,0.05,B1,off,0.0197,0.0043,0.0463
+questions,Q10,budgets,0.05,B1,answer,"[32, 42, 34, 33, 33, 25, 29, 20, 27, 40, 44, 41]",,
+questions,Q10,budgets,0.05,B1,letters left,0.5957,,
+questions,Q10,budgets,0.05,B1,less than B6 by,-0.0075,-0.0231,0.0
+questions,Q10,budgets,0.05,B1,Wasserstein,0.0396,,
+questions,Q10,budgets,0.05,B1,Jensen-Shannon,0.0003,,
+questions,Q10,budgets,0.05,B1+,off,0.0097,0.0051,0.0227
+questions,Q10,budgets,0.05,B1+,answer,"[35, 44, 35, 33, 33, 25, 30, 22, 29, 39, 45, 41]",,
+questions,Q10,budgets,0.05,B1+,letters left,0.4149,,
+questions,Q10,budgets,0.05,B1+,less than B6 by,0.0024,-0.0109,0.0071
+questions,Q10,budgets,0.05,B1+,Wasserstein,0.0195,,
+questions,Q10,budgets,0.05,B1+,Jensen-Shannon,0.0001,,
+questions,Q10,budgets,0.05,B5,off,0.0122,0.0024,0.0252
+questions,Q10,budgets,0.05,B5,answer,"[34, 43, 36, 33, 34, 26, 30, 20, 29, 40, 45, 41]",,
+questions,Q10,budgets,0.05,B5,letters left,0.2553,,
+questions,Q10,budgets,0.05,B5,less than B6 by,0.0,0.0,0.0
+questions,Q10,budgets,0.05,B5,Wasserstein,0.0268,,
+questions,Q10,budgets,0.05,B5,Jensen-Shannon,0.0001,,
+questions,Q10,budgets,0.05,B7,off,0.0108,0.0,0.0296
+questions,Q10,budgets,0.05,B7,answer,"[33, 42, 36, 32, 32, 24, 29, 21, 30, 39, 45, 41]",,
+questions,Q10,budgets,0.05,B7,letters left,0.383,,
+questions,Q10,budgets,0.05,B7,less than B6 by,0.0014,-0.0092,0.0074
+questions,Q10,budgets,0.05,B7,Wasserstein,0.0398,,
+questions,Q10,budgets,0.05,B7,Jensen-Shannon,0.0001,,
+questions,Q10,budgets,0.05,B6,off,0.0122,0.0024,0.0252
+questions,Q10,budgets,0.05,B6,answer,"[34, 43, 36, 33, 34, 26, 30, 20, 29, 40, 45, 41]",,
+questions,Q10,budgets,0.05,B6,letters left,0.2553,,
+questions,Q10,budgets,0.05,B6,less than B6 by,0.0,0.0,0.0
+questions,Q10,budgets,0.05,B6,Wasserstein,0.0268,,
+questions,Q10,budgets,0.05,B6,Jensen-Shannon,0.0001,,
+questions,Q10,budgets,0.05,aimed at Q9,off,0.0132,0.0085,0.0291
+questions,Q10,budgets,0.05,aimed at Q9,answer,"[34, 43, 35, 33, 33, 24, 30, 22, 29, 38, 45, 41]",,
+questions,Q10,budgets,0.05,aimed at Q9,letters left,0.5745,,
+questions,Q10,budgets,0.05,aimed at Q9,less than B6 by,-0.001,-0.0146,0.0019
+questions,Q10,budgets,0.05,aimed at Q9,Wasserstein,0.0176,,
+questions,Q10,budgets,0.05,aimed at Q9,Jensen-Shannon,0.0001,,
+questions,Q10,budgets,0.05,B0,off,0.0217,0.0182,0.0251
+questions,Q10,budgets,0.1,B1,off,0.0145,0.0,0.0371
+questions,Q10,budgets,0.1,B1,answer,"[33, 43, 34, 33, 32, 24, 29, 21, 29, 39, 44, 41]",,
+questions,Q10,budgets,0.1,B1,letters left,0.4149,,
+questions,Q10,budgets,0.1,B1,less than B6 by,-0.0121,-0.0353,0.0
+questions,Q10,budgets,0.1,B1,Wasserstein,0.0239,,
+questions,Q10,budgets,0.1,B1,Jensen-Shannon,0.0001,,
+questions,Q10,budgets,0.1,B1+,off,0.0073,0.0,0.0167
+questions,Q10,budgets,0.1,B1+,answer,"[34, 43, 36, 33, 33, 26, 30, 21, 30, 39, 45, 41]",,
+questions,Q10,budgets,0.1,B1+,letters left,0.1702,,
+questions,Q10,budgets,0.1,B1+,less than B6 by,-0.0049,-0.0129,0.0
+questions,Q10,budgets,0.1,B1+,Wasserstein,0.017,,
+questions,Q10,budgets,0.1,B1+,Jensen-Shannon,0.0001,,
+questions,Q10,budgets,0.1,B5,off,0.0024,0.0,0.0079
+questions,Q10,budgets,0.1,B5,answer,"[35, 43, 36, 32, 33, 25, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.1,B5,letters left,0.1277,,
+questions,Q10,budgets,0.1,B5,less than B6 by,0.0,0.0,0.0
+questions,Q10,budgets,0.1,B5,Wasserstein,0.0024,,
+questions,Q10,budgets,0.1,B5,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.1,B7,off,0.0066,0.0,0.0168
+questions,Q10,budgets,0.1,B7,answer,"[34, 43, 36, 32, 33, 24, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.1,B7,letters left,0.1915,,
+questions,Q10,budgets,0.1,B7,less than B6 by,-0.0042,-0.0134,0.0
+questions,Q10,budgets,0.1,B7,Wasserstein,0.0175,,
+questions,Q10,budgets,0.1,B7,Jensen-Shannon,0.0001,,
+questions,Q10,budgets,0.1,B6,off,0.0024,0.0,0.0079
+questions,Q10,budgets,0.1,B6,answer,"[35, 43, 36, 32, 33, 25, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.1,B6,letters left,0.1277,,
+questions,Q10,budgets,0.1,B6,less than B6 by,0.0,0.0,0.0
+questions,Q10,budgets,0.1,B6,Wasserstein,0.0024,,
+questions,Q10,budgets,0.1,B6,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.1,aimed at Q9,off,0.0089,0.0048,0.0222
+questions,Q10,budgets,0.1,aimed at Q9,answer,"[35, 44, 35, 32, 33, 24, 30, 22, 31, 38, 45, 41]",,
+questions,Q10,budgets,0.1,aimed at Q9,letters left,0.4362,,
+questions,Q10,budgets,0.1,aimed at Q9,less than B6 by,-0.0065,-0.019,-0.0025
+questions,Q10,budgets,0.1,aimed at Q9,Wasserstein,0.014,,
+questions,Q10,budgets,0.1,aimed at Q9,Jensen-Shannon,0.0001,,
+questions,Q10,budgets,0.1,B0,off,0.021,0.0165,0.0249
+questions,Q10,budgets,0.2,B1,off,0.0106,0.0,0.0343
+questions,Q10,budgets,0.2,B1,answer,"[34, 42, 34, 32, 32, 24, 29, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.2,B1,letters left,0.2766,,
+questions,Q10,budgets,0.2,B1,less than B6 by,-0.0081,-0.0331,0.007
+questions,Q10,budgets,0.2,B1,Wasserstein,0.0497,,
+questions,Q10,budgets,0.2,B1,Jensen-Shannon,0.0001,,
+questions,Q10,budgets,0.2,B1+,off,0.0024,0.0,0.008
+questions,Q10,budgets,0.2,B1+,answer,"[36, 42, 36, 33, 33, 25, 30, 21, 30, 39, 45, 41]",,
+questions,Q10,budgets,0.2,B1+,letters left,0.0851,,
+questions,Q10,budgets,0.2,B1+,less than B6 by,0.0,-0.0072,0.0072
+questions,Q10,budgets,0.2,B1+,Wasserstein,0.0122,,
+questions,Q10,budgets,0.2,B1+,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.2,B5,off,0.0024,0.0,0.0079
+questions,Q10,budgets,0.2,B5,answer,"[35, 43, 36, 32, 33, 25, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.2,B5,letters left,0.0957,,
+questions,Q10,budgets,0.2,B5,less than B6 by,0.0,0.0,0.0
+questions,Q10,budgets,0.2,B5,Wasserstein,0.0024,,
+questions,Q10,budgets,0.2,B5,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.2,B7,off,0.0047,0.0,0.0115
+questions,Q10,budgets,0.2,B7,answer,"[34, 43, 36, 32, 33, 25, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.2,B7,letters left,0.1277,,
+questions,Q10,budgets,0.2,B7,less than B6 by,-0.0022,-0.007,0.0
+questions,Q10,budgets,0.2,B7,Wasserstein,0.0161,,
+questions,Q10,budgets,0.2,B7,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.2,B6,off,0.0024,0.0,0.0079
+questions,Q10,budgets,0.2,B6,answer,"[35, 43, 36, 32, 33, 25, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.2,B6,letters left,0.0957,,
+questions,Q10,budgets,0.2,B6,less than B6 by,0.0,0.0,0.0
+questions,Q10,budgets,0.2,B6,Wasserstein,0.0024,,
+questions,Q10,budgets,0.2,B6,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.2,aimed at Q9,off,0.0,0.0,0.0091
+questions,Q10,budgets,0.2,aimed at Q9,answer,"[36, 42, 36, 32, 33, 25, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.2,aimed at Q9,letters left,0.1809,,
+questions,Q10,budgets,0.2,aimed at Q9,less than B6 by,0.0024,-0.0077,0.0053
+questions,Q10,budgets,0.2,aimed at Q9,Wasserstein,0.0,,
+questions,Q10,budgets,0.2,aimed at Q9,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.2,B0,off,0.0192,0.0141,0.0247
+questions,Q10,budgets,0.3,B1,off,0.0076,0.0,0.0245
+questions,Q10,budgets,0.3,B1,answer,"[34, 42, 36, 32, 32, 24, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.3,B1,letters left,0.1809,,
+questions,Q10,budgets,0.3,B1,less than B6 by,-0.0076,-0.0245,0.0
+questions,Q10,budgets,0.3,B1,Wasserstein,0.0327,,
+questions,Q10,budgets,0.3,B1,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.3,B1+,off,0.0,0.0,0.0
+questions,Q10,budgets,0.3,B1+,answer,"[36, 42, 36, 32, 33, 25, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.3,B1+,letters left,0.0532,,
+questions,Q10,budgets,0.3,B1+,less than B6 by,0.0,0.0,0.0
+questions,Q10,budgets,0.3,B1+,Wasserstein,0.0,,
+questions,Q10,budgets,0.3,B1+,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.3,B5,off,0.0,0.0,0.0
+questions,Q10,budgets,0.3,B5,answer,"[36, 42, 36, 32, 33, 25, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.3,B5,letters left,0.0532,,
+questions,Q10,budgets,0.3,B5,less than B6 by,0.0,0.0,0.0
+questions,Q10,budgets,0.3,B5,Wasserstein,0.0,,
+questions,Q10,budgets,0.3,B5,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.3,B7,off,0.0022,0.0,0.007
+questions,Q10,budgets,0.3,B7,answer,"[35, 42, 36, 32, 33, 25, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.3,B7,letters left,0.0851,,
+questions,Q10,budgets,0.3,B7,less than B6 by,-0.0022,-0.007,0.0
+questions,Q10,budgets,0.3,B7,Wasserstein,0.0136,,
+questions,Q10,budgets,0.3,B7,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.3,B6,off,0.0,0.0,0.0
+questions,Q10,budgets,0.3,B6,answer,"[36, 42, 36, 32, 33, 25, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.3,B6,letters left,0.0532,,
+questions,Q10,budgets,0.3,B6,less than B6 by,0.0,0.0,0.0
+questions,Q10,budgets,0.3,B6,Wasserstein,0.0,,
+questions,Q10,budgets,0.3,B6,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.3,aimed at Q9,off,0.0024,0.0,0.009
+questions,Q10,budgets,0.3,aimed at Q9,answer,"[37, 42, 36, 32, 33, 24, 30, 21, 31, 39, 45, 41]",,
+questions,Q10,budgets,0.3,aimed at Q9,letters left,0.1383,,
+questions,Q10,budgets,0.3,aimed at Q9,less than B6 by,-0.0024,-0.009,0.0
+questions,Q10,budgets,0.3,aimed at Q9,Wasserstein,0.0122,,
+questions,Q10,budgets,0.3,aimed at Q9,Jensen-Shannon,0.0,,
+questions,Q10,budgets,0.3,B0,off,0.0176,0.0123,0.0229
+questions,Q10,distances without review,Wasserstein,,,0.0319,,
+questions,Q10,distances without review,Jensen-Shannon,,,0.0004,,
+questions,"aimed against B6, mean over aimed questions, share of the first error",0.05,,,,0.2222,0.033,0.4359
+questions,"aimed against B6, mean over aimed questions, share of the first error",0.1,,,,0.1139,-0.0941,0.4318
+questions,"aimed against B6, mean over aimed questions, share of the first error",0.2,,,,0.286,-0.0003,0.7585
+questions,on other questions of the same column,Q1 by aiming at Q2,0.1,,,-0.013,-0.0278,0.0022
+questions,on other questions of the same column,Q1 by aiming at Q2,0.2,,,-0.0171,-0.0397,0.0015
+questions,on other questions of the same column,Q2 by aiming at Q1,0.1,,,-0.0048,-0.0131,0.0
+questions,on other questions of the same column,Q2 by aiming at Q1,0.2,,,-0.0089,-0.0228,-0.0006
+questions,on other questions of the same column,Q3 by aiming at Q1,0.1,,,-1.9066,-4.0858,0.7179
+questions,on other questions of the same column,Q3 by aiming at Q1,0.2,,,-1.9735,-4.2613,1.202
+questions,on other questions of the same column,Q3 by aiming at Q2,0.1,,,0.1588,-1.4722,1.4393
+questions,on other questions of the same column,Q3 by aiming at Q2,0.2,,,-0.9603,-1.9443,1.0342
+questions,on other questions of the same column,Q4 by aiming at Q1,0.1,,,-0.0279,-0.0738,0.0005
+questions,on other questions of the same column,Q4 by aiming at Q1,0.2,,,-0.0364,-0.0953,-0.0028
+questions,on other questions of the same column,Q4 by aiming at Q2,0.1,,,0.0054,-0.0205,0.0248
+questions,on other questions of the same column,Q4 by aiming at Q2,0.2,,,0.0056,-0.024,0.0149
+questions,on other questions of the same column,Q6 by aiming at Q5,0.1,,,0.0044,-0.0094,0.028
+questions,on other questions of the same column,Q6 by aiming at Q5,0.2,,,0.0084,-0.0132,0.0342
+questions,on other questions of the same column,Q8 by aiming at Q7,0.1,,,-0.2108,-0.4651,0.0
+questions,on other questions of the same column,Q8 by aiming at Q7,0.2,,,-0.4187,-0.7742,0.0204
+questions,on other questions of the same column,Q10 by aiming at Q9,0.1,,,-0.0065,-0.019,-0.0025
+questions,on other questions of the same column,Q10 by aiming at Q9,0.2,,,0.0024,-0.0077,0.0053

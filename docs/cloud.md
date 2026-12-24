@@ -25,16 +25,17 @@ When the work takes over ten minutes here, splits into independent jobs and uses
 
 ## Budget
 
-Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.py`; only the owner changes them.
+Set by the owner on 2026-12-24, in place of the $25 and $2 of the day before. The numbers are constants at the top of `cloud_cost.py`; only the owner changes them.
 
 | Rule | Value |
 |---|---:|
-| All use, earlier use included | $25 |
-| One experiment, resumed runs included | $2; more needs approval |
-| Sprint 1.5.3: `folds` and `mild` together | $6, approved for that sprint only |
-| Sprint 1.5.7: everything named `read-` together, weights included | $2 |
-| Part of the credit never used | $5 |
+| Further use from 2026-12-24, 18:20 | **$16** |
+| Part of the credit never used | $4 |
+| Booked for one experiment, resumed runs included | $6 |
 | Safety factor on estimates | 2 |
+| Spend limit at Modal | $0, unchanged |
+
+**Reconciled when the budget changed.** The meter stood at $9.96 of the $30 credit for the whole account; $7.20 of it was this project. The ledger had $19.20 booked, since it doubles estimates and keeps runs that never started. No container was alive and no job left: every run had finished, failed or been refused, `learn-sets` ($1.28) and one `dates-ways` ($0.68) before any work began. From then on the meter stands for everything earlier, and only later bookings are added to it. No row of the ledger was changed or removed.
 
 - **Before a run** the estimate is printed. It is the time of the same jobs here × price × 1.6. Without such a time, and always for a GPU, it is the most that the run can use. The ledger books twice the estimate, and never less than the most the run can use: every machine from start to the last timeout. If that passes a limit, nothing starts.
 - **After a run**, `download` frees what was not used and prints what remains. It keeps twice the price of all machines from the request to the end. Since 2026-12-24, by the owner's decision, this also holds for a run that failed or ran out of time, if the controller itself wrote the end. A cancelled run stays booked in full.
@@ -43,7 +44,9 @@ Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.p
 - The ledger is `runs/cloud/ledger.json`, on this computer only. Do not delete it.
 - One machine for one experiment can be booked for about 1.6 hours on T4, 1.2 on L4 and 0.9 on A10, since a GPU run is booked at twice its longest time.
 - All runs of an experiment count together, also after the program has changed. Before 2026-12-23 a changed program got a new $2, since it gets a new id.
-- Do not split an experiment under several `--tag` names to pass the $2.
+- `start` refuses a plan if the code has changed since `deploy`. Before 2026-12-24 Modal refused it after the cost had been booked.
+- **Modal may move a job to another machine.** Its time goes on. Give a training that must finish some room, or let it save checkpoints.
+- Do not split an experiment under several `--tag` names to pass its limit.
 
 ## Commands
 
@@ -62,6 +65,8 @@ All start with `uv run python -m htr_tables.experiments.cloud`.
 | Send the approved pretrained weights | `weights` |
 | Let Modal fetch an approved reader, checked by hash | `weights fin`, `weights lion`, `weights ctc` |
 | Read cells | `start read-formal-fin --on modal-gpu --gpu L4 --detach` |
+| Send the 2,034 permitted cells of DARE | `upload dare-cells` |
+| Read them | `start dates-formal --on modal-gpu --gpu L4 --detach` |
 | Estimate cost | `plan pages --on modal-cpu --workers 4` |
 | Run here | `start pages --workers 2` |
 | Run in the cloud and wait | `start pages --on modal-cpu` |
@@ -125,6 +130,10 @@ Allowed in private since 2026-12-23 ([ADR 0016](adr/0016-images-in-private-cloud
 For training M6 the **A10 is the cheapest per page** of T4, L4 and A10, and the fastest ([measured](experiments/0017-m6-pilot.md#speed-and-cost)). A training writes a line per epoch to the log, and its last validation to `progress/`, which `status` shows.
 
 **Tried without success, Sprint 1.5.4:** a job that read maps again on the GPU in full precision. Packing the maps took longer than reading them, and the second try ran out of 12 GiB of memory. Metered $0.50. Its code is not kept; a new try should write maps in small parts ([0024](experiments/0024-gpu-and-cpu.md#what-was-not-done-and-what-it-cost)).
+
+## Open images
+
+Cells of DARE (CC BY 4.0) go by `benchmark/cloud/dare-cells.csv`, with the hash of each file. Volumes kept in reserve are not on the list, and a test checks it. The cells are open, but the volume stays private like the others.
 
 ## Rules that keep it safe
 

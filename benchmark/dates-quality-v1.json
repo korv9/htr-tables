@@ -1,0 +1,261 @@
+{
+ "flags": {
+  "development, birth": {
+   "cells": 641,
+   "blank": 2,
+   "shifted": 1,
+   "writing above": 72,
+   "crossed": 150
+  },
+  "development, death": {
+   "cells": 649,
+   "blank": 0,
+   "shifted": 28,
+   "writing above": 52,
+   "crossed": 101
+  },
+  "development": {
+   "cells": 1290,
+   "crossed": 251,
+   "writing above": 124,
+   "shifted": 29,
+   "blank": 2
+  },
+  "evaluation, birth": {
+   "cells": 332,
+   "blank": 2,
+   "shifted": 0,
+   "writing above": 9,
+   "crossed": 44
+  },
+  "evaluation, death": {
+   "cells": 412,
+   "blank": 0,
+   "shifted": 26,
+   "writing above": 80,
+   "crossed": 54
+  },
+  "evaluation": {
+   "cells": 744,
+   "crossed": 98,
+   "blank": 2,
+   "writing above": 89,
+   "shifted": 26
+  }
+ },
+ "date right by flag": {
+  "fin": {
+   "blank": [
+    2,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shifted": [
+    26,
+    0.07692307692307693,
+    0.0,
+    0.42857142857142855
+   ],
+   "writing above": [
+    89,
+    0.797752808988764,
+    0.7045454545454546,
+    0.8888888888888888
+   ],
+   "crossed": [
+    98,
+    0.6938775510204082,
+    0.5454545454545454,
+    0.8029224729042247
+   ],
+   "none": [
+    543,
+    0.8232044198895028,
+    0.7734553775743707,
+    0.8658782788093132
+   ]
+  },
+  "lion": {
+   "blank": [
+    2,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shifted": [
+    26,
+    0.038461538461538464,
+    0.0,
+    0.2222222222222222
+   ],
+   "writing above": [
+    89,
+    0.797752808988764,
+    0.6527777777777778,
+    0.9012345679012346
+   ],
+   "crossed": [
+    98,
+    0.6836734693877551,
+    0.548376049491825,
+    0.7835871319080274
+   ],
+   "none": [
+    543,
+    0.7513812154696132,
+    0.6961206896551724,
+    0.8003358617636093
+   ]
+  },
+  "ctc": {
+   "blank": [
+    2,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shifted": [
+    26,
+    0.038461538461538464,
+    0.0,
+    0.2222222222222222
+   ],
+   "writing above": [
+    89,
+    0.6404494382022472,
+    0.5294117647058824,
+    0.7325581395348837
+   ],
+   "crossed": [
+    98,
+    0.47959183673469385,
+    0.3761181192660551,
+    0.574468085106383
+   ],
+   "none": [
+    543,
+    0.5930018416206262,
+    0.531127972330307,
+    0.6512105742739066
+   ]
+  }
+ },
+ "causes": {
+  "fin": {
+   "wrong": 164,
+   "by program": {
+    "recognition": 135,
+    "crop": 28,
+    "illegible": 1,
+    "notation": 1,
+    "annotation": 4,
+    "ambiguous": 2,
+    "normalisation": 1,
+    "layout": 1
+   },
+   "wrong and seen by eye": 25,
+   "of those": {
+    "crop": 8,
+    "recognition": 17,
+    "illegible": 1,
+    "annotation": 4,
+    "ambiguous": 2
+   }
+  },
+  "lion": {
+   "wrong": 204,
+   "by program": {
+    "recognition": 173,
+    "crop": 29,
+    "illegible": 1,
+    "annotation": 4,
+    "notation": 8,
+    "ambiguous": 1,
+    "reading order": 1,
+    "normalisation": 1
+   },
+   "wrong and seen by eye": 26,
+   "of those": {
+    "recognition": 18,
+    "crop": 8,
+    "illegible": 1,
+    "annotation": 4,
+    "ambiguous": 1,
+    "notation": 1
+   }
+  },
+  "ctc": {
+   "wrong": 324,
+   "by program": {
+    "recognition": 294,
+    "crop": 29,
+    "annotation": 4,
+    "ambiguous": 2,
+    "notation": 1,
+    "normalisation": 1
+   },
+   "wrong and seen by eye": 47,
+   "of those": {
+    "crop": 8,
+    "recognition": 39,
+    "annotation": 4,
+    "ambiguous": 2
+   }
+  }
+ },
+ "precision, looked at": {
+  "blank": [
+   3,
+   3
+  ],
+  "shifted": [
+   19,
+   20
+  ],
+  "writing above": [
+   18,
+   20
+  ],
+  "crossed": [
+   14,
+   20
+  ]
+ },
+ "by eye": {
+  "cells": 120,
+  "marks": {
+   "T": 14,
+   "M": 5,
+   "E": 1,
+   "S": 16,
+   "I": 1,
+   "A": 2,
+   "P": 1,
+   "4": 4,
+   "C": 2
+  },
+  "part not in the picture": 8,
+  "clear": 109,
+  "clear, label differs": 4,
+  "recall of flags": {
+   "blank": [
+    1,
+    1
+   ],
+   "shifted": [
+    5,
+    5
+   ],
+   "writing above": [
+    13,
+    14
+   ],
+   "crossed": [
+    13,
+    16
+   ]
+  }
+ },
+ "near copies, 3 of 64 bits": 1
+}

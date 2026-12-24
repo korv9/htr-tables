@@ -1,6 +1,6 @@
 # ADR 0023: Read dates with the Finnish TrOCR, cut as HTRflow cuts, and let people check
 
-- **Status:** Proposed 2026-12-24. Waits for the owner.
+- **Status:** Accepted by the owner, 2026-12-24.
 - **Context:** Three published readers were compared on the same 4,063 cells, with recipes frozen in advance. Nothing was trained.
 - **Decision:** `fin` is the reader for dates. Cells are cut at the polygon with white outside and no margin. Readings are kept as they are, with confidence and flags, and every record is reviewed. No vote. Next, propose to adapt `fin` to dates before more work on rows.
 - **Alternatives considered:** `lion`, which runs in HTRflow as it is: 15 points worse. `ctc`, three times cheaper: 39 points worse. Vote of three: 2 points worse than `fin`. Margins around the cell: no gain, and harm from 20%. Accepting sure records without review: at most 3% of them reach 95%.

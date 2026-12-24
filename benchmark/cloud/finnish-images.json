@@ -10,5 +10,11 @@
   "files": 20,
   "bytes": 43920079,
   "sha256 of the list": "a328d3d231a2cd6fc8079870f296d653142bf5bb0b7db1bf7a2fa54c9457ebf9"
+ },
+ "finnish-images-extra": {
+  "version": "07cea7d-0aaaacf7",
+  "files": 89,
+  "bytes": 59078631,
+  "sha256 of the list": "c49a8e678a6f71cdf8ee46e1ee26ccd0973d8376c1b7210d8d86c0ee1a38230c"
  }
 }

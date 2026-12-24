@@ -1,0 +1,61 @@
+record_id,by_eye_relation,by_eye_names,by_eye_occupation,struck_by_eye,fin_raw,fin_confidence,lion_raw,lion_confidence,tab_raw,tab_confidence
+07393-f005-r21,,"Ljungqvist, Charlotta Ulrika",Städerska,True,"Ljunqvist, Charlotta Ulrika Städerska",0.9131,"Ljunqvist, Charlotta Ulrika, Städerska — 1",0.9614,"Ljalmqvist, eharlotta Ulrika, stadorska",0.9431
+07393-f004-r25,,Nilsdotter Johanna,Piga,True,"Nilsdotter Johanna, Piga",0.9623,"Nilsdotter Johanne, Piga — 18",0.8779,"Nilsdotter Johanna, Riga",0.7931
+07393-f015-r03,barn,Jenny Elin Eugenia,,True,(empty),0.8673,kan Jonasson Elis Engman — 15,0.731,koan Jenny Elin Eugonia,0.8812
+07393-f004-r27,,,,False,(empty),1.0,Stockholms Ciemners Rätten Petterson,0.6116,"""",0.9213
+07393-f011-r17,,"Lundin, Anders Levin Carlsson",?,False,"Lundin, Anders Levin Carlsson resanbud",0.804,"Lundin, Anders Levin Carlsson sese ombud — 1.",0.8422,"Lundén, Anders Lovin Carlsson suombud",0.8365
+07393-f007-r26,,"Larsson, Edvard Teodor",Dräng,True,"Larsson, Edvard Teodor Dräng",0.918,"Larsson, Edvard Tredor Dräng — 4",0.8827,"Larsson, Edvard Teodor Sträng",0.9542
+07393-f003-r13,,"Kronhammar, Augusta Aurora",?,True,"Kronhammar, Augusta Annom, småskolänsman",0.6869,"Kronhammar, Augusta Auron, son skolämna — 2",0.7645,"Kronhemman, Augusta Anna, Smästeläinen",0.8685
+07393-f005-r11,fosterdotter,Hilda Fredrika,,True,Josteelottu Hilda Fredrika,0.7874,fostredotter Hilda Fahlrika — 18,0.8096,osterleten Hillan Sahlika,0.619
+07393-f010-r17,,,,False,(empty),1.0,(empty),0.1443,1,0.9103
+07393-f014-r08,,,,False,(empty),1.0,(empty),0.3945,(empty),0.8223
+07393-f011-r11,hustru,Annetta Sofia f. Kollin,,True,hustru Annetta Sofia f Kollin,0.882,hustru Annette Sofia f. Kollin — 4,0.8451,huutta Sofia J. Kollin,0.98
+07393-f014-r15,,,,False,(empty),1.0,(empty),0.4291,(empty),0.9874
+07393-f013-r06,,,,False,(empty),0.9996,(empty),0.3981,"""",0.965
+07393-f012-r08,,Johansson Emanuel,Uppassare,False,Johansson Emanuel Uppassore,0.9781,Johansson Emanuel Uppessare,0.9726,Johansson Emanuel Uppassare,0.9262
+07393-f006-r20,dotter,? Charlotta Elliot,,True,dottaa Hildan Charlotta Elliot,0.7982,dotter Hildre Charlotta Elliot — 40,0.857,detta Hilden Elindotta Elliot,0.6117
+07393-f012-r03,,Johan Wilhelm,bokhållare,True,",, ,, Johan Wilhelm bokhållare",0.86,Den 2 Johan Wilhelm — bokhållare,0.7849,Johan Wilhelm,0.89
+07393-f015-r17,,,,False,(empty),1.0,(empty),0.3554,-,0.9981
+07393-f014-r06,,,,False,(empty),1.0,(empty),0.1579,(empty),0.9807
+07393-f013-r04,,,,False,(empty),1.0,(empty),0.2898,-,0.8386
+07393-f006-r01,,"Dahlbäck, Oscar Fredric",Xylograf,True,"Dahlbäck, Osra Fredric Kylogse",0.5926,"Dahlbäck, ArvarFordrie Kylagref — 10",0.8267,Dahlbärki Aronjorsin Kylagan,0.7868
+07393-f012-r21,,"Åkerblom, Anders",skräddaremästare,False,"Åkerblom, Anders, skräddaremistuu",0.8981,"Åkerblom, Anders, skräddaremästere — 8 — 25",0.849,"Åkerblom, Anders, skräddemisten",0.9275
+07393-f008-r27,,Sjögren Annette,Mamsell,True,"Sjögren Annette, Mamsell.",0.8529,"Sjögren Annoth, Mansell.",0.8517,"Sjögren Annat, Mansell.",0.8719
+07393-f002-r22,,,,False,(empty),1.0,Stockholmström Per Eriksson i Koppmtt,0.5543,(empty),0.9804
+07393-f004-r18,dotter,Hilma Augusta,,True,dotter i Hilma Augusta,0.937,dotter Hilma Augusta — 4,0.8803,dotter Hilma Augusta,0.9472
+07393-f009-r26,,"Cervin, Johan Nilsson",?,True,Cervin Johan Nilsson skräddagått,0.7796,"Cervin, Johan Nilson, skräddagrän — 1.",0.8435,"Cervin, Johan Nitsson, skrifssapää",0.7687
+07393-f012-r10,,Jonsson Johan Peter,cigarshandlare,False,Jonsson Johan Peter cigarshandlare,0.9583,Jonsson Johan Peter cigarshandlare,0.9531,Jansson Johan Peler eigarshandlen,0.9045
+07393-f006-r10,,"Svensson, Henrik Håkansson",f. Konstapel,True,"Svensson, Henrik Håkansson, f. Konstapel",0.9642,"Svensson, Henrik Håkansson, f. Hanstapel — 1.",0.8918,"Svensson, Henrik Häkampeen, 1. Konstapul",0.8934
+07393-f010-r07,,Jernström Adolf Teodolf,smedsarbetare,True,Jernström Adolf Teodolf emedanbetare,0.9367,Jernström Adolf Teodolf medsarbetare och,0.8798,Jernström Adolf Teodolf emedsarbetare,0.9016
+07393-f015-r16,,,,False,(empty),1.0,(empty),0.6874,-,0.9331
+07393-f003-r10,,"Brofeldt, Edla Charlotta",?,True,"Brofeldt Edla Charlotta, ilka tapissarhandli Norbefallid",0.4953,"Brofeldt, Edla Christotta, icke tapittiokaren i Norre för tilgren",0.7297,"Brofeldt, Ella Charlotta, tilkapismikuussa Kauppapaletta",0.807
+07393-f007-r02,Dotter,Kristina Karolina,,True,"Dotter, Kristin Karolina",0.9284,Dotter Kristian Karolina — 4,0.933,"Dotteo, Kristii Karolina",0.8806
+07393-f007-r21,,"Schmelzkopf, Theodor Julius Wilhelm",Handelsagent,True,"Schmelskoff, Theodor Johan Wilhelm Handbergset",0.6523,"Schruelsskapf, Theodor Johan Wilhelman Handsagent",0.8043,"Lohmuslykof, Theodor Jalin Vilhelm Handlampat",0.7024
+07393-f008-r14,,"Ekman, Karl Gustaf",Maskiningeniör,True,"Ekman, Karl Gustaf Maskininsemiä",0.7469,"Ekman, Karl Gustaf Markinsgeniör — 18",0.8151,"Ekman, Karl Gustaf Markamies",0.7964
+07393-f013-r17,,? Elin Gustafva Elisabeth,?,False,"Wåhlstrand, Elin Gustafva Elisabeth hushållenka h. föresl.",0.9368,"Wåhlstrand, Elia Gustafva Elisebeth hushållende h. föreg",0.9307,"Wåhlstrand, Elis Gustafva Elisabeth Mäihänenläinenk. Forsl",0.8295
+07393-f015-r04,,Signe Sofia Ingeborg,,True,",, ,,  Tjäne Sofia L Ingeborg",0.534,""" Tique Sofia Lageborg — 18",0.7492,""" Työm Sofial Iagalamp",0.7978
+07393-f003-r09,,"Rundqvist, Sofia Matilda",sömmerska,False,"Rundqvist, Sofia Matilda, sömmerska",0.9505,"Rundqvist, Sofia Matilda, sömmerska — "" "" V",0.8773,"Rundqvist, Sofia Matilda, sömmuska",0.9911
+07393-f006-r03,,? Magnus Gustaf,sergeant vid 2:a gardet,True,"Wickman, Magnus Gustaf, supant vid 2o gredet",0.7599,"Wickman, Magnus Gustaf, suprat vid 2a grundet",0.9079,"Wickman, Magnus Gustaf, Sorpeentin 25:gert",0.711
+07393-f005-r15,,"Holmlin, Erik Albert",skoarbetare,True,"Holmlin, Erik Albert, skrubbetset",0.6537,"Holmlin, Erik Albert, skandelne — 10",0.8519,"Holmlin, Erik abat, skarheten",0.8149
+07393-f012-r27,,,,False,(empty),1.0,Stockholms,0.736,(empty),0.9961
+07393-f001-r26,son,Alexander Robert Eugen,,True,son: Alexander Robert Eugen,0.8155,son Alexande Robert Engens — 1,0.8286,Aaras Alexandra Robert Eugfin,0.6557
+07393-f009-r22,fosterdotter,Sigrid Katarina,?,False,fosterdotter Sigrid Katarina (ok frdr),0.9241,forterdotter Sigrid Katarina (ok frdr),0.9452,fosterkottu Sigrid Katarina (okefolo),0.8537
+07393-f011-r16,,"Gauffin, Wilhelm Arvid",handelsbiträde,True,Gauppin Wilhelm Anid handelsbiträde,0.7051,"Grelfsson, Wilhelm Anid Arandelskillade",0.7464,"Gusttin, Wilhelm Anna Nordelainen",0.6648
+07393-f009-r03,,"Andersson, Matilda",?,True,"Andersson, Matilda E. Muraregesäl Enka",0.8784,"Andersson, Matilda Enkvaregessäl Enka om",0.82,"Andersson, Matilda Rullusc)osäkoulu",0.7832
+07393-f001-r04,,"Axelsson, Adam Elis",?,True,"Axelsson, Adam Elis, kontenskrifven i Poster",0.8536,"Axelsson, Adam Elis, Kontenskrifvna i Perter Persson",0.8079,"Axelsson, Adam Elis, Kortenskriforsi Porten",0.8676
+07393-f002-r11,,"Tuné, Kristina Lovisa",mamsell,True,"Tuné, Kristina Lovisa, mannen",0.9228,"Tuné, Kristina Levisa, mansen — 4",0.8552,"Tune, Kristina Lovis, marras",0.8599
+07393-f007-r19,,"Andersson, Anders",Bokhållare,True,"Andersson, Anders Bokhållare",0.9923,"Andersson, Anders Bokhålare",0.9789,"Andersson, Anders Bokhådare",0.9944
+07393-f013-r14,,"Andersson, Johan Erik Wilhelm",boktryckeriarbetare,False,"Andersson, Johan Erik Wilhelm boktyckenärbeten",0.8886,"Andersson, Johan Erik Wilhelm boktyckeniarbeten",0.9389,"Andersson, Johan Erik Wilhelm bohtyckennhelm",0.8877
+07393-f001-r06,,Wadström Gustaf Adolf Sebastian,e.o. Kanslist,True,"Wadström Gustaf Adolf Sebastian, se kanslist",0.8273,"Wadström Gustaf Adolf Seberstian, bekomme en kansligt — 2",0.8181,"Stadsforsson Gustaf Sabetium, cakanslist",0.6589
+07393-f012-r01,,Åström Josefina Wilhelmina,Sömmerska,True,Aström Josefina Wilhelmina Sömmenkes,0.8523,Aström Josebinas Wilhelmiard Ammenhas,0.8672,Aström Josefina Wilhelmina,0.9073
+07393-f003-r04,,Axel Reinhold,,True,(empty),0.8044,Axel Rinhold — 10,0.7667,"-""- Aul Rimhold",0.6853
+07393-f009-r13,dottern,? Anna Matilda,?,True,gå dotter Anna Matilda jeg dessut),0.721,dotter Anna Matilda — 19 depart,0.751,så dottam alune Matilda py dessäk,0.7988
+07393-f010-r14,,Emma Sofia,,True,(empty),0.7831,(empty),0.0998,"-""",0.9496
+07393-f010-r08,,Anderson Charles Oskar,bokhållare,True,Anderson Charles Oskar bokhållare,0.9233,Anderson Charles Oskar bokhållare — 1.,0.8571,Andersson Charla Oskar Sokhållare,0.7987
+07393-f003-r18,dotter,Alfrida Augusta,,True,dotter: Alfred Augusta,0.8415,dotter: Alfreda Augusta — 18,0.7753,dottu Assina Augusta,0.7325
+07393-f012-r13,barn,Elsa Sofia Josefina,,True,(empty),0.6075,bron Elsa Soka Johansson — 10,0.6513,bamelsa Soka Juohina,0.7036
+07393-f009-r02,,? Konstantin,?,True,Frangelius Konstantin bemak arbetare,0.7765,Trangelius skonstande Fredriks Sundin Seendin och,0.7543,Tranjelius Kauppa konstintin luennakampe,0.5437
+07393-f009-r17,,Larson Karl Johan Fredrik,arbk,True,"Larson Karl Johan Fredrik, arbkn",0.791,"Larson Karl Johan Fredrik, arbk",0.9616,"Larson Karl Johan Fredrik, arkk",0.9726
+07393-f002-r13,,"Lüttkens, ? Wilhelmina",handelsbiträde,True,"Lüttkens, Emelie Wilhelmina, handblifväl",0.7745,"Lüttkens, Emelia Wilhelmina, handelskifvit — 10",0.834,"Liittkans, Emilie Wilhelmina, heydelskirainen",0.7681
+07393-f004-r03,piga,Ulrika Wilhelmina Bergström,,True,piga i Ulrika Wilhelmina Bergström,0.9052,piga i Ulrika Wilhelmina Bergström — 20,0.8519,"piga, Ulbaka Wilhelmina Bergström",0.9117
+07393-f006-r23,,"Ronander, Sofia Albertina",Mell lärarinna,True,"Ronander, Sofia Alletina, Mell länimme",0.7862,"Bonander, Sofia Albertina, Mell länsinna och",0.8026,"Rorjalers, Sofia Urbetina. Medh läninno",0.6827

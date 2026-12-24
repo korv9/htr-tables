@@ -1,0 +1,367 @@
+{
+ "who": "the assistant, one reader and not an expert",
+ "when": "2026-12-24, before any reader had read this column",
+ "what": "column 1 of 60 strips drawn by hash; ? = a word that was not sure; empty = blank row; two persons in strip 56",
+ "strips": {
+  "07393-f005-r21": {
+   "relation": "",
+   "names": "Ljungqvist, Charlotta Ulrika",
+   "occupation": "St\u00e4derska",
+   "struck": true
+  },
+  "07393-f004-r25": {
+   "relation": "",
+   "names": "Nilsdotter Johanna",
+   "occupation": "Piga",
+   "struck": true
+  },
+  "07393-f015-r03": {
+   "relation": "barn",
+   "names": "Jenny Elin Eugenia",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f004-r27": {
+   "relation": "",
+   "names": "",
+   "occupation": "",
+   "struck": false
+  },
+  "07393-f011-r17": {
+   "relation": "",
+   "names": "Lundin, Anders Levin Carlsson",
+   "occupation": "?",
+   "struck": false
+  },
+  "07393-f007-r26": {
+   "relation": "",
+   "names": "Larsson, Edvard Teodor",
+   "occupation": "Dr\u00e4ng",
+   "struck": true
+  },
+  "07393-f003-r13": {
+   "relation": "",
+   "names": "Kronhammar, Augusta Aurora",
+   "occupation": "?",
+   "struck": true
+  },
+  "07393-f005-r11": {
+   "relation": "fosterdotter",
+   "names": "Hilda Fredrika",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f010-r17": {
+   "relation": "",
+   "names": "",
+   "occupation": "",
+   "struck": false
+  },
+  "07393-f014-r08": {
+   "relation": "",
+   "names": "",
+   "occupation": "",
+   "struck": false
+  },
+  "07393-f011-r11": {
+   "relation": "hustru",
+   "names": "Annetta Sofia f. Kollin",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f014-r15": {
+   "relation": "",
+   "names": "",
+   "occupation": "",
+   "struck": false
+  },
+  "07393-f013-r06": {
+   "relation": "",
+   "names": "",
+   "occupation": "",
+   "struck": false
+  },
+  "07393-f012-r08": {
+   "relation": "",
+   "names": "Johansson Emanuel",
+   "occupation": "Uppassare",
+   "struck": false
+  },
+  "07393-f006-r20": {
+   "relation": "dotter",
+   "names": "? Charlotta Elliot",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f012-r03": {
+   "relation": "",
+   "names": "Johan Wilhelm",
+   "occupation": "bokh\u00e5llare",
+   "struck": true
+  },
+  "07393-f015-r17": {
+   "relation": "",
+   "names": "",
+   "occupation": "",
+   "struck": false
+  },
+  "07393-f014-r06": {
+   "relation": "",
+   "names": "",
+   "occupation": "",
+   "struck": false
+  },
+  "07393-f013-r04": {
+   "relation": "",
+   "names": "",
+   "occupation": "",
+   "struck": false
+  },
+  "07393-f006-r01": {
+   "relation": "",
+   "names": "Dahlb\u00e4ck, Oscar Fredric",
+   "occupation": "Xylograf",
+   "struck": true
+  },
+  "07393-f012-r21": {
+   "relation": "",
+   "names": "\u00c5kerblom, Anders",
+   "occupation": "skr\u00e4ddarem\u00e4stare",
+   "struck": false
+  },
+  "07393-f008-r27": {
+   "relation": "",
+   "names": "Sj\u00f6gren Annette",
+   "occupation": "Mamsell",
+   "struck": true
+  },
+  "07393-f002-r22": {
+   "relation": "",
+   "names": "",
+   "occupation": "",
+   "struck": false
+  },
+  "07393-f004-r18": {
+   "relation": "dotter",
+   "names": "Hilma Augusta",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f009-r26": {
+   "relation": "",
+   "names": "Cervin, Johan Nilsson",
+   "occupation": "?",
+   "struck": true
+  },
+  "07393-f012-r10": {
+   "relation": "",
+   "names": "Jonsson Johan Peter",
+   "occupation": "cigarshandlare",
+   "struck": false
+  },
+  "07393-f006-r10": {
+   "relation": "",
+   "names": "Svensson, Henrik H\u00e5kansson",
+   "occupation": "f. Konstapel",
+   "struck": true
+  },
+  "07393-f010-r07": {
+   "relation": "",
+   "names": "Jernstr\u00f6m Adolf Teodolf",
+   "occupation": "smedsarbetare",
+   "struck": true
+  },
+  "07393-f015-r16": {
+   "relation": "",
+   "names": "",
+   "occupation": "",
+   "struck": false
+  },
+  "07393-f003-r10": {
+   "relation": "",
+   "names": "Brofeldt, Edla Charlotta",
+   "occupation": "?",
+   "struck": true
+  },
+  "07393-f007-r02": {
+   "relation": "Dotter",
+   "names": "Kristina Karolina",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f007-r21": {
+   "relation": "",
+   "names": "Schmelzkopf, Theodor Julius Wilhelm",
+   "occupation": "Handelsagent",
+   "struck": true
+  },
+  "07393-f008-r14": {
+   "relation": "",
+   "names": "Ekman, Karl Gustaf",
+   "occupation": "Maskiningeni\u00f6r",
+   "struck": true
+  },
+  "07393-f013-r17": {
+   "relation": "",
+   "names": "? Elin Gustafva Elisabeth",
+   "occupation": "?",
+   "struck": false
+  },
+  "07393-f015-r04": {
+   "relation": "",
+   "names": "Signe Sofia Ingeborg",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f003-r09": {
+   "relation": "",
+   "names": "Rundqvist, Sofia Matilda",
+   "occupation": "s\u00f6mmerska",
+   "struck": false
+  },
+  "07393-f006-r03": {
+   "relation": "",
+   "names": "? Magnus Gustaf",
+   "occupation": "sergeant vid 2:a gardet",
+   "struck": true
+  },
+  "07393-f005-r15": {
+   "relation": "",
+   "names": "Holmlin, Erik Albert",
+   "occupation": "skoarbetare",
+   "struck": true
+  },
+  "07393-f012-r27": {
+   "relation": "",
+   "names": "",
+   "occupation": "",
+   "struck": false
+  },
+  "07393-f001-r26": {
+   "relation": "son",
+   "names": "Alexander Robert Eugen",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f009-r22": {
+   "relation": "fosterdotter",
+   "names": "Sigrid Katarina",
+   "occupation": "?",
+   "struck": false
+  },
+  "07393-f011-r16": {
+   "relation": "",
+   "names": "Gauffin, Wilhelm Arvid",
+   "occupation": "handelsbitr\u00e4de",
+   "struck": true
+  },
+  "07393-f009-r03": {
+   "relation": "",
+   "names": "Andersson, Matilda",
+   "occupation": "?",
+   "struck": true
+  },
+  "07393-f001-r04": {
+   "relation": "",
+   "names": "Axelsson, Adam Elis",
+   "occupation": "?",
+   "struck": true
+  },
+  "07393-f002-r11": {
+   "relation": "",
+   "names": "Tun\u00e9, Kristina Lovisa",
+   "occupation": "mamsell",
+   "struck": true
+  },
+  "07393-f007-r19": {
+   "relation": "",
+   "names": "Andersson, Anders",
+   "occupation": "Bokh\u00e5llare",
+   "struck": true
+  },
+  "07393-f013-r14": {
+   "relation": "",
+   "names": "Andersson, Johan Erik Wilhelm",
+   "occupation": "boktryckeriarbetare",
+   "struck": false
+  },
+  "07393-f001-r06": {
+   "relation": "",
+   "names": "Wadstr\u00f6m Gustaf Adolf Sebastian",
+   "occupation": "e.o. Kanslist",
+   "struck": true
+  },
+  "07393-f012-r01": {
+   "relation": "",
+   "names": "\u00c5str\u00f6m Josefina Wilhelmina",
+   "occupation": "S\u00f6mmerska",
+   "struck": true
+  },
+  "07393-f003-r04": {
+   "relation": "",
+   "names": "Axel Reinhold",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f009-r13": {
+   "relation": "dottern",
+   "names": "? Anna Matilda",
+   "occupation": "?",
+   "struck": true
+  },
+  "07393-f010-r14": {
+   "relation": "",
+   "names": "Emma Sofia",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f010-r08": {
+   "relation": "",
+   "names": "Anderson Charles Oskar",
+   "occupation": "bokh\u00e5llare",
+   "struck": true
+  },
+  "07393-f003-r18": {
+   "relation": "dotter",
+   "names": "Alfrida Augusta",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f012-r13": {
+   "relation": "barn",
+   "names": "Elsa Sofia Josefina",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f009-r02": {
+   "relation": "",
+   "names": "? Konstantin",
+   "occupation": "?",
+   "struck": true
+  },
+  "07393-f009-r17": {
+   "relation": "",
+   "names": "Larson Karl Johan Fredrik",
+   "occupation": "arbk",
+   "struck": true
+  },
+  "07393-f002-r13": {
+   "relation": "",
+   "names": "L\u00fcttkens, ? Wilhelmina",
+   "occupation": "handelsbitr\u00e4de",
+   "struck": true
+  },
+  "07393-f004-r03": {
+   "relation": "piga",
+   "names": "Ulrika Wilhelmina Bergstr\u00f6m",
+   "occupation": "",
+   "struck": true
+  },
+  "07393-f006-r23": {
+   "relation": "",
+   "names": "Ronander, Sofia Albertina",
+   "occupation": "Mell l\u00e4rarinna",
+   "struck": true
+  }
+ }
+}

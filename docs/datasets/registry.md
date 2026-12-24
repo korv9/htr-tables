@@ -21,6 +21,7 @@ Written by `python -m htr_tables.registry write` from `benchmark/datasets.json`.
 | [SHIBR, Swedish birth records, sample of the training part](acquisitions.md) | Swedish, 1800 to 1840 | Birth and baptism books, whole pages | Weak | 133,941 rows of the index; 70 pages here | Never | **No** | Published readers: unknown |
 | [Geometrical maps of the 1600s: names and texts](acquisitions.md) | Swedish, 1630 to 1700 | Names and texts of maps, no pictures | Labels | 46,461 place names | Private, by list | **No** | None: no pictures |
 | [SWENER-1800, named entities in Swedish text](acquisitions.md) | Swedish, 1730 to 1900 | Running text, no pictures | Labels | 847 texts | Private, by list | **No** | Not a reader's data. Language models: unknown |
+| [Strikes in Sweden 1859 to 1902, occupations with HISCO codes](acquisitions.md) | Swedish, 1859 to 1902 | A table of strikes, no pictures | Labels | 1,432 strikes | Private, by list | **No** | OccCANINE: kept out of its training, say its makers; many of the titles will be in its other sources |
 
 Research questions: [objectives](../research/project-objectives.md). Is everything in place on this computer? `python -m htr_tables.registry status`; how to say where data lies: [local data](../engineering.md#local-data).
 
@@ -307,27 +308,27 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
-| Role | Development: dates in Swedish printed tables |
+| Role | Development and exploratory evaluation: dates in Swedish printed tables |
 | Language | Swedish |
 | Period | 1918 to 1920 |
 | Documents | Death registers in tables, cells with dates |
-| Source | zenodo.org/records/17589563, eight pieces of 4 MB; labels from zenodo.org/records/19134652 |
+| Source | zenodo.org/records/17589563, eight pieces of 4 MB and 100 (key `dare-spread`) and 124 (key `dare-reserve`) of 250 kB; labels from zenodo.org/records/19134652 |
 | Version | record 17589563, 2025-11-12 |
 | Acquired | `python -m htr_tables.acquire fetch dare-swedish`, 2026-12-24, no login, checksums checked |
 | Citation | Dahl, Johansen, Sørensen, Wittrock, Westermann: DARE Database, doi.org/10.5281/zenodo.17589563 |
 | Licence | CC BY 4.0 |
-| May be processed | The licence allows private cloud processing. Nothing has been sent, and no list is approved |
+| May be processed | Private Modal, by lists with the hash of each file: 2,034 cells (`dare-cells.csv`) and 1,775 of the reserve volumes (`dare-reserve.csv`), both sent on 2026-12-24 |
 | May be published | Yes, with credit and a note of changes |
 | Formats | Pieces of a ZIP with JPEG; CSV |
-| Size | 2,444 training cells of 26 volumes here; 1,145,569 Swedish training cells exist; 32 MB |
+| Size | 2,444 training cells of 26 volumes, 744 cells with dates of 41 more and 1,775 of the last 31; 1,145,569 Swedish training cells exist; 88 MB |
 | Annotations | Day, month and year of birth, or day and month of death; ditto mark; empty |
-| Reliability of the truth | Labels of the makers. How they were made and checked was not read. 27 of 28 looked at fit; one picture is blank |
-| Known biases | Deaths of 1918 to 1920 only; Eight places in the archive, not a random draw; Half of the cells are empty |
+| Reliability of the truth | Labels of the makers, given as dates and not as written. Of 48 cells the best reader got wrong, eight had a label that did not fit what was seen and eight lacked part of the date |
+| Known biases | Deaths of 1918 to 1920 only; Development comes from eight places in the archive; evaluation is the first person on each page; Half of the development cells are empty; evaluation holds dates only |
 | Dependent sources | Volume, from the file name. The makers' test part shares volumes and pages with training |
-| Splits that exist | The makers' training and test parts share 20,453 pages: not to be used. Split by volume |
+| Splits that exist | The makers' training and test parts share 20,453 pages: not to be used. By volume here: 26 development, 41 evaluation, 31 kept in reserve for one confirmation of interpolated weights (1.5.17) (`benchmark/dates-volumes-v1.json`) |
 | Seen by a published reader? | Published readers: unknown |
 | Used for | date recognition; ditto marks; empty cells; change of dataset |
-| Models | None |
+| Models | fin, lion and ctc, as published |
 | Suitable for | RQ3; RQ2, as development |
 | Not suitable for | Independent evaluation by the makers' split; Whole tables: pages are not included |
 | Checksums | 8 in `benchmark/datasets.json` |
@@ -426,3 +427,34 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Checksums | 2 in `benchmark/datasets.json` |
 | Location | `SWENER_1800_DATA_ROOT`, else `data/swener-1800/` |
 | Key | `swener-1800` |
+
+## Strikes in Sweden 1859 to 1902, occupations with HISCO codes
+
+| | |
+|---|---|
+| Role | Swedish occupational titles with codes given by people |
+| Language | Swedish |
+| Period | 1859 to 1902 |
+| Documents | A table of strikes, no pictures |
+| Source | doi.org/10.34894/81ADQZ, DataverseNL, file 576479 |
+| Version | file 576479, SHA-256 in `files` |
+| Acquired | Direct download, 2026-12-24, no login |
+| Citation | Enflo, Molinder, Karlsson: Strikes in Sweden, 1859 to 1902, doi.org/10.34894/81ADQZ |
+| Licence | CC0 1.0 |
+| May be processed | Open. Used on this computer only; no list is approved |
+| May be published | Yes |
+| Formats | Excel |
+| Size | 1,449 strikes; 1,432 with a title and a code, 307 different titles; 0.1 MB |
+| Annotations | Occupation of the strikers as written in the source, and its HISCO code |
+| Reliability of the truth | Codes given by the researchers who made the table |
+| Known biases | Workers who went on strike: no farmers, servants or officials to speak of; Common titles, spelled in a modern way |
+| Dependent sources | Not given |
+| Splits that exist | None |
+| Seen by a published reader? | OccCANINE: kept out of its training, say its makers; many of the titles will be in its other sources |
+| Used for | testing the coding of occupations |
+| Models | OccCANINE |
+| Suitable for | Occupations to codes, with correct and with spoiled text |
+| Not suitable for | Every question about pictures; Occupations of a whole population |
+| Checksums | 1 in `benchmark/datasets.json` |
+| Location | `SWEDISH_STRIKES_DATA_ROOT`, else `data/swedish-strikes/` |
+| Key | `swedish-strikes` |

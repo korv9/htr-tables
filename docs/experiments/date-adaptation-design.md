@@ -2,6 +2,8 @@
 
 **Status:** proposal, 2026-12-24. **Nothing has been trained.** Needs the owner's approval, a budget and a frozen extension.
 
+*Added after Sprint 1.5.10:* stage 1 is replaced by the [design after 0035](fine-tuning-design.md). Stage 2 stays as a later step.
+
 ## Why
 
 `fin` reads 64% of the dates on annotated cells and causes 55% of the losses of the automatic chain ([0033](0033-reading-dates.md)). Both frozen conditions for proposing this are met. If every one of its errors vanished, delivered records would go from 52% to at most 78% (`oracle`, an upper limit and not a forecast).
