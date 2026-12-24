@@ -40,3 +40,11 @@ Process: [METHODOLOGY.md](METHODOLOGY.md). Record format: [TEMPLATE.md](TEMPLATE
 | [1.5.15](tables/1.5.15-which-dates-to-check.md) | Quality and Human Review | `VERIFIED` | `local` | `VERIFIED` | Disagreement of two readers finds 55% of the wrong Swedish dates in 10% of the cells. Pages for checking and for blind annotation |
 | [1.5.16](tables/1.5.16-demonstration-and-report.md) | Demonstration and Research Report | `VERIFIED` | `local` | `VERIFIED` | Example with PAGE XML, an open ledger through HTRflow, a report that answers the ten questions |
 | [1.6](tables/1.6-final-test-prepared.md) | Final Test Prepared | `BLOCKED` | `local` | `VERIFIED` | One command, protocol v2 proposed, rehearsed: 57% whole pages against 32% for M3. **Waits for the owner to open the test set** |
+
+## impact
+
+A parallel programme on its own branch, `research/impact-aware-review`.
+
+| Sprint | Title | Status | Delivery target | Confidence | Summary |
+|---|---|---|---|---|---|
+| [IR-0 to IR-10](impact/1.0-impact-aware-review.md) | Impact-Aware Human Review | `IMPLEMENTED` | `local` | `VERIFIED` | A one-line rule (no usable value first) equals the oracle up to 20% checked. Meaning and geometry add a little for silent errors. Corrected totals beat repair where errors are common. Occupations not done |
