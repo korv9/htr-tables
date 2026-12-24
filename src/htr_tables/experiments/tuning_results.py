@@ -1,6 +1,6 @@
 """Sprint 1.5.11, scored: the trained arms against the untouched reader, with and without guide.
 
-results    benchmark/tuning-v1.json
+results    benchmark/tuning-v2.json (v1: before the arm `whole` was trained again)
 figures    docs/figures/tuning*.png, cells of DARE only (CC BY 4.0)
 """
 
@@ -22,7 +22,7 @@ from htr_tables.experiments.date_study import CELLS, cells, of
 from htr_tables.experiments.reading_results import auroc
 from htr_tables.files import read, write_whole
 
-OUT = Path("benchmark/tuning-v1.json")
+OUT = Path("benchmark/tuning-v2.json")
 WAYS = ("plain", "guided")
 Answers = dict[str, tuple[list[Any], list[Verdict]]]  # arm and way, then answers and verdicts
 

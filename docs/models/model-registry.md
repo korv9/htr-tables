@@ -99,6 +99,7 @@ Readers that may only write what is a date in the order of the form ([0037](../e
 | [fin](cards/read-fin.md), as published | 58.4% [53.6, 63.1] | 66.0% [61.5, 70.9] | 78.0% [71.8, 83.1] | 86.0% [80.1, 90.6] |
 | [fin-dates](cards/read-fin-dates.md), trained | 71.9% [67.5, 76.5] | 71.5% [66.8, 76.5] | 32.4% [27.9, 36.8] | 73.7% [67.1, 79.4] |
 | [fin-dates](cards/read-fin-dates.md), half-way | 72.4% [68.2, 77.0] | 72.2% [67.9, 77.1] | 70.4% [64.7, 75.5] | 87.8% [82.6, 91.9] |
+| [fin-dates](cards/read-fin-dates.md), all weights trained | 80.7% [77.1, 84.3] | 80.2% [76.5, 84.0] | 15.3% [12.2, 18.6] | 58.1% [50.7, 65.1] |
 <!-- end -->
 
 Whether the makers trained on these pages is unknown.

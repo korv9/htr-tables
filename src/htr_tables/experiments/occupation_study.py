@@ -6,7 +6,7 @@ results    benchmark/occupations-v1.json
 figures    docs/figures/occupations.png
 
 This computer only. `HTR_OCCCANINE` is a folder with `histocc` from the makers' repository at
-`CODE`, `strikes.xlsx` and, in `site`, pandas, openpyxl and unidecode. Weights are kept in memory.
+`CODE` and, in `site`, pandas, openpyxl and unidecode. Weights are kept in memory.
 """
 
 import hashlib
@@ -54,7 +54,7 @@ def strikes() -> dict[str, Counter[str]]:
     """Title, then its codes and how often each was given."""
     import pandas as pd
 
-    file = Path(os.environ["HTR_OCCCANINE"]) / "strikes.xlsx"
+    file = root("swedish-strikes") / "strikes.xlsx"
     if file_hash(file) != STRIKES:
         raise ValueError("not the table that was approved")
     table = pd.read_excel(file)

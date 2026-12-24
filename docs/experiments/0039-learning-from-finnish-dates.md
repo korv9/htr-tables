@@ -49,3 +49,18 @@ Modal took the controller's machine back after ten minutes and the run ended wit
 - Swedish cells were read before by `published`; no choice here used them.
 
 **Cost:** upper estimate $0.61 in all, $0.31 of it for the lost run.
+
+## Addendum, 2026-12-24: the arm `whole`, trained again
+
+The owner raised the budget and approved a new attempt. Data, settings, seed and scoring are those frozen in 1.5.11; new are only a saved state after each epoch, by which a moved run goes on, and a longer time in which a machine may take over. The run was not moved. What it adds is the judgement that the lost run never reached (`tuning-v2.json`; every number that was in v1 is unchanged):
+
+| Dates right, % | Published | `decoder` | `whole` |
+|---|---|---|---|
+| Finnish, 1,073 | 58.4 | 71.9 | **80.7** [77.1, 84.3] |
+| Finnish, guided | 66.0 | 71.5 | **80.2** [76.5, 84.0] |
+| Swedish, 744 | **78.0** | 32.4 | 15.3 [12.2, 18.6] |
+| Swedish, guided | **86.0** | 73.7 | 58.1 [50.7, 65.1] |
+
+Training all the weights is the best way to a reader of Finnish dates we have, and the worst reader of Swedish ones: what it gains at home, +22 points, it loses about threefold elsewhere. The guide no longer helps at home, since the reader has learned the form itself. On the check cells the five epochs gave 70.2, 76.4, 76.6, 77.0 and 82.3; the last was kept, and it is not certain that more would not have helped. The lost run had 73.1, 72.2 and 74.2 after three, with the same seed, so runs on a GPU differ by a few points. One run each is no measure of that spread.
+
+**Cost of the new run:** 1,271 s on an A10.

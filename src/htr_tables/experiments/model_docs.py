@@ -311,10 +311,11 @@ def table_of_guided(folder: str = "cards/") -> str:
 
 def table_of_tuned(folder: str = "cards/") -> str:
     """`fin` as published, trained on Finnish dates, and half-way between."""
-    found = json.loads(Path("benchmark/tuning-v1.json").read_text("utf-8"))
+    found = json.loads(Path("benchmark/tuning-v2.json").read_text("utf-8"))
     names = {"published": f"[fin]({folder}read-fin.md), as published",
              "decoder": f"[fin-dates]({folder}read-fin-dates.md), trained",
-             "decoder, half": f"[fin-dates]({folder}read-fin-dates.md), half-way"}  # fmt: skip
+             "decoder, half": f"[fin-dates]({folder}read-fin-dates.md), half-way",
+             "whole": f"[fin-dates]({folder}read-fin-dates.md), all weights trained"}  # fmt: skip
     lines = ["| Reader | Finnish, plain | Finnish, guided | Swedish, plain | Swedish, guided |",
              "|---|---|---|---|---|"]  # fmt: skip
     for arm, name in names.items():

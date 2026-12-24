@@ -190,10 +190,32 @@ def whole(which: Sequence[int], texts: Sequence[str]) -> np.ndarray:
 # --- lists of words ------------------------------------------------------------------------------
 
 
+@lru_cache(64)
+def _table(others: tuple[str, ...]) -> tuple[np.ndarray, np.ndarray]:
+    size = np.array([len(o) for o in others])
+    letters = np.zeros((len(others), int(size.max(initial=0))), np.int32)
+    for row, o in zip(letters, others, strict=True):
+        row[: len(o)] = [ord(c) for c in o]
+    return letters, size
+
+
+def edits_to(text: str, others: Sequence[str]) -> np.ndarray:
+    """`edits` from one text to each of many, at once."""
+    letters, size = _table(tuple(others))
+    steps = np.arange(letters.shape[1] + 1)
+    line = np.tile(steps, (len(others), 1))
+    for c in text:
+        new = line + 1
+        new[:, 1:] = np.minimum(new[:, 1:], line[:, :-1] + (letters != ord(c)))
+        line = np.minimum.accumulate(new - steps, 1) + steps  # letters added
+    return line[np.arange(len(others)), size]
+
+
 def nearest(text: str, known: Counter[str]) -> tuple[str, float]:
     """The nearest entry, the more common if several, and the distance by the length."""
-    best = min(known, key=lambda w: (edits(w, text), -known[w], w))
-    return best, edits(best, text) / max(len(text), 1)
+    order = sorted(known, key=lambda w: (-known[w], w))
+    far = edits_to(text, order)
+    return order[int(far.argmin())], int(far.min()) / max(len(text), 1)
 
 
 def mended(which: Sequence[int], got: Sequence[Sequence[Any]]) -> dict[str, list[str]]:
@@ -260,6 +282,8 @@ def results() -> None:
     best = min(texts, key=lambda r: report["readers"][r]["development"]["letter error rate"])
     report["lists"] = {"reader": best}
     for kind, which in kinds.items():
+        if len({known[k].volume for k in which}) < 2:  # no other volume to take words from
+            continue
         made = mended(which, got[best])
         truth = [bare(known[k].text) for k in which]
         before, on = whole(which, texts[best]), np.array(made["on the list"]) == "yes"

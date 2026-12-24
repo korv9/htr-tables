@@ -1,0 +1,641 @@
+{
+ "cells": {
+  "development": 695,
+  "name": 2463,
+  "parish": 1940,
+  "village": 804,
+  "marital status": 615,
+  "occupation": 276
+ },
+ "readers": {
+  "fin": {
+   "development": {
+    "letter error rate": 0.11093552465233882,
+    "whole cells right": 0.42158273381294964,
+    "right with \u00e5, \u00e4, \u00f6": 0.37583892617449666,
+    "right without": 0.4340659340659341,
+    "words right": {
+     "title": [
+      132,
+      0.6136363636363636
+     ],
+     "name or place": [
+      1097,
+      0.6554238833181404
+     ],
+     "other": [
+      200,
+      0.52
+     ]
+    }
+   },
+   "name": {
+    "letter error rate": 0.0455933762649494,
+    "whole cells right": 0.5440519691433211,
+    "right with \u00e5, \u00e4, \u00f6": 0.4631979695431472,
+    "right without": 0.582089552238806,
+    "words right": {
+     "title": [
+      1645,
+      0.705775075987842
+     ],
+     "name or place": [
+      5834,
+      0.8736715803908125
+     ],
+     "other": [
+      610,
+      0.5311475409836065
+     ]
+    }
+   },
+   "parish": {
+    "letter error rate": 0.06644838212634822,
+    "whole cells right": 0.7309278350515463,
+    "right with \u00e5, \u00e4, \u00f6": 0.6377952755905512,
+    "right without": 0.7374517374517374,
+    "words right": {
+     "name or place": [
+      1917,
+      0.7428273343766302
+     ],
+     "other": [
+      50,
+      0.4
+     ]
+    }
+   },
+   "village": {
+    "letter error rate": 0.057561258518196316,
+    "whole cells right": 0.7338308457711443,
+    "right with \u00e5, \u00e4, \u00f6": 0.7136363636363636,
+    "right without": 0.7414383561643836,
+    "words right": {
+     "name or place": [
+      805,
+      0.737888198757764
+     ],
+     "other": [
+      14,
+      0.5714285714285714
+     ]
+    }
+   },
+   "marital status": {
+    "letter error rate": 0.08128872366790582,
+    "whole cells right": 0.6715447154471544,
+    "right with \u00e5, \u00e4, \u00f6": 0.0,
+    "right without": 0.6726384364820847,
+    "words right": {
+     "name or place": [
+      605,
+      0.6727272727272727
+     ],
+     "other": [
+      11,
+      0.6363636363636364
+     ]
+    }
+   },
+   "occupation": {
+    "letter error rate": 0.07135212272565108,
+    "whole cells right": 0.6304347826086957,
+    "right with \u00e5, \u00e4, \u00f6": 0.546875,
+    "right without": 0.6556603773584906,
+    "words right": {
+     "title": [
+      1,
+      0.0
+     ],
+     "name or place": [
+      261,
+      0.6475095785440613
+     ],
+     "other": [
+      25,
+      0.52
+     ]
+    }
+   }
+  },
+  "lion": {
+   "development": {
+    "letter error rate": 0.16139907290349767,
+    "whole cells right": 0.3366906474820144,
+    "right with \u00e5, \u00e4, \u00f6": 0.3087248322147651,
+    "right without": 0.3443223443223443,
+    "words right": {
+     "title": [
+      132,
+      0.49242424242424243
+     ],
+     "name or place": [
+      1097,
+      0.5587967183226983
+     ],
+     "other": [
+      200,
+      0.435
+     ]
+    }
+   },
+   "name": {
+    "letter error rate": 0.07983440662373505,
+    "whole cells right": 0.3869265123832724,
+    "right with \u00e5, \u00e4, \u00f6": 0.31852791878172587,
+    "right without": 0.4191044776119403,
+    "words right": {
+     "title": [
+      1645,
+      0.6389057750759879
+     ],
+     "name or place": [
+      5834,
+      0.7949948577305451
+     ],
+     "other": [
+      610,
+      0.4737704918032787
+     ]
+    }
+   },
+   "parish": {
+    "letter error rate": 0.09257832562917309,
+    "whole cells right": 0.6201030927835052,
+    "right with \u00e5, \u00e4, \u00f6": 0.5826771653543307,
+    "right without": 0.6227247655819085,
+    "words right": {
+     "name or place": [
+      1917,
+      0.6327595200834637
+     ],
+     "other": [
+      50,
+      0.28
+     ]
+    }
+   },
+   "village": {
+    "letter error rate": 0.08351457155284907,
+    "whole cells right": 0.6281094527363185,
+    "right with \u00e5, \u00e4, \u00f6": 0.5863636363636363,
+    "right without": 0.6438356164383562,
+    "words right": {
+     "name or place": [
+      805,
+      0.6347826086956522
+     ],
+     "other": [
+      14,
+      0.42857142857142855
+     ]
+    }
+   },
+   "marital status": {
+    "letter error rate": 0.16604708798017348,
+    "whole cells right": 0.46016260162601624,
+    "right with \u00e5, \u00e4, \u00f6": 0.0,
+    "right without": 0.4609120521172638,
+    "words right": {
+     "name or place": [
+      605,
+      0.45950413223140496
+     ],
+     "other": [
+      11,
+      0.45454545454545453
+     ]
+    }
+   },
+   "occupation": {
+    "letter error rate": 0.14306100606493044,
+    "whole cells right": 0.3695652173913043,
+    "right with \u00e5, \u00e4, \u00f6": 0.28125,
+    "right without": 0.39622641509433965,
+    "words right": {
+     "title": [
+      1,
+      0.0
+     ],
+     "name or place": [
+      261,
+      0.40229885057471265
+     ],
+     "other": [
+      25,
+      0.24
+     ]
+    }
+   }
+  },
+  "ctc": {
+   "development": {
+    "letter error rate": 0.3331226295828066,
+    "whole cells right": 0.11942446043165468,
+    "right with \u00e5, \u00e4, \u00f6": 0.06040268456375839,
+    "right without": 0.13553113553113552,
+    "words right": {
+     "title": [
+      132,
+      0.5
+     ],
+     "name or place": [
+      1097,
+      0.4840474020054695
+     ],
+     "other": [
+      200,
+      0.425
+     ]
+    }
+   },
+   "name": {
+    "letter error rate": 0.25865685372585095,
+    "whole cells right": 0.06211936662606577,
+    "right with \u00e5, \u00e4, \u00f6": 0.06345177664974619,
+    "right without": 0.061492537313432835,
+    "words right": {
+     "title": [
+      1645,
+      0.60790273556231
+     ],
+     "name or place": [
+      5834,
+      0.7355159410353103
+     ],
+     "other": [
+      610,
+      0.4540983606557377
+     ]
+    }
+   },
+   "parish": {
+    "letter error rate": 0.29044684129429893,
+    "whole cells right": 0.19484536082474227,
+    "right with \u00e5, \u00e4, \u00f6": 0.2283464566929134,
+    "right without": 0.19249862107004964,
+    "words right": {
+     "name or place": [
+      1917,
+      0.5545122587376109
+     ],
+     "other": [
+      50,
+      0.22
+     ]
+    }
+   },
+   "village": {
+    "letter error rate": 0.21183123096998696,
+    "whole cells right": 0.24875621890547264,
+    "right with \u00e5, \u00e4, \u00f6": 0.19090909090909092,
+    "right without": 0.2705479452054795,
+    "words right": {
+     "name or place": [
+      805,
+      0.5726708074534161
+     ],
+     "other": [
+      14,
+      0.7142857142857143
+     ]
+    }
+   },
+   "marital status": {
+    "letter error rate": 0.14002478314745972,
+    "whole cells right": 0.42276422764227645,
+    "right with \u00e5, \u00e4, \u00f6": 0.0,
+    "right without": 0.4234527687296417,
+    "words right": {
+     "name or place": [
+      605,
+      0.43471074380165287
+     ],
+     "other": [
+      11,
+      0.36363636363636365
+     ]
+    }
+   },
+   "occupation": {
+    "letter error rate": 0.4156261148769176,
+    "whole cells right": 0.04710144927536232,
+    "right with \u00e5, \u00e4, \u00f6": 0.03125,
+    "right without": 0.05188679245283019,
+    "words right": {
+     "title": [
+      1,
+      0.0
+     ],
+     "name or place": [
+      261,
+      0.32567049808429116
+     ],
+     "other": [
+      25,
+      0.24
+     ]
+    }
+   }
+  },
+  "tab": {
+   "development": {
+    "letter error rate": 0.14412136536030343,
+    "whole cells right": 0.35251798561151076,
+    "right with \u00e5, \u00e4, \u00f6": 0.28859060402684567,
+    "right without": 0.36996336996337,
+    "words right": {
+     "title": [
+      132,
+      0.5606060606060606
+     ],
+     "name or place": [
+      1097,
+      0.5606198723792161
+     ],
+     "other": [
+      200,
+      0.495
+     ]
+    }
+   },
+   "name": {
+    "letter error rate": 0.07321067157313707,
+    "whole cells right": 0.38855054811205847,
+    "right with \u00e5, \u00e4, \u00f6": 0.2868020304568528,
+    "right without": 0.4364179104477612,
+    "words right": {
+     "title": [
+      1645,
+      0.547112462006079
+     ],
+     "name or place": [
+      5834,
+      0.8049365786767226
+     ],
+     "other": [
+      610,
+      0.3918032786885246
+     ]
+    }
+   },
+   "parish": {
+    "letter error rate": 0.11716743708269133,
+    "whole cells right": 0.5417525773195876,
+    "right with \u00e5, \u00e4, \u00f6": 0.5433070866141733,
+    "right without": 0.5416436845008273,
+    "words right": {
+     "name or place": [
+      1917,
+      0.5513823682837767
+     ],
+     "other": [
+      50,
+      0.24
+     ]
+    }
+   },
+   "village": {
+    "letter error rate": 0.10613310134841235,
+    "whole cells right": 0.572139303482587,
+    "right with \u00e5, \u00e4, \u00f6": 0.5636363636363636,
+    "right without": 0.5753424657534246,
+    "words right": {
+     "name or place": [
+      805,
+      0.5739130434782609
+     ],
+     "other": [
+      14,
+      0.35714285714285715
+     ]
+    }
+   },
+   "marital status": {
+    "letter error rate": 0.06988847583643122,
+    "whole cells right": 0.6455284552845528,
+    "right with \u00e5, \u00e4, \u00f6": 0.0,
+    "right without": 0.6465798045602605,
+    "words right": {
+     "name or place": [
+      605,
+      0.6429752066115703
+     ],
+     "other": [
+      11,
+      0.7272727272727273
+     ]
+    }
+   },
+   "occupation": {
+    "letter error rate": 0.12343917231537638,
+    "whole cells right": 0.5036231884057971,
+    "right with \u00e5, \u00e4, \u00f6": 0.5,
+    "right without": 0.5047169811320755,
+    "words right": {
+     "title": [
+      1,
+      0.0
+     ],
+     "name or place": [
+      261,
+      0.524904214559387
+     ],
+     "other": [
+      25,
+      0.4
+     ]
+    }
+   }
+  }
+ },
+ "development groups": 31,
+ "best general reader": "fin",
+ "letter error rate, minus the best general reader": {
+  "lion": [
+   5.046354825115886,
+   2.9992637606573753,
+   7.422806742523252
+  ],
+  "ctc": [
+   22.21871049304678,
+   19.9265520698479,
+   24.38640732792513
+  ],
+  "tab": [
+   3.318584070796461,
+   2.387574203055101,
+   4.439602457218742
+  ]
+ },
+ "lists": {
+  "reader": "fin",
+  "development": {
+   "true text on the list": 0.2,
+   "right as read": 0.42158273381294964,
+   "limits": [
+    "0.8",
+    "0.9"
+   ],
+   "nearest": {
+    "points": [
+     -24.316546762589926,
+     -29.34496629702109,
+     -19.484646945933427
+    ],
+    "mended": 33,
+    "broken": 202,
+    "both right": 91,
+    "both wrong": 369,
+    "right": 0.17841726618705037,
+    "broken, not on the list": 202
+   },
+   "careful": {
+    "points": [
+     -0.14388489208633093,
+     -1.2838801711840229,
+     0.9693445425600321
+    ],
+    "mended": 9,
+    "broken": 10,
+    "both right": 283,
+    "both wrong": 393,
+    "right": 0.4201438848920863,
+    "broken, not on the list": 10
+   }
+  },
+  "name": {
+   "true text on the list": 0.07998375964271214,
+   "right as read": 0.5440519691433211,
+   "limits": [
+    "0.8"
+   ],
+   "nearest": {
+    "points": [
+     -46.56922452293951,
+     -49.82698961937716,
+     -42.53968253968254
+    ],
+    "mended": 37,
+    "broken": 1184,
+    "both right": 156,
+    "both wrong": 1086,
+    "right": 0.07835972391392611,
+    "broken, not on the list": 1184
+   },
+   "careful": {
+    "points": [
+     0.12180267965895249,
+     0.0,
+     0.2306805074971165
+    ],
+    "mended": 7,
+    "broken": 4,
+    "both right": 1336,
+    "both wrong": 1116,
+    "right": 0.5452699959399107,
+    "broken, not on the list": 4
+   }
+  },
+  "parish": {
+   "true text on the list": 0.8582474226804123,
+   "right as read": 0.7309278350515463,
+   "limits": [
+    "0.95",
+    "1.01"
+   ],
+   "nearest": {
+    "points": [
+     9.742268041237114,
+     -1.7173051519154559,
+     18.96551724137931
+    ],
+    "mended": 349,
+    "broken": 160,
+    "both right": 1258,
+    "both wrong": 173,
+    "right": 0.8283505154639176,
+    "broken, not on the list": 160
+   },
+   "careful": {
+    "points": [
+     12.525773195876289,
+     6.869220607661823,
+     17.413793103448274
+    ],
+    "mended": 277,
+    "broken": 34,
+    "both right": 1384,
+    "both wrong": 245,
+    "right": 0.8561855670103092,
+    "broken, not on the list": 34
+   }
+  },
+  "marital status": {
+   "true text on the list": 0.9902439024390244,
+   "right as read": 0.6715447154471544,
+   "limits": [
+    "1.01"
+   ],
+   "nearest": {
+    "points": [
+     25.040650406504067,
+     22.941176470588236,
+     27.636363636363637
+    ],
+    "mended": 154,
+    "broken": 0,
+    "both right": 413,
+    "both wrong": 48,
+    "right": 0.9219512195121952,
+    "broken, not on the list": 0
+   },
+   "careful": {
+    "points": [
+     20.32520325203252,
+     18.823529411764707,
+     22.181818181818183
+    ],
+    "mended": 125,
+    "broken": 0,
+    "both right": 413,
+    "both wrong": 77,
+    "right": 0.8747967479674796,
+    "broken, not on the list": 0
+   }
+  },
+  "occupation": {
+   "true text on the list": 0.8369565217391305,
+   "right as read": 0.6304347826086957,
+   "limits": [
+    "1.01"
+   ],
+   "nearest": {
+    "points": [
+     19.92753623188406,
+     19.68503937007874,
+     20.13422818791946
+    ],
+    "mended": 78,
+    "broken": 23,
+    "both right": 151,
+    "both wrong": 24,
+    "right": 0.8297101449275363,
+    "broken, not on the list": 23
+   },
+   "careful": {
+    "points": [
+     23.55072463768116,
+     22.818791946308725,
+     24.409448818897637
+    ],
+    "mended": 70,
+    "broken": 5,
+    "both right": 169,
+    "both wrong": 32,
+    "right": 0.8659420289855072,
+    "broken, not on the list": 5
+   }
+  }
+ }
+}

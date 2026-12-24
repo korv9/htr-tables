@@ -59,6 +59,14 @@ def drawn(most: int = SEEN) -> list[int]:
     ]
 
 
+def inked(s: Strip) -> bool:
+    """Something is written: dark strokes over more than one part of the strip. Lines above and
+    below reach into it, so only its middle counts."""
+    grey = cv2.cvtColor(s.picture, cv2.COLOR_RGB2GRAY)[12:-12, 12:-40]
+    dark = grey < np.median(grey) - 45
+    return float((dark.sum(0) > 2).mean()) > 0.1  # a ruling is one or two high
+
+
 def sheets() -> None:
     RUNS.mkdir(parents=True, exist_ok=True)
     tiles = []

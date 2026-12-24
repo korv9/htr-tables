@@ -81,3 +81,17 @@ def test_a_large_checkpoint_that_was_cut_is_passed_over(tmp_path: Path) -> None:
     assert len(files) == 2 and keep.load_file() == files[1]
     files[1].write_bytes(b"half")
     assert keep.load_file() == files[0]
+
+
+def test_weights_mixed_in_place_are_those_of_the_plain_mix():
+    import torch
+
+    from htr_tables.experiments.tuning import blend_into, blended
+
+    torch.manual_seed(0)
+    model, other = torch.nn.Linear(4, 3).half(), torch.nn.Linear(4, 3).half()
+    old = {n: v.clone() for n, v in model.state_dict().items()}
+    for share in (0.25, 0.75, 1.0, 0.0):  # from the start each time, never from the last mix
+        blend_into(model, old, other.state_dict(), share)
+        right = blended({n: v.float() for n, v in old.items()}, other.state_dict(), share)
+        assert all(torch.equal(v, right[n].half()) for n, v in model.state_dict().items())

@@ -116,9 +116,11 @@ The cells come from extracts of parish books that Statistics Sweden gathered: de
 - The number in the folder name (`TypeA_birth-dates-7`) is the place of the person on the page. 20,453 pages have cells in both training and test: **the makers' split does not test unseen pages.**
 - The pages themselves lie at Riksarkivet and are marked as public domain, but the image server answers 401 at the address its own manifest gives. No way around it was tried. With access, this would be over 56,000 Swedish form pages with known dates per row.
 
-For Sprint 1.5.10 another 25 MB came as 100 pieces at even steps (`dare-spread`): 744 cells with dates from 41 more volumes. 31 volumes are kept unread.
+For Sprint 1.5.10 another 25 MB came as 100 pieces at even steps (`dare-spread`): 744 cells with dates from 41 more volumes. 31 volumes were kept unread.
 
-In all 57 MB of the 39 GB were fetched, as byte ranges from inside the archive. The checksum of the whole cannot be tested on pieces; each file inside is tested by its own.
+For Sprint 1.5.17 the owner approved one use of those 31, to confirm or reject interpolated weights: 124 pieces, 1,775 cells with dates, 48 to 67 from each volume (`dare-reserve`). No volume is shared with the earlier ones, which a test checks. After that run nothing of DARE that we have is unread.
+
+In all 88 MB of the 39 GB were fetched, as byte ranges from inside the archive. The checksum of the whole cannot be tested on pieces; each file inside is tested by its own.
 
 ## SHIBR: birth records and their index
 
@@ -137,6 +139,10 @@ The table is called *Nationalutgåva av de äldre geometriska kartorna*; `GEORG`
 - 46,461 names from 1630 to 1655: 29,931 settlements, 5,927 persons, the rest fields and nature. 36,220 have a TORA id, 35,758 coordinates, 24,699 a link to the map.
 - 22,499 settlement names stand beside a present name. Only 2,289 (10%) are spelled the same; the mean distance is 4.2 letters. **Not all of that is spelling:** a farm on the map is often tied to its village (*Backegården* to *Dimbo*). Such pairs must be taken out before anything is learned.
 - 856 parishes by name. The names carry no code that SwedPop uses, and no attempt was made to join them. The maps are 200 years older than Rotemansarkivet, whose birthplaces are parishes and counties, so the use for the ledger is indirect: a list of parishes, not of farms.
+
+## Strikes in Sweden
+
+One table of strikes from 1859 to 1902 with the strikers' occupation and its HISCO code, CC0. It is the only Swedish list of occupations with codes by people we found that is neither SwedPop nor, say the makers of OccCANINE, part of what their model learned from. 307 different titles, almost all of workers. Used in [0047](../experiments/0047-occupations-to-codes.md).
 
 ## Not fetched
 

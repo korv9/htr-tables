@@ -1,0 +1,379 @@
+{
+ "reader": "fin",
+ "kinds": {
+  "occupation": {
+   "cells": 241,
+   "words": 17,
+   "read right": 0.6514522821576764,
+   "mAP T": [
+    241,
+    98.52987032527058,
+    96.51929703959041,
+    99.76573716609435
+   ],
+   "mAP T, other volume": [
+    231,
+    99.67668350381018,
+    99.32647160427489,
+    99.93821886219591
+   ],
+   "mAP S": [
+    241,
+    98.76325486073658,
+    97.18057403508618,
+    99.81705381757999
+   ],
+   "mAP S, other volume": [
+    231,
+    99.88670523358539,
+    99.763736233433,
+    99.96964502164693
+   ],
+   "mAP E fin": [
+    241,
+    97.22169881940304,
+    95.85560477752855,
+    98.33884697765815
+   ],
+   "mAP E fin, other volume": [
+    231,
+    98.70244997241127,
+    98.15780794341883,
+    99.1845384621198
+   ],
+   "mAP E lion": [
+    241,
+    92.9142158140159,
+    90.34256036641163,
+    95.12891186601236
+   ],
+   "mAP E lion, other volume": [
+    231,
+    96.27193985946998,
+    95.00986839764263,
+    97.35269211602396
+   ],
+   "mAP E+T": [
+    241,
+    98.80464642027819,
+    97.4891631729884,
+    99.71342510471409
+   ],
+   "mAP E+T, other volume": [
+    231,
+    99.76400931874312,
+    99.53004955226297,
+    99.93020810181498
+   ],
+   "E+T minus T": [
+    0.27477609500760586,
+    -0.31235939892912373,
+    1.0530398696746215
+   ],
+   "T minus E": [
+    1.3081715058675332,
+    0.1985564601304536,
+    2.274001613496134
+   ],
+   "one reading for many": {
+    "E fin": {
+     "read by a person": 17,
+     "judged cells": 113,
+     "get a text": 113,
+     "of them right": 110,
+     "right by the reader alone": 71,
+     "right by the reader where a text is given": 71
+    },
+    "T": {
+     "read by a person": 17,
+     "judged cells": 113,
+     "get a text": 113,
+     "of them right": 112,
+     "right by the reader alone": 71,
+     "right by the reader where a text is given": 71
+    },
+    "E+T": {
+     "read by a person": 17,
+     "judged cells": 113,
+     "get a text": 113,
+     "of them right": 111,
+     "right by the reader alone": 71,
+     "right by the reader where a text is given": 71
+    }
+   }
+  },
+  "village": {
+   "cells": 770,
+   "words": 60,
+   "read right": 0.7532467532467533,
+   "mAP T": [
+    770,
+    95.93505358655887,
+    95.07736337394131,
+    96.75172205280518
+   ],
+   "mAP S": [
+    770,
+    97.38431980961275,
+    96.95676940576388,
+    97.77558364526877
+   ],
+   "mAP E fin": [
+    770,
+    89.72646639282615,
+    88.31790524088157,
+    90.92354623208784
+   ],
+   "mAP E lion": [
+    770,
+    84.09235427627365,
+    82.91420250247333,
+    85.13182283672249
+   ],
+   "mAP E+T": [
+    770,
+    95.70078268303924,
+    94.72524604852751,
+    96.57700153993841
+   ],
+   "E+T minus T": [
+    -0.23427090351961938,
+    -0.7245593376955868,
+    0.2184220349834557
+   ],
+   "T minus E": [
+    6.208587193732703,
+    5.167677551737998,
+    7.44904754074042
+   ],
+   "one reading for many": {
+    "E fin": {
+     "read by a person": 60,
+     "judged cells": 492,
+     "get a text": 232,
+     "of them right": 213,
+     "right by the reader alone": 368,
+     "right by the reader where a text is given": 178
+    },
+    "T": {
+     "read by a person": 60,
+     "judged cells": 492,
+     "get a text": 488,
+     "of them right": 469,
+     "right by the reader alone": 368,
+     "right by the reader where a text is given": 368
+    },
+    "E+T": {
+     "read by a person": 60,
+     "judged cells": 492,
+     "get a text": 491,
+     "of them right": 465,
+     "right by the reader alone": 368,
+     "right by the reader where a text is given": 367
+    }
+   }
+  },
+  "parish": {
+   "cells": 1820,
+   "words": 93,
+   "read right": 0.7417582417582418,
+   "mAP T": [
+    1820,
+    95.06919014806462,
+    94.2365447489941,
+    95.86180018735726
+   ],
+   "mAP T, other volume": [
+    1665,
+    96.31408574842038,
+    95.6347263691946,
+    96.9418349261864
+   ],
+   "mAP S": [
+    1820,
+    96.24473470681666,
+    95.52106296473202,
+    96.88779812713177
+   ],
+   "mAP S, other volume": [
+    1665,
+    97.51682614856534,
+    97.0912107689878,
+    97.90893037574848
+   ],
+   "mAP E fin": [
+    1820,
+    89.74733776964082,
+    88.70991822876034,
+    90.74953064198291
+   ],
+   "mAP E fin, other volume": [
+    1665,
+    89.61915081515806,
+    88.3768000035378,
+    90.8200636434286
+   ],
+   "mAP E lion": [
+    1820,
+    87.36563284810227,
+    86.10989945249827,
+    88.61375945706311
+   ],
+   "mAP E lion, other volume": [
+    1665,
+    87.72445958544901,
+    86.5998008823947,
+    88.87008108981068
+   ],
+   "mAP E+T": [
+    1820,
+    94.87271507419022,
+    94.09443288186158,
+    95.63395696959931
+   ],
+   "mAP E+T, other volume": [
+    1665,
+    95.55505170640578,
+    94.70700682636924,
+    96.34765356236034
+   ],
+   "E+T minus T": [
+    -0.1964750738743872,
+    -0.5762558298076991,
+    0.1684899023481337
+   ],
+   "T minus E": [
+    5.3218523784237926,
+    4.5041191133934255,
+    6.153029484488612
+   ],
+   "one reading for many": {
+    "E fin": {
+     "read by a person": 93,
+     "judged cells": 955,
+     "get a text": 226,
+     "of them right": 217,
+     "right by the reader alone": 711,
+     "right by the reader where a text is given": 186
+    },
+    "T": {
+     "read by a person": 93,
+     "judged cells": 955,
+     "get a text": 596,
+     "of them right": 523,
+     "right by the reader alone": 711,
+     "right by the reader where a text is given": 576
+    },
+    "E+T": {
+     "read by a person": 93,
+     "judged cells": 955,
+     "get a text": 62,
+     "of them right": 56,
+     "right by the reader alone": 711,
+     "right by the reader where a text is given": 36
+    }
+   }
+  },
+  "name": {
+   "cells": 301,
+   "words": 119,
+   "read right": 0.7441860465116279,
+   "mAP T": [
+    301,
+    95.63043518582097,
+    92.91712434707378,
+    97.86872938479576
+   ],
+   "mAP T, other volume": [
+    197,
+    97.13295701392296,
+    94.30032273163341,
+    99.08667137007036
+   ],
+   "mAP S": [
+    301,
+    97.56070177241155,
+    96.05859394597567,
+    98.78675294555795
+   ],
+   "mAP S, other volume": [
+    197,
+    97.92219739434111,
+    95.92646554499721,
+    99.23885476299536
+   ],
+   "mAP E fin": [
+    301,
+    69.26158851939927,
+    65.17155017087896,
+    73.25824038480084
+   ],
+   "mAP E fin, other volume": [
+    197,
+    74.51238618377188,
+    70.10318012267493,
+    78.87702088918697
+   ],
+   "mAP E lion": [
+    301,
+    45.10290501653027,
+    41.092352357156216,
+    49.54783463008843
+   ],
+   "mAP E lion, other volume": [
+    197,
+    49.0952521230643,
+    44.07977400391869,
+    54.31339336030586
+   ],
+   "mAP E+T": [
+    301,
+    85.10584670161853,
+    81.73794052349027,
+    88.13959426922344
+   ],
+   "mAP E+T, other volume": [
+    197,
+    86.74927169360612,
+    82.93057499981101,
+    90.06175369880091
+   ],
+   "E+T minus T": [
+    -10.524588484202438,
+    -13.31231738138007,
+    -7.910230526421964
+   ],
+   "T minus E": [
+    26.368846666421724,
+    22.264228721948584,
+    30.495185604692733
+   ],
+   "one reading for many": {
+    "E fin": {
+     "read by a person": 119,
+     "judged cells": 90,
+     "get a text": 14,
+     "of them right": 13,
+     "right by the reader alone": 58,
+     "right by the reader where a text is given": 11
+    },
+    "T": {
+     "read by a person": 119,
+     "judged cells": 90,
+     "get a text": 90,
+     "of them right": 84,
+     "right by the reader alone": 58,
+     "right by the reader where a text is given": 58
+    },
+    "E+T": {
+     "read by a person": 119,
+     "judged cells": 90,
+     "get a text": 61,
+     "of them right": 55,
+     "right by the reader alone": 58,
+     "right by the reader where a text is given": 37
+    }
+   }
+  }
+ }
+}

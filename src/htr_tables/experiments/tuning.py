@@ -3,7 +3,6 @@
 Plans come from `tuning_study`. Weights stay in the private volume.
 """
 
-import hashlib
 import io
 import os
 import time
@@ -16,7 +15,7 @@ import numpy as np
 from htr_tables.crops import Recipe
 from htr_tables.experiments import reading, worker
 from htr_tables.experiments.reading import IMAGES
-from htr_tables.files import write_bytes_whole
+from htr_tables.files import file_hash, write_bytes_whole
 
 if TYPE_CHECKING:
     from htr_tables.readers import TrOCR
@@ -205,6 +204,15 @@ def blended(published: Mapping[str, Any], trained: Mapping[str, Any], share: flo
             for n, v in published.items()}  # fmt: skip
 
 
+def blend_into(model: Any, published: Mapping[str, Any], trained: Mapping[str, Any],  # noqa: ANN401
+               share: float) -> None:  # fmt: skip
+    """`blended`, one tensor at a time, so that no third copy of the weights is ever held."""
+    own = model.state_dict()
+    for n, v in published.items():
+        full = {n: v.float() if v.is_floating_point() else v}
+        own[n].copy_(blended(full, trained, share)[n])
+
+
 def tune(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     import torch
 
@@ -233,18 +241,19 @@ def tune(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
         worker.persist["checkpoint"]()
     if args.get("blend"):  # with weights kept by an earlier run, checked by hash
         where = args["blend"]
-        found = (Path(os.environ["HTR_EXPERIMENT"]).parent / where["file"]).read_bytes()
-        report["weights"] = hashlib.sha256(found).hexdigest()
-        trained = torch.load(io.BytesIO(found), map_location="cpu", weights_only=True)
-        base = {n: v.cpu() for n, v in loaded("").model.float().state_dict().items()}
+        file = Path(os.environ["HTR_EXPERIMENT"]).parent / where["file"]
+        report["weights"] = file_hash(file)
+        trained = torch.load(file, map_location="cuda", weights_only=True)
+        base = {n: v.clone() for n, v in loaded("").model.state_dict().items()}
         if "share" in where:
             state = blended(base, trained, where["share"])
     for one in args["reads"]:  # by the same program as the published weights
         ready = loaded(one["variant"])
         for share in args.get("blend", {}).get("shares", [None]):
-            now = state if share is None else blended(base, trained, share)
-            if now:
-                ready.model.load_state_dict(now)
+            if share is not None:
+                blend_into(ready.model, base, trained, share)
+            elif state:
+                ready.model.load_state_dict(state)
             made = {**one, **reading.read_cells({**one, "reader": name}, seed)}
             report["reads"].append(made if share is None else made | {"share": share})
     return report

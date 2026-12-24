@@ -325,7 +325,7 @@ TASKS = {
     "read-open-cells": Task(read_cells, frozenset({"dare-cells"})),
     "tune": Task(tune, frozenset({"finnish-annotations", "finnish-images", "dare-cells"})),
     "learn": Task(learn, frozenset({"finnish-annotations", "finnish-images", "dare-cells"})),
-    "embed-cells": Task(embed_cells, frozenset({"finnish-images"})),
+    "embed-cells": Task(embed_cells, frozenset({"finnish-images", "finnish-images-extra"})),
     "embed-open-cells": Task(embed_cells, frozenset({"dare-cells"})),
     "read-drawn": Task(read_drawn, frozenset()),
     "read-speed": Task(read_speed, frozenset({"finnish-images"})),

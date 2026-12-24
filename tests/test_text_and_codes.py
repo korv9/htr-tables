@@ -5,7 +5,7 @@ from collections import Counter
 import numpy as np
 import pytest
 
-from htr_tables.experiments import blending, cloud_data, occupation_study, text_study
+from htr_tables.experiments import blending, cloud_data, occupation_study, spotting, text_study
 
 
 def test_words_are_right_at_their_place():
@@ -56,3 +56,26 @@ def test_no_reserve_volume_was_read_before():
     old = {r["path"].split("/")[1].split("_")[0] for r in cloud_data._rows("dare-cells")}
     new = {r["path"].split("/")[1].split("_")[0] for r in cloud_data._rows("dare-reserve")}
     assert len(new) == 31 and not old & new
+
+
+def test_edits_at_once_are_those_of_the_plain_method():
+    some = ["kuopio", "kuopia", "", "iisalmi", "kpio", "pielavesi"]
+    for a in some:
+        plain = [text_study.edits(a, b) / max(len(a), len(b), 1) for b in some]
+        assert spotting.edits_to(a, some) == pytest.approx(plain)
+
+
+def test_average_precision_with_and_without_ties():
+    far, right = np.array([1.0, 2, 3, 4]), np.array([1.0, 0, 1, 0])
+    assert spotting.average_precision(far, right) == pytest.approx((1 + 2 / 3) / 2)
+    tied = spotting.average_precision(np.zeros(2), np.array([1.0, 0]))
+    assert tied == pytest.approx(0.75)  # first or second, equally likely
+    assert spotting.ranks(np.array([[0.2, 0.1, 0.2]])).tolist() == [[1.5, 0, 1.5]]
+
+
+def test_one_reading_goes_to_the_cells_near_it():
+    truth = ["a", "a", "a", "b", "b", "b"] * 4
+    at = np.array([0.0 if t == "a" else 1.0 for t in truth])
+    judged = np.arange(len(truth)) % 2 == 0
+    got = spotting.spread(np.abs(at[:, None] - at), truth, judged, ["x"] * len(truth))
+    assert got["read by a person"] == 2 and got["of them right"] == got["judged cells"]
