@@ -228,6 +228,23 @@ def table_of_trust() -> str:
     return "\n".join(lines)
 
 
+def table_of_review() -> str:
+    """Orders for checking dates, protocol IR-1."""
+    found = json.loads(Path("benchmark/impact-review-v1.json").read_text("utf-8"))
+    sets = {"register": "All", "register, silent": "Silent", "swedish": "Swedish"}
+    lines = ["| Order | " + " | ".join(f"{t}, {q}%" for t in sets.values() for q in (10, 20))
+             + " |", "|---|" + 6 * "---|"]  # fmt: skip
+    for s, name in {"B1": "Confidence", "B1+": "Confidence with the rule", "B6": "B6",
+                    "B7": "B7", "B8": "Oracle"}.items():  # fmt: skip
+        cells = []
+        for k in sets:
+            row = found[k]["strategies"].get(s)
+            for q in ("0.1", "0.2"):
+                cells.append(f"{100 * row['budgets'][q]['share found'][0]:.1f}" if row else "–")
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    return "Consequential errors found, %.\n\n" + "\n".join(lines)
+
+
 def table_of_ledger() -> str:
     """v1 to v3 of the reader made for the ward ledger. Another kind of truth than all above."""
     found = json.loads(Path("benchmark/recovered-1.5.8.json").read_text("utf-8"))["ledger 07393"]
@@ -397,6 +414,7 @@ def parts() -> dict[Path, dict[str, str]]:
     result[DOCS / "cards" / "read-fin-dates.md"] = {"results": table_of_tuned("")}
     result[DOCS / "cards" / "cell-trust.md"] = {"results": table_of_trust()}
     result[DOCS / "cards" / "occ-canine.md"] = {"results": table_of_codes()}
+    result[DOCS / "cards" / "review-risk.md"] = {"results": table_of_review()}
     result[DOCS / "cards" / "ledger-v3.md"] = {"results": table_of_ledger()}
     return result
 

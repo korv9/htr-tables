@@ -45,3 +45,11 @@ Process: [METHODOLOGY.md](METHODOLOGY.md). Record format: [TEMPLATE.md](TEMPLATE
 | [1.5.20](tables/1.5.20-names-in-the-ward-ledger.md) | Names and Person Records in the Ward Ledger | `VERIFIED` | `local` | `VERIFIED` | 80 of 101 words of names agree with one reading by eye. Records of persons, unverified |
 | [1.5.21](tables/1.5.21-one-reading-many-cells.md) | Word Spotting | `VERIFIED` | `local` | `VERIFIED` | Search in the reader's text beats pictures. 17 readings settle 112 of 113 occupations |
 | [1.6](tables/1.6-final-test-prepared.md) | Final Test Prepared | `BLOCKED` | `local` | `VERIFIED` | One command, protocol v2 proposed, rehearsed: 57% whole pages against 32% for M3. **Waits for the owner to open the test set** |
+
+## impact
+
+A parallel programme, written on a branch of its own and merged after sprint 1.5.21.
+
+| Sprint | Title | Status | Delivery target | Confidence | Summary |
+|---|---|---|---|---|---|
+| [IR-0 to IR-10](impact/1.0-impact-aware-review.md) | Impact-Aware Human Review | `VERIFIED` | `local` | `VERIFIED` | A one-line rule (no usable value first) equals the oracle up to 20% checked. Meaning and geometry add a little for silent errors. Corrected totals beat repair where errors are common. Occupations cited from 1.5.19 |

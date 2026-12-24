@@ -162,3 +162,11 @@ A permanent rule since Sprint 1.5.9, for every model that works on images. Numbe
 - **Public:** drawn pages, or images whose entry in the [registry](../datasets/registry.md) says that they may be shown, with their credit. Listed above after being looked at.
 - **Restricted:** in a local gallery only (`python -m htr_tables.experiments.gallery`), below `runs/`. The record names the command and says what was seen, in words.
 - Never pages of the sealed test set, nor closed lines of an evaluation set.
+| `impact_budget.png` | `python -m htr_tables.experiments.impact_views figures` | Consequential errors found by share of records checked, eight orders. Totals only |
+| `impact_coverage.png` | `python -m htr_tables.experiments.impact_views figures` | Risk-coverage curves of four orders. Totals only |
+| `impact_confidence.png` | `python -m htr_tables.experiments.impact_views figures` | Missing, wrong and misplaced values by confidence. Totals only |
+| `impact_meaning.png` | `python -m htr_tables.experiments.impact_views figures` | Wrong letters against wrong meaning; two entropies of Swedish cells |
+| `impact_statistics.png` | `python -m htr_tables.experiments.impact_views figures` | Error of ten research questions by share checked. Totals only |
+| `impact_causes.png` | `python -m htr_tables.experiments.impact_views figures` | Records won by putting the columns of pages right. Totals only |
+| `impact_examples.png` | `python -m htr_tables.experiments.impact_views figures` | Real cells of DARE, chosen by rule: sure but wrong, unsure but right, found, missed. CC BY 4.0, credit in the picture |
+| `impact_demo_cells.jpg` | `python -m htr_tables.experiments.impact_views demo` | Real cells of DARE for the [demo](../research/impact-review/demo.html), which has the credit. CC BY 4.0 |

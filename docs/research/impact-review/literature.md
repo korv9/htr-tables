@@ -1,0 +1,52 @@
+# Literature: Checking First What Matters
+
+Searches on 2026-12-24 (web search, English and Swedish terms). **"Not found" means not found in these searches, never "first".** Read status: **P** parts of the paper read (abstract, introduction, searched lines), **A** abstract only, **S** seen as a search extract only. No paper was read from first to last word, so results are quoted only where the text was seen.
+
+## Matrix
+
+| Title | Authors, year | Question | Data | Method | Measures and main result | Limits for us | Code | Read | Relevance |
+|---|---|---|---|---|---|---|---|---|---|
+| [More efficient manual review of automatically transcribed tabular data](https://arxiv.org/abs/2306.16126) | Pedersen et al., 2024 | Can review be limited to the least confident? | 2.3 M occupation codes, Norwegian census 1950 | Lowest confidence first, 90,000 codes (3%) | 62.8% corrected, 31.9% agreed with the model; reviewers agree 86.4%. Model leans to frequent codes | No other order compared; effect on statistics not measured | not checked | P | **Closest in material** |
+| [Data cleaning and query answering with fact checks](https://arxiv.org/abs/1909.05380) | Sintos, Agarwal, Yang, 2019 | Which data to clean for a given claim? | Tables | Budgeted choice by effect on the claim | Its choice (GreedyMinVar) beats a greedy one that ignores the query | No recognition, errors are modelled | not checked | P | **Closest in method** |
+| [ActiveClean](https://arxiv.org/abs/1601.03797) | Krishnan et al., 2016 | Which records to clean for a model? | Dirty tables | Records likely to change the model first | Better than uniform cleaning at equal budget | Convex models, not counts | yes | P | Close |
+| [SampleClean](https://goldberg.berkeley.edu/pubs/sampleclean-sigmod14.pdf) | Wang et al., 2014 | Answers from a cleaned sample | Dirty tables | Clean a random sample, correct the total | Unbiased sum, count, mean | Random samples | not checked | S | Baseline for estimates |
+| [Query-guided analysis of verification errors](https://arxiv.org/abs/2603.08612) | Schreiber, Amsterdamer, 2026 | What if the checker errs? | Uncertain tuples | Risky tuples for a query | Checking may raise uncertainty | No recognition | not checked | P | Close |
+| [HoloClean](https://arxiv.org/abs/1702.00820) | Rekatsinas et al., 2017 | Repair by probability | Tables | Constraints and statistics | – | Repairs, no review order | yes | A | Background |
+| [Confident learning](https://arxiv.org/abs/1911.00068) | Northcutt et al., 2021 | Find wrong labels | Labelled images | Joint of given and true labels | – | Fixed classes | cleanlab | A | Baseline idea |
+| [Active inference](https://arxiv.org/abs/2403.03208) | Zrnic, Candès, 2024 | Best use of a labelling budget for an estimate | Several | Sample by uncertainty, reweight | Valid intervals, fewer labels | Estimates, does not repair records | yes | P | **Used here** |
+| [Prediction-powered inference](https://arxiv.org/abs/2301.09633) | Angelopoulos et al., 2023 | Valid estimates from predictions | Several | Correct by a labelled sample | Valid whatever the model | As above | yes | P | Used here |
+| [Another look at inference with predictions](https://arxiv.org/abs/2411.19908) | Gronsbell et al., 2024 | When does it help? | – | Comparison with older methods | Efficiency gain not guaranteed | – | not checked | S | Caution |
+| [Selective supervision](https://ijcai.org/proceedings/2007/141) | Kapoor, Horvitz, Basu, 2007 | Which label is worth its cost? | Voice messages | Value of information | Triage of human work by expected gain | Classifiers | no | S | Origin of expected gain |
+| [Sampling estimation of error reduction](https://mlanthology.org/icml/2001/roy2001icml-optimal/) | Roy, McCallum, 2001 | Which label lowers future error most? | Text | Expected error reduction | About four times fewer labels, by its abstract | For training | modAL | S | Origin |
+| [Consistent estimators for learning to defer](https://arxiv.org/abs/2006.01862) | Mozannar, Sontag, 2020 | When to hand over to a person | Several | Joint loss | – | Needs records of the person | yes | A | Background |
+| [Selective classification](https://arxiv.org/abs/1705.08500) | Geifman, El-Yaniv, 2017 | Risk against coverage | Images | Threshold on confidence | – | Classes | yes | A | **Measure used here** |
+| [Semantic uncertainty](https://arxiv.org/abs/2302.09664) | Kuhn, Gal, Farquhar, 2023 | Uncertainty over meanings | Questions and answers | Cluster answers by meaning, entropy | Better AUROC than text entropy | Free text, meaning by a model | yes | P | **Tested here on dates** |
+| [Don't throw away your beams](https://arxiv.org/abs/2512.09538) | Fadeeva et al., 2025 | Beams instead of samples | Questions and answers | Weighted beams | – | Not recognition | not checked | A | Supports our top 20 |
+| [Entropy heat-mapping](https://arxiv.org/abs/2505.00746) | Kaltchenko, 2025 | Where does a language model misread? | Formulas | Entropy per token | Points at regions with errors | Letters, not meaning | not checked | S | Text entropy in OCR |
+| [Probabilistic management of OCR data](https://arxiv.org/abs/1106.0718) | Kumar, Ré, 2011 | Query all readings, not the best | Scans | Transducers in a database | Better recall at a cost in time | Print; no review | not checked | S | Alternatives in a database |
+| Interactive transcription with a tolerated error ([one paper](https://riunet.upv.es/bitstream/10251/50704/4/paper.pdf)) | Serrano, Tarazón and others, UPV | How much must be supervised? | Manuscripts | Confidence, stated error | Only some words need a person | Letters and words | no | S | Early budgeted review |
+| [HTR without ground truth](https://arxiv.org/abs/2201.06170) | Ströbel et al., 2022 | Judge a model without truth | Manuscripts | Lexicon and language model | Language models compete with lexicons | Whole models, not cells | not checked | S | Background |
+| [Prediction of transcription quality](https://doi.org/10.1007/978-3-032-36023-6_26) | Lenas, Löfgren, Karsvall, 2026 | How good is a transcription? | Riksarkivet | Model of quality | – | Text of pages, not values | package inspected earlier | not read | **Next to read**; Riksarkivet's own |
+| [OccCANINE](https://arxiv.org/abs/2402.13604) | Dahl, Johansen, Vedel, 2024 | Occupations to HISCO | 15.8 M pairs in 13 languages, SwedPop among them | Transformer | 96% accuracy by its abstract; recommends sending low confidence to a person | Trained on SwedPop, so that is no independent test | yes | P | IR-8 |
+| [DARE](https://arxiv.org/abs/2210.00503) | Dahl et al., 2022 | Read dates at scale | Danish and Swedish registers | Classifiers for day, month, year | – | Labels of the makers | not checked | S | **Data used here** |
+| [Finnish migration records](https://arxiv.org/abs/2506.07960) | Vesalainen et al., 2025 | A dataset of migration 1800 to 1920 | Church records | Layout, cells, reading | 48% of 192 test pages have layout errors | Effect on statistics not measured | yes | P | **Data used here** |
+| [Joint recognition and word classification for tables](https://lup.lub.lu.se/record/b5f50e29-597f-474b-b687-ab45f476d11d) | Blomqvist et al., Lund | Read a tax register | Swedish wealth tax 1571 | One network | – | No review | not checked | S | Swedish register |
+| [PHOCNet](https://arxiv.org/abs/1604.00187) | Sudholt, Fink, 2016 | Find words | Manuscripts | Attributes of letters | Best of its time on several sets | Search, not reading | yes | S | Background |
+| [Papyrus reading, tolerated errors by task](https://arxiv.org/abs/2609.37755) | Repushko, Chepel, 2026 | How much CER does a task bear? | Papyri | Real against even noise | Real errors harm less than even noise of equal CER | Text tasks | not checked | A | **Bears on H6** |
+| [OCR and digital scholarship](https://doi.org/10.5220/0009169004840496) | van Strien et al., 2020 | What does OCR do to later analysis? | Newspapers | Task by task | Tasks differ in what they bear | No review | not checked | S | Bears on H6 |
+| Bias in linked samples and transcription (Bailey et al.; Ghosh et al.; Ferrara et al.) | 2020 to 2024 | Do errors follow the people studied? | US censuses | Comparisons with hand work | Errors are not random | – | not checked | S | Why bias and not only noise |
+
+From practice, read in code or documents and not in papers: **HTRflow** gives a confidence for each line. **Workbench** already orders a queue by a score column (its ADR 0034), lets a judge flag labels (0026), and may accept confident proposals with a random share checked (0031). **ra-mcp** offers search and view tools. No paper on review order from Rask, Transkribus (READ-COOP), KTH or Umeå was found; the searches were few.
+
+## The eight questions
+
+1. **Is it already done?** The general idea, yes, for tables: checking what changes the answer is established (ActiveClean, Sintos et al., value of information since at least 2007). For handwriting, confidence-based review of a real register at scale is done (Pedersen et al.).
+2. **Five closest:** Pedersen et al.; Sintos et al.; ActiveClean; Zrnic and Candès; Kuhn et al.
+3. **Pure reproduction:** review by lowest confidence; entropy by meaning; risk-coverage curves; corrected totals from samples.
+4. **New use, not new method:** these orders on dates of Nordic registers, with real errors of layout and reading together.
+5. **The gap found:** no study in these searches compares confidence, meaning, geometry and the effect on a stated question on the *same real* errors of a register, or says what checking the riskiest first does to the statistics.
+6. **Baselines that are needed:** random, confidence, *confidence with a rule for missing values*, disagreement, oracle, and corrected totals from a random sample.
+7. **What a critic says:** missing values make the task easy; one field; the annotation serves as truth; pages are chosen, not drawn from a population; the checker never errs; results on known folds are exploratory.
+8. **How to make it defensible:** the rule as a baseline (it turned out decisive), silent errors apart, frozen protocol, groups in the intervals, questions that were not aimed at, negative results kept.
+
+**The narrower question that is left:** *in a register where layout and reading both fail, what is left for a cleverer order to find once missing values are handled by a rule, and does repairing the riskiest records give better statistics than correcting the total?*
