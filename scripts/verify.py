@@ -27,6 +27,7 @@ AT_ONCE = min(8, os.cpu_count() or 1)  # processes; together they stay below 3 G
 FAST = "not slow and not regression and not htrflow"
 REST = "(slow or regression) and not htrflow"
 PARTS = 5  # of the fast tests
+LONGEST = 300  # seconds for one step; one that hangs is stopped and shown
 
 
 def _uv() -> str:
@@ -71,20 +72,22 @@ def run(step: tuple[str, list[str]]) -> bool:
     name, command = step
     begun = time.monotonic()
     one = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "PYTHONUTF8": "1"}
-    result = subprocess.run(
-        command, cwd=ROOT, env=os.environ | one, capture_output=True, text=True, encoding="utf-8",
-        errors="replace", check=False,
-    )  # fmt: skip
-    output = result.stdout + result.stderr
     log = LOG_DIR / f"{name}.log"
-    log.write_text(output, encoding="utf-8")
-    lines = [f"[{'ok' if result.returncode == 0 else 'FAIL'}] {name} "
-             f"({time.monotonic() - begun:.1f}s)"]  # fmt: skip
-    if result.returncode:
-        lines += [f"    {line}" for line in output.strip().splitlines()[-20:]]
+    with log.open("w", encoding="utf-8") as out:  # a file, so what a stopped step said is kept
+        try:
+            code = subprocess.run(command, cwd=ROOT, env=os.environ | one, stdout=out,
+                                  stderr=subprocess.STDOUT, timeout=LONGEST,
+                                  check=False).returncode  # fmt: skip
+        except subprocess.TimeoutExpired:
+            code = -1
+    word = "ok" if code == 0 else "FAIL"
+    lines = [f"[{word}] {name} ({time.monotonic() - begun:.1f}s)"]
+    if code:
+        said = log.read_text(encoding="utf-8", errors="replace").strip().splitlines()
+        lines += [f"    {line}" for line in said[-60:]]
         lines.append(f"Full log: {log.relative_to(ROOT).as_posix()}")
     print("\n".join(lines), flush=True)
-    return result.returncode == 0
+    return code == 0
 
 
 def main(argv: list[str]) -> int:

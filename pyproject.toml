@@ -86,6 +86,7 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+faulthandler_timeout = 60  # says where a test hangs
 pythonpath = ["."]  # tests import the checkers in scripts/
 addopts = ["-ra", "--strict-markers", "--basetemp=.pytest_tmp", "-p", "no:cacheprovider"]
 markers = [
