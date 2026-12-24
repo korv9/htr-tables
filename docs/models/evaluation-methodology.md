@@ -14,6 +14,19 @@ A guide to reading the numbers. The definitions themselves are in the frozen [ev
 
 Tables are paired first and lines compared inside each pair. **One wrong division therefore costs every line of a table.** That is why the number of tables moves F1 so much.
 
+## Cells
+
+Since Sprint 1.5.5, by [cell evaluation](../cell-evaluation.md). The page score asks if anything is wrong; the cell scores ask how much is left. Show both.
+
+| Score | Means |
+|---|---|
+| Correct cell | Overlap at least 0.75, right table, row and column number |
+| Linked cell | The same, but the row may be numbered differently: right person, right variable |
+| Wrong variable, wrong person | The crop is good and the value would be filed in the wrong place. **Silent** |
+| Recovered | The place was found, whatever its number |
+
+"With annotated rows" is an oracle. Only results with rows R0 to R3 on predicted columns are end to end. No score here says that text was read right.
+
 ## Pages
 
 - 1,252 training pages in five folds. Pages from one source (village, parish, volume) are always in the same fold.

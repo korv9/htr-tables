@@ -1,6 +1,6 @@
 # Hypotheses and what became of them
 
-Status after Sprint 1.5.3. Success rules are those written before each test and are not changed afterwards. All results are exploratory, on training folds; none is confirmed on the sealed test split.
+Status after Sprint 1.5.5. Success rules are those written before each test and are not changed afterwards. All results are exploratory, on training folds; none is confirmed on the sealed test split.
 
 ## The original line: retrieval
 
@@ -26,5 +26,10 @@ Status after Sprint 1.5.3. Success rules are those written before each test and 
 | N9 | A second look in horizontal bands places lines better | **Refuted** for M6b | [0023](../experiments/0023-bands.md) |
 | N7 | Pretrained weights matter more with few annotated pages | **Open** | [Design](../experiments/annotation-efficiency-design.md) |
 | N8 | A quarter of the pages is enough for nearly the same result | **Open** | Same |
+| N10 | At least half of the cells are right on pages whose structure is not whole | **Supported with annotated rows,** 61.0% [57.8, 64.5]. **Not end to end:** 30.0% linked | [0025](../experiments/0025-cells-with-annotated-rows.md), [0026](../experiments/0026-automatic-rows.md) |
+| N11 | Learning weighs the evidence for rows better than rules | **Supported,** +13.6 points of correct cells | 0026 |
+| N12 | Unsure cells can be found without annotations, so that the rest skip review | **Refuted** for this set of measures | [0028](../experiments/0028-can-cells-be-trusted.md) |
+| N13 | A network finds rows clearly better than R3 | **Open** | Feasibility in 0026 |
+| N14 | Checking the number of columns against a known form repairs shifted variables | **Open** | Idea from [0027](../experiments/0027-what-one-error-costs.md) |
 
-N7 and N8 need their success rules frozen before they are tested. The rules for N5, N6 and N9 were frozen in [extension 1.5.4](../experiments/extension-1.5.4.md); it asked for 1 point.
+N7 and N8 need their success rules frozen before they are tested. N13 and N14 have none yet. The rules for N10 to N12 were frozen in [extension 1.5.5](../experiments/extension-1.5.5.md), those for N5, N6 and N9 in [extension 1.5.4](../experiments/extension-1.5.4.md); it asked for 1 point.

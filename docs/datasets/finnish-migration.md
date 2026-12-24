@@ -1,6 +1,6 @@
 # Dataset audit: Finnish migration records
 
-Audited 2026-12-22. Counts and annotation problems are in the generated [quality report](finnish-migration-quality.md); this page holds rights, leakage and limits.
+Audited 2026-12-22. Counts and annotation problems are in the generated [quality report](finnish-migration-quality.md), rows and cells in [their own audit](finnish-migration-cells.md); this page holds rights, leakage and limits.
 
 ## Rights
 

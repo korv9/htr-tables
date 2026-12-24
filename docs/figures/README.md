@@ -57,6 +57,12 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `m6_division_counts.png` | `python -m htr_tables.partition_report` | Pages with tables merged and split, M6b and P4 |
 | `m6_bands.png` | `python -m htr_tables.partition_report` | F1 after a second look in 8 to 64 bands, minus M6b |
 | `m6_numerics.png` | `python -m htr_tables.partition_report` | The two pages where GPU and CPU disagree |
+| `cells_methods.png` | `python -m htr_tables.cell_report` | Correct cells with annotated rows (oracle) and whole pages, M0+ to M6b-P4, training split |
+| `cells_overlap.png` | `python -m htr_tables.cell_report` | Overlap of cells with annotated (oracle) and automatic rows, training split |
+| `cells_errors.png` | `python -m htr_tables.cell_report` | Cells lost to one error. Simulated in annotated grids of the training split |
+| `cells_trust.png` | `python -m htr_tables.cell_report` | Share wrong among accepted cells, surest first, training split |
+| `cells_steps_invented.png` | `python -m htr_tables.cell_report` | From page to cells, and one missed line, on an invented page. Not a measured result |
+| `cells_wrong_place_invented.png` | `python -m htr_tables.cell_report` | How values change variable or person, with invented persons. Not a measured result |
 | `models_evolution.png` | `python -m htr_tables.model_docs write` | M0 to M6b-P4, five folds of the training split |
 | `models_f1_structure.png` | `python -m htr_tables.model_docs write` | F1 against whole pages |
 | `models_cost.png` | `python -m htr_tables.model_docs write` | Whole pages against estimated cost of use |

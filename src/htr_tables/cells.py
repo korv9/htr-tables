@@ -1,0 +1,322 @@
+"""Cells built from column boundaries and row lines. Typed records, crops and JSON.
+
+All geometry is in pixels of the original image (docs/evaluation.md). The column model stays in
+`contracts.Table`; this module adds rows and what follows from them. Nothing here reads annotations.
+What was predicted, what was annotated and what a register says are different fields or records.
+"""
+
+import dataclasses
+import json
+import math
+from collections.abc import Sequence
+from dataclasses import dataclass
+from typing import Any, Literal, get_args
+
+import cv2
+import numpy as np
+
+from htr_tables.contracts import Boundary, Table
+from htr_tables.geometry import Point, Quad, Transform, check_quad, from_quad
+from htr_tables.geometry import crop as crop_frame
+
+SCHEMA = "htr-tables/cells/1"
+Origin = Literal["predicted", "oracle", "annotated"]  # oracle: any true coordinate was used
+Flag = Literal[
+    "outside_image",  # clipped before cropping
+    "uncertain_column",  # a side of the cell has weak support
+    "uncertain_row",  # its upper or lower line has weak support
+    "uncertain_division",  # one table or two was a close call
+    "odd_height",  # far from the usual height of a row in the table
+    "narrow_column",  # may be the fold of the book
+    "no_rows_found",  # the table is one undivided row
+]
+
+
+@dataclass(frozen=True)
+class RowLine:
+    """A straight line between two rows, that may slant. Runs from left to right."""
+
+    left: Point
+    right: Point
+
+    def __post_init__(self) -> None:
+        if not all(map(math.isfinite, (*self.left, *self.right))):
+            raise ValueError("row line has a coordinate that is not finite")
+        if self.right[0] <= self.left[0]:
+            raise ValueError("a row line must run to the right")
+
+    def at(self, x: float) -> float:
+        (x0, y0), (x1, y1) = self.left, self.right
+        return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+
+
+@dataclass(frozen=True)
+class Grid:
+    """One table with n + 1 row lines for n rows, from the top. Confidences are 0 to 1."""
+
+    table: Table
+    lines: tuple[RowLine, ...]
+    line_confidence: tuple[float, ...] = ()
+    boundary_confidence: tuple[float, ...] = ()
+
+    def __post_init__(self) -> None:
+        for found, lines, name in (
+            (self.line_confidence, self.lines, "row line"),
+            (self.boundary_confidence, self.table.boundaries, "boundary"),
+        ):
+            if found and len(found) != len(lines):
+                raise ValueError(f"need one confidence for each {name}")
+
+    @property
+    def rows(self) -> int:
+        return max(0, len(self.lines) - 1)
+
+    @property
+    def columns(self) -> int:
+        return len(self.table.boundaries) - 1
+
+
+@dataclass(frozen=True)
+class Reading:
+    """A text for a cell. `source` is a model with its version, or an annotator."""
+
+    text: str
+    kind: Literal["predicted", "annotated"]
+    source: str
+    confidence: float | None = None
+
+
+@dataclass(frozen=True)
+class RegisteredValue:
+    """What a register says about the person. Harmonised: not what is written in the cell."""
+
+    value: str
+    register: str
+    record: str
+
+
+@dataclass(frozen=True)
+class ExtractedCell:
+    table: int
+    row: int
+    col: int
+    polygon: Quad  # top left, top right, bottom right, bottom left
+    row_span: int = 1
+    col_span: int = 1
+    confidence: float | None = None  # that geometry and place are right; None: not estimated
+    flags: tuple[Flag, ...] = ()
+    readings: tuple[Reading, ...] = ()
+    registered: tuple[RegisteredValue, ...] = ()
+
+    def __post_init__(self) -> None:
+        check_quad(self.polygon)
+        if min(self.table, self.row, self.col) < 0 or min(self.row_span, self.col_span) < 1:
+            raise ValueError("indices start at 0 and spans at 1")
+        unknown = set(self.flags) - set(get_args(Flag))
+        if unknown:
+            raise ValueError(f"unknown flags: {sorted(unknown)}")
+        if self.confidence is not None and not 0 <= self.confidence <= 1:
+            raise ValueError("confidence must lie between 0 and 1")
+
+    @property
+    def box(self) -> tuple[float, float, float, float]:
+        xs, ys = zip(*self.polygon, strict=True)
+        return min(xs), min(ys), max(xs), max(ys)
+
+
+@dataclass(frozen=True)
+class Provenance:
+    method: str
+    version: str = ""  # code or model version
+    experiment: str = ""
+    steps: tuple[str, ...] = ()  # coordinate steps, as in `Transform.steps`
+    references: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class CellPage:
+    """All cells of one image. `refused` are places in the grid that no valid cell fits."""
+
+    page_id: str
+    document_id: str
+    width: int
+    height: int
+    origin: Origin
+    provenance: Provenance
+    grids: tuple[Grid, ...] = ()
+    cells: tuple[ExtractedCell, ...] = ()
+    refused: tuple[tuple[int, int, int], ...] = ()
+    schema: str = SCHEMA
+
+    def __post_init__(self) -> None:
+        if self.origin not in get_args(Origin):
+            raise ValueError(f"unknown origin: {self.origin!r}")
+        places = [(c.table, c.row, c.col) for c in self.cells]
+        if len(set(places)) != len(places):
+            raise ValueError("two cells have the same place")
+
+    def cell_id(self, cell: ExtractedCell) -> str:
+        return f"{self.page_id}/t{cell.table}/r{cell.row}/c{cell.col}"
+
+
+def corners(boundaries: Sequence[Boundary], lines: Sequence[RowLine]) -> np.ndarray:
+    """Where every row line meets every column boundary: row lines x boundaries x (x, y)."""
+    top = np.array([b.top for b in boundaries], float)
+    low = np.array([b.bottom for b in boundaries], float)
+    lean = (low[:, 0] - top[:, 0]) / (low[:, 1] - top[:, 1])  # x = start + lean * y
+    start = top[:, 0] - lean * top[:, 1]
+    left = np.array([v.left for v in lines], float)
+    right = np.array([v.right for v in lines], float)
+    rise = (right[:, 1] - left[:, 1]) / (right[:, 0] - left[:, 0])  # y = level + rise * x
+    level = left[:, 1] - rise * left[:, 0]
+    y = (level[:, None] + rise[:, None] * start) / (1 - rise[:, None] * lean)
+    return np.stack([start + lean * y, y], axis=2)
+
+
+def quads(points: np.ndarray) -> np.ndarray:
+    """Cells of a grid of corners: rows x columns x 4 corners x 2, clockwise from top left."""
+    return np.stack([points[:-1, :-1], points[:-1, 1:], points[1:, 1:], points[1:, :-1]], axis=2)
+
+
+def build(
+    grids: Sequence[Grid], size: tuple[int, int], weak: float = 0.5
+) -> tuple[tuple[ExtractedCell, ...], tuple[tuple[int, int, int], ...]]:
+    """Cells of all tables, and the places where lines cross so that no cell exists.
+
+    A place is never given to another cell instead: rows and columns keep their numbers.
+    """
+    cells, refused = [], []
+    width, height = size
+    for t, grid in enumerate(grids):
+        if grid.rows < 1 or grid.columns < 1:
+            continue
+        shapes = quads(corners(grid.table.boundaries, grid.lines))
+        tall = shapes[:, :, 3, 1] - shapes[:, :, 0, 1]
+        wide = shapes[:, :, 1, 0] - shapes[:, :, 0, 0]
+        usual, whole = float(np.median(tall)), float(wide.sum(1).mean())
+        for r in range(grid.rows):
+            for c in range(grid.columns):
+                a, b, e, d = ((float(x), float(y)) for x, y in shapes[r, c])
+                quad: Quad = (a, b, e, d)
+                flags: list[Flag] = []
+                xs, ys = shapes[r, c].T
+                if min(xs.min(), ys.min()) < 0 or xs.max() > width or ys.max() > height:
+                    flags.append("outside_image")
+                sure = 1.0
+                if grid.boundary_confidence:
+                    side = min(grid.boundary_confidence[c : c + 2])
+                    sure *= side
+                    if side < weak:
+                        flags.append("uncertain_column")
+                if grid.line_confidence:
+                    side = min(grid.line_confidence[r : r + 2])
+                    sure *= side
+                    if side < weak:
+                        flags.append("uncertain_row")
+                if grid.rows == 1:
+                    flags.append("no_rows_found")
+                elif not 0.6 <= tall[r, c] / max(usual, 1e-9) <= 1.7:
+                    flags.append("odd_height")
+                if wide[r, c] < 0.025 * whole:
+                    flags.append("narrow_column")
+                known = bool(grid.boundary_confidence or grid.line_confidence)
+                try:
+                    cells.append(ExtractedCell(t, r, c, quad, confidence=sure if known else None,
+                                               flags=tuple(flags)))  # fmt: skip
+                except ValueError:
+                    refused.append((t, r, c))
+    return tuple(cells), tuple(refused)
+
+
+@dataclass(frozen=True)
+class Crop:
+    """Pixels of one cell, and the map from the image to them."""
+
+    image: np.ndarray
+    frame: Transform
+
+
+def cut(image: np.ndarray, cell: ExtractedCell, margin: float = 0.0) -> Crop:
+    """Original pixels of the box around the cell, `margin` cell heights wider on each side.
+
+    Clipped to the image. Raises ValueError when nothing of the cell lies in the image.
+    """
+    x0, y0, x1, y1 = cell.box
+    extra = margin * (y1 - y0)
+    high, wide = image.shape[:2]
+    left, top = max(0, math.floor(x0 - extra)), max(0, math.floor(y0 - extra))
+    right, low = min(wide, math.ceil(x1 + extra)), min(high, math.ceil(y1 + extra))
+    if right <= left or low <= top:
+        raise ValueError("the cell lies outside the image")
+    return Crop(image[top:low, left:right].copy(), crop_frame(left, top))
+
+
+def straighten(image: np.ndarray, cell: ExtractedCell, height: int = 64) -> Crop:
+    """The cell as an upright rectangle, `height` pixels high, white outside the image."""
+    a, b, e, d = cell.polygon
+    tall = (math.dist(a, d) + math.dist(b, e)) / 2
+    wide = (math.dist(a, b) + math.dist(d, e)) / 2
+    size = max(1, round(wide * height / tall)), height
+    frame = from_quad(cell.polygon, uses_reference=False, size=size)
+    # OpenCV puts pixel centres at whole numbers; ours are at + 0.5.
+    half = np.array([[1, 0, 0.5], [0, 1, 0.5], [0, 0, 1]])
+    matrix = np.linalg.inv(half) @ np.array(frame.matrix) @ half
+    done = cv2.warpPerspective(image, matrix, size, flags=cv2.INTER_AREA if tall > height
+                               else cv2.INTER_LINEAR, borderValue=(255, 255, 255))  # fmt: skip
+    return Crop(done, frame)
+
+
+def to_json(page: CellPage) -> str:
+    return json.dumps(dataclasses.asdict(page), ensure_ascii=False)
+
+
+def _point(value: Sequence[float]) -> Point:
+    x, y = value
+    return float(x), float(y)
+
+
+def _quad(value: Sequence[Sequence[float]]) -> Quad:
+    a, b, c, d = map(_point, value)
+    return a, b, c, d
+
+
+def from_json(text: str) -> CellPage:
+    """Reads what `to_json` wrote. Raises ValueError when the record breaks the contract."""
+    try:
+        data: dict[str, Any] = json.loads(text)
+        if data["schema"] != SCHEMA:
+            raise ValueError(f"unknown schema {data['schema']!r}")
+        grids = tuple(
+            Grid(
+                Table(
+                    _quad(g["table"]["outline"]),
+                    tuple(Boundary(_point(b["top"]), _point(b["bottom"]))
+                          for b in g["table"]["internal"]),
+                ),
+                tuple(RowLine(_point(v["left"]), _point(v["right"])) for v in g["lines"]),
+                tuple(g["line_confidence"]),
+                tuple(g["boundary_confidence"]),
+            )
+            for g in data["grids"]
+        )  # fmt: skip
+        cells = tuple(
+            ExtractedCell(**{
+                **c,
+                "polygon": _quad(c["polygon"]),
+                "flags": tuple(c["flags"]),
+                "readings": tuple(Reading(**r) for r in c["readings"]),
+                "registered": tuple(RegisteredValue(**r) for r in c["registered"]),
+            })
+            for c in data["cells"]
+        )  # fmt: skip
+        source = data["provenance"]
+        return CellPage(**{
+            **data,
+            "grids": grids,
+            "cells": cells,
+            "refused": tuple((t, r, c) for t, r, c in data["refused"]),
+            "provenance": Provenance(**{**source, "steps": tuple(source["steps"]),
+                                        "references": tuple(source["references"])}),
+        })  # fmt: skip
+    except (KeyError, TypeError, AttributeError) as error:
+        raise ValueError(f"malformed cell page: {type(error).__name__}: {error}") from error

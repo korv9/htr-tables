@@ -19,6 +19,8 @@ Protocol v1 allows 50 configurations per held-out fold and says that M0+ gets as
 
 **Sprint 1.5.4.** No training. About 90 informal variants of dividing tables on 752 inner pages of folds 0 to 2, and of bands on 377; from scripts that are not kept. Formal, per fold: P1 5, P2 12, P3 48, P4 1, bands 8, chosen on the inner fold, each outer fold scored once. One ablation of P4 afterwards, which chose nothing. The development split was not scored.
 
+**Sprint 1.5.5.** Rows. About 75 informal settings on 240 pages of folds 0 to 2. Formal, per fold: R0 12, R1 18, R2 24, R3 9, chosen on the inner fold, each outer fold scored once per method. Every fold chose the same settings. Judges of trust: four, one setting each. No neural training. The development split was not scored.
+
 The informal M1 variants are logged by the script in the ignored `runs/1.3/exploration.jsonl`. The deviation for M0+ is in the [experiment index](README.md#deviations-from-a-frozen-protocol) and stands.
 
 ## What each kind can do to a result

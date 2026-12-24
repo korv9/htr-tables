@@ -24,6 +24,7 @@ The task: find every column line of tables in archive books that the system has 
 4. **M4, M5: choose per line.** Combining lines from all sources by rules (M4) or learning (M5) gave better lines and **no more whole pages**. Three ways to combine the same evidence ended at the same 50%. The hypothesis that a better combination was missing was wrong. The evidence was missing.
 5. **M6: new evidence.** A small neural network reads the lines from the image. Whole pages rise to 60% printed and 38% hand-drawn, without any references. It was worse than M3 at one thing: saying how many tables there are.
 6. **M6b-P1 to P4: put the page together.** With the network frozen, whole hypotheses of one, two or three tables are compared. References come back, for the number of tables only. That gives 62% and 40%.
+7. **R0 to R3: rows, and so cells.** With annotated rows, 82% and 76% of the cells are right, 61% even on pages that are not whole. With automatic rows 45% and 37% get the right person and variable. Rows are now the weakest part ([0026](../experiments/0026-automatic-rows.md)).
 
 **Ideas that did not hold:** votes of references on lines (M6b+R), weaker augmentation, a second look in horizontal bands, a fixed rule for dividing tables. Each has a record. An earlier claim, that dividing tables better could give ten points of whole pages, was also wrong; it is about three ([0022](../experiments/0022-division-errors.md)).
 

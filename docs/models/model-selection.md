@@ -22,6 +22,8 @@ Costs count when results are level. An index of references, a GPU or foreign wei
 | 2026-12-23 | M6b is the main method | Five of six conditions; **exception by the owner** for the sixth | [ADR 0019](../adr/0019-m6b-replaces-m3.md) |
 | 2026-12-23 | Bands and P1 rejected | No gain; harm on printed pages | [0023](../experiments/0023-bands.md), [0021](../experiments/0021-table-division.md) |
 | 2026-12-23 | M6b-P4 is the incumbent, P2 the fallback without references, P3 an alternative | All five conditions. **P4 is not shown to beat P3**; the order between them had a flaw | [ADR 0020](../adr/0020-divide-by-whole-hypotheses.md) |
+| 2026-12-24 | Rows by R3, with R2 where no annotated rows exist. Accepted by the owner | Frozen rule 1: +13.6 points of correct cells over R2 | [0026](../experiments/0026-automatic-rows.md), [ADR 0021](../adr/0021-cells-from-crossed-lines.md) |
+| 2026-12-24 | Cell trust rejected for skipping review | Frozen rule 4 failed | [0028](../experiments/0028-can-cells-be-trusted.md) |
 
 ## Lessons for the next rule
 

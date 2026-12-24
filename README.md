@@ -4,7 +4,7 @@ Robust reconstruction of historical tables from archival volumes that the system
 
 The project began with one question: can automatically retrieved reference documents improve column reconstruction? Many archive forms were printed centrally and used in hundreds of parishes. If the system can find annotated pages that use the same form, it can borrow their columns. The open question is whether that helps on volumes it has never seen, and whether it knows when not to.
 
-**Status:** measured on training pages from held-out volumes (Sprints 1.2 to 1.5.4). F1 is for column boundaries; *whole* is the share of pages with every column right.
+**Status:** measured on training pages from held-out volumes (Sprints 1.2 to 1.5.5). F1 is for column boundaries; *whole* is the share of pages with every column right.
 
 | Method | F1, printed / hand-drawn | Whole, printed / hand-drawn |
 |---|---|---|
@@ -22,9 +22,14 @@ Retrieval helps on printed forms and harms hand-drawn tables. A network trained 
 | [Models](docs/models/README.md) | Every model compared, with cards, costs and decisions |
 | [Protocol](docs/experiments/protocol-v1.md) | How success, failure and doubt are defined |
 | [Evaluation](docs/evaluation.md) | Coordinates, matching, metrics and what they can tell |
+| [Cells](docs/cell-evaluation.md) and [HTRflow](docs/htrflow-cells.md) | What a right cell is, and how cells are handed on |
 | [Related work](docs/research/related-work.md) | What others did first |
 | [Dataset](docs/datasets/finnish-migration.md) | Rights, leakage and limits |
 | [Sprints](docs/sprints/README.md) | History and roadmap |
+
+**Cells.** Given true rows, 82% of the cells on printed pages and 76% on hand-drawn ones are right, and 61% on pages where some column is wrong. With rows found automatically, 45% and 37% end up with the right person and variable. That is not enough for use without review, and rows are the next thing to improve ([0026](docs/experiments/0026-automatic-rows.md)). No text has been read yet.
+
+![From page to cells](docs/figures/cells_steps_invented.png)
 
 ## Set up
 

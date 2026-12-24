@@ -60,16 +60,36 @@ MODELS = (
           "About $0.35 per network", None, label="one fold"),
     Model("M6b", "m6b", "U-Net on a pretrained encoder", "1.5.3", "2f48893",
           "Network of the incumbent", "$0.32 per network", 1.6, 2, "0017"),
-    Model("M6b-P1", "m6b-p1", "Rule for dividing tables", "1.5.4", "uncommitted", "Rejected",
+    Model("M6b-P1", "m6b-p1", "Rule for dividing tables", "1.5.4", "6fb8493", "Rejected",
           "None", 1.6, 2, "0021"),
-    Model("M6b-P2", "m6b-p2", "Whole hypotheses, geometry", "1.5.4", "uncommitted",
+    Model("M6b-P2", "m6b-p2", "Whole hypotheses, geometry", "1.5.4", "6fb8493",
           "Fallback without references", "None", 1.6, 2, "0021"),
-    Model("M6b-P3", "m6b-p3", "P2 with votes of references", "1.5.4", "uncommitted",
+    Model("M6b-P3", "m6b-p3", "P2 with votes of references", "1.5.4", "6fb8493",
           "Alternative, level with P4", "None", 1.77, 2, "0021"),
-    Model("M6b-P4", "m6b-p4", "Regression: one table or two", "1.5.4", "uncommitted",
+    Model("M6b-P4", "m6b-p4", "Regression: one table or two", "1.5.4", "6fb8493",
           "**Incumbent** (experimental)", "Under 1 s, processor", 1.77, 2, "0021"),
-    Model("M6b-bands", "m6b-bands", "Second look in 8 to 64 bands", "1.5.4", "uncommitted",
+    Model("M6b-bands", "m6b-bands", "Second look in 8 to 64 bands", "1.5.4", "6fb8493",
           "Rejected", "None", 1.63, 2, "0023"),
+)  # fmt: skip
+
+
+@dataclass(frozen=True)
+class CellPart:
+    """A part that comes after the columns. Judged by cells, not by column lines."""
+
+    name: str
+    card: str
+    idea: str
+    status: str
+
+
+ROWS = (
+    CellPart("R0", "rows-rules", "Every clear ruling is a row line", "Reference"),
+    CellPart("R1", "rows-rules", "Best chain of rulings with even spacing", "Rejected"),
+    CellPart("R2", "rows-rules", "R1, and no writing across a row line",
+             "Fallback without training data"),
+    CellPart("R3", "rows-r3", "The same chain, evidence weighed by boosted trees",
+             "**Baseline for rows**"),
 )  # fmt: skip
 
 
@@ -89,7 +109,7 @@ def scores() -> dict[str, dict[str, Any]]:
 
 
 def shown(row: Mapping[str, Any], key: str, percent: bool = False) -> str:
-    if key not in row:
+    if row.get(key) is None:
         return "–"
     return f"{100 * row[key]:.1f}%" if percent else f"{row[key]:.3f}"
 
@@ -155,6 +175,42 @@ def registry() -> str:
     return "\n".join(lines)
 
 
+def table_of_rows(card: str = "") -> str:
+    """Rows on the columns of M6b-P4, five outer folds, end to end."""
+    found = read("1.5.5")["macro"]
+    lines = ["| Rows | Idea | Row F1 at 0.50 | Row F1 at 0.75 | Correct cells | Linked cells | "
+             "Status |", "|---|---|---|---|---|---|---|"]  # fmt: skip
+    for r in ROWS:
+        if card and r.card != card and r.name != "R2":
+            continue
+        row = {m: {k: v[m][0] for k, v in found[f"P4 + {r.name}"].items()}
+               for m in (PRINTED, DRAWN)}  # fmt: skip
+        cells = [f"[{r.name}]({'' if card else 'cards/'}{r.card}.md)", r.idea,
+                 both(row, "rows F1 at 0.50"), both(row, "rows F1 at 0.75"),
+                 both(row, "correct", True), both(row, "linked", True), r.status]  # fmt: skip
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def table_of_trust() -> str:
+    found = read("1.5.5")["trust"]
+    lines = ["| Judge | Area under ROC curve | Average precision for wrong cells | "
+             "Wrong cells found in the worst 10% | Accepted at a goal of 90% right | "
+             "Really right among them |", "|---|---|---|---|---|---|"]  # fmt: skip
+    for name in ("row lines", "rule", "logistic", "boosting"):
+        flat = {}
+        for m in (PRINTED, DRAWN):
+            r = found[name][m]
+            share, right = r["accepted at"]["90%"]
+            flat[m] = {"auc": r["ROC AUC"][0], "ap": r["average precision for wrong"],
+                       "worst": r["wrong cells found by reviewing"]["10%"], "share": share,
+                       "right": right}  # fmt: skip
+        cells = [name, both(flat, "auc"), both(flat, "ap"),
+                 *(both(flat, k, True) for k in ("worst", "share", "right"))]  # fmt: skip
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def pilot(name: str) -> dict[str, Any]:
     result: dict[str, Any] = read("1.5.2")["means on fold 3"][name]
     return result
@@ -183,12 +239,15 @@ def results_of(card: str) -> str:
 
 def parts() -> dict[Path, dict[str, str]]:
     result = {
-        DOCS / "model-registry.md": {"registry": registry()},
+        DOCS / "model-registry.md": {"registry": registry(), "rows": table_of_rows()},
         DOCS / "model-comparison.md": {"methods": table_of_methods(), "errors": table_of_errors(),
                                        "costs": table_of_costs()},
     }  # fmt: skip
     for card in dict.fromkeys(m.card for m in MODELS):
         result[DOCS / "cards" / f"{card}.md"] = {"results": results_of(card)}
+    for card in dict.fromkeys(r.card for r in ROWS):
+        result[DOCS / "cards" / f"{card}.md"] = {"results": table_of_rows(card)}
+    result[DOCS / "cards" / "cell-trust.md"] = {"results": table_of_trust()}
     return result
 
 

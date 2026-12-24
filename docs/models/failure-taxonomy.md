@@ -17,6 +17,22 @@ Common names for errors, so that models can be compared. Share of pages with M6b
 
 Sources: [0002](../experiments/0002-m0-plus.md), [0020](../experiments/0020-where-errors-arise.md), [0022](../experiments/0022-division-errors.md).
 
+## Errors in rows and cells
+
+Share of cells with M6b-P4 and rows from R3, end to end, printed / hand-drawn ([0026](../experiments/0026-automatic-rows.md)).
+
+| Error | Definition | Share | Visible in the crop? |
+|---|---|---|---|
+| **Wrong variable** | Filed under another column | 8.7% / 11.7% | **No** |
+| **Wrong person** | In a row that mostly holds another person | 0.5% / 0.7% | **No** |
+| **Row number shifted** | Right person, but another row number | 36.8% / 67.1% of the rows not at their number, missing rows included | No; harmless unless the number is used |
+| **Merged** | One crop holds two or more cells | 5.6% / 9.9% | Often |
+| **Split** | One cell in two or more crops | 8.9% / 10.5% | Often |
+| **Missing** | Nothing there | 6.8% / 12.7% | – |
+| **A few pixels off** | Found at an overlap of 0.50, not at 0.75 | 32% / 30% | Writing may be cut |
+
+What one error costs a page, `simulated`: an outer side missed 68% / 58% of the cells, one column line missing 41% / 35%, one row line missing 7% / 6% ([0027](../experiments/0027-what-one-error-costs.md)). **Errors in the number of columns come first.**
+
 ## Rules for counting
 
 - Count pages for errors of division and lines for errors of place. Say which.

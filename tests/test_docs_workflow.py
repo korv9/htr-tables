@@ -154,7 +154,7 @@ def test_numbers_of_the_model_documents_are_those_of_the_results():
     from htr_tables import model_docs
 
     assert model_docs.stale() == []
-    assert {m.card for m in model_docs.MODELS} == {
+    assert {p.stem for p in model_docs.parts() if p.parent.name == "cards"} == {
         p.stem for p in (ROOT / "docs/models/cards").glob("*.md")
     }
     with pytest.raises(ValueError, match="expected one part"):

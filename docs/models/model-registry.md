@@ -19,13 +19,28 @@ One row per model. The table is written by `python -m htr_tables.model_docs writ
 | [M5](cards/m5.md) | Learned values for the lines of M4 | 1.5.2, b30af5e | nested folds | 0.922 / 0.799 | 46.2% / 11.6% | Rejected |
 | [M6a](cards/m6a.md) | U-Net from scratch | 1.5.2, b30af5e | one fold | 0.965 / 0.894 | 58.5% / 36.7% | Pilot only |
 | [M6b](cards/m6b.md) | U-Net on a pretrained encoder | 1.5.3, 2f48893 | nested folds | 0.941 / 0.882 | 59.5% / 37.8% | Network of the incumbent |
-| [M6b-P1](cards/m6b-p1.md) | Rule for dividing tables | 1.5.4, uncommitted | nested folds | 0.911 / 0.893 | 55.9% / 39.6% | Rejected |
-| [M6b-P2](cards/m6b-p2.md) | Whole hypotheses, geometry | 1.5.4, uncommitted | nested folds | 0.956 / 0.904 | 61.8% / 39.0% | Fallback without references |
-| [M6b-P3](cards/m6b-p3.md) | P2 with votes of references | 1.5.4, uncommitted | nested folds | 0.963 / 0.918 | 62.6% / 39.6% | Alternative, level with P4 |
-| [M6b-P4](cards/m6b-p4.md) | Regression: one table or two | 1.5.4, uncommitted | nested folds | 0.960 / 0.925 | 62.2% / 40.3% | **Incumbent** (experimental) |
-| [M6b-bands](cards/m6b-bands.md) | Second look in 8 to 64 bands | 1.5.4, uncommitted | nested folds | 0.941 / 0.883 | 59.5% / 37.5% | Rejected |
+| [M6b-P1](cards/m6b-p1.md) | Rule for dividing tables | 1.5.4, 6fb8493 | nested folds | 0.911 / 0.893 | 55.9% / 39.6% | Rejected |
+| [M6b-P2](cards/m6b-p2.md) | Whole hypotheses, geometry | 1.5.4, 6fb8493 | nested folds | 0.956 / 0.904 | 61.8% / 39.0% | Fallback without references |
+| [M6b-P3](cards/m6b-p3.md) | P2 with votes of references | 1.5.4, 6fb8493 | nested folds | 0.963 / 0.918 | 62.6% / 39.6% | Alternative, level with P4 |
+| [M6b-P4](cards/m6b-p4.md) | Regression: one table or two | 1.5.4, 6fb8493 | nested folds | 0.960 / 0.925 | 62.2% / 40.3% | **Incumbent** (experimental) |
+| [M6b-bands](cards/m6b-bands.md) | Second look in 8 to 64 bands | 1.5.4, 6fb8493 | nested folds | 0.941 / 0.883 | 59.5% / 37.5% | Rejected |
 <!-- end -->
 
 **In use:** M6b-P4, the experimental incumbent by the owner's decision ([ADR 0020](../adr/0020-divide-by-whole-hypotheses.md)). Without references: M6b-P2. M6b-P3 is an alternative that is level with P4.
+
+## Rows and trust
+
+Parts that work on the columns of M6b-P4, end to end and without annotations. Same pages and folds. *Linked* cells have the right person and variable ([definitions](../cell-evaluation.md)).
+
+<!-- generated: rows -->
+| Rows | Idea | Row F1 at 0.50 | Row F1 at 0.75 | Correct cells | Linked cells | Status |
+|---|---|---|---|---|---|---|
+| [R0](cards/rows-rules.md) | Every clear ruling is a row line | 0.776 / 0.703 | 0.553 / 0.446 | 1.4% / 8.0% | 33.4% / 24.2% | Reference |
+| [R1](cards/rows-rules.md) | Best chain of rulings with even spacing | 0.788 / 0.711 | 0.570 / 0.457 | 7.3% / 8.1% | 33.8% / 24.1% | Rejected |
+| [R2](cards/rows-rules.md) | R1, and no writing across a row line | 0.803 / 0.719 | 0.602 / 0.505 | 14.8% / 9.7% | 35.6% / 26.8% | Fallback without training data |
+| [R3](cards/rows-r3.md) | The same chain, evidence weighed by boosted trees | 0.862 / 0.812 | 0.742 / 0.663 | 34.5% / 17.1% | 45.1% / 37.2% | **Baseline for rows** |
+<!-- end -->
+
+[Cell trust](cards/cell-trust.md) judges how sure each cell is. **Rejected** for skipping review: no cell is safe enough by the frozen rule.
 
 Planned, not built: M7, references as input to the network ([design](../experiments/m7-design.md)). It gets a card when it exists.

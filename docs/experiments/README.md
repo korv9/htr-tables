@@ -36,13 +36,19 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0022: why tables are divided wrongly](0022-division-errors.md) | Done, `oracle` and `post-hoc`. Corrects 0020. Ceiling +2.8 points with the true number of tables |
 | [0023: bands](0023-bands.md) | Done, `exploratory`. **No gain** with 8, 16, 32 or 64 bands |
 | [0024: GPU and CPU](0024-gpu-and-cpu.md) | Done, `post-hoc`. Half precision on one page, 8-bit rounding on the other. Explained, not resolved |
+| [Extension 1.5.5](extension-1.5.5.md), with [cell evaluation](../cell-evaluation.md) | **Frozen** before any row method was scored on an outer fold. Exploratory; does not change protocol v1 |
+| [0025: cells with annotated rows](0025-cells-with-annotated-rows.md) | Done, `oracle`. 81.9% / 75.9% of the cells correct with M6b-P4; 61% on pages that are not whole |
+| [0026: automatic rows](0026-automatic-rows.md) | Done, `exploratory`. End to end 45.1% / 37.2% of the cells have the right person and variable. **Rows are the weak part** |
+| [0027: what one error costs](0027-what-one-error-costs.md) | Done, `simulated` and `oracle`. A lost column line spoils four cells in ten, almost silently; a lost row line hardly any |
+| [0028: can cells be trusted?](0028-can-cells-be-trusted.md) | Done, `exploratory`. **Rule failed:** no cell can skip review |
+| [Swedish validation](swedish-validation-design.md) | Proposal. Nothing run |
 | [Annotation study](annotation-efficiency-design.md) | Proposal. Nothing run |
 | [Design of M7](m7-design.md) | Proposal: references as input channels, with protection against wrong ones. Nothing built |
 | [Plan for M5 to M7](learned-methods-plan.md) | The plan before Sprint 1.5.2. M5 and the pilot of M6 are done |
 | [Summary of M3](summary-m3.md) | Performance, limits and kinds of errors, for planning. Counts are `post-hoc` |
 | [M3 proposal](m3-proposal.md) | Carried out in Sprint 1.5, with the changes in the extension |
 
-Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json`, `results-1.5.1.json`, `results-1.5.2.json`, `results-1.5.3.json` and `results-1.5.4.json`. Models side by side: [docs/models](../models/README.md). `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
+Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json`, `results-1.5.1.json`, `results-1.5.2.json`, `results-1.5.3.json`, `results-1.5.4.json` and `results-1.5.5.json`. Models side by side: [docs/models](../models/README.md). `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
 
 ## What a label can claim
 
@@ -79,6 +85,8 @@ Records 0001 to 0009 are left as written. Reproduction does not make them confir
 | 2026-12-23 | Extension 1.5.2 | **The interval of the averaged difference** in 0017 came from a bootstrap with fixed weights. Corrected: [+0.040, +0.098] instead of [+0.039, +0.106]. The decision is the same |
 | 2026-12-23 | Extension 1.5.4 | **The order of the candidates had a flaw.** P3 was put after P4 because it needs an index, but P4 needs one too. With equal treatment P3 could have won; the two are level. Settings chosen for whole pages ("S") could not differ from the others, so that test was empty |
 | 2026-12-23 | v1, 5.5 | The variants of Sprint 1.5.4 came from errors studied on all outer folds of M6b, and stored maps were used again. About 90 informal variants on 752 inner pages of folds 0 to 2, bands on 377 |
+| 2026-12-23 | Extension 1.5.5 | **Two repairs of the scoring code after the freeze:** pages without scored cells stopped the program, and the overlap of very thin cells was computed wrongly by OpenCV (4 of 424,741 pairs). All scores were computed again. No method or rule changed ([0025](0025-cells-with-annotated-rows.md#record)) |
+| 2026-12-24 | Extension 1.5.5 | **Post-hoc measures added after the results:** crops with a margin (0026) and trust at an overlap of 0.50 (0028). Marked as such; the frozen rules are judged without them |
 
 ## Scorings of the development split
 
