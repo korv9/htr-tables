@@ -28,6 +28,8 @@ The task: find every column line of tables in archive books that the system has 
 8. **R4: a network for rows.** The step that worked for columns did little here: 3 points more linked cells on one fold, and mostly the same mistakes as R3 ([0029](../experiments/0029-neural-rows.md)). Not adopted.
 9. **`fin`, `lion`, `ctc`: reading.** Three published readers met the cells, dates only. The best reads 64% right on annotated cells; the automatic chain delivers 52%. Now the reader is the largest cause of loss, and columns cost more than rows ([0033](../experiments/0033-reading-dates.md)).
 
+10. **`ledger-v3`: a special tool.** Rules made for one Swedish form, taken over from an earlier project. Not a rival to the models above: the [Swedish test](../experiments/swedish-validation-protocol-v1.md) will use it as an upper reference.
+
 **Ideas that did not hold:** votes of references on lines (M6b+R), weaker augmentation, a second look in horizontal bands, a fixed rule for dividing tables, a network for rows, repairing the number of columns from similar pages, margins around cells, a vote of three readers. Each has a record. An earlier claim, that dividing tables better could give ten points of whole pages, was also wrong; it is about three ([0022](../experiments/0022-division-errors.md)).
 
 **What limits the result now:** table sides that annotators place differently, a narrow column at the fold that is sometimes annotated and sometimes not, single extra lines, and faint lines in hand-drawn books.

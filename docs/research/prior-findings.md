@@ -1,5 +1,7 @@
 # Prior findings
 
+Findings of the owner's earlier project on years and the Swedish ledger are elsewhere: [previous research](previous-research.md).
+
 **Everything here is exploratory.** It comes from Sprint 0.2 and a planning probe, run on 2026-12-22 outside this repository, before any protocol was frozen and with uncommitted scripts. These are not benchmark results. Use them to choose what to test, not as evidence that a method works.
 
 Unless stated, the data is the training split of the [Finnish migration records](../datasets/finnish-migration.md). "F1" is agreement of column boundaries. The sampling proxy copied columns from the nearest selected training page to the official development pages; no detector was trained.

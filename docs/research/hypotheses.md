@@ -39,4 +39,6 @@ Status after Sprint 1.5.5. Success rules are those written before each test and 
 | N20 | Three readers together beat the best one | **Refuted** for a vote, −2.0 points [−2.7, −1.3]. A better way to choose could give up to 8 | 0034 |
 | N21 | Adapting `fin` to dates gives at least 5 points | **Open** | [Design](../experiments/date-adaptation-design.md) |
 
+Hypotheses for the Swedish part, S-H1 to S-H5, are in [objectives](project-objectives.md#hypotheses-for-the-swedish-part). None is tested.
+
 N7 and N8 need their success rules frozen before they are tested. N15 and N21 have none yet. N16 and N17 were questions without a rule; the rules for N18 to N20 were frozen in [extension 1.5.7](../experiments/extension-1.5.7.md). The rules for N13 and N14 were frozen in [extension 1.5.6](../experiments/extension-1.5.6.md). The rules for N10 to N12 were frozen in [extension 1.5.5](../experiments/extension-1.5.5.md), those for N5, N6 and N9 in [extension 1.5.4](../experiments/extension-1.5.4.md); it asked for 1 point.

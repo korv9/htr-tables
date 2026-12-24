@@ -2,7 +2,7 @@
 
 Canonical instructions for all coding agents. `CLAUDE.md` and `GEMINI.md` import this file; edit only this one.
 
-`htr-tables` studies robust reconstruction of historical tables from unseen archival volumes. Its first question, whether automatically retrieved reference pages improve columns, stays with its protocol and findings ([ADR 0018](docs/adr/0018-robust-reconstruction.md)). It is an independent project, not part of Riksarkivet. Design: [docs/architecture.md](docs/architecture.md). Protocol: [docs/experiments/protocol-v1.md](docs/experiments/protocol-v1.md).
+`htr-tables` studies how Nordic population registers become structured, traceable information. Finnish migration records are the main dataset for development and measurement; Rotemansarkivet is the Swedish application ([ADR 0024](docs/adr/0024-swedish-register-as-application.md)). Its first question, whether automatically retrieved reference pages improve columns, stays with its protocol and findings ([ADR 0018](docs/adr/0018-robust-reconstruction.md)). It is an independent project, not part of Riksarkivet. Design: [docs/architecture.md](docs/architecture.md). Protocol: [docs/experiments/protocol-v1.md](docs/experiments/protocol-v1.md).
 
 ## Work Modes (Choose Before Reading Extra Context)
 
@@ -33,7 +33,10 @@ Explicit user instructions override automatic mode selection. A mention of a pas
 - The test split is sealed. Never tune on it or look at it; open it once per frozen protocol, with the owner's approval.
 - Retrieval from annotated references is not unsupervised. Do not call it that.
 - Consensus templates, template matching and column correction from a known form are prior work ([docs/research/related-work.md](docs/research/related-work.md)). Do not claim them.
-- The images may not be redistributed. Images, crops, thumbnails, overlays and features stay in ignored folders. Training and development images, and what is computed from them, may go to the private Modal volumes, on European machines, by an approved list ([ADR 0016](docs/adr/0016-images-in-private-cloud.md)). Never the test set, SwedPop or ARDIS. No public endpoint, no other service.
+- Datasets have separate purposes and are never pooled ([registry](docs/datasets/registry.md)). Rights come from `benchmark/datasets.json`.
+- What is known about one source lies in `profiles.py` and `ledger.py`. General methods may not import them. Zero-shot and source-adapted results are reported apart.
+- SwedPop: this computer only. Never print, commit or publish records, ids, counts or results computed from them. A register value is never ground truth, and agreement never verifies a reading.
+- Finnish images may not be redistributed. Images, crops, thumbnails, overlays and features stay in ignored folders. Training and development images, and what is computed from them, may go to the private Modal volumes, on European machines, by an approved list ([ADR 0016](docs/adr/0016-images-in-private-cloud.md)). Never the test set, SwedPop, ARDIS or the Swedish scans. No public endpoint, no other service.
 - Approved: `timm/resnet18.a1_in1k` for M6 and R4, M5, M6 (pilot and five folds, done) and R4 (pilot, done); private use of three published readers at pinned revisions (`readers.py`), as published. Other weights, training of any reader, more training of M6 or R4, and M7 ([design](docs/experiments/m7-design.md)) need separate approval. Never commit weights or checkpoints. GPU runs are allowed on Modal within the owner's [budget](docs/cloud.md#budget), for approved experiments only.
 - Heavy work goes to Modal first; work of a few minutes stays local.
 - Use Modal only through `htr_tables.cloud`, which checks rights and cost ([docs/cloud.md](docs/cloud.md)). Never type in the owner's spending confirmation.

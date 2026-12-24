@@ -1,6 +1,12 @@
 # htr-tables
 
-Robust reconstruction of historical tables from archival volumes that the system has never seen.
+From scanned Nordic population registers to structured, traceable information: tables, cells, handwriting and links to registers, on volumes that the system has never seen.
+
+The methods are developed and measured on Finnish migration records. The Swedish application is **Rotemansarkivet**, the ward ledgers of Stockholm. **No accuracy has been measured on Swedish pages yet**; the [protocol](docs/experiments/swedish-validation-protocol-v1.md) for that is written, not run.
+
+![A folio of the Stockholm ledger](docs/figures/ledger_anatomy.jpg)
+
+*Source: Stockholms stadsarkiv, Rotemansarkivet, via Stockholmskällan (post 8502), CC BY. Scaled, labels added.*
 
 The project began with one question: can automatically retrieved reference documents improve column reconstruction? Many archive forms were printed centrally and used in hundreds of parishes. If the system can find annotated pages that use the same form, it can borrow their columns. The open question is whether that helps on volumes it has never seen, and whether it knows when not to.
 
@@ -24,7 +30,12 @@ Retrieval helps on printed forms and harms hand-drawn tables. A network trained 
 | [Evaluation](docs/evaluation.md) | Coordinates, matching, metrics and what they can tell |
 | [Cells](docs/cell-evaluation.md) and [HTRflow](docs/htrflow-cells.md) | What a right cell is, and how cells are handed on |
 | [Related work](docs/research/related-work.md) | What others did first |
-| [Dataset](docs/datasets/finnish-migration.md) | Rights, leakage and limits |
+| [Objectives](docs/research/project-objectives.md) | Eight research questions: what is measured, what is not |
+| [Datasets](docs/datasets/registry.md) | Purpose, rights, truth and limits of each |
+| [Source profiles](docs/source-profiles.md) and [register linkage](docs/register-linkage.md) | The whole chain, and how readings and registers are kept apart |
+| [Previous research](docs/research/previous-research.md) | Years on ARDIS and the Swedish ledger, checked again |
+| [Data gaps](docs/research/data-gaps.md) | What is missing, and what it would take |
+| [Integration](docs/integration.md) | HTRflow and Riksarkivet's other open tools |
 | [Sprints](docs/sprints/README.md) | History and roadmap |
 
 **Cells.** Given true rows, 82% of the cells on printed pages and 76% on hand-drawn ones are right, and 61% on pages where some column is wrong. With rows found automatically, 45% and 37% end up with the right person and variable. That is not enough for use without review, and rows are the weak part ([0026](docs/experiments/0026-automatic-rows.md)). A network for rows helped little in a pilot on one fold: 47% and 41%, against 46% and 35% on the same pages ([0029](docs/experiments/0029-neural-rows.md)).
@@ -66,6 +77,8 @@ Project code: [Apache-2.0](LICENSE). The licence does not cover the dataset or t
 
 - Annotations: [TurkuNLP](https://github.com/TurkuNLP/htr-annotations), CC BY.
 - Images: Finland's Family History Association, through [Zenodo](https://zenodo.org/records/15836012).
+- Ledger 07393: Stockholms stadsarkiv, Rotemansarkivet, via Stockholmskällan (post 8502), CC BY.
+- SwedPop and ARDIS are used on one computer only and are not included. Citations: [registry](docs/datasets/registry.md).
 - HTRflow is EUPL-1.2 and is not included; see [ADR 0001](docs/adr/0001-external-htrflow-extension.md).
 
 This is an independent project. It is not made or endorsed by Riksarkivet.

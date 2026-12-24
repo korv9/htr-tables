@@ -73,4 +73,10 @@ Published models, **not trained by us**. Dates only: 4,063 cells of evaluation f
 
 Whether the makers trained on these pages is unknown.
 
+## Made for one source
+
+[ledger-v3](cards/ledger-v3.md) finds columns 1 to 7 of the Stockholm ward ledger by rules that know the form. Ported in Sprint 1.5.8 with the same results as before. It is the upper reference S0 of the [Swedish protocol](../experiments/swedish-validation-protocol-v1.md) and is compared with no other model here.
+
+The three networks for years of the earlier project (`ardis-m0` to `ardis-m2`) were not taken over. What they showed: [previous research](../research/previous-research.md). They have nothing to do with M0 to M2.
+
 Planned, not built: M7, references as input to the network ([design](../experiments/m7-design.md)). It gets a card when it exists.

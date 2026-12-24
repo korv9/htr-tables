@@ -1,6 +1,6 @@
 # Design: a First Test on a Swedish Register
 
-**Status:** proposal. Nothing has been run, copied or uploaded. Prepared in Sprint 1.5.5 from the documents of the owner's `swedish-historical-htr`, which was read and not changed.
+**Status:** replaced on 2026-12-24 by [protocol v1](swedish-validation-protocol-v1.md), since a folio turned out to show two openings. Kept as written. *Before that:* proposal. Nothing has been run, copied or uploaded. Prepared in Sprint 1.5.5 from the documents of the owner's `swedish-historical-htr`, which was read and not changed.
 
 ## Question
 

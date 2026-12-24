@@ -52,7 +52,7 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0034: confidence and review](0034-confidence-and-review.md) | Done, `exploratory`. **Two rules failed:** hardly any record can skip review at 95% right, and a vote of three is worse than the best reader |
 | [Adapting a reader to dates](date-adaptation-design.md) | Proposal with an annotation study. Nothing trained |
 | [A digit classifier against general readers](specialised-reader-design.md) | Feasibility. Nothing run |
-| [Swedish validation](swedish-validation-design.md) | Proposal. Nothing run |
+| [Swedish validation, protocol v1](swedish-validation-protocol-v1.md) | Written in Sprint 1.5.8, **not frozen, nothing run**. Replaces the [first design](swedish-validation-design.md) |
 | [Annotation study](annotation-efficiency-design.md) | Proposal. Nothing run |
 | [Design of M7](m7-design.md) | Proposal: references as input channels, with protection against wrong ones. Nothing built |
 | [Plan for M5 to M7](learned-methods-plan.md) | The plan before Sprint 1.5.2. M5 and the pilot of M6 are done |
@@ -60,6 +60,8 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [M3 proposal](m3-proposal.md) | Carried out in Sprint 1.5, with the changes in the extension |
 
 Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json`, `results-1.5.1.json`, `results-1.5.2.json`, `results-1.5.3.json`, `results-1.5.4.json`, `results-1.5.5.json` and `results-1.5.6.json`; counts of transcribed cells in `text-1.5.6.json`. Reading, Sprint 1.5.7: `reading-1.5.7.json` and the other `reading-*` files. Models side by side: [docs/models](../models/README.md). `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
+
+Results recovered from the owner's earlier project, on ARDIS and ledger 07393, are in `recovered-1.5.8.json` and [previous research](../research/previous-research.md). They are not experiments of this project.
 
 ## What a label can claim
 

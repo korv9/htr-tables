@@ -30,6 +30,10 @@ Flag = Literal[
     "narrow_column",  # may be the fold of the book
     "no_rows_found",  # the table is one undivided row
     "doubtful_text",  # the reader was less sure than asked for
+    "possible_second_entry",  # writing where a second person of the same printed row would stand
+    "cut_writing",  # a stroke crosses the edge of the crop
+    "struck_through",  # a long stroke through the row. The entry is still a record
+    "little_ink",  # looks empty; only a reader can say that it is
     "no_date",  # in a column of dates: the text is no possible day and month
 ]
 

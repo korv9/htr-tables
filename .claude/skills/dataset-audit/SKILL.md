@@ -5,7 +5,7 @@ description: Audit a new or changed dataset for htr-tables before it is used - r
 
 # Dataset audit
 
-Output: `docs/datasets/<name>.md`, plus a contract that tests can check on synthetic data. Raw data stays in the ignored `data/`.
+Output: an entry in `benchmark/datasets.json` (then `python -m htr_tables.registry write`), a page `docs/datasets/<name>.md`, plus a contract that tests can check on synthetic data. Raw data stays in the ignored `data/`.
 
 ## Order
 
@@ -29,5 +29,6 @@ Raw data, processed data, ground truth, weak labels, model predictions, syntheti
 - Sealed split: counts, names, hashes and overlap only.
 - Ground truth never enters a method that is meant to run on unannotated pages. Contract tests check the inputs.
 - Thumbnails, crops and overlays of restricted images are restricted.
-- Never overwrite raw data. Never commit it.
+- Never overwrite raw data. Never commit it. Machine paths go in `data/roots.json`, never in a tracked file.
+- A register is a weak reference: say what it records and what was harmonised. It is no transcription.
 - Cloud: only by a versioned list with SHA-256 per file, checked before upload and before use. For the Finnish images see `docs/adr/0016-images-in-private-cloud.md`. The sealed split never leaves the computer.

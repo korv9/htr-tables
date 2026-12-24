@@ -1,19 +1,19 @@
 # Continuity
 Active handover, at most 40 lines. Replace stale lines; history is in [the sprint index](../sprints/README.md).
 
-- **Objective:** robust reconstruction of historical tables ([ADR 0018](../adr/0018-robust-reconstruction.md)); the retrieval question keeps its protocol and findings.
-- **Sprint:** [1.5.7](../sprints/tables/1.5.7-handwriting-recognition.md), reading dates and the cost of the grid in text, is done, verified and waits for the owner's review. No sprint is active.
-- **Branch and commit:** `sprint/1.5.7-handwriting` from `f3ba4f8` (1.5.6). 1.5.7 is **uncommitted**. No remote. `[TOOL]`
-- **Completed:** Sprints 1.0 to 1.5.7 here; Sprints 0.1 and 0.2 outside this repository.
-- **Running processes:** none here and no container on Modal. The app `htr-tables` is deployed and idle, at no cost.
+- **Objective:** Nordic population registers to structured, traceable data; Rotemansarkivet is the Swedish application ([ADR 0024](../adr/0024-swedish-register-as-application.md), [questions](../research/project-objectives.md)).
+- **Sprint:** [1.5.8](../sprints/tables/1.5.8-swedish-register-consolidation.md), consolidation, is done and verified, as is [1.5.7](../sprints/tables/1.5.7-handwriting-recognition.md). Both wait for the owner's review. No sprint is active.
+- **Branch and commit:** `sprint/1.5.7-handwriting` from `f3ba4f8` (1.5.6). 1.5.7 **and** 1.5.8 are **uncommitted**; 1.5.7 alone is saved in `runs/1.5.8/worktree-1.5.7.tar.gz`. No remote. `[TOOL]`
+- **Completed:** Sprints 1.0 to 1.5.8 here; Sprints 0.1 and 0.2 outside this repository.
+- **Running processes:** none here and no container on Modal. The app `htr-tables` is deployed and idle, at no cost. Another Claude session is acquiring datasets and adds files of its own.
 - **Results so far:** F1 printed / hand-drawn: M3 0.901 / 0.792, M6b 0.941 / 0.882, **M6b-P4 0.960 / 0.925**. All models: [docs/models](../models/README.md). Rows R3: 45.1% / 37.2% of cells linked end to end. **Dates, folds 2 and 3:** `fin` 64.1% on annotated cells (`oracle`), 51.8% delivered by the automatic chain; `lion` 48.8% and 39.0%, `ctc` 25.1% and 22.0% ([0033](../experiments/0033-reading-dates.md)). Skipping review and the vote of three failed ([0034](../experiments/0034-confidence-and-review.md)).
-- **Pending experiments:** none approved. Proposed: [adapt `fin` to dates](../experiments/date-adaptation-design.md), stage 1, about $1.60; column numbers of whole tables; [digit classifier](../experiments/specialised-reader-design.md), local; rows annotated twice.
+- **Pending experiments:** none approved. Proposed first: [Swedish protocol](../experiments/swedish-validation-protocol-v1.md) (1.5.10), needs annotations by people; [adapt `fin` to dates](../experiments/date-adaptation-design.md) (1.5.9), about $1.60. Then the [roadmap](../sprints/ROADMAP.md#toward-the-swedish-demonstration).
 - **Checkpoints:** `runs/1.5/near.pkl` and `plus.pkl` feed 1.5.1 to 1.5.4; `runs/1.5.4/` holds its caches. `runs/1.5.5/` to `runs/1.5.7/` hold rows, links, scores and `frozen.txt`; readings in `runs/cloud/read-*`. Readers in `models/readers/` (`lion`, `ctc`) and on the private volume (all three). R4 in `runs/cloud/rows-pilot-modal-gpu-b4f439e5/files/`. Weights of M6 in `runs/cloud/pilot-modal-gpu-48a737e8/files/`, `runs/cloud/folds-modal-gpu-15c6cad8/files/` and the private volume.
-- **Outstanding decisions:** commit of 1.5.7; [ADR 0023](../adr/0023-reader-for-dates.md), `fin` as reader; training of `fin`; ask the rights holder to confirm cloud use. `[USER-PENDING]`
+- **Outstanding decisions:** commits of 1.5.7 and 1.5.8; [ADR 0023](../adr/0023-reader-for-dates.md); training of `fin`; the Swedish protocol and who annotates; 37 pages from volumes after 1926; ask the rights holder to confirm cloud use. `[USER-PENDING]`
 - **Blockers:** none. $11.75 of $25 is left after booking.
 - **Next authorised action:** none. Wait for the owner. M6b-P4 is the incumbent ([ADR 0020](../adr/0020-divide-by-whole-hypotheses.md)).
 - **Read first:** [protocol](../experiments/protocol-v1.md) and [evaluation](../evaluation.md), both **frozen**, [experiments](../experiments/README.md), [architecture](../architecture.md).
-- **Data restrictions:** `data/` and `runs/` hold images that may not be redistributed. Only private Modal volumes, by [approved list](../cloud.md#restricted-images). The test split is sealed: read by integrity checks only, never viewed or evaluated.
+- **Data restrictions:** `data/` and `runs/` hold images that may not be redistributed. Only private Modal volumes, by [approved list](../cloud.md#restricted-images). The test split is sealed: read by integrity checks only, never viewed or evaluated. SwedPop, ARDIS and Swedish scans: this computer only.
 
 Owner decisions `[USER]`:
 - 2026-12-22: main direction is retrieval-augmented column reconstruction. Active learning on GPU is deferred, and cost-based selection is rejected.
@@ -30,4 +30,5 @@ Owner decisions `[USER]`:
 - 2026-12-23: 1.5.4 committed. ADR 0020: M6b-P4 incumbent, P2 fallback, P3 alternative, no claim that P4 beats P3. 1.5.5 (cells and their use) started; no training, no test set, no Swedish validation run.
 - 2026-12-24: 1.5.5 committed. ADR 0021 accepted: R3 baseline for rows, R2 fallback. Row network approved as a pilot on one fold, about $0.64; no five folds before review, no reading of text. 1.5.6 started.
 - 2026-12-24: 1.5.6 committed. ADR 0022 accepted. Three published readers approved for private use, $2 for 1.5.7, no training, folds and splits kept for later. Same day: runs that ended by themselves free what they did not use.
+- 2026-12-24: Sprint 1.5.8 ordered: Rotemansarkivet primary Swedish application, Finnish records main dataset, ARDIS and SwedPop references. No training, Swedish evaluation, Modal spending or outside contact in it.
 - No remote, commit, push, training of readers, M7 or opening of the test set without separate approval.

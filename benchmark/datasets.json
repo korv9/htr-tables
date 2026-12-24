@@ -1,0 +1,278 @@
+{
+ "finnish-migration": {
+  "title": "Finnish migration records",
+  "role": "Main experimental and development dataset",
+  "purposes": [
+   "table segmentation",
+   "row and column detection",
+   "cell reconstruction",
+   "date recognition",
+   "fine-tuning of readers",
+   "annotation efficiency",
+   "primary benchmark"
+  ],
+  "source": "Annotations: github.com/TurkuNLP/htr-annotations. Images: zenodo.org/records/15836012",
+  "version": "Annotations at commit 07cea7d; images v1",
+  "acquisition": "`python -m htr_tables.dataset full`, 2026-12-22, hashes checked",
+  "citation": "TurkuNLP, htr-annotations; Finland's Family History Association (Suomen Sukuhistoriallinen Yhdistys), doi.org/10.5281/zenodo.15836012",
+  "licence": "Annotations CC BY. Images: may train models that may be distributed; no redistribution",
+  "processing": "Here, and training and development parts on private Modal volumes by an approved list (ADR 0016). The test set never leaves this computer",
+  "publication": "Aggregates and annotations: yes. Images, crops, overlays and features: no",
+  "cloud": "private-allowlist",
+  "images_public": false,
+  "formats": [
+   "JPEG",
+   "PAGE XML 2013"
+  ],
+  "size": "1,632 annotated pages in three splits; 2.6 GB",
+  "annotation": "Cells of all tables; 9,445 transcribed training cells, all dates",
+  "ground_truth": "Made by people. Agreement between annotators is unknown here. Known slips are left in",
+  "biases": [
+   "Pages were drawn by form type",
+   "One country, one kind of record",
+   "Ten source groups hold a third of the transcribed cells"
+  ],
+  "groups": "Parishes, joined where one place has several. Five folds; test set sealed",
+  "models": [
+   "M0 to M6b-P4",
+   "R0 to R4",
+   "fin, lion, ctc"
+  ],
+  "suitable": [
+   "RQ1",
+   "RQ2",
+   "RQ3",
+   "RQ6"
+  ],
+  "unsuitable": [
+   "RQ5",
+   "Accuracy on Swedish registers",
+   "Reading of names in general"
+  ],
+  "env": "FINNISH_DATA_ROOT",
+  "folder": "data/finnish-migration",
+  "files": {
+   "images.json": null,
+   "verify.json": null,
+   "annotations/README.md": null,
+   "images/training-set": null,
+   "images/development-set": null
+  },
+  "page": "finnish-migration.md"
+ },
+ "rotemansarkivet": {
+  "title": "Rotemansarkivet, ward ledger 07393",
+  "role": "Primary Swedish application and final demonstration",
+  "purposes": [
+   "transfer to Swedish registers",
+   "reconstruction of whole documents",
+   "external application",
+   "end-to-end demonstration",
+   "independent validation, with volumes not yet seen only"
+  ],
+  "source": "Stockholms stadsarkiv, SE_SSA_0032, through Stockholmskällan post 8502",
+  "version": "PDF of 8,488,507 bytes, SHA-256 ee341fc1…, 16 pages",
+  "acquisition": "Downloaded by the owner; copied here on 2026-12-24 from the earlier project",
+  "citation": "Source: Stockholms stadsarkiv, Rotemansarkivet, via Stockholmskällan (post 8502), CC BY.",
+  "licence": "CC BY, as stated on the page (read 2026-12-22). No credit line is prescribed",
+  "processing": "This computer. The licence allows more; the owner has not approved a cloud",
+  "publication": "Yes, with the credit and a note of every change. Never together with register values",
+  "cloud": "never",
+  "images_public": true,
+  "formats": [
+   "PDF with one JPEG per page"
+  ],
+  "size": "A cover and 15 folios; 8.5 MB",
+  "annotation": "Lines of 9 folios in part, by an agent. No cells, no text",
+  "ground_truth": "Weak: row numbers ±5 pixels, rulings ±3 pixels, unchecked by a person. No verified transcription",
+  "biases": [
+   "One property in one ward",
+   "Chosen because it is open and has a famous resident",
+   "100 pixels per inch"
+  ],
+  "groups": "One volume is one source. All 15 folios have been looked at: no held-out material",
+  "models": [
+   "ledger-v3"
+  ],
+  "suitable": [
+   "RQ4",
+   "RQ7",
+   "RQ8"
+  ],
+  "unsuitable": [
+   "Claims about Swedish registers in general",
+   "Held-out evaluation",
+   "Training"
+  ],
+  "env": "ROTEMANSARKIVET_DATA_ROOT",
+  "folder": "data/rotemansarkivet",
+  "files": {
+   "rotemansarkivet-78-79.pdf": "ee341fc15b8e22be979cef0df9ef5d7f1de68a893e2bcf3735cc6b14698dfdf3"
+  },
+  "page": "rotemansarkivet.md"
+ },
+ "mantalsuppgift-1870": {
+  "title": "Tax return for 1870, one page",
+  "role": "Example of a free layout. Not a part of the ledger",
+  "purposes": [
+   "illustration"
+  ],
+  "source": "Stockholms stadsarkiv, Överståthållarämbetets mantalsuppgifter, through Stockholmskällan post 8502",
+  "version": "PDF of 784,084 bytes, SHA-256 77708460…, 1 page",
+  "acquisition": "As above",
+  "citation": "Source: Stockholms stadsarkiv, Överståthållarämbetet, via Stockholmskällan (post 8502), CC BY.",
+  "licence": "CC BY, as above",
+  "processing": "This computer",
+  "publication": "Yes, with the credit",
+  "cloud": "never",
+  "images_public": true,
+  "formats": [
+   "PDF with one JPEG in CMYK"
+  ],
+  "size": "1 page; 0.8 MB",
+  "annotation": "None",
+  "ground_truth": "None",
+  "biases": [
+   "A single page"
+  ],
+  "groups": "One source, dated 1869, before the ledger begins",
+  "models": [],
+  "suitable": [],
+  "unsuitable": [
+   "Every evaluation",
+   "Linking to Rotemannen, which begins later"
+  ],
+  "env": "ROTEMANSARKIVET_DATA_ROOT",
+  "folder": "data/rotemansarkivet",
+  "files": {
+   "rotemansarkivet-78-79-en-sida.pdf": "77708460a4e0425a2441c71dcdebeecc1075015a759ce3d3f80aa37d83db4b58"
+  },
+  "page": "rotemansarkivet.md"
+ },
+ "swedpop": {
+  "title": "SwedPop, Rotemannen",
+  "role": "Structured reference for linking and agreement",
+  "purposes": [
+   "linking to a register",
+   "weak reference labels",
+   "analysis of agreement",
+   "quality of data",
+   "checks of consistency"
+  ],
+  "source": "SwedPop portal, database Rotemannen, rectangular files",
+  "version": "Rotemannen 2.0; metadata of the files say 2.0, 2026-01-15; part of SwedPop harmonised data 4.0",
+  "acquisition": "Ordered by the owner for exploratory analysis and validation of reading models",
+  "citation": "SwedPop. (2026). Version 4 of Harmonised Data in SwedPop. (Version 4). [Dataset]. Demographic Data Base (DDB), Umeå University. https://doi.org/10.48524/SWEDPOP-V4-0",
+  "licence": "SwedPop terms: no passing on, no commercial use, only the purpose stated in the order",
+  "processing": "This computer only",
+  "publication": "Nothing: no records, identifiers, values, counts or results computed from them, until rights are established",
+  "cloud": "never",
+  "images_public": false,
+  "formats": [
+   "CSV"
+  ],
+  "size": "Eight tables, about 6.4 GB",
+  "annotation": "None. A register is not an annotation",
+  "ground_truth": "Weak: harmonised values, one birth date per person, not a transcription of any line",
+  "biases": [
+   "Only Stockholm's ward ledgers",
+   "Not every written line has a record",
+   "Some dates are estimated or interpolated"
+  ],
+  "groups": "Persons recur in many ledgers; a split must keep a person on one side",
+  "models": [],
+  "suitable": [
+   "RQ5",
+   "RQ8"
+  ],
+  "unsuitable": [
+   "Ground truth for reading",
+   "Ground truth for geometry",
+   "RQ1",
+   "RQ2"
+  ],
+  "env": "SWEDPOP_DATA_ROOT",
+  "folder": "data/swedpop",
+  "files": {
+   "metadata.csv": null,
+   "person.csv": null,
+   "rotemanid.csv": null,
+   "observation.csv": null,
+   "occupation.csv": null,
+   "civilstatus.csv": null,
+   "income.csv": null,
+   "deathcause.csv": null
+  },
+  "headers": {
+   "person.csv": [
+    "ID_I",
+    "BIRTH_YEAR",
+    "BIRTH_MONTH",
+    "BIRTH_DAY",
+    "BIRTH_ESTIMATION"
+   ],
+   "rotemanid.csv": [
+    "ID_I",
+    "ROTEMAN_ID"
+   ]
+  },
+  "page": "swedpop.md"
+ },
+ "ardis": {
+  "title": "ARDIS date strings",
+  "role": "Research reference for reading of numbers",
+  "purposes": [
+   "recognition of historical numbers",
+   "generalisation to unseen digits",
+   "specialised baselines",
+   "earlier evidence"
+  ],
+  "source": "github.com/ardisdataset/ARDIS, branch Updates-Date-String",
+  "version": "Commit 71dc5acbc7a59309b262864a8aacfa3aee6649c9",
+  "acquisition": "Downloaded in the earlier project, 2026-12-22, Git hashes checked",
+  "citation": "Kusetogullari, Yavariabdi, Cheddad, Grahn, Hall: ARDIS: A Swedish Historical Handwritten Digit Dataset. Neural Computing and Applications, 2019. doi.org/10.1007/s00521-019-04163-3",
+  "licence": "Research use; no redistribution",
+  "processing": "This computer only",
+  "publication": "Aggregates with the citation. No images, file names, labels per image or trained weights",
+  "cloud": "never",
+  "images_public": false,
+  "formats": [
+   "JPEG",
+   "XLSX"
+  ],
+  "size": "10,000 pictures of years; about 100 MB",
+  "annotation": "One year per picture",
+  "ground_truth": "Labels of the makers. One wrong label in 104 looked at",
+  "biases": [
+   "Years 1891 to 1978 only",
+   "The third digit is never 8",
+   "Ready-cut years, no table around them"
+  ],
+  "groups": "Volume and parish, in place of writers, who are unknown. 36 groups in the test part",
+  "models": [
+   "ardis-m0, ardis-m1, ardis-m2 (earlier project)"
+  ],
+  "suitable": [
+   "RQ3, as a comparison"
+  ],
+  "unsuitable": [
+   "RQ1",
+   "RQ2",
+   "Years before 1891",
+   "Whole dates"
+  ],
+  "env": "ARDIS_DATA_ROOT",
+  "folder": "data/ardis",
+  "files": {
+   "raw/Date Strings Part I.zip": null,
+   "raw/Date Strings Part II.zip": null,
+   "raw/Date Strings Part III.zip": null
+  },
+  "blobs": {
+   "raw/Date Strings Part I.zip": "90e8ab899a76e42803f92b6b5ebf6e10cb95d71a",
+   "raw/Date Strings Part II.zip": "7cdd1c08e404212e647e5ee3525494931a5519ec",
+   "raw/Date Strings Part III.zip": "b350ee1f1fa280b7ef859b604faac22f9c915520"
+  },
+  "page": "ardis.md"
+ }
+}

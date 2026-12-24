@@ -18,6 +18,8 @@ Modal (`modal`, Apache-2.0) is the optional extra `cloud`. Checks and tests pass
 
 PyTorch (BSD-3), torchvision (BSD-3) and safetensors (Apache-2.0) are the optional extra `neural`, for M6 only: `uv sync --extra neural`. Tests that need them are skipped without it. The network code in `segmenter.py` is our own; the ResNet-18 comes from torchvision, its weights from [timm](research/neural-separators.md#pretrained-weights).
 
+DuckDB (`duckdb`, MIT) and pypdf (BSD-3) are the optional extra `registers`, for register files and for pictures in a PDF. They are also in the group `dev`, so that the tests run.
+
 Not added yet: CI, pre-commit hooks, HTRflow. The sprint that first needs one adds it and gives the reason.
 
 ## Verification
@@ -47,6 +49,24 @@ Not added yet: CI, pre-commit hooks, HTRflow. The sprint that first needs one ad
 - Experiment parameters are frozen dataclasses. Every run writes the full list of configurations and its choice to its folder.
 - Set `OPENBLAS_NUM_THREADS=1` for runs with several processes. Otherwise each one starts a thread per core.
 
+## Local data
+
+```sh
+uv run python -m htr_tables.registry status            # is everything here, and what may be done with it?
+uv run python -m htr_tables.registry status --hashes   # compares files with known hashes too
+```
+
+| Setting | Dataset | Without it |
+|---|---|---|
+| `FINNISH_DATA_ROOT` | Finnish migration records | `data/finnish-migration` |
+| `ROTEMANSARKIVET_DATA_ROOT` | The two Stockholm PDFs | `data/rotemansarkivet` |
+| `SWEDPOP_DATA_ROOT` | Folder with the CSV files | `data/swedpop` |
+| `ARDIS_DATA_ROOT` | Folder with `raw/`, `extracted/` and `manifest.csv` | `data/ardis` |
+
+Set them in the environment, or in `data/roots.json`, which Git ignores: `{"SWEDPOP_DATA_ROOT": "..."}`. The environment wins. `FINNISH_DATA_ROOT` is read by the registry and the gallery only; older programs use the usual folder.
+
+`status` prints states and versions, never a path or a value. Large files are read where they lie; nothing is copied, moved or changed.
+
 ## Long commands
 
 Write output to a log and keep the exit code. Do not pipe a check into `tail` or `grep`, since the pipe returns their exit code. After a restart, look for finished output before running again.
@@ -60,9 +80,13 @@ Write output to a log and keep the exit code. Do not pipe a check into `tail` or
 | `src/htr_tables/bootstrap.py` | `year_metrics.py` in the same repository, adapted: draw counts instead of indices, equal group weights, one-sided limit, verdicts | As above |
 | `rulings.py`, `baselines.py` | Idea of ruling masks and fitted lines from `ledger_table.py` in the same repository; code written anew. No third-party code; techniques are cited in [methods considered](research/localisation-methods.md) | Own work |
 | Volume names and form notes in `catalogue.py`, `splits.py` | Written for the exploratory Sprint 0.2 of this project | Own work |
+| `ledger.py` | `ledger_table.py`, method v3, in the same repository at `b791713` (last changed `606b862`), adapted: the form is data, the answer a `CellPage`, `pypdf` for `pypdfium2`. Same cells as the original | As in the first row |
+| `roteman.py` | `swedpop.py` and `ledger_pilot.align` in the same repository (`eaadf42`, `80405dd`), adapted | As above |
+| `review.py` | `stratified_sample` and `weighted_estimate` of `ledger_review.py` in the same repository (`606b862`), adapted | As above |
+| `tests/test_ledger.py`, parts of `tests/test_fields.py` | Tests of the above, adapted. Invented data only | As above |
 | `readers.py` | Loading by `transformers` and `onnxruntime`. Preparation for the CTC model written anew after its published settings; no code copied | Own work |
 
-Approved for later, not copied yet: calibration and selective prediction. Check history and third-party notices again when copying. Code, data and text from others cannot be relicensed here.
+Everything looked at, and why it was or was not taken: [knowledge transfer](research/knowledge-transfer.md). Check history and third-party notices again when copying. Code, data and text from others cannot be relicensed here.
 
 ## Git
 

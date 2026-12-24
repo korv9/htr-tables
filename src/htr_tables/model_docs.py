@@ -228,6 +228,21 @@ def table_of_trust() -> str:
     return "\n".join(lines)
 
 
+def table_of_ledger() -> str:
+    """v1 to v3 of the reader made for the ward ledger. Another kind of truth than all above."""
+    found = json.loads(Path("benchmark/recovered-1.5.8.json").read_text("utf-8"))["ledger 07393"]
+    lines = ["| Version | Folios read | Cells with consistent lines | Row lines, folios 10 and 13: "
+             "mean error, over 4 pixels | Row lines, folios 11, 12 and 14: the same |",
+             "|---|---|---|---|---|"]  # fmt: skip
+    for name in ("v1", "v2", "v3"):
+        v = found[name]
+        errors = [f"{p['mean']:.1f} pixels, {p['over4']} of {p['n']}"
+                  for p in (v["development"], v["evaluation"])]  # fmt: skip
+        lines.append(f"| {name} | {v['folios']} of 15 | {v['verified']} of {v['cells']} | "
+                     + " | ".join(errors) + " |")  # fmt: skip
+    return "\n".join(lines)
+
+
 TEXT = {"fin": ("read-fin", "TrOCR of the National Archives of Finland", "**Proposed reader**"),
         "lion": ("read-lion", "TrOCR of Riksarkivet, letter by letter", "Not chosen"),
         "ctc": ("read-ctc", "PP-OCRv6 medium, a small CTC model", "Not chosen")}  # fmt: skip
@@ -296,6 +311,7 @@ def parts() -> dict[Path, dict[str, str]]:
     for card, _, _ in TEXT.values():
         result[DOCS / "cards" / f"{card}.md"] = {"results": table_of_readers("")}
     result[DOCS / "cards" / "cell-trust.md"] = {"results": table_of_trust()}
+    result[DOCS / "cards" / "ledger-v3.md"] = {"results": table_of_ledger()}
     return result
 
 

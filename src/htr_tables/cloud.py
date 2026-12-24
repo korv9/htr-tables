@@ -76,8 +76,9 @@ RATES = {
     "gpu_hour_cost_a10g": 0.99,
 }
 PINNED = 1.15  # price of asking for a broad region, modal.com/pricing, read 2026-12-23
-# Never in a cloud: the sealed test set, and collections whose terms do not allow it.
-FORBIDDEN_REMOTE = frozenset({"finnish-test", "swedpop", "ardis"})
+# Never in a cloud: the sealed test set, collections whose terms do not allow it, and Swedish scans,
+# which are open but were not approved for it.
+FORBIDDEN_REMOTE = frozenset({"finnish-test", "swedpop", "ardis", "rotemansarkivet"})
 # May be processed in private by the owner's decision of 2026-12-23 (ADR 0016), on machines in the
 # European Economic Area only. Modal stores volumes in the United States.
 EUROPE = frozenset({"finnish-images", "finnish-features"})

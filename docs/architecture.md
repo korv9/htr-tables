@@ -47,6 +47,8 @@ All methods share masks and output record. M0+ takes the outline from its lines;
 
 Text is measured on dates only. The last two steps are tried and not ready for use ([0034](experiments/0034-confidence-and-review.md), [HTRflow](htrflow-cells.md)).
 
+How the chain meets other sources, by name of field: [source profiles](source-profiles.md). How values meet a register: [register linkage](register-linkage.md).
+
 ## Which parts are unsupervised
 
 | Part | Uses labels? | Role |
@@ -101,6 +103,12 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 | `dates`, `crops` | Comparison of dates; ways of cutting a cell. No model |
 | `readers`, `reading` | Pinned weights and the two kinds of reader; jobs that read cells, here or on Modal |
 | `reading_study`, `reading_results`, `reading_posthoc`, `reading_figures` | Manifest and links between annotated and found cells; frozen analyses; later questions; figures |
+| `registry` | [Datasets](datasets/registry.md): rights, place, readiness |
+| `profiles`, `fields` | What is known about a source; [field records](register-linkage.md) with reading, register value and review apart |
+| `ledger` | Cells of the Stockholm ward ledger, by rules made for its form. **General methods may not import it, `profiles` or `roteman`** |
+| `roteman` | Register ids and linking of records to rows. Local only |
+| `review` | Weighted samples for people to look at |
+| `gallery`, `ledger_figures` | Local page of real examples; public figures of the open ledger |
 | `cell_export` | JSON rows, PAGE 2019 and an optional [HTRflow step](htrflow-cells.md) |
 | `routing` | Inputs, routers and quality models of M3 |
 | `routing_study`, `routing_report`, `routing_views` | Nested evaluation; numbers and figures; local page pictures |

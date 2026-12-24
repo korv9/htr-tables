@@ -29,9 +29,19 @@ reading = [
     "pyyaml>=6",
     "transformers>=5",
 ]
+registers = [
+    "duckdb>=1.4",
+    "pypdf>=6",
+]
 
 [dependency-groups]
-dev = ["mypy>=1.13", "pytest>=8", "ruff>=0.8"]
+dev = [
+    "duckdb>=1.4",
+    "mypy>=1.13",
+    "pypdf>=6",
+    "pytest>=8",
+    "ruff>=0.8",
+]
 
 [build-system]
 requires = ["hatchling>=1.27"]

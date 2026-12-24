@@ -30,7 +30,7 @@ Read 2026-12-23. The licence text of the record comes from its [DataCite metadat
 1. **Is storing the images with a cloud company redistribution?** Read here as no: only the owner's account can open them, and the company acts for the account holder. The association has not been asked. This is a reading, not legal advice.
 2. **Files at rest are in the United States.** [Modal states](https://modal.com/docs/guide/data-residency) that volumes, logs and the arguments of detached calls are stored there and that this cannot be chosen. Only the machines can be kept in Europe.
 3. **How long deleted files remain** at Modal is not documented on the pages read.
-4. **Personal data.** The records are from 1800 to 1920. Persons in them are very likely dead, which places them outside the GDPR. This was not checked page by page.
+4. **Personal data.** Most records are from 1800 to 1920, and persons in them are very likely dead, which places them outside the GDPR. This was not checked page by page. *Corrected 2026-12-24:* this used to say that all are. By their names the volumes cover 1739 to 1975, and 90% of the training and development pages lie in volumes within 1800 to 1920. **37 of these pages come from 29 volumes that end after 1926.** Such a volume may name people who are alive. Written years after the 1920s are rare: ten dates, some of them slips.
 5. The Finnish pages of the association may say more, and were not read.
 
 **Rules that follow:** training and development images only, by a list with hashes; machines in the European Economic Area only; private volumes; no image data in logs; volume deleted when the project ends. A no from the association ends it: `modal volume delete htr-tables-data` and `htr-tables-features`.

@@ -1,0 +1,418 @@
+{
+ "about": "Results of the earlier project swedish-historical-htr, computed again on 2026-12-24 by our own scripts from its stored files. Aggregates only. Not results of htr-tables.",
+ "ledger 07393": {
+  "unit": "Boundary error in pixels at the birth-year column. References by an agent, unchecked by a person. Every folio had been seen when v2 and v3 were made.",
+  "v1": {
+   "folios": 14,
+   "cells": 378,
+   "verified": 362,
+   "empty": 61,
+   "second": 0,
+   "row numbers right": {
+    "right": 76,
+    "of": 81
+   },
+   "development": {
+    "n": 55,
+    "mean": 2.27,
+    "max": 7.7,
+    "over4": 16
+   },
+   "evaluation": {
+    "n": 61,
+    "mean": 1.79,
+    "max": 10.7,
+    "over4": 12
+   }
+  },
+  "v2": {
+   "folios": 15,
+   "cells": 405,
+   "verified": 386,
+   "empty": 62,
+   "second": 0,
+   "row numbers right": {
+    "right": 99,
+    "of": 108
+   },
+   "development": {
+    "n": 55,
+    "mean": 2.27,
+    "max": 7.7,
+    "over4": 16
+   },
+   "evaluation": {
+    "n": 61,
+    "mean": 1.79,
+    "max": 10.7,
+    "over4": 12
+   }
+  },
+  "v3": {
+   "folios": 15,
+   "cells": 405,
+   "verified": 380,
+   "empty": 63,
+   "second": 42,
+   "row numbers right": {
+    "right": 101,
+    "of": 108
+   },
+   "development": {
+    "n": 55,
+    "mean": 0.65,
+    "max": 3.0,
+    "over4": 0
+   },
+   "evaluation": {
+    "n": 61,
+    "mean": 0.52,
+    "max": 5.1,
+    "over4": 2
+   }
+  }
+ },
+ "ardis": {
+  "citation": "Kusetogullari et al. 2019, doi.org/10.1007/s00521-019-04163-3",
+  "unit": "Share of years with all four digits right, percent",
+  "runs": 27,
+  "finished_30_epochs": 27,
+  "grouped": {
+   "m0": {
+    "seeds": [
+     {
+      "n": 1495,
+      "groups": 36,
+      "exact": 90.77,
+      "ci": [
+       87.9,
+       93.4
+      ]
+     },
+     {
+      "n": 1495,
+      "groups": 36,
+      "exact": 90.64,
+      "ci": [
+       87.2,
+       93.5
+      ]
+     },
+     {
+      "n": 1495,
+      "groups": 36,
+      "exact": 91.3,
+      "ci": [
+       88.3,
+       93.8
+      ]
+     }
+    ],
+    "mean": 90.9,
+    "sd": 0.35
+   },
+   "m1": {
+    "seeds": [
+     {
+      "n": 1495,
+      "groups": 36,
+      "exact": 92.64,
+      "ci": [
+       90.0,
+       94.8
+      ]
+     },
+     {
+      "n": 1495,
+      "groups": 36,
+      "exact": 94.25,
+      "ci": [
+       91.7,
+       96.3
+      ]
+     },
+     {
+      "n": 1495,
+      "groups": 36,
+      "exact": 93.24,
+      "ci": [
+       90.6,
+       95.5
+      ]
+     }
+    ],
+    "mean": 93.38,
+    "sd": 0.81
+   },
+   "m2": {
+    "seeds": [
+     {
+      "n": 1495,
+      "groups": 36,
+      "exact": 91.91,
+      "ci": [
+       88.9,
+       94.6
+      ]
+     },
+     {
+      "n": 1495,
+      "groups": 36,
+      "exact": 91.91,
+      "ci": [
+       89.0,
+       94.5
+      ]
+     },
+     {
+      "n": 1495,
+      "groups": 36,
+      "exact": 92.78,
+      "ci": [
+       90.5,
+       94.7
+      ]
+     }
+    ],
+    "mean": 92.2,
+    "sd": 0.5
+   }
+  },
+  "paired_vs_m0": {
+   "m1-s1": [
+    1.87,
+    [
+     0.2,
+     3.5
+    ]
+   ],
+   "m1-s2": [
+    3.61,
+    [
+     1.7,
+     5.5
+    ]
+   ],
+   "m1-s3": [
+    1.94,
+    [
+     0.7,
+     3.2
+    ]
+   ],
+   "m2-s1": [
+    1.14,
+    [
+     -0.5,
+     2.7
+    ]
+   ],
+   "m2-s2": [
+    1.27,
+    [
+     -0.5,
+     3.0
+    ]
+   ],
+   "m2-s3": [
+    1.47,
+    [
+     -0.5,
+     3.6
+    ]
+   ]
+  },
+  "cross": {
+   "m0": {
+    "n": 1520,
+    "groups": 43,
+    "exact": 88.29,
+    "ci": [
+     84.1,
+     92.3
+    ]
+   },
+   "m1": {
+    "n": 1520,
+    "groups": 43,
+    "exact": 88.82,
+    "ci": [
+     86.1,
+     91.8
+    ]
+   },
+   "m2": {
+    "n": 1520,
+    "groups": 43,
+    "exact": 86.91,
+    "ci": [
+     81.9,
+     91.4
+    ]
+   }
+  },
+  "folds": {
+   "m0": {
+    "pooled": {
+     "n": 1418,
+     "groups": 59,
+     "exact": 30.75,
+     "ci": [
+      27.8,
+      34.0
+     ]
+    },
+    "decade-1890s": {
+     "seen_groups": 0.0,
+     "unseen_groups": 0.0
+    },
+    "decade-1930s": {
+     "seen_groups": 0.0,
+     "unseen_groups": 0.0
+    }
+   },
+   "m1": {
+    "pooled": {
+     "n": 1418,
+     "groups": 59,
+     "exact": 69.46,
+     "ci": [
+      66.0,
+      72.7
+     ]
+    },
+    "decade-1890s": {
+     "seen_groups": 0.0,
+     "unseen_groups": 0.0
+    },
+    "decade-1930s": {
+     "seen_groups": 0.0,
+     "unseen_groups": 0.0
+    }
+   },
+   "m2": {
+    "pooled": {
+     "n": 1418,
+     "groups": 59,
+     "exact": 37.09,
+     "ci": [
+      34.1,
+      40.0
+     ]
+    },
+    "decade-1890s": {
+     "seen_groups": 0.0,
+     "unseen_groups": 0.0
+    },
+    "decade-1930s": {
+     "seen_groups": 0.0,
+     "unseen_groups": 0.0
+    }
+   }
+  },
+  "review": {
+   "m0-s1": {
+    "errors_in_least_sure_10pct": 60,
+    "ece": 0.023
+   },
+   "m0-s2": {
+    "errors_in_least_sure_10pct": 63,
+    "ece": 0.015
+   },
+   "m0-s3": {
+    "errors_in_least_sure_10pct": 57,
+    "ece": 0.015
+   },
+   "m1-s1": {
+    "errors_in_least_sure_10pct": 62,
+    "ece": 0.011
+   },
+   "m1-s2": {
+    "errors_in_least_sure_10pct": 63,
+    "ece": 0.017
+   },
+   "m1-s3": {
+    "errors_in_least_sure_10pct": 64,
+    "ece": 0.01
+   },
+   "m2-s1": {
+    "errors_in_least_sure_10pct": 42,
+    "ece": 0.197
+   },
+   "m2-s2": {
+    "errors_in_least_sure_10pct": 40,
+    "ece": 0.069
+   },
+   "m2-s3": {
+    "errors_in_least_sure_10pct": 36,
+    "ece": 0.08
+   }
+  },
+  "groups_shared_val_test": 0,
+  "test_groups_assigned_test": true,
+  "labels_equal_manifest": true,
+  "years": [
+   1891,
+   1978,
+   87,
+   10000
+  ],
+  "third_digit_8": 0,
+  "inference_again": {
+   "grouped-m0-s1": {
+    "same_text": 1495,
+    "of": 1495,
+    "exact": 90.77,
+    "parameters": 513288
+   },
+   "grouped-m0-s2": {
+    "same_text": 1495,
+    "of": 1495,
+    "exact": 90.64,
+    "parameters": 513288
+   },
+   "grouped-m0-s3": {
+    "same_text": 1495,
+    "of": 1495,
+    "exact": 91.3,
+    "parameters": 513288
+   },
+   "grouped-m1-s1": {
+    "same_text": 1495,
+    "of": 1495,
+    "exact": 92.64,
+    "parameters": 375278
+   },
+   "grouped-m1-s2": {
+    "same_text": 1495,
+    "of": 1495,
+    "exact": 94.25,
+    "parameters": 375278
+   },
+   "grouped-m1-s3": {
+    "same_text": 1495,
+    "of": 1495,
+    "exact": 93.24,
+    "parameters": 375278
+   },
+   "grouped-m2-s1": {
+    "same_text": 1495,
+    "of": 1495,
+    "exact": 91.91,
+    "parameters": 372907
+   },
+   "grouped-m2-s2": {
+    "same_text": 1495,
+    "of": 1495,
+    "exact": 91.91,
+    "parameters": 372907
+   },
+   "grouped-m2-s3": {
+    "same_text": 1495,
+    "of": 1495,
+    "exact": 92.78,
+    "parameters": 372907
+   }
+  }
+ }
+}

@@ -82,4 +82,36 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `models_evolution.png` | `python -m htr_tables.model_docs write` | M0 to M6b-P4, five folds of the training split |
 | `models_f1_structure.png` | `python -m htr_tables.model_docs write` | F1 against whole pages |
 | `models_cost.png` | `python -m htr_tables.model_docs write` | Whole pages against estimated cost of use |
+| `ledger_anatomy.jpg` | `python -m htr_tables.ledger_figures` | A real folio of ledger 07393 and its four panels. CC BY, credit in the picture |
+| `ledger_cells.jpg` | `python -m htr_tables.ledger_figures` | Part of the same folio, with cells found by ledger-v3. CC BY, credit in the picture. Nothing read or checked |
+| `ledger_versions.png` | `python -m htr_tables.ledger_figures` | Errors of v1 to v3 of the ledger reader, from the earlier project. Development results |
+| `ardis_years.png` | `python -m htr_tables.ledger_figures` | Years read right by three networks of the earlier project, on ARDIS |
+| `datasets_years.png` | `python -m htr_tables.ledger_figures` | Years covered by the datasets |
 | `m7_design.png` | `python -m htr_tables.neural_report` | Diagram of the proposed M7 |
+
+## Credit for the ledger
+
+Source: Stockholms stadsarkiv, Rotemansarkivet, via [Stockholmskällan, post 8502](https://stockholmskallan.stockholm.se/post/8502), CC BY. Changes: cut, scaled, outlines and labels added. Never show them together with register values.
+
+## Local gallery
+
+`uv run python -m htr_tables.gallery` writes `runs/gallery/index.html` in about 20 seconds: Finnish pages with annotated and found tables, read cells sorted by kind of failure, the ledger with its flags, the tax return, and years from ARDIS, each with its source and status. **It shows restricted pictures and must stay on this computer.** Sections whose data are missing say so.
+
+## Where to find which picture
+
+| Subject | Public | Local gallery |
+|---|---|---|
+| Datasets | `datasets_years.png`, [registry](../datasets/registry.md) | Table |
+| Finnish against Swedish layouts | Table in [domain transfer](../research/domain-transfer.md), `ledger_anatomy.jpg` | Both, real |
+| Years in ARDIS | `ardis_years.png` | Pictures |
+| Anatomy of the ledger | `ledger_anatomy.jpg` | Folio 5 |
+| Reconstructed tables | `cells_steps_invented.png` | Finnish pages |
+| Original and extracted cells | `ledger_cells.jpg` | Cells with flags |
+| Special geometry | `ledger_versions.png` | Folio 5 |
+| Network | `m6_architecture.png` | – |
+| Readings | `read_models.png`, `read_kinds.png` | Cells of dates, three readers |
+| Linking and lineage | [Diagram](../register-linkage.md#lineage) | Not shown: restricted |
+| Design of the Swedish test | [Protocol](../experiments/swedish-validation-protocol-v1.md) | – |
+| From model to model | `models_evolution.png` | – |
+| Limits | `read_whole.png`, [data gaps](../research/data-gaps.md) | Failures |
+| Whole chain | [Diagram](../source-profiles.md#stages) | – |

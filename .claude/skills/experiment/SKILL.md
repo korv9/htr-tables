@@ -47,7 +47,7 @@ In the same sprint, also when it was rejected:
 ## Rules
 
 - Never tune on, or look at, the sealed split. Log each time it is opened.
-- Never put oracle and automatic results in one row or one average.
+- Never put oracle and automatic results in one row or one average, nor zero-shot and source-adapted ones, nor two datasets.
 - Retrieval from annotated references is not unsupervised. Say what the references carry.
 - With abstention, report all pages with fallback, and coverage, and the baseline on the same accepted pages.
 - Printed and hand-drawn material get separate rows.
