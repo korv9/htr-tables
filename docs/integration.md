@@ -35,6 +35,6 @@ Ideas only; no issue or pull request has been written.
 
 ## Next, in small steps
 
-1. One command from a scan to JSON lines, without HTRflow.
-2. The same through HTRflow on a page that may be shown: a ledger folio is CC BY.
+1. ~~Through HTRflow on a page that may be shown.~~ Done for 15 ledger folios ([how](htrflow-cells.md#a-whole-ledger)).
+2. The same for a form that is not known beforehand.
 3. Only then batch or annotation tools.

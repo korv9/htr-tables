@@ -91,6 +91,14 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `dates_layout_examples.png` | `python -m htr_tables.experiments.date_layout figures` | Real cells of DARE: mended, still wrong, invented. First by hash. CC BY 4.0 |
 | `dates_clusters.png` | `python -m htr_tables.experiments.date_clusters figures` | Groups of alike cells of DARE: typical ones and the oddest. CC BY 4.0 |
 | `dates_clusters_use.png` | `python -m htr_tables.experiments.date_clusters figures` | Embeddings in two directions; wrong answers among odd and unsure cells |
+| `tuning.png` | `python -m htr_tables.experiments.tuning_results figures` | Training curve; dates right before and after training, two countries |
+| `tuning_examples.png` | `python -m htr_tables.experiments.tuning_results figures` | Real cells of DARE before and after training. First by hash. CC BY 4.0 |
+| `forgetting.png` | `python -m htr_tables.experiments.forgetting figures` | Letter errors in running text, published, half-way and trained. Totals only |
+| `annotation.png` | `python -m htr_tables.experiments.annotation_results figures` | Dates right by number and choice of annotated cells |
+| `dates_review.png` | `python -m htr_tables.experiments.date_review figures` | Dates right among those kept without review, surest first |
+| `ledger_zero_shot.jpg` | `python -m htr_tables.experiments.ledger_dates figures` | Folio 7 of ledger 07393 with cells by networks trained on Finnish records. CC BY, credit in the picture. Not checked |
+| `ledger_records.jpg` | `python -m htr_tables.experiments.ledger_dates examples` | Strips with a date of birth from ledger 07393, the record made of them and one reading by eye. All that differ among 60 are shown. CC BY, credit in the picture. Unverified |
+| `final_rehearsal.png` | `python -m htr_tables.experiments.final figures` | Whole pages right by method, development split |
 | `models_evolution.png` | `python -m htr_tables.experiments.model_docs write` | M0 to M6b-P4, five folds of the training split |
 | `models_f1_structure.png` | `python -m htr_tables.experiments.model_docs write` | F1 against whole pages |
 | `models_cost.png` | `python -m htr_tables.experiments.model_docs write` | Whole pages against estimated cost of use |

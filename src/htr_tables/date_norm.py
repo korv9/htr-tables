@@ -140,14 +140,14 @@ def guess_layout(text: str) -> str:
 def understood(text: str, layout: str) -> Date | None:
     """`normalise`, and what it misses: a month as a word after the year (`1829 14 nov`), a nearly
     spelled month, and day and month without a stroke if only one reading is a real date."""
-    if layout != "year day month":
+    if not layout.startswith("year"):
         return normalise(text, layout, loose=True)
     found = [p for p in parts(text)]
     months = [m for p in found if p[0].isalpha() and (m := month_of(p, loose=True))]
     numbers = [p for p in found if p[0].isdigit()]
     if months and len(numbers) == 2 and len(numbers[1]) <= 2 and len(numbers[0]) in (2, 4):
         return _short(Date(numbers[1], months[0], numbers[0]))
-    return normalise(text, layout)
+    return normalise(text, "year day month")
 
 
 def days() -> Iterator[tuple[int, int]]:
@@ -169,6 +169,13 @@ def texts_of(layout: str) -> list[str]:
     if layout == "day month year":
         years = ("", f" {DITTO}", *(f" {y}" for y in (*short, *whole)))
         return [f"{d}/{m}{y}{dot}" for d, m in days() for y in years for dot in ("", ".")]
+    if layout == "year month day":  # ward ledgers: `1849 Maj 5`, in three printed columns
+        extra = {"9": ("septr",), "10": ("oktb", "okto"), "11": ("novb", "novemb"),
+                 "12": ("decb", "decemb")}  # fmt: skip
+        words = {m: [w.capitalize() for w in (*names, *extra.get(m, ()))]
+                 for m, names in MONTHS.items()}  # fmt: skip
+        return [f"{y} {w}{dot} {d}" for y in range(1790, 1886) for d, m in days()
+                for w in words[str(m)] for dot in ("", ".")]  # fmt: skip
     if layout == "any":  # the form is not known
         return [t for one in LAYOUTS for t in texts_of(one)]
     raise ValueError(f"unknown layout: {layout}")

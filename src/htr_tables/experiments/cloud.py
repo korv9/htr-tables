@@ -76,7 +76,7 @@ from htr_tables.experiments.cloud_data import (
     verify_dataset,
 )
 from htr_tables.experiments.jobs import Job, Plan
-from htr_tables.experiments.worker import HERE
+from htr_tables.experiments.worker import HERE, code_hash
 from htr_tables.files import file_hash, read, write_bytes_whole, write_whole
 from htr_tables.separators import WEIGHTS
 
@@ -113,6 +113,22 @@ DATES_RUNS: dict[str, dict[str, Any]] = {
     "layout": {"timeout": 90, "deadline": 240, "memory": 14336},
     "layoutfinnish": {"timeout": 50, "deadline": 30, "memory": 14336},
     "embed": {"timeout": 300, "deadline": 420, "memory": 12288},  # 1.5.10.3
+}
+
+# Sprint 1.5.11, `tuning`. One job each, so the time of the job is the limit.
+TUNE_RUNS: dict[str, dict[str, Any]] = {
+    "bench": {"timeout": 150, "deadline": 60, "memory": 16384},
+    "published": {"timeout": 240, "deadline": 60, "memory": 16384},
+    "decoder": {"timeout": 900, "deadline": 60, "memory": 16384},
+    "whole": {"timeout": 1380, "deadline": 60, "memory": 16384},
+    "half": {"timeout": 270, "deadline": 60, "memory": 16384},  # 1.5.12
+}
+
+DEPLOYED = HERE / "deployed.json"  # hash of the code that Modal has
+# Sprint 1.5.13, `annotation_study`.
+LEARN_RUNS: dict[str, dict[str, Any]] = {
+    "bench": {"timeout": 300, "deadline": 60, "memory": 16384},
+    "some": {"timeout": 580, "deadline": 60, "memory": 16384},
 }
 
 
@@ -169,6 +185,16 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
 
         limits = DATES_RUNS[name.split("-")[1]]
         plan = Plan(name, backend, (plan_dates(name),), workers=1, cores=2.0, **limits)
+    elif name.startswith("tune-"):
+        from htr_tables.experiments.tuning_study import plan_of as plan_tuning
+
+        limits = TUNE_RUNS["-".join(name.split("-")[1:])]
+        plan = Plan(name, backend, (plan_tuning(name),), workers=1, cores=2.0, **limits)
+    elif name.startswith("learn-"):
+        from htr_tables.experiments.annotation_study import plan_of as plan_learning
+
+        limits = LEARN_RUNS[name.split("-")[1]]
+        plan = Plan(name, backend, (plan_learning(name),), workers=1, cores=2.0, **limits)
     elif name.startswith("read-"):
         from htr_tables.experiments.reading_study import plan_of as plan_reading
 
@@ -180,7 +206,7 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
         others = "smoke, pages, routers, faults, training, images, m3"
         raise SystemExit(f"experiments: {others}, {', '.join(NEURAL)}")
     if backend == "modal-gpu":
-        if not name.startswith(("read-", "dates-")) and name not in (
+        if not name.startswith(("read-", "dates-", "tune-", "learn-")) and name not in (
             "smoke",
             "training",
             "overfit",
@@ -243,12 +269,19 @@ def folder_of(name: str) -> Path:
     return HERE / name
 
 
+def check_deployed(file: Path = DEPLOYED) -> None:
+    """Modal refuses a plan made with other code, but by then its cost is booked."""
+    if not file.exists() or read(file)["code"] != code_hash():
+        raise Refused("the code has changed since it was put on Modal; run `deploy` first")
+
+
 def start(plan: Plan, detach: bool) -> Path:
     folder = folder_of(plan.id)
     if plan.backend == "local":
         jobs.save_plan(folder, plan, provenance())
         print(jobs.control(folder, jobs.local_submit(folder, plan.workers)))
         return folder
+    check_deployed()
     rates = live_rates()
     print(describe(plan, rates))
     if plan.deadline + plan.timeout + STARTUP > LONGEST:
@@ -424,7 +457,11 @@ def main() -> None:
                 "-m",
                 "htr_tables.experiments.modal_app",
             ]
-            raise SystemExit(subprocess.run(command, check=False).returncode)
+            code = code_hash()  # before, since the files may change meanwhile
+            done = subprocess.run(command, check=False).returncode
+            if not done:
+                write_whole(DEPLOYED, {"code": code})
+            raise SystemExit(done)
         case "start":
             plan = experiment(one, a.on, a.workers, a.gpu)
             limits = {k: v for k, v in (("cores", a.cores), ("memory", a.memory)) if v}

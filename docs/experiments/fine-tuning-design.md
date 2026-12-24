@@ -1,5 +1,7 @@
 # Design: fine-tuning a reader on dates
 
+> Carried out in changed form as [extension 1.5.11](extension-1.5.11.md) and [1.5.12](extension-1.5.12.md) on 2026-12-24; results in [0039](0039-learning-from-finnish-dates.md) and [0040](0040-what-the-reader-forgets.md).
+
 **Status:** proposal after [0035](0035-dates-across-datasets.md), 2026-12-24. **Nothing has been trained.** Needs the owner's approval, a budget and a frozen extension. Replaces stage 1 of the [earlier design](date-adaptation-design.md); its choice of what to annotate stays there as a later step.
 
 ## Proposal

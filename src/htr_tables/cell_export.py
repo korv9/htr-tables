@@ -18,7 +18,7 @@ from htr_tables.dates import possible
 
 NAMESPACE = "http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15"
 CUSTOM = ("geometry_confidence", "flags", "geometry_origin", "structure_model")
-STEP = "tablecells"  # HTRflow looks steps up in lower case
+STEP, GUIDED = "tablecells", "guideddates"  # HTRflow looks steps up in lower case
 
 
 def _whole(page: CellPage, points: Any) -> list[tuple[int, int]]:  # noqa: ANN401
@@ -179,11 +179,11 @@ def collect(page: CellPage, document: Any, source: str,  # noqa: ANN401
 
 
 def register(steps: Any) -> None:  # noqa: ANN401
-    """Make the step `TableCells` known to HTRflow: `register(htrflow.pipeline.steps)`.
+    """Make `TableCells` and `GuidedDates` known to HTRflow: `register(htrflow.pipeline.steps)`.
 
     HTRflow lists its steps when it is imported, so a step from outside must add itself.
     """
-    from htrflow.document import Region
+    from htrflow.document import Region, Text
     from htrflow.utils.geometry import Polygon
 
     class TableCells(steps.PipelineStep):
@@ -204,4 +204,34 @@ def register(steps: Any) -> None:  # noqa: ANN401
                     cell.is_active = False
             return document
 
+    class GuidedDates(steps.PipelineStep):
+        """Reads every active cell with a reader that may write dates only, in one `layout`.
+
+        Cells flagged `little_ink` are left unread: the guide makes a date of an empty cell. The
+        picture is the box around the cell, without HTRflow's mask, since writing crosses lines.
+        """
+
+        def __init__(self, reader: str, layout: str, batch_size: int = 8) -> None:
+            from htr_tables import readers
+
+            self.reader = readers.load(reader, f"guided {layout}")
+            self.batch = batch_size
+
+        def run(self, document: Any) -> Any:  # noqa: ANN401
+            import numpy as np
+
+            image = np.array(document.image)
+            active = [r for r in document.leaves() if r.is_active]
+            cells = [r for r in active if "little_ink" not in r.annotations.get("flags", ())]
+            for k in range(0, len(cells), self.batch):
+                part, shown = cells[k : k + self.batch], []
+                for cell in part:
+                    xs, ys = np.array(cell.annotations["page_polygon"]).reshape(-1, 2).T
+                    shown.append(image[max(round(ys.min()), 0) : round(ys.max()),
+                                       max(round(xs.min()), 0) : round(xs.max())])  # fmt: skip
+                for cell, r in zip(part, self.reader.read(shown), strict=True):
+                    cell.transcription = [Text(r.text, r.confidence)]
+            return document
+
     steps.STEPS[STEP] = TableCells
+    steps.STEPS[GUIDED] = GuidedDates

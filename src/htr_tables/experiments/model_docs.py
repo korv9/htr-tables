@@ -309,6 +309,24 @@ def table_of_guided(folder: str = "cards/") -> str:
     return "\n".join(lines)
 
 
+def table_of_tuned(folder: str = "cards/") -> str:
+    """`fin` as published, trained on Finnish dates, and half-way between."""
+    found = json.loads(Path("benchmark/tuning-v1.json").read_text("utf-8"))
+    names = {"published": f"[fin]({folder}read-fin.md), as published",
+             "decoder": f"[fin-dates]({folder}read-fin-dates.md), trained",
+             "decoder, half": f"[fin-dates]({folder}read-fin-dates.md), half-way"}  # fmt: skip
+    lines = ["| Reader | Finnish, plain | Finnish, guided | Swedish, plain | Swedish, guided |",
+             "|---|---|---|---|---|"]  # fmt: skip
+    for arm, name in names.items():
+        cells = [name]
+        for part in ("finnish", "swedish"):
+            for way in ("plain", "guided"):
+                v = [100 * x for x in found[part]["arms"][f"{arm}, {way}"]["date"]]
+                cells.append(f"{v[0]:.1f}% [{v[1]:.1f}, {v[2]:.1f}]")
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def pilot(name: str) -> dict[str, Any]:
     result: dict[str, Any] = read("1.5.2")["means on fold 3"][name]
     return result
@@ -341,7 +359,8 @@ def parts() -> dict[Path, dict[str, str]]:
                                      "rows-pilot": table_of_row_pilot(),
                                      "readers": table_of_readers(),
                                      "dates": table_of_dates(),
-                                     "guided": table_of_guided()},
+                                     "guided": table_of_guided(),
+                                     "tuned": table_of_tuned()},
         DOCS / "model-comparison.md": {"methods": table_of_methods(), "errors": table_of_errors(),
                                        "costs": table_of_costs()},
     }  # fmt: skip
@@ -359,6 +378,7 @@ def parts() -> dict[Path, dict[str, str]]:
             **result.get(card_, {}),
             "results" if name == "tab" else "guided": table_of_guided(""),
         }
+    result[DOCS / "cards" / "read-fin-dates.md"] = {"results": table_of_tuned("")}
     result[DOCS / "cards" / "cell-trust.md"] = {"results": table_of_trust()}
     result[DOCS / "cards" / "ledger-v3.md"] = {"results": table_of_ledger()}
     return result

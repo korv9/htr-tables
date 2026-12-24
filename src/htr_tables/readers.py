@@ -158,14 +158,20 @@ class Guide:
 class TrOCR:
     """The transformers. Half precision on a GPU."""
 
-    def __init__(self, name: str, repeats: bool = False, beams: int = 1, layout: str = "") -> None:
+    def __init__(self, name: str, repeats: bool = False, beams: int = 1, layout: str = "",
+                 state: dict[str, Any] | None = None) -> None:  # fmt: skip
+        """`state`: weights already in memory, for a computer without room for the file."""
         import torch
-        from transformers import TrOCRProcessor, VisionEncoderDecoderModel
+        from transformers import AutoConfig, TrOCRProcessor, VisionEncoderDecoderModel
 
         self.torch, folder = torch, folder_of(name)
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         kind = torch.float16 if self.device == "cuda" else torch.float32
-        self.model = VisionEncoderDecoderModel.from_pretrained(folder, dtype=kind).to(self.device)
+        what: dict[str, Any] = {"dtype": kind}
+        if state is not None:
+            what |= {"config": AutoConfig.from_pretrained(folder), "state_dict": state}
+        self.model = VisionEncoderDecoderModel.from_pretrained(
+            folder if state is None else None, **what).to(self.device)  # fmt: skip
         self.model.eval()
         self.processor = TrOCRProcessor.from_pretrained(folder)
         size = self.processor.image_processor.size

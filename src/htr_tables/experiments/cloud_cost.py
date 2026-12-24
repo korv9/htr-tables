@@ -24,6 +24,10 @@ SPRINT_LIMIT, SPRINT = 6.00, ("folds", "mild")
 READ_LIMIT, READ = 2.00, ("read",)
 # Sprint 1.5.10: likewise for everything named `dates-`. Set by the owner on 2026-12-24.
 DATES_LIMIT, DATES = 2.00, ("dates",)
+# Sprint 1.5.11: benchmark, both ways of training and what judges them are one experiment.
+TUNING_LIMIT, TUNING = 2.00, ("tune",)
+# Sprint 1.5.13: speed test and all sets of cells are one experiment.
+LEARN_LIMIT, LEARN = 2.00, ("learn",)
 # The controller wrote its last state itself, so the end of the run is known. Approved by the owner
 # on 2026-12-24; before, only a finished run freed what it had not used.
 ENDED = ("finished", "failed", "out of time")
@@ -149,6 +153,10 @@ def limit_of(what: str) -> tuple[float, tuple[str, ...]]:
         return READ_LIMIT, tuple(f"{n}-" for n in READ)
     if what.split("-")[0] in DATES:
         return DATES_LIMIT, tuple(f"{n}-" for n in DATES)
+    if what.split("-")[0] in TUNING:
+        return TUNING_LIMIT, tuple(f"{n}-" for n in TUNING)
+    if what.split("-")[0] in LEARN:
+        return LEARN_LIMIT, tuple(f"{n}-" for n in LEARN)
     # A changed program gives a new id, so the id alone would let a retry start a new $2.
     return EXPERIMENT_LIMIT, (re.sub(r"-modal-(cpu|gpu)-[0-9a-f]{8}$", "-modal-", what),)
 

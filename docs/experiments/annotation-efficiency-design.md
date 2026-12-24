@@ -1,5 +1,7 @@
 # Design: how many annotated pages does M6 need?
 
+> For readers of dates, [experiment 0042](0042-which-cells-to-annotate.md) answered the same question on 2026-12-24. This design, for column networks, has not been run.
+
 **Status:** proposal, 2026-12-23. **Nothing has been run.** Needs approval, a budget and a frozen extension.
 
 ## Questions

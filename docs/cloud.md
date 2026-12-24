@@ -34,6 +34,8 @@ Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.p
 | Sprint 1.5.3: `folds` and `mild` together | $6, approved for that sprint only |
 | Sprint 1.5.7: everything named `read-` together, weights included | $2 |
 | Sprint 1.5.10: everything named `dates-` together | $2 |
+| Sprints 1.5.11 and 1.5.12: everything named `tune-` together | $2 |
+| Sprint 1.5.13: everything named `learn-` together | $2 |
 | Part of the credit never used | $5 |
 | Safety factor on estimates | 2 |
 
@@ -44,6 +46,8 @@ Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.p
 - The ledger is `runs/cloud/ledger.json`, on this computer only. Do not delete it.
 - One machine for one experiment can be booked for about 1.6 hours on T4, 1.2 on L4 and 0.9 on A10, since a GPU run is booked at twice its longest time.
 - All runs of an experiment count together, also after the program has changed. Before 2026-12-23 a changed program got a new $2, since it gets a new id.
+- `start` refuses a plan if the code has changed since `deploy`. Before 2026-12-24 Modal refused it after the cost had been booked.
+- **Modal may move a job to another machine.** Its time goes on. Give a training that must finish some room, or let it save checkpoints.
 - Do not split an experiment under several `--tag` names to pass the $2.
 
 ## Commands

@@ -9,7 +9,7 @@ How cells from this project can be handed to [HTRflow](https://github.com/AI-Rik
 | Function | Does |
 |---|---|
 | `attach(page, document, Region, Polygon)` | Adds one region per table and one child region per cell. The caller passes HTRflow's classes |
-| `register(steps)` | Adds the step `TableCells` to HTRflow's list of steps |
+| `register(steps)` | Adds the steps `TableCells` and `GuidedDates` to HTRflow's list of steps |
 | `page_xml(page)` | PAGE 2019 with `TableRegion` and `TableCellRole`, made here |
 | `records(page, run_id)` | One flat JSON row per cell |
 
@@ -93,6 +93,29 @@ Sprint 1.5.7, 2026-12-24: `python -m htr_tables.reading_study handover`, then `s
 | Flags of the text | No | No | No | Yes | Yes |
 
 **What works:** place, text and confidence, end to end on real pages, through HTRflow's JSON or our own two formats. **What does not:** no format of HTRflow keeps both the place and the name of the reader. This is a proof of concept on 23 cells, not an integration.
+
+## A whole ledger
+
+Sprint 1.5.14, 2026-12-24: 15 folios of ledger 07393, 405 rows, one date of birth each ([results](experiments/0041-the-chain-on-a-swedish-ledger.md)).
+
+```yaml
+steps:
+- step: TableCells
+  settings:
+    cells: runs/1.5.14/htrflow
+- step: GuidedDates            # ours; the reader may write only dates of this layout
+  settings:
+    reader: lion
+    layout: year month day
+```
+
+```sh
+uv run python -m htr_tables.experiments.ledger_dates prepare
+PYTHONPATH=src <python of that folder> scripts/htrflow_ledger.py
+uv run python -m htr_tables.experiments.review_page review
+```
+
+The first needs the ledger ([where](datasets/registry.md)), the second the weights of Swedish Lion. Each folio gives `.records.jsonl` with everything, `.page.xml` and HTRflow's own JSON. `GuidedDates` cuts the box around a cell itself, without HTRflow's mask, and leaves cells flagged as blank unread. An interrupted run goes on with the next folio.
 
 ## Traps
 

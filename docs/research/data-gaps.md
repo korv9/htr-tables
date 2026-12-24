@@ -25,7 +25,7 @@ What is missing, how we know, and what it would take. *Observed* rests on someth
 
 | | In practice | For the science | Mitigation now | Data that would help | Worth | Hard to get |
 |---|---|---|---|---|---|---|
-| 1 | No error rate for Swedish handwriting | RQ2 and RQ4 cannot be answered | Report outputs without accuracy | 300 to 500 cells, read blind by two people | High | Low: scans are open, needs a reader of the script |
+| 1 | No error rate for Swedish handwriting in ledgers | RQ4 cannot be answered | Report outputs without accuracy; 60 strips read by a language model as a weak check | 300 to 500 cells, read blind by two people. **The page for it exists** ([0041](../experiments/0041-the-chain-on-a-swedish-ledger.md#part-d-for-people)) | High | Low: scans are open, needs a reader of the script |
 | 2 | No cell score on the ledger | RQ4 cannot be answered | Agent references for finding faults only | 4 folios annotated by hand, one twice | High | Low: about a day, not measured |
 | 3 | Everything shown is development | No claim about Swedish registers | Say so | At least five unseen volumes, reserved before anyone looks | High | Medium: the city archive sells copies at 300 per inch; price of whole volumes and licence not stated |
 | 4 | Values without a field name | RQ8 is measured by column number only | Profile for one form | Headings of the 37 known forms, once each | Medium | Low |

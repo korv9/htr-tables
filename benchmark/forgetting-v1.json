@@ -1,0 +1,147 @@
+{
+ "lines": 200,
+ "groups": 33,
+ "readers": {
+  "decoder, half": {
+   "together": {
+    "letter error rate": 0.06822870615974064,
+    "word error rate": 0.24426078971533516,
+    "digits wrong": 0.019801980198019802,
+    "digits": 101,
+    "lines": 180,
+    "median of lines": 0.03773584905660377
+   },
+   "mean confidence": 0.9289877543846766,
+   "1887 to 1892": {
+    "letter error rate": 0.0784452296819788,
+    "word error rate": 0.336283185840708,
+    "digits wrong": 0.02564102564102564,
+    "digits": 39,
+    "lines": 40,
+    "median of lines": 0.06458333333333333
+   },
+   "other Riksarkivet volumes": {
+    "letter error rate": 0.09175084175084175,
+    "word error rate": 0.2951388888888889,
+    "digits wrong": 0.022222222222222223,
+    "digits": 45,
+    "lines": 90,
+    "median of lines": 0.0459830866807611
+   },
+   "Finnish Court Records": {
+    "letter error rate": 0.01383508577753182,
+    "word error rate": 0.06968641114982578,
+    "digits wrong": 0.0,
+    "digits": 17,
+    "lines": 50,
+    "median of lines": 0.0
+   },
+   "\u00c4lvsborgs l\u00f6sen": {
+    "letter error rate": 0.2074688796680498,
+    "word error rate": 0.5251798561151079,
+    "digits wrong": 0.08888888888888889,
+    "digits": 45,
+    "lines": 20,
+    "median of lines": 0.16666666666666666
+   }
+  },
+  "decoder": {
+   "together": {
+    "letter error rate": 0.13527851458885942,
+    "word error rate": 0.30670339761248855,
+    "digits wrong": 0.06930693069306931,
+    "digits": 101,
+    "lines": 180,
+    "median of lines": 0.04880952380952381
+   },
+   "mean confidence": 0.8641673139399952,
+   "1887 to 1892": {
+    "letter error rate": 0.17314487632508835,
+    "word error rate": 0.42035398230088494,
+    "digits wrong": 0.1282051282051282,
+    "digits": 39,
+    "lines": 40,
+    "median of lines": 0.1
+   },
+   "other Riksarkivet volumes": {
+    "letter error rate": 0.17087542087542087,
+    "word error rate": 0.3645833333333333,
+    "digits wrong": 0.044444444444444446,
+    "digits": 45,
+    "lines": 90,
+    "median of lines": 0.06287030941408822
+   },
+   "Finnish Court Records": {
+    "letter error rate": 0.03541781959048146,
+    "word error rate": 0.10104529616724739,
+    "digits wrong": 0.0,
+    "digits": 17,
+    "lines": 50,
+    "median of lines": 0.0
+   },
+   "\u00c4lvsborgs l\u00f6sen": {
+    "letter error rate": 0.44813278008298757,
+    "word error rate": 0.7122302158273381,
+    "digits wrong": 0.28888888888888886,
+    "digits": 45,
+    "lines": 20,
+    "median of lines": 0.28869047619047616
+   }
+  },
+  "published": {
+   "together": {
+    "letter error rate": 0.06336575302092544,
+    "word error rate": 0.22405876951331496,
+    "digits wrong": 0.019801980198019802,
+    "digits": 101,
+    "lines": 180,
+    "median of lines": 0.03361581920903955
+   },
+   "mean confidence": 0.9409663452042474,
+   "1887 to 1892": {
+    "letter error rate": 0.07773851590106007,
+    "word error rate": 0.30973451327433627,
+    "digits wrong": 0.02564102564102564,
+    "digits": 39,
+    "lines": 40,
+    "median of lines": 0.05
+   },
+   "other Riksarkivet volumes": {
+    "letter error rate": 0.08305274971941638,
+    "word error rate": 0.2690972222222222,
+    "digits wrong": 0.022222222222222223,
+    "digits": 45,
+    "lines": 90,
+    "median of lines": 0.04706533776301218
+   },
+   "Finnish Court Records": {
+    "letter error rate": 0.013281682346430549,
+    "word error rate": 0.06620209059233449,
+    "digits wrong": 0.0,
+    "digits": 17,
+    "lines": 50,
+    "median of lines": 0.0
+   },
+   "\u00c4lvsborgs l\u00f6sen": {
+    "letter error rate": 0.17219917012448133,
+    "word error rate": 0.5179856115107914,
+    "digits wrong": 0.022222222222222223,
+    "digits": 45,
+    "lines": 20,
+    "median of lines": 0.16666666666666666
+   }
+  }
+ },
+ "rise": {
+  "decoder, half": [
+   0.48629531388151986,
+   0.14701761705712557,
+   0.9776837078872866
+  ],
+  "decoder": [
+   7.191276156793398,
+   3.314680204466121,
+   11.081496777584563
+  ]
+ }
+}

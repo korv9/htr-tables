@@ -1,0 +1,295 @@
+{
+ "pool": 4063,
+ "judged": 1073,
+ "sets": {
+  "all 100%": {
+   "cells": 4063,
+   "unread digit": 0.03347280334728033,
+   "source groups": 69,
+   "dates": [
+    0.7250698974836906,
+    0.6844800730843896,
+    0.7710846855630615
+   ],
+   "letter error rate": 0.06388654872226902,
+   "hand-drawn tables": 0.5897435897435898,
+   "ditto marks": 0.5
+  },
+  "random 5%": {
+   "cells": 203,
+   "unread digit": 0.04433497536945813,
+   "source groups": 51,
+   "dates": [
+    0.6635601118359739,
+    0.6170908258387542,
+    0.713826701152002
+   ],
+   "letter error rate": 0.08705419825891604,
+   "hand-drawn tables": 0.5897435897435898,
+   "ditto marks": 0.14285714285714285
+  },
+  "random 2 5%": {
+   "cells": 203,
+   "unread digit": 0.024630541871921183,
+   "source groups": 54,
+   "dates": [
+    0.6775396085740913,
+    0.631481297034086,
+    0.729460416281197
+   ],
+   "letter error rate": 0.08382476832350463,
+   "hand-drawn tables": 0.5811965811965812,
+   "ditto marks": 0.6428571428571429
+  },
+  "random 3 5%": {
+   "cells": 203,
+   "unread digit": 0.029556650246305417,
+   "source groups": 51,
+   "dates": [
+    0.6831314072693383,
+    0.6359425709345213,
+    0.7351673567977915
+   ],
+   "letter error rate": 0.08101656837966863,
+   "hand-drawn tables": 0.5555555555555556,
+   "ditto marks": 0.6428571428571429
+  },
+  "spread 5%": {
+   "cells": 203,
+   "unread digit": 0.04926108374384237,
+   "source groups": 69,
+   "dates": [
+    0.6607642124883504,
+    0.6111100285788517,
+    0.7196741707571783
+   ],
+   "letter error rate": 0.08621173827576524,
+   "hand-drawn tables": 0.5982905982905983,
+   "ditto marks": 0.5714285714285714
+  },
+  "unsure 5%": {
+   "cells": 203,
+   "unread digit": 0.08374384236453201,
+   "source groups": 44,
+   "dates": [
+    0.6430568499534017,
+    0.5922935555209671,
+    0.6994654862660884
+   ],
+   "letter error rate": 0.08972198820556024,
+   "hand-drawn tables": 0.5811965811965812,
+   "ditto marks": 0.5
+  },
+  "varied 5%": {
+   "cells": 203,
+   "unread digit": 0.014778325123152709,
+   "source groups": 55,
+   "dates": [
+    0.6803355079217148,
+    0.6331290200954836,
+    0.7332010820407652
+   ],
+   "letter error rate": 0.08621173827576524,
+   "hand-drawn tables": 0.5811965811965812,
+   "ditto marks": 0.6428571428571429
+  },
+  "both 5%": {
+   "cells": 203,
+   "unread digit": 0.08866995073891626,
+   "source groups": 54,
+   "dates": [
+    0.6635601118359739,
+    0.607414105503013,
+    0.7249187822802515
+   ],
+   "letter error rate": 0.08438640831227183,
+   "hand-drawn tables": 0.5726495726495726,
+   "ditto marks": 0.2857142857142857
+  },
+  "random 10%": {
+   "cells": 406,
+   "unread digit": 0.034482758620689655,
+   "source groups": 59,
+   "dates": [
+    0.6747437092264679,
+    0.6282334815938074,
+    0.7252157599409755
+   ],
+   "letter error rate": 0.08087615838247683,
+   "hand-drawn tables": 0.5897435897435898,
+   "ditto marks": 0.5
+  },
+  "random 2 10%": {
+   "cells": 406,
+   "unread digit": 0.029556650246305417,
+   "source groups": 63,
+   "dates": [
+    0.6915191053122087,
+    0.6454612251126194,
+    0.7411906889345382
+   ],
+   "letter error rate": 0.07877000842459983,
+   "hand-drawn tables": 0.6153846153846154,
+   "ditto marks": 0.7142857142857143
+  },
+  "random 3 10%": {
+   "cells": 406,
+   "unread digit": 0.029556650246305417,
+   "source groups": 55,
+   "dates": [
+    0.6980428704566636,
+    0.6509978026533997,
+    0.7508067821258594
+   ],
+   "letter error rate": 0.07624262847514743,
+   "hand-drawn tables": 0.5811965811965812,
+   "ditto marks": 0.5714285714285714
+  },
+  "spread 10%": {
+   "cells": 406,
+   "unread digit": 0.05172413793103448,
+   "source groups": 69,
+   "dates": [
+    0.6831314072693383,
+    0.6358818065194654,
+    0.7367918941188588
+   ],
+   "letter error rate": 0.07933164841336703,
+   "hand-drawn tables": 0.6153846153846154,
+   "ditto marks": 0.6428571428571429
+  },
+  "unsure 10%": {
+   "cells": 406,
+   "unread digit": 0.0960591133004926,
+   "source groups": 53,
+   "dates": [
+    0.6971109040074557,
+    0.6454181342263795,
+    0.7541572656307575
+   ],
+   "letter error rate": 0.07413647851727043,
+   "hand-drawn tables": 0.5982905982905983,
+   "ditto marks": 0.5
+  },
+  "varied 10%": {
+   "cells": 406,
+   "unread digit": 0.034482758620689655,
+   "source groups": 60,
+   "dates": [
+    0.6635601118359739,
+    0.614360389837626,
+    0.7189853164857198
+   ],
+   "letter error rate": 0.08635214827295704,
+   "hand-drawn tables": 0.5982905982905983,
+   "ditto marks": 0.42857142857142855
+  },
+  "both 10%": {
+   "cells": 406,
+   "unread digit": 0.059113300492610835,
+   "source groups": 62,
+   "dates": [
+    0.6905871388630009,
+    0.637830759680298,
+    0.7491528258035258
+   ],
+   "letter error rate": 0.07820836843583263,
+   "hand-drawn tables": 0.5726495726495726,
+   "ditto marks": 0.5
+  },
+  "random 25%": {
+   "cells": 1016,
+   "unread digit": 0.0344488188976378,
+   "source groups": 68,
+   "dates": [
+    0.706430568499534,
+    0.662691456746668,
+    0.7560713131965756
+   ],
+   "letter error rate": 0.07245155855096883,
+   "hand-drawn tables": 0.6068376068376068,
+   "ditto marks": 0.5
+  },
+  "unsure 25%": {
+   "cells": 1016,
+   "unread digit": 0.0797244094488189,
+   "source groups": 65,
+   "dates": [
+    0.7092264678471575,
+    0.6654242813958796,
+    0.7578834169535389
+   ],
+   "letter error rate": 0.06950294860994102,
+   "hand-drawn tables": 0.6068376068376068,
+   "ditto marks": 0.6428571428571429
+  }
+ },
+ "ways": {
+  "random": {
+   "mean of 5 and 10%": 0.6691519105312209,
+   "minus random": [
+    -0.01227089158123641,
+    -0.022495015337423315,
+    -0.004033699740941836
+   ],
+   "better than chance": false
+  },
+  "random 2": {
+   "mean of 5 and 10%": 0.6845293569431501,
+   "minus random": [
+    0.0031065548306927625,
+    -0.005168185207624551,
+    0.012309985139136252
+   ],
+   "better than chance": false
+  },
+  "random 3": {
+   "mean of 5 and 10%": 0.6905871388630009,
+   "minus random": [
+    0.009164336750543648,
+    0.00042844901456726684,
+    0.018351962077624823
+   ],
+   "better than chance": false
+  },
+  "spread": {
+   "mean of 5 and 10%": 0.6719478098788444,
+   "minus random": [
+    -0.009474992233612922,
+    -0.022850843884451168,
+    0.00852040151178919
+   ],
+   "better than chance": false
+  },
+  "unsure": {
+   "mean of 5 and 10%": 0.6700838769804287,
+   "minus random": [
+    -0.01133892513202858,
+    -0.025594793789199294,
+    0.006259927988986551
+   ],
+   "better than chance": false
+  },
+  "varied": {
+   "mean of 5 and 10%": 0.6719478098788444,
+   "minus random": [
+    -0.009474992233612924,
+    -0.020380567331344534,
+    0.0023835716905023837
+   ],
+   "better than chance": false
+  },
+  "both": {
+   "mean of 5 and 10%": 0.6770736253494875,
+   "minus random": [
+    -0.0043491767629698684,
+    -0.017985781829082188,
+    0.011374053647523965
+   ],
+   "better than chance": false
+  }
+ },
+ "within 1 point of all": [
+  "all 100%"
+ ]
+}

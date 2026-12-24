@@ -21,9 +21,16 @@ Only the owner marks work `APPROVED`. The order was accepted with Sprint 1.0; ea
 | 1.5.8 | Swedish register, knowledge transfer and roadmap | Knowledge recovered and checked; linking tested on invented data; Swedish protocol written, not run | Done. The first item of the [plan below](#toward-the-swedish-demonstration) |
 | 1.5.9 | Simpler architecture, dataset integration, verification and resources | `quick` below 10 s, `full` below 60 s, results unchanged | Done, approved ([record](tables/1.5.9-simpler-architecture.md)) |
 | 1.5.10 | Dates across datasets, published readers, no training | Protocol frozen first; a number per reader and dataset | Done, gate met: `fin` best on both, 78.0% Swedish and 61.0% Finnish ([0035](../experiments/0035-dates-across-datasets.md)) |
-| – | Steps 2 to 8 [below](#order-from-2026-12-24) | Each needs its own protocol and approval | `PROPOSED` |
+| 1.5.10.1 to 1.5.10.3 | Quality of cells, guided reading, groups | Rules frozen first | Done: guided reading +8.1 and +6.8 points |
+| 1.5.11 | Training on Finnish dates | Better on Finnish, not worse on Swedish dates | Done, **gate missed** (Swedish −12.4) |
+| 1.5.12 | What is forgotten | Letter errors in text rise by less than 1 point | Done, **met by half-way weights** ([ADR 0028](../adr/0028-half-way-weights-for-dates.md)) |
+| 1.5.13 | Annotation efficiency | A way of choosing beats chance | Done, **gate missed**; cut short |
+| 1.5.14 | Rotemansarkivet and HTRflow | Every record leads back to its cell | Done; accuracy unknown |
+| 1.5.15 | Which dates to check | More than confidence alone | Done, **gate met** by a second reader |
+| 1.5.16 | Demonstration and [report](../research/report.md) | Runs without data; whole ledger through HTRflow | Done. Covers 1.7, 1.9 and most of 1.10 |
+| – | Steps 2 to 7 [below](#order-from-2026-12-24) | – | Done in Sprints 1.5.11 to 1.5.16, except annotation of Swedish folios by people. Step 8 is `PROPOSED` |
 | – | Segmentation with references (M7, [design](../experiments/m7-design.md)) | If 1.5.4 leaves errors on known forms that references could correct | Deferred by the owner |
-| 1.6 | Generalisation and statistical evaluation: the frozen final test | One of the four interpretations, reported | `PROPOSED`. **Essential** |
+| 1.6 | The frozen final test | One of the interpretations, reported | **Prepared and rehearsed,** [protocol v2](../experiments/protocol-v2.md) `PROPOSED`. Opening needs the owner |
 | 1.7 | HTRflow integration | A pipeline runs on a page that may be shown | `PROPOSED`. Extension, thin |
 | 1.8 | How many annotated pages are needed ([design](../experiments/annotation-efficiency-design.md)) | Stage 0: spread between seeds below 0.01 | `PROPOSED`, needs about $6.4 for stages 0 and A |
 | 1.9 | Interactive demonstration from scan to structured data | Every value leads back to its pixels, with its status | `PROPOSED`. **Essential** |

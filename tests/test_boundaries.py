@@ -84,7 +84,8 @@ def test_methods_do_not_name_the_annotation(method: str) -> None:
 
 def test_general_methods_know_no_source() -> None:
     """What is measured as zero-shot must not be able to look up a form or a register."""
-    users = SOURCES | {"experiments/gallery", "experiments/ledger_figures"}
+    # Studies of that one ledger. In `ledger_dates` the zero-shot networks get its pictures only.
+    users = SOURCES | {f"experiments/{n}" for n in ("gallery", "ledger_dates", "ledger_figures")}
     for name in FILES.keys() - users:
         assert not imports(name) & SOURCES, name
 

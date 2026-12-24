@@ -91,6 +91,16 @@ Readers that may only write what is a date in the order of the form ([0037](../e
 | [tab](cards/read-tab.md) | not read | 78.8% [71.9, 84.3] | not read | not read |
 <!-- end -->
 
+**Trained by us**, on Finnish dates only ([0039](../experiments/0039-learning-from-finnish-dates.md), [0040](../experiments/0040-what-the-reader-forgets.md)). 1,073 Finnish cells of source groups that no reader had met here, and the Swedish cells above:
+
+<!-- generated: tuned -->
+| Reader | Finnish, plain | Finnish, guided | Swedish, plain | Swedish, guided |
+|---|---|---|---|---|
+| [fin](cards/read-fin.md), as published | 58.4% [53.6, 63.1] | 66.0% [61.5, 70.9] | 78.0% [71.8, 83.1] | 86.0% [80.1, 90.6] |
+| [fin-dates](cards/read-fin-dates.md), trained | 71.9% [67.5, 76.5] | 71.5% [66.8, 76.5] | 32.4% [27.9, 36.8] | 73.7% [67.1, 79.4] |
+| [fin-dates](cards/read-fin-dates.md), half-way | 72.4% [68.2, 77.0] | 72.2% [67.9, 77.1] | 70.4% [64.7, 75.5] | 87.8% [82.6, 91.9] |
+<!-- end -->
+
 Whether the makers trained on these pages is unknown.
 
 ## Made for one source

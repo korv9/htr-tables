@@ -54,6 +54,12 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0036: quality of date cells](0036-quality-of-date-cells.md) | Done, `exploratory`. Blank, shifted or cut pictures and doubtful labels in about 10% of the Swedish cells, a sixth or more of the errors of `fin`. Flags for four faults hold, one was rejected |
 | [0037: dates written by the calendar](0037-dates-written-by-the-calendar.md) | Done, `exploratory`, [rules frozen first](extension-1.5.10.2.md). Guided writing +8.1 points on Swedish and +6.8 on Finnish dates. Fields apart, cleaning, tighter cuts and a vote rejected |
 | [0038: groups of alike cells](0038-groups-of-alike-cells.md) | Done, `exploratory`, [rules frozen first](extension-1.5.10.3.md). Negative: groups are unstable and add nothing to confidence. Distances find faulty pictures |
+| [0039: learning from Finnish dates](0039-learning-from-finnish-dates.md) | Done, `exploratory`, [rules frozen first](extension-1.5.11.md). Training: +5.5 points on Finnish, −12.4 on Swedish dates. Rejected |
+| [0040: what the reader forgets](0040-what-the-reader-forgets.md) | Done, `exploratory`, [rules frozen first](extension-1.5.12.md). Half-way weights: +6.2 on Finnish, +1.7 on Swedish dates, +0.5 points of letter errors in text. Proposed |
+| [0041: the chain on a Swedish ledger](0041-the-chain-on-a-swedish-ledger.md) | Done, `exploratory`, [rules frozen first](extension-1.5.14.md). No truth by people. Finnish networks do not carry over by themselves; dates of birth go through HTRflow to records |
+| [0042: which cells to annotate](0042-which-cells-to-annotate.md) | Done, `exploratory`, [rules frozen first](extension-1.5.13.md), cut short. No way of choosing beats chance |
+| [0043: which dates to check first](0043-which-dates-to-check.md) | Done, `exploratory`, [rules frozen first](extension-1.5.15.md). A second reader is the best alarm; single cells before whole pages |
+| [0044: rehearsal of the final test](0044-rehearsal-of-the-final-test.md) | Done, `validation`, development pages only, by [protocol v2](protocol-v2.md) (`PROPOSED`). M6b-P4 57% whole pages, M3 32%. The test set stays sealed |
 | [Fine-tuning a reader on dates](fine-tuning-design.md) | Proposal after 0035, with rules for gain, forgetting and annotation. Nothing trained |
 | [Adapting a reader to dates](date-adaptation-design.md) | Proposal with an annotation study. Nothing trained |
 | [A digit classifier against general readers](specialised-reader-design.md) | Feasibility. Nothing run |
@@ -108,6 +114,9 @@ Records 0001 to 0009 are left as written. Reproduction does not make them confir
 | 2026-12-24 | Extension 1.5.6 | **Code changed after the freeze, not the method:** the maps of R4 are read a few at a time, since both networks at once took more memory than the computer had; a missing import. Added after the result was seen: what right places or right counts would give, shared mistakes and crops with a margin. Marked `post-hoc`; no rule uses them ([0029](0029-neural-rows.md#record)) |
 | 2026-12-24 | Extension 1.5.7 | **Code changed after the first hash, no rule:** a repair in `reading_results.py` before any score, and the export for HTRflow in `reading_study.py`. The results of `fin` were seen before the other two had read; recipes were frozen. Development used 467 of 1,920 cells to save money. Tables that are wholly off, R4 judged by reading, years, sure errors and the second try with `lion` are `post-hoc` ([0033](0033-reading-dates.md#record)) |
 | 2026-12-24 | Extension 1.5.10 | **Code changed after the freeze, no rule:** two files were rearranged to undo a circle of imports. The code of rules 2, 4, 6 and 7, frozen in words, was written after the main scores had been seen ([0035](0035-dates-across-datasets.md#record)) |
+| 2026-12-24 | Extension 1.5.11 | **One of two strategies lost:** Modal moved the machine in the fourth epoch and the time had run out. No weights, no result. Another try would book more than $2 ([0039](0039-learning-from-finnish-dates.md)) |
+| 2026-12-24 | Extension 1.5.13 | **16 of 29 sets trained:** a run with old code was refused after its cost had been booked. Rule 1 is judged on the mean of 5 and 10% instead of four shares ([0042](0042-which-cells-to-annotate.md#deviations)) |
+| 2026-12-24 | Extension 1.5.15 | **A wrong link mended after the hash,** no rule changed. A limit set on development cells was added after the results and is marked so ([0043](0043-which-dates-to-check.md)) |
 
 ## Scorings of the development split
 
@@ -120,6 +129,7 @@ Records 0001 to 0009 are left as written. Reproduction does not make them confir
 | 2026-12-23 | M2 of Sprint 1.4, once: the selected setting and five equal votes | No |
 | 2026-12-23 | M3 of Sprint 1.5, once, after the method was fixed | No |
 | 2026-12-23 | M4c of Sprint 1.5.1, once, after the method was fixed | No |
+| 2026-12-24 | M6b-P2 and M6b-P4, mean of five networks, once ([0044](0044-rehearsal-of-the-final-test.md)). The older methods gave the same answers again | No |
 
 ## Openings of the test split
 

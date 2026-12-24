@@ -1,0 +1,81 @@
+# From Scan to Structured Record: Research Report
+
+State on 2026-12-24, after Sprint 1.6's preparation. Everything here is exploratory: measured on training and evaluation cells by rules frozen beforehand, not confirmed on the sealed test pages. Each number links to its experiment.
+
+## In short
+
+1. **Tables:** a small network finds every column on 62% of printed and 40% of hand-drawn Finnish pages from unseen volumes. Rows are the weak part.
+2. **Text:** the best published reader gets 78% of Swedish and 58% to 61% of Finnish dates right as it is. **Allowed to write nothing but dates, it gets 86% and 64 to 66%, without training.**
+3. **Training** on 4,063 Finnish dates helps Finnish dates and ruins Swedish ones. **The mean of the trained and the published weights helps one and does not harm the other:** 72% and 88%.
+4. **Annotation:** a few hundred cells chosen at random give most of the gain that was found. No clever choice did better.
+5. **Review:** where two readers disagree, look first. No answer is shown to be safe unseen.
+6. **Swedish ledger:** dates of birth of 15 folios go from scan to traceable records inside HTRflow. **Nothing in them is verified by people,** and the networks trained on Finnish pages do not find the cells of this form well enough by themselves.
+
+## Where the gains came from
+
+Whole dates right, in points, each step against the one before. Finnish: cells of new source groups. Swedish: DARE, 744 cells.
+
+| Step | Costs | Finnish | Swedish | |
+|---|---|---:|---:|---|
+| Published reader | – | 58.4% | 78.0% | [0035](../experiments/0035-dates-across-datasets.md), [0039](../experiments/0039-learning-from-finnish-dates.md) |
+| Cutting and cleaning the picture | Work, no gain | about 0 | about 0 | [0032](../experiments/0032-cutting-cells.md), [0037](../experiments/0037-dates-written-by-the-calendar.md) |
+| **Knowledge of the form:** only dates may be written | A list of possible texts | **+7.5** | **+8.1** | [0037](../experiments/0037-dates-written-by-the-calendar.md) |
+| **Training, half-way weights** | 4,063 annotated cells, ten minutes on a graphics card | **+6.2** | +1.7 | [0040](../experiments/0040-what-the-reader-forgets.md) |
+| Together | | 72.2% | 87.8% | |
+
+**Data quality** sets a ceiling: one Swedish cell in ten cannot give its label, since it is cut aside, blank or labelled otherwise ([0036](../experiments/0036-quality-of-date-cells.md)). Without such cells the published reader stands at 82% instead of 78%. Part of what looks like error of recognition is error of data.
+
+## Questions of the programme
+
+| | Question | Answer |
+|---|---|---|
+| 1 | Do published readers carry over between collections? | Their order does, their level does not: `fin`, `lion`, `ctc` in both countries ([0035](../experiments/0035-dates-across-datasets.md)) |
+| 2 | How much error comes from picture, cutting, order and labels? | About a third of the errors of `fin` on DARE. Reading order is no cause ([0036](../experiments/0036-quality-of-date-cells.md)) |
+| 3 | Can the layout help without training? | Yes, the largest and cheapest gain of all ([0037](../experiments/0037-dates-written-by-the-calendar.md)) |
+| 4 | Does Finnish training help Swedish dates? | No as trained, −12.4 points. A little half-way, +1.7 ([0039](../experiments/0039-learning-from-finnish-dates.md), [0040](../experiments/0040-what-the-reader-forgets.md)) |
+| 5 | How much is forgotten? | Letter errors in running text rise from 6.3 to 13.5%; half-way to 6.8% ([0040](../experiments/0040-what-the-reader-forgets.md)) |
+| 6 | Can formats and odd cells be found without labels? | Odd cells yes, stable formats no ([0038](../experiments/0038-groups-of-alike-cells.md)) |
+| 7 | Which cells should be annotated? | Random ones ([0042](../experiments/0042-which-cells-to-annotate.md)) |
+| 8 | Which answers should be checked? | Those where two readers differ: 55% of the wrong Swedish dates in 10% of the cells ([0043](../experiments/0043-which-dates-to-check.md)) |
+| 9 | Does the chain work on Rotemansarkivet? | It runs, with rules made for the form. Its accuracy is unknown ([0041](../experiments/0041-the-chain-on-a-swedish-ledger.md)) |
+| 10 | Does it fit HTRflow without changing it? | Yes, as two added steps. Only its JSON keeps rows and columns ([cells in HTRflow](../htrflow-cells.md)) |
+
+## What did not work
+
+- Retrieved forms on hand-drawn tables, learned judgement of single lines, a second look in bands, a network for rows (Sprints 1.3 to 1.5.6, [hypotheses](hypotheses.md)).
+- Fields read one by one, removal of printed lines, tighter cuts, a vote of three readers.
+- Clusters of cells, for review and for choosing what to annotate.
+- Distance and picture measures as extra alarms beside confidence and a second reader.
+- Training the whole network: lost when the machine was moved, not repeated because of the budget rule.
+
+## Bottlenecks now
+
+1. **No Swedish page has a truth made by people.** Without it no Swedish accuracy of the chain can be stated.
+2. **Rows and columns.** Of Finnish dates, 52% arrive right with the right person and column, against 64% on annotated cells, before the later gains in reading ([0033](../experiments/0033-reading-dates.md)). A new form needs its own rules or some annotated pages.
+3. **Small, stacked digits** in the Finnish books, and scans of 100 dots per inch in the ledger.
+4. **Only dates** have been measured. Names, places and occupations are unknown.
+
+## Ready for use?
+
+No. It is a research prototype. What could be used at once in other projects are ideas and small parts: the guide for columns with a known format, weights half-way after fine-tuning, disagreement as an alarm, and the two steps for HTRflow. Before use on a register, 300 to 500 cells of it must be read blind by two people, and limits for review must be set and checked there.
+
+## What archives may find useful
+
+Our suggestions from public material. **Nobody at an archive has been asked whether they need them.**
+
+- **Transcribed cells of Swedish tables.** Public Swedish training sets hold lines of running text. A few hundred cells per form, drawn at random, seem to be enough for a first gain on dates; whether that holds for names is unknown.
+- **More forms, a few pages each,** before many pages of one.
+- **Scans with more pixels** of narrow columns: a digit of the ledger is 10 to 15 pixels high.
+- **A few pages annotated twice, apart from each other,** to know what people themselves agree on.
+- **HTRflow:** rows and columns in its PAGE export, the name of the reader in its JSON, a way to add a step from a settings file, and a constraint on what a reader may write in a column.
+- **Annotation and review tools:** a cell as an item with its row and column; a blind mode that hides every suggestion and register value.
+
+Details: [data gaps](data-gaps.md), [integration](../integration.md).
+
+## Costs
+
+Metered cloud use of the whole project: about $10 of $25. Runs of Sprints 1.5.10 to 1.5.13 that finished add up to $1.59 by the upper estimate. The metering covers the owner's whole account, and it is late. Bookings are higher, since runs that did not end by themselves stay booked in full. The rest of these sprints ran on a laptop.
+
+## What remains before the seal is broken
+
+[Protocol v2](../experiments/protocol-v2.md) awaits the owner. In the [rehearsal](../experiments/0044-rehearsal-of-the-final-test.md) on 188 development pages the final method got 57% whole pages, M3 32%. The command exists and refuses to run without a written approval.

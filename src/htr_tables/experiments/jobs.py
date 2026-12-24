@@ -274,6 +274,18 @@ def embed_cells(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     return reading.embed_cells(args, seed)
 
 
+def tune(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables.experiments import tuning
+
+    return tuning.tune(args, seed)
+
+
+def learn(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables.experiments import tuning
+
+    return tuning.learn(args, seed)
+
+
 def read_cells(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     from htr_tables.experiments import reading
 
@@ -311,6 +323,8 @@ TASKS = {
     "segment-rows": Task(segment_rows, frozenset({"finnish-annotations", "finnish-images"})),
     "read-cells": Task(read_cells, frozenset({"finnish-images"})),
     "read-open-cells": Task(read_cells, frozenset({"dare-cells"})),
+    "tune": Task(tune, frozenset({"finnish-annotations", "finnish-images", "dare-cells"})),
+    "learn": Task(learn, frozenset({"finnish-annotations", "finnish-images", "dare-cells"})),
     "embed-cells": Task(embed_cells, frozenset({"finnish-images"})),
     "embed-open-cells": Task(embed_cells, frozenset({"dare-cells"})),
     "read-drawn": Task(read_drawn, frozenset()),

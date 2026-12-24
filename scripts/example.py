@@ -1,4 +1,4 @@
-"""From a drawn page to cells: columns by M0+, rows by a simple rule, one JSON row per cell.
+"""From a drawn page to cells: columns by M0+, rows by a simple rule, JSON rows and PAGE XML.
 
 Needs no data, model or network. The page is drawn by code, so the numbers say nothing about
 real records.
@@ -13,7 +13,7 @@ from pathlib import Path
 import cv2
 
 from htr_tables.baselines import M0PlusParams, predict
-from htr_tables.cell_export import records
+from htr_tables.cell_export import page_xml, records
 from htr_tables.cells import CellPage, Provenance, build
 from htr_tables.drawn import synthetic
 from htr_tables.metrics import score_page
@@ -43,12 +43,13 @@ def main(folder: Path) -> None:
     cv2.imwrite(str(folder / "cells.png"), drawn)
     lines = [json.dumps(r, ensure_ascii=False) for r in records(page, "example")]
     (folder / "cells.jsonl").write_text("\n".join(lines) + "\n", "utf-8")
+    (folder / "cells.page.xml").write_text(page_xml(page), "utf-8")
 
     score = score_page(truth, found)
     print(f"Tables: {len(found.tables)} found, {len(truth.tables)} drawn")
     print(f"Column boundaries: F1 {score.f1():.2f}")
     print(f"Cells: {len(cells)}, by table " + ", ".join(f"{g.rows} x {g.columns}" for g in grids))
-    print(f"See {folder.as_posix()}/: page.png, cells.png, cells.jsonl")
+    print(f"See {folder.as_posix()}/: page.png, cells.png, cells.jsonl, cells.page.xml")
 
 
 if __name__ == "__main__":
