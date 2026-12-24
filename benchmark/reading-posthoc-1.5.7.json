@@ -1,0 +1,118 @@
+{
+ "label": "post-hoc, after the evaluation folds were scored",
+ "rows judged by reading": {
+  "D4 - D": {
+   "records": 2249,
+   "delivered": [
+    0.5282347710093375,
+    0.555357936860827
+   ],
+   "difference": [
+    0.0271,
+    0.0,
+    0.0481
+   ]
+  },
+  "C4 - C": {
+   "records": 2249,
+   "delivered": [
+    0.634948866162739,
+    0.6367274344152957
+   ],
+   "difference": [
+    0.0018,
+    -0.0145,
+    0.0199
+   ]
+  }
+ },
+ "wrong columns": {
+  "tables": 174,
+  "all records right": 146,
+  "all records wrong": 20,
+  "mixed": 8,
+  "wrong records in tables that are wholly wrong": 456,
+  "wrong records": 566
+ },
+ "years": {
+  "cells": {
+   "development, 1880-1889": 91,
+   "development, 1891-1978, no 188x": 169,
+   "development, other": 253,
+   "evaluation, 1880-1889": 189,
+   "evaluation, 1891-1978, no 188x": 325,
+   "evaluation, other": 399,
+   "reserve, 1880-1889": 110,
+   "reserve, 1891-1978, no 188x": 413,
+   "reserve, other": 294
+  },
+  "ctc: reading ends with the right year": [
+   900,
+   0.7222222222222222
+  ],
+  "fin: reading ends with the right year": [
+   900,
+   0.8833333333333333
+  ],
+  "lion: reading ends with the right year": [
+   900,
+   0.7522222222222222
+  ]
+ },
+ "detectable difference": {
+  "unlike readers (fin, lion)": {
+   "evaluation folds": 0.046,
+   "fold 1 alone": 0.067,
+   "folds 0 and 1": 0.045
+  },
+  "one reader, other crops (fin on A, B)": {
+   "evaluation folds": 0.03,
+   "fold 1 alone": 0.044,
+   "folds 0 and 1": 0.03
+  },
+  "effective groups": {
+   "fold 1 alone": 10.1,
+   "folds 0 and 1": 22.0
+  }
+ },
+ "sure and wrong": {
+  "sure (0.95)": 2255,
+  "not delivered": 698,
+  "kinds": {
+   "right text, wrong variable": 178,
+   "reader: fewer digits": 137,
+   "reader: wrong digits": 135,
+   "crop cuts writing": 106,
+   "reader: empty": 71,
+   "right text, wrong person": 25,
+   "reader: more digits than written": 20,
+   "annotation doubtful": 15,
+   "crop differs otherwise": 4,
+   "crop holds other cells": 3,
+   "missing cell": 2,
+   "date of the neighbour": 2
+  }
+ },
+ "empty answers": {
+  "A": {
+   "empty": 155,
+   "of these right by lion": 85,
+   "median confidence of an empty answer": 0.95596,
+   "gain": [
+    0.0209,
+    0.008,
+    0.0346
+   ]
+  },
+  "D": {
+   "empty": 173,
+   "of these right by lion": 66,
+   "median confidence of an empty answer": 0.97582,
+   "gain": [
+    0.0162,
+    0.0062,
+    0.0268
+   ]
+  }
+ }
+}

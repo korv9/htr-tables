@@ -26,9 +26,12 @@ The task: find every column line of tables in archive books that the system has 
 6. **M6b-P1 to P4: put the page together.** With the network frozen, whole hypotheses of one, two or three tables are compared. References come back, for the number of tables only. That gives 62% and 40%.
 7. **R0 to R3: rows, and so cells.** With annotated rows, 82% and 76% of the cells are right, 61% even on pages that are not whole. With automatic rows 45% and 37% get the right person and variable. Rows are now the weakest part ([0026](../experiments/0026-automatic-rows.md)).
 8. **R4: a network for rows.** The step that worked for columns did little here: 3 points more linked cells on one fold, and mostly the same mistakes as R3 ([0029](../experiments/0029-neural-rows.md)). Not adopted.
+9. **`fin`, `lion`, `ctc`: reading.** Three published readers met the cells, dates only. The best reads 64% right on annotated cells; the automatic chain delivers 52%. Now the reader is the largest cause of loss, and columns cost more than rows ([0033](../experiments/0033-reading-dates.md)).
 
-**Ideas that did not hold:** votes of references on lines (M6b+R), weaker augmentation, a second look in horizontal bands, a fixed rule for dividing tables, a network for rows, repairing the number of columns from similar pages. Each has a record. An earlier claim, that dividing tables better could give ten points of whole pages, was also wrong; it is about three ([0022](../experiments/0022-division-errors.md)).
+**Ideas that did not hold:** votes of references on lines (M6b+R), weaker augmentation, a second look in horizontal bands, a fixed rule for dividing tables, a network for rows, repairing the number of columns from similar pages, margins around cells, a vote of three readers. Each has a record. An earlier claim, that dividing tables better could give ten points of whole pages, was also wrong; it is about three ([0022](../experiments/0022-division-errors.md)).
 
 **What limits the result now:** table sides that annotators place differently, a narrow column at the fold that is sometimes annotated and sometimes not, single extra lines, and faint lines in hand-drawn books.
+
+**What limits the text:** a reader that loses digits of small stacked dates, and tables whose column numbers are off by one.
 
 **What has not been shown:** nothing is confirmed on the sealed test pages, every network was trained once, and all material comes from one collection.

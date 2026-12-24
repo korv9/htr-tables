@@ -29,6 +29,8 @@ Flag = Literal[
     "odd_height",  # far from the usual height of a row in the table
     "narrow_column",  # may be the fold of the book
     "no_rows_found",  # the table is one undivided row
+    "doubtful_text",  # the reader was less sure than asked for
+    "no_date",  # in a column of dates: the text is no possible day and month
 ]
 
 

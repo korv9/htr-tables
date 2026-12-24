@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 import pytest
 
-from htr_tables.cell_export import NAMESPACE, attach, page_xml, records
+from htr_tables.cell_export import NAMESPACE, attach, collect, page_xml, records
 from htr_tables.cell_metrics import grits, match_cells, overlaps, page_grits, paired
 from htr_tables.cell_study import as_cells, outcome, simulate, with_true_rows
 from htr_tables.cell_truth import row_lines, true_cells, unused
@@ -355,3 +355,28 @@ def test_every_simulated_error_differs_from_the_truth():
         assert o.grits < o.true + o.found - 1e-3, name
     with pytest.raises(ValueError, match="unknown error"):
         simulate("fire", truth, np.random.default_rng(1))
+
+
+def test_texts_come_back_to_their_cells_and_are_only_flagged():
+    source = cell_page()
+    document = Region(SimpleNamespace(width=SIZE[0], height=SIZE[1]))
+    attach(source, document, Region, list)
+    cells = [c for t in document.regions for c in t.regions]
+    everything = [document, *document.regions, *cells]
+    document.traverse = lambda: everything
+    for r in everything:
+        r.transcription = []
+    said = {0: ("28/8 74", 0.99), 1: ("41/8", 0.99), 2: ("1/2", 0.3)}
+    for k, (text, sure) in said.items():
+        cells[k].transcription = [SimpleNamespace(text=text, confidence=sure)]
+    page_ = collect(source, document, "reader 3", 0.5)
+    after = {page_.cell_id(c): c for c in page_.cells}
+    found = [after[cells[k].annotations["cell_id"]] for k in said]
+    assert [c.readings[-1].text for c in found] == ["28/8 74", "41/8", "1/2"]
+    assert ["no_date" in c.flags for c in found] == [False, True, False]
+    assert ["doubtful_text" in c.flags for c in found] == [False, False, True]
+    assert from_json(to_json(page_)) == page_
+    cells[3].annotations["cell_id"] = "p/t9/r0/c0"
+    cells[3].transcription = [SimpleNamespace(text="1/1", confidence=1.0)]
+    with pytest.raises(ValueError, match="does not have"):
+        collect(source, document, "reader 3")

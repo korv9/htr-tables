@@ -1,0 +1,598 @@
+{
+ "records": 467,
+ "pages": 60,
+ "ctc, A, HTRflow": {
+  "digits right": 0.22698072805139186,
+  "date right": 0.13347921225382933,
+  "digit error rate": 0.27484407484407486,
+  "empty": 4,
+  "letters": 10
+ },
+ "ctc, A, box": {
+  "digits right": 0.23554603854389722,
+  "date right": 0.1400437636761488,
+  "digit error rate": 0.27151767151767153,
+  "empty": 3,
+  "letters": 10
+ },
+ "ctc, A, box 10%": {
+  "digits right": 0.25481798715203424,
+  "date right": 0.15536105032822758,
+  "digit error rate": 0.29064449064449066,
+  "empty": 10,
+  "letters": 8
+ },
+ "ctc, A, box 20%": {
+  "digits right": 0.20556745182012848,
+  "date right": 0.13129102844638948,
+  "digit error rate": 0.3151767151767152,
+  "empty": 12,
+  "letters": 6,
+  "against box 10%": [
+   -0.04925053533190578,
+   -0.06928463631582557,
+   -0.028946575776791387
+  ]
+ },
+ "ctc, A, box 30%": {
+  "digits right": 0.1734475374732334,
+  "date right": 0.10065645514223195,
+  "digit error rate": 0.35841995841995844,
+  "empty": 13,
+  "letters": 9,
+  "against box 10%": [
+   -0.08137044967880086,
+   -0.10650938408670367,
+   -0.06270577804049061
+  ]
+ },
+ "ctc, A, adaptive": {
+  "digits right": 0.23126338329764454,
+  "date right": 0.12691466083150985,
+  "digit error rate": 0.2702702702702703,
+  "empty": 4,
+  "letters": 8,
+  "against box 10%": [
+   -0.023554603854389723,
+   -0.041832877694243945,
+   0.0
+  ]
+ },
+ "ctc, A, sides 10%": {
+  "digits right": 0.20985010706638116,
+  "date right": 0.11816192560175055,
+  "digit error rate": 0.3093555093555094,
+  "empty": 12,
+  "letters": 9,
+  "against box 10%": [
+   -0.044967880085653104,
+   -0.07309960606477027,
+   -0.022172641897660484
+  ]
+ },
+ "ctc, A, polygon 10%": {
+  "digits right": 0.2505353319057816,
+  "date right": 0.15098468271334792,
+  "digit error rate": 0.2943866943866944,
+  "empty": 11,
+  "letters": 9,
+  "against box 10%": [
+   -0.004282655246252677,
+   -0.01775147928994083,
+   0.004732048081091988
+  ]
+ },
+ "ctc, A, straight 10%": {
+  "digits right": 0.24839400428265523,
+  "date right": 0.14660831509846828,
+  "digit error rate": 0.28814968814968817,
+  "empty": 7,
+  "letters": 10,
+  "against box 10%": [
+   -0.006423982869379015,
+   -0.021220628623741224,
+   0.008696919761693478
+  ]
+ },
+ "ctc, A, grey": {
+  "digits right": 0.26124197002141325,
+  "date right": 0.16192560175054704,
+  "digit error rate": 0.2806652806652807,
+  "empty": 9,
+  "letters": 9,
+  "against box 10%": [
+   0.006423982869379015,
+   -0.012552301255230125,
+   0.030373979652194485
+  ]
+ },
+ "ctc, A, contrast": {
+  "digits right": 0.26124197002141325,
+  "date right": 0.175054704595186,
+  "digit error rate": 0.27692307692307694,
+  "empty": 7,
+  "letters": 9,
+  "against box 10%": [
+   0.006423982869379015,
+   -0.011407714193733631,
+   0.027709557794570364
+  ]
+ },
+ "ctc, A, paper removed": {
+  "digits right": 0.2633832976445396,
+  "date right": 0.16849015317286653,
+  "digit error rate": 0.29064449064449066,
+  "empty": 10,
+  "letters": 9,
+  "against box 10%": [
+   0.008565310492505354,
+   -0.008278231390454253,
+   0.0386754921795969
+  ]
+ },
+ "ctc, A, 48 px": {
+  "digits right": 0.22269807280513917,
+  "date right": 0.13129102844638948,
+  "digit error rate": 0.3047817047817048,
+  "empty": 15,
+  "letters": 11,
+  "against box 10%": [
+   -0.032119914346895075,
+   -0.04700854700854701,
+   -0.013558176820888702
+  ]
+ },
+ "ctc, A, 1536": {
+  "digits right": 0.26552462526766596,
+  "date right": 0.12691466083150985,
+  "digit error rate": 0.2681912681912682,
+  "empty": 2,
+  "letters": 10,
+  "against box 10%": [
+   0.010706638115631691,
+   -0.01141552511415525,
+   0.03880614053022558
+  ]
+ },
+ "ctc, D, HTRflow": {
+  "digits right": 0.25267665952890794,
+  "date right": 0.1487964989059081,
+  "digit error rate": 0.28191268191268193,
+  "empty": 14,
+  "letters": 9
+ },
+ "ctc, D, box": {
+  "digits right": 0.25910064239828695,
+  "date right": 0.15536105032822758,
+  "digit error rate": 0.28274428274428276,
+  "empty": 15,
+  "letters": 5
+ },
+ "ctc, D, box 10%": {
+  "digits right": 0.2569593147751606,
+  "date right": 0.15317286652078774,
+  "digit error rate": 0.2948024948024948,
+  "empty": 17,
+  "letters": 4
+ },
+ "ctc, D, box 20%": {
+  "digits right": 0.21413276231263384,
+  "date right": 0.12253829321663019,
+  "digit error rate": 0.320997920997921,
+  "empty": 18,
+  "letters": 6,
+  "against box 10%": [
+   -0.042826552462526764,
+   -0.06829344038782004,
+   -0.020219660685375083
+  ]
+ },
+ "ctc, D, box 30%": {
+  "digits right": 0.1670235546038544,
+  "date right": 0.08971553610503283,
+  "digit error rate": 0.3542619542619543,
+  "empty": 26,
+  "letters": 7,
+  "against box 10%": [
+   -0.08993576017130621,
+   -0.12111823112588575,
+   -0.06205228820793338
+  ]
+ },
+ "ctc, D, adaptive": {
+  "digits right": 0.24411134903640258,
+  "date right": 0.1487964989059081,
+  "digit error rate": 0.2914760914760915,
+  "empty": 16,
+  "letters": 2,
+  "against box 10%": [
+   -0.01284796573875803,
+   -0.028986463232763566,
+   0.006826132926990442
+  ]
+ },
+ "fin, A, HTRflow": {
+  "digits right": 0.5952890792291221,
+  "date right": 0.5645514223194749,
+  "digit error rate": 0.13762993762993764,
+  "empty": 8,
+  "letters": 8
+ },
+ "fin, A, box": {
+  "digits right": 0.5910064239828694,
+  "date right": 0.562363238512035,
+  "digit error rate": 0.14261954261954263,
+  "empty": 9,
+  "letters": 8
+ },
+ "fin, A, box 10%": {
+  "digits right": 0.5867237687366167,
+  "date right": 0.5579868708971554,
+  "digit error rate": 0.1525987525987526,
+  "empty": 13,
+  "letters": 5
+ },
+ "fin, A, box 20%": {
+  "digits right": 0.5546038543897216,
+  "date right": 0.5207877461706784,
+  "digit error rate": 0.16632016632016633,
+  "empty": 13,
+  "letters": 11,
+  "against box 10%": [
+   -0.032119914346895075,
+   -0.058823529411764705,
+   -0.0058997050147492625
+  ]
+ },
+ "fin, A, box 30%": {
+  "digits right": 0.4925053533190578,
+  "date right": 0.45951859956236324,
+  "digit error rate": 0.19625779625779627,
+  "empty": 16,
+  "letters": 10,
+  "against box 10%": [
+   -0.09421841541755889,
+   -0.1346153846153846,
+   -0.05924092666500375
+  ]
+ },
+ "fin, A, adaptive": {
+  "digits right": 0.5867237687366167,
+  "date right": 0.5536105032822757,
+  "digit error rate": 0.14261954261954263,
+  "empty": 11,
+  "letters": 8,
+  "against box 10%": [
+   0.0,
+   -0.02591856330738824,
+   0.024905191961842193
+  ]
+ },
+ "fin, A, polygon 10%": {
+  "digits right": 0.588865096359743,
+  "date right": 0.5557986870897156,
+  "digit error rate": 0.14677754677754679,
+  "empty": 12,
+  "letters": 7,
+  "against box 10%": [
+   0.0021413276231263384,
+   -0.015584560205941051,
+   0.017391304347826087
+  ]
+ },
+ "fin, A, half stretched": {
+  "digits right": 0.5802997858672377,
+  "date right": 0.5404814004376368,
+  "digit error rate": 0.15966735966735968,
+  "empty": 28,
+  "letters": 7,
+  "against box 10%": [
+   -0.006423982869379015,
+   -0.05185238552673711,
+   0.025564665777789986
+  ]
+ },
+ "fin, A, not stretched": {
+  "digits right": 0.5353319057815846,
+  "date right": 0.48577680525164113,
+  "digit error rate": 0.18461538461538463,
+  "empty": 40,
+  "letters": 9,
+  "against box 10%": [
+   -0.05139186295503212,
+   -0.1,
+   -0.017937219730941704
+  ]
+ },
+ "fin, A, paper removed": {
+  "digits right": 0.5717344753747323,
+  "date right": 0.5317286652078774,
+  "digit error rate": 0.1521829521829522,
+  "empty": 3,
+  "letters": 10,
+  "against box 10%": [
+   -0.014989293361884369,
+   -0.04411764705882353,
+   0.023529411764705882
+  ]
+ },
+ "fin, A, repeats": {
+  "digits right": 0.5867237687366167,
+  "date right": 0.5579868708971554,
+  "digit error rate": 0.15343035343035344,
+  "empty": 13,
+  "letters": 5,
+  "against box 10%": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "fin, D, HTRflow": {
+  "digits right": 0.5738758029978587,
+  "date right": 0.5448577680525164,
+  "digit error rate": 0.17214137214137215,
+  "empty": 22,
+  "letters": 8
+ },
+ "fin, D, box": {
+  "digits right": 0.5653104925053534,
+  "date right": 0.5361050328227571,
+  "digit error rate": 0.1812889812889813,
+  "empty": 26,
+  "letters": 8
+ },
+ "fin, D, box 10%": {
+  "digits right": 0.5717344753747323,
+  "date right": 0.5361050328227571,
+  "digit error rate": 0.1787941787941788,
+  "empty": 23,
+  "letters": 9
+ },
+ "fin, D, adaptive": {
+  "digits right": 0.569593147751606,
+  "date right": 0.5404814004376368,
+  "digit error rate": 0.17463617463617465,
+  "empty": 26,
+  "letters": 10,
+  "against box 10%": [
+   -0.0021413276231263384,
+   -0.033473303837761,
+   0.025896672377846125
+  ]
+ },
+ "lion, A, HTRflow": {
+  "digits right": 0.4689507494646681,
+  "date right": 0.3479212253829322,
+  "digit error rate": 0.19043659043659045,
+  "empty": 1,
+  "letters": 30
+ },
+ "lion, A, box": {
+  "digits right": 0.4625267665952891,
+  "date right": 0.3413566739606127,
+  "digit error rate": 0.1941787941787942,
+  "empty": 1,
+  "letters": 32
+ },
+ "lion, A, box 10%": {
+  "digits right": 0.4518201284796574,
+  "date right": 0.32603938730853393,
+  "digit error rate": 0.2024948024948025,
+  "empty": 1,
+  "letters": 36
+ },
+ "lion, A, box 20%": {
+  "digits right": 0.4025695931477516,
+  "date right": 0.2975929978118162,
+  "digit error rate": 0.2282744282744283,
+  "empty": 1,
+  "letters": 34,
+  "against box 10%": [
+   -0.04925053533190578,
+   -0.08777459379262485,
+   -0.02226337141332249
+  ]
+ },
+ "lion, A, box 30%": {
+  "digits right": 0.3340471092077088,
+  "date right": 0.2363238512035011,
+  "digit error rate": 0.26652806652806654,
+  "empty": 0,
+  "letters": 36,
+  "against box 10%": [
+   -0.11777301927194861,
+   -0.17981186029094703,
+   -0.07443199274917048
+  ]
+ },
+ "lion, A, adaptive": {
+  "digits right": 0.46466809421841543,
+  "date right": 0.3479212253829322,
+  "digit error rate": 0.18960498960498962,
+  "empty": 1,
+  "letters": 30,
+  "against box 10%": [
+   0.01284796573875803,
+   -0.024337632203755663,
+   0.041292771537365686
+  ]
+ },
+ "lion, A, sides 10%": {
+  "digits right": 0.42398286937901497,
+  "date right": 0.28665207877461707,
+  "digit error rate": 0.2103950103950104,
+  "empty": 1,
+  "letters": 41,
+  "against box 10%": [
+   -0.027837259100642397,
+   -0.05927860519131249,
+   -0.0036097836532218317
+  ]
+ },
+ "lion, A, polygon 10%": {
+  "digits right": 0.4625267665952891,
+  "date right": 0.3413566739606127,
+  "digit error rate": 0.2,
+  "empty": 1,
+  "letters": 35,
+  "against box 10%": [
+   0.010706638115631691,
+   -0.009174311926605505,
+   0.025281172124338735
+  ]
+ },
+ "lion, A, straight 10%": {
+  "digits right": 0.45610278372591007,
+  "date right": 0.33698030634573306,
+  "digit error rate": 0.19750519750519752,
+  "empty": 1,
+  "letters": 34,
+  "against box 10%": [
+   0.004282655246252677,
+   -0.013215859030837005,
+   0.01742987302984368
+  ]
+ },
+ "lion, A, half stretched": {
+  "digits right": 0.430406852248394,
+  "date right": 0.3150984682713348,
+  "digit error rate": 0.21704781704781706,
+  "empty": 1,
+  "letters": 43,
+  "against box 10%": [
+   -0.021413276231263382,
+   -0.09039586719294172,
+   0.022294536151954945
+  ]
+ },
+ "lion, A, not stretched": {
+  "digits right": 0.284796573875803,
+  "date right": 0.2210065645514223,
+  "digit error rate": 0.2997920997920998,
+  "empty": 5,
+  "letters": 57,
+  "against box 10%": [
+   -0.1670235546038544,
+   -0.2818219076005961,
+   -0.08768596142663308
+  ]
+ },
+ "lion, A, grey": {
+  "digits right": 0.45610278372591007,
+  "date right": 0.32603938730853393,
+  "digit error rate": 0.19792099792099793,
+  "empty": 1,
+  "letters": 33,
+  "against box 10%": [
+   0.004282655246252677,
+   -0.023026315789473683,
+   0.025390625
+  ]
+ },
+ "lion, A, contrast": {
+  "digits right": 0.44539614561027835,
+  "date right": 0.31291028446389496,
+  "digit error rate": 0.2103950103950104,
+  "empty": 1,
+  "letters": 39,
+  "against box 10%": [
+   -0.006423982869379015,
+   -0.03807106598984772,
+   0.015244160810252167
+  ]
+ },
+ "lion, A, paper removed": {
+  "digits right": 0.41755888650963596,
+  "date right": 0.3085339168490153,
+  "digit error rate": 0.21621621621621623,
+  "empty": 1,
+  "letters": 35,
+  "against box 10%": [
+   -0.034261241970021415,
+   -0.05450344679017665,
+   -0.01038961038961039
+  ]
+ },
+ "lion, A, 48 px": {
+  "digits right": 0.41755888650963596,
+  "date right": 0.29978118161925604,
+  "digit error rate": 0.2316008316008316,
+  "empty": 1,
+  "letters": 41,
+  "against box 10%": [
+   -0.034261241970021415,
+   -0.06060606060606061,
+   -0.012477301880820304
+  ]
+ },
+ "lion, A, beams": {
+  "digits right": 0.4689507494646681,
+  "date right": 0.3435448577680525,
+  "digit error rate": 0.1970893970893971,
+  "empty": 0,
+  "letters": 36,
+  "against box 10%": [
+   0.017130620985010708,
+   0.0025769891620407086,
+   0.034884445862088956
+  ]
+ },
+ "lion, D, HTRflow": {
+  "digits right": 0.4346895074946467,
+  "date right": 0.3304157549234136,
+  "digit error rate": 0.22910602910602912,
+  "empty": 11,
+  "letters": 28
+ },
+ "lion, D, box": {
+  "digits right": 0.43683083511777304,
+  "date right": 0.3304157549234136,
+  "digit error rate": 0.2261954261954262,
+  "empty": 13,
+  "letters": 27
+ },
+ "lion, D, box 10%": {
+  "digits right": 0.43897216274089934,
+  "date right": 0.33260393873085337,
+  "digit error rate": 0.23243243243243245,
+  "empty": 13,
+  "letters": 32
+ },
+ "lion, D, box 20%": {
+  "digits right": 0.4132762312633833,
+  "date right": 0.3150984682713348,
+  "digit error rate": 0.23492723492723494,
+  "empty": 12,
+  "letters": 27,
+  "against box 10%": [
+   -0.02569593147751606,
+   -0.05221980826935817,
+   0.01346991358278037
+  ]
+ },
+ "lion, D, box 30%": {
+  "digits right": 0.3490364025695932,
+  "date right": 0.2538293216630197,
+  "digit error rate": 0.26902286902286904,
+  "empty": 10,
+  "letters": 34,
+  "against box 10%": [
+   -0.08993576017130621,
+   -0.14919407616956595,
+   -0.0417575623758004
+  ]
+ },
+ "lion, D, adaptive": {
+  "digits right": 0.43897216274089934,
+  "date right": 0.3347921225382932,
+  "digit error rate": 0.22910602910602912,
+  "empty": 13,
+  "letters": 26,
+  "against box 10%": [
+   0.0,
+   -0.03418803418803419,
+   0.029891884986993675
+  ]
+ }
+}

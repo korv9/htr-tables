@@ -38,7 +38,14 @@ All methods share masks and output record. M0+ takes the outline from its lines;
 | [Rows R0 to R3](experiments/0026-automatic-rows.md) | Find rows inside each table of M6b-P4 and cross them with the columns to make cells ([ADR 0021](adr/0021-cells-from-crossed-lines.md)) | 1.5.5, built. R3 is the baseline, R2 the fallback |
 | [Rows R4](experiments/0029-neural-rows.md) | The network of M6 on single tables turned a quarter, and a chain of lines read from its maps | 1.5.6, pilot on one fold, not adopted |
 | [Check of the number of columns](experiments/0030-number-of-columns.md) | Five similar annotated pages vote on how many columns each table has. No form name is used | 1.5.6. The flag met its rule, the repair is rejected |
+| [Readers `fin`, `lion`, `ctc`](experiments/0033-reading-dates.md) | Published readers of handwriting on single cells. Not trained here | 1.5.7. `fin` is proposed for dates ([ADR 0023](adr/0023-reader-for-dates.md)) |
 | M7 | Segmentation with references as input ([design](experiments/m7-design.md)) | Proposed; needs separate approval |
+
+## From page to record
+
+![Whole chain](figures/read_whole.png)
+
+Text is measured on dates only. The last two steps are tried and not ready for use ([0034](experiments/0034-confidence-and-review.md), [HTRflow](htrflow-cells.md)).
 
 ## Which parts are unsupervised
 
@@ -60,6 +67,7 @@ All methods share masks and output record. M0+ takes the outline from its lines;
 | Rows R3, cell trust | **Yes** | Boosted trees fitted on annotated rows and cells |
 | Rows R4 | **Yes** | Trained on annotated rows, from weights made on photographs |
 | Check of the number of columns | **Yes** | Counts of annotated references |
+| Readers of handwriting | **Yes**, by their makers | Used as published. The combined confidence is fitted on 467 annotated cells |
 
 The pipeline as a whole is therefore **not** unsupervised. Setting U is the only one without annotated references, and even there thresholds are tuned with labels.
 
@@ -90,6 +98,9 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 | `row_maps`, `row_study`, `row_report`, `row_figures` | R4: crops, targets and chains without PyTorch; stages of the study; numbers; figures |
 | `forms` | Expected number of columns by votes, and the repair |
 | `text_audit` | Counts of the transcribed cells |
+| `dates`, `crops` | Comparison of dates; ways of cutting a cell. No model |
+| `readers`, `reading` | Pinned weights and the two kinds of reader; jobs that read cells, here or on Modal |
+| `reading_study`, `reading_results`, `reading_posthoc`, `reading_figures` | Manifest and links between annotated and found cells; frozen analyses; later questions; figures |
 | `cell_export` | JSON rows, PAGE 2019 and an optional [HTRflow step](htrflow-cells.md) |
 | `routing` | Inputs, routers and quality models of M3 |
 | `routing_study`, `routing_report`, `routing_views` | Nested evaluation; numbers and figures; local page pictures |

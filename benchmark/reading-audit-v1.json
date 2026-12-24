@@ -1,0 +1,361 @@
+{
+ "manifest": "9baf0e2b6cdc1cd846b8aa5974608f54603f5d7445aeb3cfa3abbc09666b350b",
+ "literal texts and places": "505d31ec07cd27d4ac8ce6f860b0fde4e3f64bd3e7693eea40e4f7f358bf5990",
+ "all": {
+  "cells": 9445,
+  "pages": 300,
+  "groups": 149,
+  "effective groups": 54.1,
+  "largest group": 607,
+  "material": {
+   "hand-drawn": 1730,
+   "printed": 7715
+  },
+  "formats": {
+   "dmY": 2200,
+   "dmy": 3988,
+   "dm": 2935,
+   "dm\"": 181,
+   "Y": 50,
+   "other": 91
+  },
+  "tasks": {
+   "text": 9445,
+   "digits": 9445,
+   "date": 9304,
+   "fully read": 9112,
+   "year of four digits": 2250
+  },
+  "with an unread digit": 333,
+  "with a letter": 1,
+  "impossible as day/month": 52,
+  "with a full stop": 1605,
+  "of several lines": 24,
+  "different after spacing and separators": 6220,
+  "seen once": 5303,
+  "same digits, other date": 1444,
+  "digits": {
+   "0": 3215,
+   "1": 13450,
+   "2": 6179,
+   "3": 2831,
+   "4": 2427,
+   "5": 2530,
+   "6": 2837,
+   "7": 3096,
+   "8": 4887,
+   "9": 3927,
+   "?": 350
+  },
+  "characters": {
+   "1": 13450,
+   "/": 9208,
+   " ": 6430,
+   "2": 6179,
+   "8": 4887,
+   "9": 3927,
+   "0": 3215,
+   "7": 3096,
+   "6": 2837,
+   "3": 2831,
+   "5": 2530,
+   "4": 2427,
+   ".": 1741,
+   "?": 350,
+   "\"": 181,
+   "-": 38,
+   "_": 15,
+   ":": 4,
+   "(": 1,
+   "b": 1
+  },
+  "length": {
+   "least": 2.0,
+   "5%": 4.0,
+   "median": 7.0,
+   "95%": 10.0,
+   "most": 21.0
+  },
+  "height px": {
+   "least": 23.0,
+   "5%": 36.0,
+   "median": 62.0,
+   "95%": 166.79999999999927,
+   "most": 2566.0
+  },
+  "century of years of four digits": {
+   "13": 1,
+   "14": 1,
+   "16": 1,
+   "17": 9,
+   "18": 1538,
+   "19": 647,
+   "29": 1,
+   "30": 1,
+   "34": 1
+  }
+ },
+ "development": {
+  "cells": 1920,
+  "pages": 60,
+  "groups": 27,
+  "effective groups": 11.0,
+  "largest group": 350,
+  "material": {
+   "hand-drawn": 427,
+   "printed": 1493
+  },
+  "formats": {
+   "dmY": 493,
+   "dmy": 864,
+   "dm": 494,
+   "dm\"": 28,
+   "Y": 22,
+   "other": 19
+  },
+  "tasks": {
+   "text": 1920,
+   "digits": 1920,
+   "date": 1879,
+   "year of four digits": 515,
+   "fully read": 1849
+  },
+  "with an unread digit": 71,
+  "with a letter": 0,
+  "impossible as day/month": 31,
+  "with a full stop": 255,
+  "of several lines": 2,
+  "different after spacing and separators": 1613,
+  "seen once": 1453,
+  "same digits, other date": 75,
+  "digits": {
+   "0": 707,
+   "1": 2768,
+   "2": 1166,
+   "3": 588,
+   "4": 533,
+   "5": 515,
+   "6": 581,
+   "7": 735,
+   "8": 1119,
+   "9": 786,
+   "?": 77
+  },
+  "characters": {
+   "1": 2768,
+   "/": 1875,
+   " ": 1422,
+   "2": 1166,
+   "8": 1119,
+   "9": 786,
+   "7": 735,
+   "0": 707,
+   "3": 588,
+   "6": 581,
+   "4": 533,
+   "5": 515,
+   ".": 256,
+   "?": 77,
+   "\"": 28,
+   "-": 5,
+   ":": 3
+  },
+  "length": {
+   "least": 3.0,
+   "5%": 4.0,
+   "median": 7.0,
+   "95%": 10.0,
+   "most": 15.0
+  },
+  "height px": {
+   "least": 23.0,
+   "5%": 34.0,
+   "median": 70.0,
+   "95%": 164.0,
+   "most": 265.0
+  },
+  "century of years of four digits": {
+   "13": 1,
+   "17": 4,
+   "18": 358,
+   "19": 129,
+   "29": 1
+  }
+ },
+ "evaluation": {
+  "cells": 4063,
+  "pages": 126,
+  "groups": 69,
+  "effective groups": 21.5,
+  "largest group": 607,
+  "material": {
+   "hand-drawn": 921,
+   "printed": 3142
+  },
+  "formats": {
+   "dmY": 906,
+   "dmy": 1271,
+   "dm": 1760,
+   "dm\"": 79,
+   "Y": 11,
+   "other": 36
+  },
+  "tasks": {
+   "text": 4063,
+   "digits": 4063,
+   "date": 4016,
+   "fully read": 3927,
+   "year of four digits": 917
+  },
+  "with an unread digit": 136,
+  "with a letter": 1,
+  "impossible as day/month": 14,
+  "with a full stop": 757,
+  "of several lines": 10,
+  "different after spacing and separators": 2476,
+  "seen once": 2058,
+  "same digits, other date": 527,
+  "digits": {
+   "0": 1323,
+   "1": 5812,
+   "2": 2580,
+   "3": 1144,
+   "4": 974,
+   "5": 1040,
+   "6": 1095,
+   "7": 1171,
+   "8": 1934,
+   "9": 1517,
+   "?": 141
+  },
+  "characters": {
+   "1": 5812,
+   "/": 3982,
+   "2": 2580,
+   " ": 2265,
+   "8": 1934,
+   "9": 1517,
+   "0": 1323,
+   "7": 1171,
+   "3": 1144,
+   "6": 1095,
+   "5": 1040,
+   "4": 974,
+   ".": 839,
+   "?": 141,
+   "\"": 79,
+   "-": 26,
+   "_": 15,
+   ":": 1,
+   "b": 1
+  },
+  "length": {
+   "least": 2.0,
+   "5%": 3.0,
+   "median": 7.0,
+   "95%": 10.0,
+   "most": 19.0
+  },
+  "height px": {
+   "least": 25.0,
+   "5%": 37.0,
+   "median": 69.0,
+   "95%": 153.0,
+   "most": 2079.0
+  },
+  "century of years of four digits": {
+   "14": 1,
+   "16": 1,
+   "17": 4,
+   "18": 675,
+   "19": 223,
+   "30": 1,
+   "34": 1
+  }
+ },
+ "reserve": {
+  "cells": 3462,
+  "pages": 114,
+  "groups": 53,
+  "effective groups": 22.0,
+  "largest group": 521,
+  "material": {
+   "hand-drawn": 382,
+   "printed": 3080
+  },
+  "formats": {
+   "dmY": 801,
+   "dmy": 1853,
+   "dm": 681,
+   "dm\"": 74,
+   "Y": 17,
+   "other": 36
+  },
+  "tasks": {
+   "text": 3462,
+   "digits": 3462,
+   "date": 3409,
+   "fully read": 3336,
+   "year of four digits": 818
+  },
+  "with an unread digit": 126,
+  "with a letter": 0,
+  "impossible as day/month": 7,
+  "with a full stop": 593,
+  "of several lines": 12,
+  "different after spacing and separators": 2844,
+  "seen once": 2516,
+  "same digits, other date": 271,
+  "digits": {
+   "0": 1185,
+   "1": 4870,
+   "2": 2433,
+   "3": 1099,
+   "4": 920,
+   "5": 975,
+   "6": 1161,
+   "7": 1190,
+   "8": 1834,
+   "9": 1624,
+   "?": 132
+  },
+  "characters": {
+   "1": 4870,
+   "/": 3351,
+   " ": 2743,
+   "2": 2433,
+   "8": 1834,
+   "9": 1624,
+   "7": 1190,
+   "0": 1185,
+   "6": 1161,
+   "3": 1099,
+   "5": 975,
+   "4": 920,
+   ".": 646,
+   "?": 132,
+   "\"": 74,
+   "-": 7,
+   "(": 1
+  },
+  "length": {
+   "least": 3.0,
+   "5%": 4.0,
+   "median": 7.0,
+   "95%": 10.0,
+   "most": 21.0
+  },
+  "height px": {
+   "least": 23.0,
+   "5%": 36.0,
+   "median": 52.0,
+   "95%": 195.0,
+   "most": 2566.0
+  },
+  "century of years of four digits": {
+   "17": 1,
+   "18": 505,
+   "19": 295
+  }
+ }
+}

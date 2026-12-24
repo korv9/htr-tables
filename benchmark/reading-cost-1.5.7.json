@@ -1,0 +1,122 @@
+{
+ "pilot": {
+  "NVIDIA L4, 23034 MiB: cut": {
+   "cells": 783,
+   "pages": 25,
+   "ms per cell": 4.74
+  },
+  "NVIDIA L4, 23034 MiB: ctc": {
+   "load s": 5.47,
+   "prepare ms per cell": 0.63,
+   "cells per s, batch 16": 39.9,
+   "GPU MiB, batch 16": 2311,
+   "cells per s, batch 64": 48.4,
+   "GPU MiB, batch 64": 9479,
+   "cells per s, batch 128": 48.5,
+   "GPU MiB, batch 128": 21769,
+   "$ per 1,000 cells, batch 64": 0.00614
+  },
+  "NVIDIA L4, 23034 MiB: ctc 320": {
+   "load s": 1.0,
+   "prepare ms per cell": 0.33,
+   "cells per s, batch 16": 210.4,
+   "GPU MiB, batch 16": 777,
+   "cells per s, batch 64": 221.4,
+   "GPU MiB, batch 64": 2313,
+   "cells per s, batch 128": 216.8,
+   "GPU MiB, batch 128": 4361,
+   "$ per 1,000 cells, batch 64": 0.00134
+  },
+  "NVIDIA L4, 23034 MiB: lion": {
+   "load s": 12.74,
+   "prepare ms per cell": 5.24,
+   "cells per s, batch 16": 35.0,
+   "GPU MiB, batch 16": 2077,
+   "cells per s, batch 64": 42.8,
+   "GPU MiB, batch 64": 4631,
+   "cells per s, batch 128": 43.4,
+   "GPU MiB, batch 128": 9275,
+   "$ per 1,000 cells, batch 64": 0.00695
+  },
+  "NVIDIA L4, 23034 MiB: fin repeats": {
+   "load s": 4.57,
+   "prepare ms per cell": 4.94,
+   "cells per s, batch 16": 36.5,
+   "GPU MiB, batch 16": 2173,
+   "cells per s, batch 64": 46.6,
+   "GPU MiB, batch 64": 5325,
+   "cells per s, batch 128": 45.9,
+   "GPU MiB, batch 128": 10813,
+   "$ per 1,000 cells, batch 64": 0.00638
+  },
+  "Tesla T4, 15360 MiB: cut": {
+   "cells": 783,
+   "pages": 25,
+   "ms per cell": 4.35
+  },
+  "Tesla T4, 15360 MiB: ctc": {
+   "load s": 5.16,
+   "prepare ms per cell": 0.58,
+   "cells per s, batch 16": 26.0,
+   "GPU MiB, batch 16": 2224,
+   "cells per s, batch 64": 25.9,
+   "GPU MiB, batch 64": 9392,
+   "cells per s, batch 128": 25.5,
+   "GPU MiB, batch 128": 13488,
+   "$ per 1,000 cells, batch 64": 0.00901
+  },
+  "Tesla T4, 15360 MiB: ctc 320": {
+   "load s": 0.89,
+   "prepare ms per cell": 0.31,
+   "cells per s, batch 16": 116.9,
+   "GPU MiB, batch 16": 688,
+   "cells per s, batch 64": 115.4,
+   "GPU MiB, batch 64": 2224,
+   "cells per s, batch 128": 112.1,
+   "GPU MiB, batch 128": 4272,
+   "$ per 1,000 cells, batch 64": 0.00202
+  },
+  "Tesla T4, 15360 MiB: lion": {
+   "load s": 9.42,
+   "prepare ms per cell": 4.15,
+   "cells per s, batch 16": 25.8,
+   "GPU MiB, batch 16": 1970,
+   "cells per s, batch 64": 27.8,
+   "GPU MiB, batch 64": 4524,
+   "cells per s, batch 128": 28.2,
+   "GPU MiB, batch 128": 9168,
+   "$ per 1,000 cells, batch 64": 0.0084
+  },
+  "Tesla T4, 15360 MiB: fin repeats": {
+   "load s": 6.38,
+   "prepare ms per cell": 4.35,
+   "cells per s, batch 16": 24.4,
+   "GPU MiB, batch 16": 2066,
+   "cells per s, batch 64": 28.9,
+   "GPU MiB, batch 64": 5218,
+   "cells per s, batch 128": 29.5,
+   "GPU MiB, batch 128": 10706,
+   "$ per 1,000 cells, batch 64": 0.00808
+  }
+ },
+ "formal": {
+  "ctc": {
+   "cells": 15996,
+   "upper cost $": 0.03943,
+   "$ per 1,000 cells, everything": 0.00246,
+   "cells per s": 196.0
+  },
+  "fin": {
+   "cells": 20473,
+   "upper cost $": 0.16832,
+   "$ per 1,000 cells, everything": 0.00822,
+   "cells per s": 40.8
+  },
+  "lion": {
+   "cells": 15996,
+   "upper cost $": 0.14426,
+   "$ per 1,000 cells, everything": 0.00902,
+   "cells per s": 37.4
+  }
+ }
+}

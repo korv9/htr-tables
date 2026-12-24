@@ -26,6 +26,8 @@ Costs count when results are level. An index of references, a GPU or foreign wei
 | 2026-12-24 | Cell trust rejected for skipping review | Frozen rule 4 failed | [0028](../experiments/0028-can-cells-be-trusted.md) |
 | 2026-12-24 | R4 does not replace R3; no five folds. Accepted by the owner | Three of five frozen rules failed: linked +3.2 points of 5, correct +3.4 of 10, 8% of the gap of 25% | [0029](../experiments/0029-neural-rows.md), [ADR 0022](../adr/0022-keep-r3-for-rows.md) |
 | 2026-12-24 | Repair of the number of columns rejected | +0.4 points of correct cells, 1 asked for | [0030](../experiments/0030-number-of-columns.md) |
+| 2026-12-24 | `fin` proposed as reader for dates. **Waits for the owner** | +15.3 points over `lion` [12.1, 18.6], +39.0 over `ctc` [35.3, 42.6] | [0033](../experiments/0033-reading-dates.md), [ADR 0023](../adr/0023-reader-for-dates.md) |
+| 2026-12-24 | Vote of three readers rejected | −2.0 points against `fin` [−2.7, −1.3] | [0034](../experiments/0034-confidence-and-review.md) |
 
 ## Lessons for the next rule
 

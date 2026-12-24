@@ -34,7 +34,7 @@ steps:
     dest: outputs/json
 ```
 
-HTRflow builds its list of steps on import. A small program must therefore call `register(htrflow.pipeline.steps)` before the pipeline is read. `TextRecognition` was not run: no weights were loaded.
+HTRflow builds its list of steps on import. A small program must therefore call `register(htrflow.pipeline.steps)` before the pipeline is read. `TextRecognition` has been run on real cells, see below.
 
 ## What survives
 
@@ -54,10 +54,35 @@ Checked by running it, with 15 cells of which 5 were sure enough to be read.
 
 **JSON is the only one of HTRflow's formats that keeps a table.** PAGE and ALTO turn cells into lines of text without a place in a grid.
 
+## Reading real cells
+
+Sprint 1.5.7, 2026-12-24: `python -m htr_tables.reading_study handover`, then `scripts/htrflow_reading.py` with the Python of HTRflow. Three development pages, 23 automatic cells (M6b-P4 and R3) that belong to transcribed dates, read by [Swedish Lion](models/cards/read-lion.md) with HTRflow's own `TextRecognition` on a processor. `cell_export.collect` takes the texts back to the `CellPage`.
+
+- All 23 cells came back with text, 3.8 s each. **19 texts equal those from Modal.** The other four differ because HTRflow works in whole pixels and the GPU ran in half precision. Largest difference in confidence: 0.17.
+- Each cell was found again by its `cell_id`, so table, row and column came through.
+
+| After reading | HTRflow JSON | HTRflow PAGE | HTRflow ALTO | Our PAGE 2019 | Our JSON rows |
+|---|---|---|---|---|---|
+| Document id | Yes | No | No | **No** | Yes |
+| Page id | Yes | Yes | Yes | Yes | Yes |
+| Table, row and column | Yes | **No** | **No** | Yes | Yes |
+| Exact polygon | Yes | No | No | No | Yes |
+| Text | Yes | Yes | Yes | Yes | Yes |
+| Confidence of the text | Yes | Yes | No | Yes | Yes |
+| Which reader | **No** | No | Yes | Yes | Yes |
+| Which structure model | Yes | No | No | Yes | Yes |
+| Flags of geometry | Yes | No | No | Yes | Yes |
+| Flags of the text | No | No | No | Yes | Yes |
+
+**What works:** place, text and confidence, end to end on real pages, through HTRflow's JSON or our own two formats. **What does not:** no format of HTRflow keeps both the place and the name of the reader. This is a proof of concept on 23 cells, not an integration.
+
 ## Traps
 
+- HTRflow looks up a model by its name on Hugging Face and fails on a folder. The script lays the files out as the hub's cache does and sets `HF_HUB_OFFLINE`.
+- `fin` was not run in HTRflow. It needs its picture size set, which was not tried.
+
 - A child polygon counts from the box of its parent. `attach` does this and rounds to whole pixels; the largest difference on the invented page was 0.49.
-- HTRflow masks everything outside a polygon before cutting. Writing that crosses a row line is then lost, and in this material writing often hangs below the line ([0026](experiments/0026-automatic-rows.md)). A margin must be added to the polygon, or crops be made here with `cells.cut`.
+- HTRflow masks everything outside a polygon before cutting. Writing that crosses a row line is then lost, and in this material writing often hangs below the line ([0026](experiments/0026-automatic-rows.md)). **A margin does not help:** on dates, HTRflow's way of cutting was as good as any, and wide margins harmed ([0032](experiments/0032-cutting-cells.md)).
 - Doubtful cells are made inactive. They stay in JSON, but JSON does not say that they were inactive. The confidence does.
 - Geometry cannot tell an empty cell from a full one. `cell_state` is `unknown` until something has read the cell.
 - A cell with several lines must be divided into lines before a line reader sees it.
@@ -65,4 +90,4 @@ Checked by running it, with 15 cells of which 5 were sure enough to be read.
 
 ## Not done
 
-Reading of text, runs in htrflow-batch (which refuses other exports than its own), Workbench or Rask, and any agreement with Riksarkivet about formats. The names of the fields follow a proposal in this workspace, not a standard.
+Reading of anything but dates, runs in htrflow-batch (which refuses other exports than its own), Workbench or Rask, and any agreement with Riksarkivet about formats. The names of the fields follow a proposal in this workspace, not a standard.

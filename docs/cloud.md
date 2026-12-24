@@ -32,11 +32,12 @@ Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.p
 | All use, earlier use included | $25 |
 | One experiment, resumed runs included | $2; more needs approval |
 | Sprint 1.5.3: `folds` and `mild` together | $6, approved for that sprint only |
+| Sprint 1.5.7: everything named `read-` together, weights included | $2 |
 | Part of the credit never used | $5 |
 | Safety factor on estimates | 2 |
 
 - **Before a run** the estimate is printed. It is the time of the same jobs here × price × 1.6. Without such a time, and always for a GPU, it is the most that the run can use. The ledger books twice the estimate, and never less than the most the run can use: every machine from start to the last timeout. If that passes a limit, nothing starts.
-- **After a run**, `download` frees what was not used and prints what remains. It keeps twice the price of all machines from the request to the end. A run that failed or was cancelled stays booked in full.
+- **After a run**, `download` frees what was not used and prints what remains. It keeps twice the price of all machines from the request to the end. Since 2026-12-24, by the owner's decision, this also holds for a run that failed or ran out of time, if the controller itself wrote the end. A cancelled run stays booked in full.
 - **What counts as used** is the ledger or Modal's own metering, whichever is higher. Metering is late and may move up and down for some minutes.
 - **The metering covers the whole Modal account.** Other projects of the owner count as used here. `modal billing report --start <date> --resolution h` shows each app by itself.
 - The ledger is `runs/cloud/ledger.json`, on this computer only. Do not delete it.
@@ -59,6 +60,8 @@ All start with `uv run python -m htr_tables.cloud`.
 | Send 20 training images to try the way | `upload finnish-images-pilot` |
 | Send all training and development images, 2.3 GB (done 2026-12-23) | `upload finnish-images` |
 | Send the approved pretrained weights | `weights` |
+| Let Modal fetch an approved reader, checked by hash | `weights fin`, `weights lion`, `weights ctc` |
+| Read cells | `start read-formal-fin --on modal-gpu --gpu L4 --detach` |
 | Estimate cost | `plan pages --on modal-cpu --workers 4` |
 | Run here | `start pages --workers 2` |
 | Run in the cloud and wait | `start pages --on modal-cpu` |

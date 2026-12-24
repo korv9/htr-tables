@@ -472,6 +472,18 @@ def test_settling_counts_machines_from_the_request(tmp_path: Path) -> None:
     assert found["upper cost $"] > 2 * found["calculated cost $"]
 
 
+def test_settling_replaces_the_latest_booking_only(tmp_path: Path) -> None:
+    confirm(tmp_path)
+    cloud.book("read-a", 0.2, 0.4, NONE, tmp_path)
+    cloud.settle("read-a", 0.05, tmp_path)
+    cloud.book("read-a", 0.2, 0.4, NONE, tmp_path)  # resumed
+    cloud.settle("read-a", 0.1, tmp_path)
+    cloud.settle("read-a", 0.0, tmp_path)  # nothing is booked, so nothing is freed
+    rows = jobs.read(tmp_path / "ledger.json")
+    assert [r["cap"] for r in rows] == pytest.approx([0.1, 0.2])
+    assert "cancelled" not in cloud.ENDED and "running" not in cloud.ENDED
+
+
 IMAGES = "finnish-images-pilot"
 
 

@@ -4,7 +4,7 @@ Robust reconstruction of historical tables from archival volumes that the system
 
 The project began with one question: can automatically retrieved reference documents improve column reconstruction? Many archive forms were printed centrally and used in hundreds of parishes. If the system can find annotated pages that use the same form, it can borrow their columns. The open question is whether that helps on volumes it has never seen, and whether it knows when not to.
 
-**Status:** measured on training pages from held-out volumes (Sprints 1.2 to 1.5.6). F1 is for column boundaries; *whole* is the share of pages with every column right.
+**Status:** measured on training pages from held-out volumes (Sprints 1.2 to 1.5.7). F1 is for column boundaries; *whole* is the share of pages with every column right.
 
 | Method | F1, printed / hand-drawn | Whole, printed / hand-drawn |
 |---|---|---|
@@ -27,7 +27,9 @@ Retrieval helps on printed forms and harms hand-drawn tables. A network trained 
 | [Dataset](docs/datasets/finnish-migration.md) | Rights, leakage and limits |
 | [Sprints](docs/sprints/README.md) | History and roadmap |
 
-**Cells.** Given true rows, 82% of the cells on printed pages and 76% on hand-drawn ones are right, and 61% on pages where some column is wrong. With rows found automatically, 45% and 37% end up with the right person and variable. That is not enough for use without review, and rows are the weak part ([0026](docs/experiments/0026-automatic-rows.md)). A network for rows helped little in a pilot on one fold: 47% and 41%, against 46% and 35% on the same pages ([0029](docs/experiments/0029-neural-rows.md)). No text has been read yet; a [plan](docs/experiments/handwriting-design.md) exists.
+**Cells.** Given true rows, 82% of the cells on printed pages and 76% on hand-drawn ones are right, and 61% on pages where some column is wrong. With rows found automatically, 45% and 37% end up with the right person and variable. That is not enough for use without review, and rows are the weak part ([0026](docs/experiments/0026-automatic-rows.md)). A network for rows helped little in a pilot on one fold: 47% and 41%, against 46% and 35% on the same pages ([0029](docs/experiments/0029-neural-rows.md)).
+
+**Text.** Three published readers were tried on 4,063 dates. The best, from the National Archives of Finland, gets every digit right in 64% of the annotated cells. Through the automatic chain 52% are right *and* belong to the right person and variable. The reader is now the largest cause of loss ([0033](docs/experiments/0033-reading-dates.md)), and hardly any record can skip review ([0034](docs/experiments/0034-confidence-and-review.md)).
 
 ![From page to cells](docs/figures/cells_steps_invented.png)
 

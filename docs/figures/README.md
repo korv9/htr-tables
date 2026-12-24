@@ -68,6 +68,17 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `rows_maps_invented.png` | `python -m htr_tables.row_figures` | R4 on an invented page: its map and the rows. Not a measured result |
 | `text_contents.png` | `python -m htr_tables.row_figures` | What the transcribed cells hold: training split, development split and three extra volumes |
 | `chain_planned.png` | `python -m htr_tables.row_figures` | Diagram from page to record. Part built, part planned |
+| `read_models.png` | `python -m htr_tables.reading_figures` | Three readers on annotated cells (oracle), and by what is written, evaluation folds 2 and 3 |
+| `read_formats.png` | `python -m htr_tables.reading_figures` | How the transcribed dates are written, by role |
+| `read_confusion.png` | `python -m htr_tables.reading_figures` | Digits written against digits read, annotated cells (oracle), evaluation folds 2 and 3 |
+| `read_places.png` | `python -m htr_tables.reading_figures` | Digits read right by what they stand for, evaluation folds 2 and 3 |
+| `read_crops_invented.png` | `python -m htr_tables.reading_figures` | Crops of an invented column. Not a measured result |
+| `read_degradation.png` | `python -m htr_tables.reading_figures` | Reading with annotated (oracle) and automatic rows and columns, evaluation folds 2 and 3 |
+| `read_kinds.png` | `python -m htr_tables.reading_figures` | Why records are lost, three readers, automatic chain, evaluation folds 2 and 3 |
+| `read_confidence.png` | `python -m htr_tables.reading_figures` | Confidence against accuracy, and accuracy against coverage, evaluation folds 2 and 3 |
+| `read_cost.png` | `python -m htr_tables.reading_figures` | Price against accuracy, evaluation folds 2 and 3 |
+| `read_overlap.png` | `python -m htr_tables.reading_figures` | Overlap of the cell against accuracy, evaluation folds 2 and 3 |
+| `read_whole.png` | `python -m htr_tables.reading_figures` | From page to record, with what each step gives, evaluation folds 2 and 3 |
 | `models_evolution.png` | `python -m htr_tables.model_docs write` | M0 to M6b-P4, five folds of the training split |
 | `models_f1_structure.png` | `python -m htr_tables.model_docs write` | F1 against whole pages |
 | `models_cost.png` | `python -m htr_tables.model_docs write` | Whole pages against estimated cost of use |

@@ -13,7 +13,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from htr_tables.cells import CellPage, ExtractedCell, from_json
+from htr_tables.cells import CellPage, ExtractedCell, Reading, from_json
+from htr_tables.dates import possible
 
 NAMESPACE = "http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15"
 CUSTOM = ("geometry_confidence", "flags", "geometry_origin", "structure_model")
@@ -37,6 +38,7 @@ def notes(page: CellPage, cell: ExtractedCell) -> dict[str, Any]:
     """What a region must carry so that its cell can be found again."""
     return {
         "cell_id": page.cell_id(cell),
+        "document_id": page.document_id,
         "table_index": cell.table,
         "row_index": cell.row,
         "col_index": cell.col,
@@ -124,6 +126,7 @@ def page_xml(page: CellPage) -> str:
                 text = ET.SubElement(inner, tag("TextEquiv"), index=str(n))
                 if r.confidence is not None:
                     text.set("conf", str(r.confidence))
+                text.set("comments", r.source)
                 ET.SubElement(text, tag("Unicode")).text = r.text
     return ET.tostring(root, encoding="unicode", xml_declaration=True)
 
@@ -141,6 +144,38 @@ def records(page: CellPage, run_id: str, image_sha256: str = "") -> Iterator[dic
             "readings": [dataclasses.asdict(r) for r in cell.readings],
             "registered": [dataclasses.asdict(r) for r in cell.registered],
         }
+
+
+def collect(page: CellPage, document: Any, source: str,  # noqa: ANN401
+            least: float = 0.0) -> CellPage:  # fmt: skip
+    """The page with what HTRflow read, found again by `cell_id`. Texts are not changed.
+
+    A reading below `least` is flagged `doubtful_text`, one that is no possible date of the kind
+    `day/month year` is flagged `no_date`, so this is for columns of dates. A
+    flag asks for review and never alters a text.
+    """
+    found = {}
+    for region in document.traverse():
+        name = region.annotations.get("cell_id") if hasattr(region, "annotations") else None
+        if name and region.transcription:
+            best = region.transcription[0]
+            sure = None if best.confidence is None else float(best.confidence)
+            found[name] = Reading(best.text, "predicted", source, sure)
+    unknown = set(found) - {page.cell_id(c) for c in page.cells}
+    if unknown:
+        raise ValueError(f"{len(unknown)} readings belong to cells that this page does not have")
+    cells = []
+    for c in page.cells:
+        r = found.get(page.cell_id(c))
+        if r is not None:
+            flags = set(c.flags)
+            if r.confidence is not None and r.confidence < least:
+                flags.add("doubtful_text")
+            if possible(r.text) is not True:
+                flags.add("no_date")
+            c = dataclasses.replace(c, readings=(*c.readings, r), flags=tuple(sorted(flags)))
+        cells.append(c)
+    return dataclasses.replace(page, cells=tuple(cells))
 
 
 def register(steps: Any) -> None:  # noqa: ANN401

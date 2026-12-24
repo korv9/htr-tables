@@ -45,7 +45,13 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0029: a network for rows](0029-neural-rows.md) | Done, `exploratory`, **one fold, one seed. Three of five rules failed.** Linked cells +3.2 points over R3 [0.5, 5.7], 8% of the distance to annotated rows. R3 stays |
 | [0030: number of columns](0030-number-of-columns.md) | Done, `exploratory`. Similar pages can **flag** printed pages with a wrong number of columns (62% right). The **repair is rejected** |
 | [0031: audit of cell scores](0031-audit-of-cell-scores.md) | Done, audit. The 53.1 points and the 207,765 cells of 1.5.5 hold |
-| [Reading of cells](handwriting-design.md) | Proposal: the same text from annotated and automatic crops. Nothing run |
+| [Reading of cells](handwriting-design.md) | Proposal of 1.5.6. Done for dates in 0033 |
+| [Extension 1.5.7](extension-1.5.7.md) | **Frozen** before the evaluation folds were read. Exploratory; does not change protocol v1 |
+| [0032: cutting cells](0032-cutting-cells.md) | Done, `development`. White outside the polygon and no margin, as HTRflow does, is as good as anything for large readers. Margins from 20% harm |
+| [0033: reading dates](0033-reading-dates.md) | Done, `exploratory`. `fin` reads 64.1% of the dates right on annotated cells and delivers 51.8% through the automatic chain. The reader causes 55% of the losses, and columns cost more than rows |
+| [0034: confidence and review](0034-confidence-and-review.md) | Done, `exploratory`. **Two rules failed:** hardly any record can skip review at 95% right, and a vote of three is worse than the best reader |
+| [Adapting a reader to dates](date-adaptation-design.md) | Proposal with an annotation study. Nothing trained |
+| [A digit classifier against general readers](specialised-reader-design.md) | Feasibility. Nothing run |
 | [Swedish validation](swedish-validation-design.md) | Proposal. Nothing run |
 | [Annotation study](annotation-efficiency-design.md) | Proposal. Nothing run |
 | [Design of M7](m7-design.md) | Proposal: references as input channels, with protection against wrong ones. Nothing built |
@@ -53,7 +59,7 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [Summary of M3](summary-m3.md) | Performance, limits and kinds of errors, for planning. Counts are `post-hoc` |
 | [M3 proposal](m3-proposal.md) | Carried out in Sprint 1.5, with the changes in the extension |
 
-Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json`, `results-1.5.1.json`, `results-1.5.2.json`, `results-1.5.3.json`, `results-1.5.4.json`, `results-1.5.5.json` and `results-1.5.6.json`; counts of transcribed cells in `text-1.5.6.json`. Models side by side: [docs/models](../models/README.md). `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
+Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json`, `results-1.5.1.json`, `results-1.5.2.json`, `results-1.5.3.json`, `results-1.5.4.json`, `results-1.5.5.json` and `results-1.5.6.json`; counts of transcribed cells in `text-1.5.6.json`. Reading, Sprint 1.5.7: `reading-1.5.7.json` and the other `reading-*` files. Models side by side: [docs/models](../models/README.md). `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
 
 ## What a label can claim
 
@@ -93,6 +99,7 @@ Records 0001 to 0009 are left as written. Reproduction does not make them confir
 | 2026-12-23 | Extension 1.5.5 | **Two repairs of the scoring code after the freeze:** pages without scored cells stopped the program, and the overlap of very thin cells was computed wrongly by OpenCV (4 of 424,741 pairs). All scores were computed again. No method or rule changed ([0025](0025-cells-with-annotated-rows.md#record)) |
 | 2026-12-24 | Extension 1.5.5 | **Post-hoc measures added after the results:** crops with a margin (0026) and trust at an overlap of 0.50 (0028). Marked as such; the frozen rules are judged without them |
 | 2026-12-24 | Extension 1.5.6 | **Code changed after the freeze, not the method:** the maps of R4 are read a few at a time, since both networks at once took more memory than the computer had; a missing import. Added after the result was seen: what right places or right counts would give, shared mistakes and crops with a margin. Marked `post-hoc`; no rule uses them ([0029](0029-neural-rows.md#record)) |
+| 2026-12-24 | Extension 1.5.7 | **Code changed after the first hash, no rule:** a repair in `reading_results.py` before any score, and the export for HTRflow in `reading_study.py`. The results of `fin` were seen before the other two had read; recipes were frozen. Development used 467 of 1,920 cells to save money. Tables that are wholly off, R4 judged by reading, years, sure errors and the second try with `lion` are `post-hoc` ([0033](0033-reading-dates.md#record)) |
 
 ## Scorings of the development split
 

@@ -1,4 +1,4 @@
-"""The three functions that run on Modal. The only module that imports `modal` when loaded.
+"""The functions that run on Modal. The only module that imports `modal` when loaded.
 
 `control` lives in the cloud and starts `work` for each job, so nothing depends on the computer
 that asked for the run. There is no web endpoint and no schedule: an idle app costs nothing.
@@ -32,7 +32,7 @@ image = (
 )
 neural_image = (  # apart, since PyTorch is some gigabytes that only the GPU needs
     modal.Image.debian_slim("3.12")
-    .uv_sync(extra_options="--no-dev --extra neural")
+    .uv_sync(extra_options="--no-dev --extra neural --extra reading")
     .env({**CONTAINER, "OMP_NUM_THREADS": "2", "HTR_MODELS": "/models",
           "CUBLAS_WORKSPACE_CONFIG": ":4096:8"})
     .add_local_python_source("htr_tables")
@@ -95,6 +95,18 @@ def work(name: str, batch: list[dict], last_start: float) -> int:
               gpu="T4", max_containers=1, scaledown_window=5)  # fmt: skip
 def work_gpu(name: str, batch: list[dict], last_start: float) -> int:
     return _work(name, batch, "modal-gpu", last_start)
+
+
+@app.function(volumes={"/weights": modal.Volume.from_name(VOLUMES["models"], version=2)},
+              env={"HTR_MODELS": "/weights"}, cpu=(1, 1), memory=(1024, 1024), timeout=600,
+              max_containers=1, scaledown_window=5)  # fmt: skip
+def fetch_weights(name: str) -> int:
+    """An approved reader, straight from its publisher. Files are checked against known hashes."""
+    from htr_tables import readers
+
+    count = readers.fetch(name)
+    modal.Volume.from_name(VOLUMES["models"], version=2).commit()
+    return count
 
 
 @app.function(volumes={str(ROOT): experiments}, cpu=(0.125, 0.5), memory=(256, 512),

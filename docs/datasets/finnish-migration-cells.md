@@ -70,6 +70,8 @@ Added 2026-12-24 for Sprint 1.5.6. Annotated training tables of at least three r
 - Pages without any visible row line were not counted: there is no annotation for that.
 - Invented pictures: `docs/figures/rows_maps_invented.png`. Pictures of real pages stay in ignored folders.
 
+Cells with text are counted in [finnish-migration-text.md](finnish-migration-text.md#the-dates-audited-for-reading).
+
 ## Can cells be rebuilt?
 
 Yes. Crossing a straight line per annotated row and per annotated column gives back 99.8% of the cells at an overlap of 0.75 ([0025](../experiments/0025-cells-with-annotated-rows.md)).

@@ -1,6 +1,6 @@
 # Models for Reading Handwriting
 
-Read for Sprint 1.5.6 on 2026-12-24 from the model cards on Hugging Face. **No weights were downloaded and nothing was run.** All error rates are the makers' own, on their own data. They cannot be set beside each other or expected on our cells.
+Read for Sprint 1.5.6 on 2026-12-24 from the model cards on Hugging Face. No weights were downloaded for this note. Rows 1, 2 and 4 were run in Sprint 1.5.7: [results](../experiments/0033-reading-dates.md). All error rates are the makers' own, on their own data. They cannot be set beside each other or expected on our cells.
 
 ## Short answer
 

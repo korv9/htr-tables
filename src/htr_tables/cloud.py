@@ -6,7 +6,7 @@ budget     metered, booked and remaining dollars
 storage    volumes and what they hold; `--create` makes the missing ones
 list       write the lists of permitted images, with the hash of every file
 upload     send an allowlisted dataset; files that are there already are skipped
-weights    send the approved pretrained weights
+weights    send the approved pretrained weights; with the name of a reader, fetch it there
 verify     read a dataset back and compare every hash
 plan       show what an experiment would use and cost at most
 deploy     put the code on Modal (needs confirmed spending protection, as does `start`)
@@ -51,6 +51,11 @@ PROJECT_LIMIT = 25.00  # in all, earlier use included
 EXPERIMENT_LIMIT = 2.00  # for one experiment without a new approval
 # Approved by the owner on 2026-12-23 for Sprint 1.5.3: these experiments share one limit.
 SPRINT_LIMIT, SPRINT = 6.00, ("folds", "mild")
+# Sprint 1.5.7: everything that reads handwriting shares the $2 that the owner set on 2026-12-24.
+READ_LIMIT, READ = 2.00, ("read",)
+# The controller wrote its last state itself, so the end of the run is known. Approved by the owner
+# on 2026-12-24; before, only a finished run freed what it had not used.
+ENDED = ("finished", "failed", "out of time")
 RESERVE = 5.00  # of the credit, never used
 SAFETY = 2.0  # times the estimate
 METERED = 1.6  # metered cost over cost calculated from our clocks (experiment 0013)
@@ -92,6 +97,12 @@ NEURAL: dict[str, dict[str, Any]] = {
     "rows-overfit": {"workers": 1, "cores": 2.0, "memory": 6144, "timeout": 300, "deadline": 60},
     "rows-pilot": {"workers": 2, "cores": 2.0, "memory": 16384, "timeout": 1000, "deadline": 60},
     "try": {"workers": 1, "timeout": 600},
+}
+# Reading, Sprint 1.5.7. `reading_study` says what is read; a name is `read-<what>-<reader>`.
+READING: dict[str, dict[str, Any]] = {
+    "speed": {"timeout": 300, "deadline": 30, "memory": 12288},
+    "develop": {"timeout": 100, "deadline": 330, "memory": 12288},
+    "formal": {"timeout": 120, "deadline": 510, "memory": 12288},
 }
 
 
@@ -395,6 +406,8 @@ def limit_of(what: str) -> tuple[float, tuple[str, ...]]:
     """The limit for an experiment, and the starts of the names that share it."""
     if what.split("-")[0] in SPRINT:
         return SPRINT_LIMIT, tuple(f"{n}-" for n in SPRINT)
+    if what.split("-")[0] in READ:
+        return READ_LIMIT, tuple(f"{n}-" for n in READ)
     # A changed program gives a new id, so the id alone would let a retry start a new $2.
     return EXPERIMENT_LIMIT, (re.sub(r"-modal-(cpu|gpu)-[0-9a-f]{8}$", "-modal-", what),)
 
@@ -421,12 +434,16 @@ def book(what: str, guess: float, cap: float, use: Use, here: Path = HERE) -> fl
 
 
 def settle(what: str, cost: float, here: Path = HERE) -> None:
-    """A finished run frees what it did not use. Twice its upper cost stays booked.
+    """A run that has ended frees what it did not use. Twice its upper cost stays booked.
 
-    Runs that failed or were cancelled stay booked in full, because their use is not known.
+    Only the latest booking is replaced, so a run that is resumed keeps the cost of both parts.
+    Cancelled runs stay booked in full, because their use is not known.
     """
     with ledger(here) as rows:
-        rows[:] = [r for r in rows if r["what"] != what]
+        booked = [k for k, r in enumerate(rows) if r["what"] == what and r["status"] == "booked"]
+        if not booked:
+            return
+        del rows[booked[-1]]
         now = time.strftime("%Y-%m-%dT%H:%M:%S")
         rows.append({"what": what, "upper cost": cost, "cap": SAFETY * cost, "status": "settled",
                      "at": now})  # fmt: skip
@@ -499,11 +516,18 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
         from htr_tables.neural import plan_of
 
         plan = Plan(name, backend, (plan_of(name, backend == "modal-gpu"),), **NEURAL[name])
+    elif name.startswith("read-"):
+        from htr_tables.reading_study import plan_of as plan_reading
+
+        what = dict(READING[name.split("-")[1]])
+        if name.startswith("read-formal-ctc"):  # five times as fast as the others
+            what["deadline"] = 120
+        plan = Plan(name, backend, (plan_reading(name),), workers=1, cores=2.0, **what)
     else:
         others = "smoke, pages, routers, faults, training, images, m3"
         raise SystemExit(f"experiments: {others}, {', '.join(NEURAL)}")
     if backend == "modal-gpu":
-        if name not in (
+        if not name.startswith("read-") and name not in (
             "smoke",
             "training",
             "overfit",
@@ -597,8 +621,9 @@ def start(plan: Plan, detach: bool) -> Path:
 
 def fetch(name: str) -> int:
     count, folder = download(name), folder_of(name)
-    if (folder / "jobs").exists() and read(folder / "state.json")["state"] == "finished":
-        settle(name, measure(folder)["upper cost $"])
+    state = folder / "state.json"
+    if state.exists() and read(state)["state"] in ENDED and (folder / "call.json").exists():
+        settle(name, upper_cost(folder))
     print(budget(metered()))
     return count
 
@@ -675,6 +700,17 @@ def containers(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     }
 
 
+def upper_cost(folder: Path, rates: Mapping[str, float] = RATES) -> float:
+    """As if every machine had been there from the request to the end. Our clocks miss the start of
+    a machine, which is most of the bill for a short run on a GPU."""
+    plan, asked = jobs.load_plan(folder, to_run=False), read(folder / "call.json")["asked"]
+    seen = read(folder / "state.json")["seen"]
+    if seen < asked:
+        raise ValueError(f"{folder.name}: the state is older than the request; download again")
+    control = 0.5 * rates["cpu_hour_cost"] + 0.5 * rates["mem_gib_hour_cost"]
+    return round((seen - asked + IDLE) * (plan.workers * hourly(plan, rates) + control) / 3600, 5)
+
+
 def measure(folder: Path, rates: Mapping[str, float] = RATES) -> dict[str, Any]:
     """Speed from the stored results. Cost is worked out from time, not read from a bill."""
     plan = jobs.load_plan(folder, to_run=False)
@@ -702,10 +738,7 @@ def measure(folder: Path, rates: Mapping[str, float] = RATES) -> dict[str, Any]:
         control = 0.5 * rates["cpu_hour_cost"] + 0.5 * rates["mem_gib_hour_cost"]
         cost = alive * hour + (state["seen"] - state["started"]) * control
         report["calculated cost $"] = round(cost / 3600, 5)
-        # As if every machine had been there all the time. Our clocks miss the start of a machine,
-        # which is most of the bill for a short run on a GPU.
-        whole = state["seen"] - asked + IDLE
-        report["upper cost $"] = round(whole * (plan.workers * hour + control) / 3600, 5)
+        report["upper cost $"] = upper_cost(folder, rates)
     return report
 
 
@@ -778,6 +811,9 @@ def main() -> None:
             storage(a.create)
         case "upload":
             print(json.dumps(upload(one, ModalStore("data"))))
+        case "weights" if one:  # a reader: Modal fetches it itself
+            book(f"read-weights-{one}", 0.02, 0.02, metered())
+            print(f"{_modal().Function.from_name(APP, 'fetch_weights').remote(one)} files")
         case "weights":
             for file, known in WEIGHTS.items():
                 if jobs.file_hash(Path("models") / file) != known:

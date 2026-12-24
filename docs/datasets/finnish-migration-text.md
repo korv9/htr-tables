@@ -74,6 +74,31 @@ Three volumes, 1875 to 1887. By column in the ruled parts, without headings:
 - The parish belongs to source group `pielavesi`, in outer fold 3. Networks of fold 3 have not seen it. The volumes themselves are in no split.
 - The files are said to come from Transkribus. How they were checked is not stated.
 
+## The dates, audited for reading
+
+Sprint 1.5.7, 2026-12-24. All 9,445 training cells, `benchmark/reading-audit-v1.json` by `python -m htr_tables.reading_study audit`; one line per cell, without text, in `benchmark/reading-v1.csv`.
+
+| Written as | Cells | | Property | Cells |
+|---|---:|---|---|---:|
+| Day, month, year of two digits | 3,988 | | Can be compared as text and as digits | 9,445 |
+| Day and month | 2,935 | | Can be compared as a date | 9,304 |
+| Day, month, year of four digits | 2,200 | | Fully read, no `?` | 9,112 |
+| Day, month and ditto mark | 181 | | With a year of four digits | 2,250 |
+| Year alone | 50 | | Impossible as day and month | 52 |
+| Other | 91 | | Of several lines | 24 |
+
+![Forms](../figures/read_formats.png)
+
+- **Literal text.** The guidelines ask for what is written. Yet the layout is not kept: a day above a month becomes `28/8`. So a slash in the text is often a line on the page.
+- `?` stands for one unreadable sign (333 cells). Full stops are kept in 1,605 cells and left out in others that look alike.
+- 5,303 texts occur once. 1 is 28% of all digits, 4 and 5 are 5% each.
+- 1,444 cells share their digits with another date, such as `1/11` and `11/1`. Hence dates are scored by parts as well.
+- Years such as 1489, 2981 and 3034 are slips by the annotators. They were left as they are.
+- Material: 7,715 cells on printed forms, 1,730 in hand-drawn tables. **What is written is always handwriting.**
+- How often two annotators agree is unknown; the pages that would tell are sealed.
+
+Roles by source group: development 1,920, evaluation 4,063, reserve 3,462 ([extension 1.5.7](../experiments/extension-1.5.7.md)).
+
 ## Bias
 
 - Only 495 columns in 410 tables have text in the training split, almost always one date column per table. Which pages were chosen, and how, is not stated.

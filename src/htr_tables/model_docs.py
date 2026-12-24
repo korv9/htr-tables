@@ -228,6 +228,32 @@ def table_of_trust() -> str:
     return "\n".join(lines)
 
 
+TEXT = {"fin": ("read-fin", "TrOCR of the National Archives of Finland", "**Proposed reader**"),
+        "lion": ("read-lion", "TrOCR of Riksarkivet, letter by letter", "Not chosen"),
+        "ctc": ("read-ctc", "PP-OCRv6 medium, a small CTC model", "Not chosen")}  # fmt: skip
+
+
+def table_of_readers(folder: str = "cards/") -> str:
+    """Readers on the evaluation folds. Annotated cells and the automatic chain stand apart."""
+    found, cost = (json.loads(Path(f"benchmark/reading-{n}.json").read_text("utf-8"))
+                   for n in ("1.5.7", "cost-1.5.7"))  # fmt: skip
+
+    def share(v: list[float]) -> str:
+        return f"{100 * v[0]:.1f}% [{100 * v[1]:.1f}, {100 * v[2]:.1f}]"
+
+    lines = ["| Reader | Idea | Digits right, annotated cells (`oracle`) | Date right, "
+             "same cells | Digit error rate, same cells | Delivered, automatic chain | "
+             "$ per 1,000 cells, L4 | Status |", "|---|---|---|---|---|---|---:|---|"]  # fmt: skip
+    for name, (card, idea, status) in TEXT.items():
+        one, chain = found["recognition"][name], found["segmentation"][name]["D"]
+        price = cost["formal"][name]["$ per 1,000 cells, everything"]
+        cells = [f"[{name}]({folder}{card}.md)", idea, share(one["digits, interval"]),
+                 f"{100 * one['date']:.1f}%", f"{100 * one['DER']:.1f}%",
+                 share(chain["delivered, of all"]), f"{price:.4f}", status]  # fmt: skip
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def pilot(name: str) -> dict[str, Any]:
     result: dict[str, Any] = read("1.5.2")["means on fold 3"][name]
     return result
@@ -257,7 +283,8 @@ def results_of(card: str) -> str:
 def parts() -> dict[Path, dict[str, str]]:
     result = {
         DOCS / "model-registry.md": {"registry": registry(), "rows": table_of_rows(),
-                                     "rows-pilot": table_of_row_pilot()},
+                                     "rows-pilot": table_of_row_pilot(),
+                                     "readers": table_of_readers()},
         DOCS / "model-comparison.md": {"methods": table_of_methods(), "errors": table_of_errors(),
                                        "costs": table_of_costs()},
     }  # fmt: skip
@@ -266,6 +293,8 @@ def parts() -> dict[Path, dict[str, str]]:
     for card in dict.fromkeys(r.card for r in ROWS):
         result[DOCS / "cards" / f"{card}.md"] = {"results": table_of_rows(card)}
     result[DOCS / "cards" / "rows-r4.md"] = {"results": table_of_row_pilot("rows-r4")}
+    for card, _, _ in TEXT.values():
+        result[DOCS / "cards" / f"{card}.md"] = {"results": table_of_readers("")}
     result[DOCS / "cards" / "cell-trust.md"] = {"results": table_of_trust()}
     return result
 
@@ -284,7 +313,7 @@ def stale() -> list[str]:
         text = path.read_text("utf-8")
         for name, body in blocks.items():
             if filled(text, name, body) != text:
-                errors.append(f"{path.as_posix()}: '{name}' differs from benchmark/results-*.json")
+                errors.append(f"{path.as_posix()}: '{name}' differs from benchmark/")
     return errors
 
 

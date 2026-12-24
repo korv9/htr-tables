@@ -1,6 +1,8 @@
 # Design: from Cells to Text
 
-**Status:** proposal, 2026-12-24. **Nothing has been run and no weights downloaded.** Needs the owner's approval of models, budget and a frozen extension.
+**Status:** done for dates in [0033](0033-reading-dates.md), under the rules of [extension 1.5.7](extension-1.5.7.md); names and places remain. The text below is the proposal as written.
+
+**As proposed:** 2026-12-24. **Nothing has been run and no weights downloaded.** Needs the owner's approval of models, budget and a frozen extension.
 
 ## Question
 

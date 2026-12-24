@@ -32,6 +32,11 @@ Status after Sprint 1.5.5. Success rules are those written before each test and 
 | N13 | A network finds rows clearly better than R3 | **Not supported** by the pilot: +3.2 points of linked cells [0.5, 5.7], 5 asked for; one fold, one seed | [0029](../experiments/0029-neural-rows.md) |
 | N14 | Checking the number of columns against a known form repairs shifted variables | **Refuted** as a repair, +0.4 points [0.0, 0.8], 1 asked for. **Supported** as a flag on printed pages: 62% of flagged pages are wrong, 28% of all | [0030](../experiments/0030-number-of-columns.md) |
 | N15 | Much of what is left in rows is choice of the annotator, not error of the method | **Open.** R3 and R4 share three quarters of their extra lines | Idea from 0029 (`post-hoc`) |
-| N16 | Poor crops cost more text than the reader does | **Open** | [Design](../experiments/handwriting-design.md) |
+| N16 | Poor crops cost more text than the reader does | **Refuted** for dates: the reader causes 55% of the losses, crops 21%, wrong places 16% | [0033](../experiments/0033-reading-dates.md) |
+| N17 | Rows cost more delivered text than columns do | **Refuted** for dates: rows −3.4 points, columns −8.3 | 0033 |
+| N18 | Overlap tells whether the crop spoils the reading | **Supported,** AUROC 0.757, 0.70 asked for. The limit of 0.75 is too strict | 0033 |
+| N19 | Sure readings can skip review | **Refuted:** at most 3% of the records at 95% right, 20% asked for | [0034](../experiments/0034-confidence-and-review.md) |
+| N20 | Three readers together beat the best one | **Refuted** for a vote, −2.0 points [−2.7, −1.3]. A better way to choose could give up to 8 | 0034 |
+| N21 | Adapting `fin` to dates gives at least 5 points | **Open** | [Design](../experiments/date-adaptation-design.md) |
 
-N7 and N8 need their success rules frozen before they are tested. N15 and N16 have none yet. The rules for N13 and N14 were frozen in [extension 1.5.6](../experiments/extension-1.5.6.md). The rules for N10 to N12 were frozen in [extension 1.5.5](../experiments/extension-1.5.5.md), those for N5, N6 and N9 in [extension 1.5.4](../experiments/extension-1.5.4.md); it asked for 1 point.
+N7 and N8 need their success rules frozen before they are tested. N15 and N21 have none yet. N16 and N17 were questions without a rule; the rules for N18 to N20 were frozen in [extension 1.5.7](../experiments/extension-1.5.7.md). The rules for N13 and N14 were frozen in [extension 1.5.6](../experiments/extension-1.5.6.md). The rules for N10 to N12 were frozen in [extension 1.5.5](../experiments/extension-1.5.5.md), those for N5, N6 and N9 in [extension 1.5.4](../experiments/extension-1.5.4.md); it asked for 1 point.

@@ -45,6 +45,24 @@ Outer fold 3, columns of M6b-P4, printed / hand-drawn ([0029](../experiments/002
 
 Right places would add 21 points of linked cells to R4, right counts 13 (`oracle`, `post-hoc`). Three quarters of the extra lines are made by both methods.
 
+## Errors in text
+
+`fin` on automatic cells, 4,063 dates of folds 2 and 3, each record once ([0033](../experiments/0033-reading-dates.md)). A failure is the crop's only if the same reader was right on the annotated cell.
+
+| Error | Of all records | Can it be seen without annotation? |
+|---|---:|---|
+| **Reader loses digits** | 12.1% | Partly: too short to be a date |
+| **Reader gives wrong digits** | 9.6% | Seldom |
+| **Crop cuts the writing** | 8.6% | Seldom |
+| **Right text, wrong variable** | 6.7% | **No.** Comes in whole tables |
+| **No cell** | 3.2% | No |
+| **Nothing read** | 2.8% | Yes, by rule. The confidence is high |
+| **More digits than written** | 2.1% | Partly |
+| **Annotation doubtful** | 1.0% | – |
+| **Right text, wrong person** | 0.9% | **No** |
+| **Crop holds other cells or differs otherwise** | 1.2% | Seldom |
+| **Date of the neighbour** | 0.1% | No |
+
 ## Rules for counting
 
 - Count pages for errors of division and lines for errors of place. Say which.

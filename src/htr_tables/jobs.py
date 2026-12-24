@@ -376,6 +376,18 @@ def segment_rows(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     return neural.segment_rows(args, seed)
 
 
+def read_cells(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables import reading
+
+    return reading.read_cells(args, seed)
+
+
+def read_speed(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables import reading
+
+    return reading.read_speed(args, seed)
+
+
 @dataclass(frozen=True)
 class Task:
     run: Callable[[Mapping[str, Any], int], dict[str, Any]]
@@ -393,6 +405,8 @@ TASKS = {
     "segment": Task(segment, frozenset({"finnish-annotations", "finnish-images"})),
     "prepare-tables": Task(prepare_tables, frozenset({"finnish-annotations", "finnish-images"})),
     "segment-rows": Task(segment_rows, frozenset({"finnish-annotations", "finnish-images"})),
+    "read-cells": Task(read_cells, frozenset({"finnish-images"})),
+    "read-speed": Task(read_speed, frozenset({"finnish-images"})),
     "router": Task(router, frozenset({"finnish-features"})),
     "study": Task(study, frozenset({"finnish-annotations", "finnish-images"})),
 }

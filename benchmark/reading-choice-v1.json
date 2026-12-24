@@ -1,0 +1,38 @@
+{
+ "ctc": {
+  "variant": "320",
+  "recipe": {
+   "shape": "box",
+   "margin": 0.1,
+   "side": 0.0,
+   "adaptive": false,
+   "fit": "stretch",
+   "tone": "colour",
+   "height": 0
+  }
+ },
+ "fin": {
+  "variant": "",
+  "recipe": {
+   "shape": "mask",
+   "margin": 0.0,
+   "side": 0.0,
+   "adaptive": false,
+   "fit": "stretch",
+   "tone": "colour",
+   "height": 0
+  }
+ },
+ "lion": {
+  "variant": "",
+  "recipe": {
+   "shape": "mask",
+   "margin": 0.0,
+   "side": 0.0,
+   "adaptive": false,
+   "fit": "stretch",
+   "tone": "colour",
+   "height": 0
+  }
+ }
+}

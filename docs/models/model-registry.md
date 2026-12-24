@@ -59,4 +59,18 @@ A check of the number of columns against similar pages was tried too ([0030](../
 
 [Cell trust](cards/cell-trust.md) judges how sure each cell is. **Rejected** for skipping review: no cell is safe enough by the frozen rule.
 
+## Readers of handwriting
+
+Published models, **not trained by us**. Dates only: 4,063 cells of evaluation folds 2 and 3. The first two scores use annotated cells and say what the reader can do; *delivered* is the automatic chain with the right person and variable ([0033](../experiments/0033-reading-dates.md)).
+
+<!-- generated: readers -->
+| Reader | Idea | Digits right, annotated cells (`oracle`) | Date right, same cells | Digit error rate, same cells | Delivered, automatic chain | $ per 1,000 cells, L4 | Status |
+|---|---|---|---|---|---|---:|---|
+| [fin](cards/read-fin.md) | TrOCR of the National Archives of Finland | 64.1% [58.0, 68.8] | 60.7% | 14.1% | 51.8% [45.0, 57.2] | 0.0082 | **Proposed reader** |
+| [lion](cards/read-lion.md) | TrOCR of Riksarkivet, letter by letter | 48.8% [42.7, 54.4] | 40.0% | 19.2% | 39.0% [32.9, 44.4] | 0.0090 | Not chosen |
+| [ctc](cards/read-ctc.md) | PP-OCRv6 medium, a small CTC model | 25.1% [19.3, 30.0] | 20.4% | 28.4% | 21.9% [16.6, 26.5] | 0.0025 | Not chosen |
+<!-- end -->
+
+Whether the makers trained on these pages is unknown.
+
 Planned, not built: M7, references as input to the network ([design](../experiments/m7-design.md)). It gets a card when it exists.

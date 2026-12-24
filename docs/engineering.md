@@ -60,6 +60,7 @@ Write output to a log and keep the exit code. Do not pipe a check into `tail` or
 | `src/htr_tables/bootstrap.py` | `year_metrics.py` in the same repository, adapted: draw counts instead of indices, equal group weights, one-sided limit, verdicts | As above |
 | `rulings.py`, `baselines.py` | Idea of ruling masks and fitted lines from `ledger_table.py` in the same repository; code written anew. No third-party code; techniques are cited in [methods considered](research/localisation-methods.md) | Own work |
 | Volume names and form notes in `catalogue.py`, `splits.py` | Written for the exploratory Sprint 0.2 of this project | Own work |
+| `readers.py` | Loading by `transformers` and `onnxruntime`. Preparation for the CTC model written anew after its published settings; no code copied | Own work |
 
 Approved for later, not copied yet: calibration and selective prediction. Check history and third-party notices again when copying. Code, data and text from others cannot be relicensed here.
 
