@@ -111,3 +111,13 @@ Whether the makers trained on these pages is unknown.
 The three networks for years of the earlier project (`ardis-m0` to `ardis-m2`) were not taken over. What they showed: [previous research](../research/previous-research.md). They have nothing to do with M0 to M2.
 
 Planned, not built: M7, references as input to the network ([design](../experiments/m7-design.md)). It gets a card when it exists.
+
+## Words, not dates
+
+Names, places and occupations in 695 Finnish development cells of 38 volumes, letters wrong: `fin` 11.1%, `lion` 13.9%, `tab` 14.4%, `ctc` 33.3% ([0046](../experiments/0046-names-occupations-places.md)). `fin` is also nearest to a reading by eye of names in the Swedish ward ledger, with 14.7% ([0048](../experiments/0048-names-in-the-ward-ledger.md)).
+
+## Text to codes
+
+| Model | Idea | Result | Status |
+|---|---|---|---|
+| [OccCANINE](cards/occ-canine.md) | Published model, letter by letter, title to HISCO code | 79.7% [70.1, 86.9] of Swedish strikes on correct text, 76.4% with one letter in ten wrong | Suggestion beside the text |

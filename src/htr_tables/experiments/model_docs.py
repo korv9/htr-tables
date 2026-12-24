@@ -328,6 +328,21 @@ def table_of_tuned(folder: str = "cards/") -> str:
     return "\n".join(lines)
 
 
+def table_of_codes() -> str:
+    """Strikes with the right HISCO code, on correct and on spoiled titles."""
+    found = json.loads(Path("benchmark/occupations-v1.json").read_text("utf-8"))
+    rows = [("correct text", {d: found["correct text"]["flat"][d[0]]
+                              for d in ("5 digits", "1 digit")})]  # fmt: skip
+    rows += [
+        (f"{100 * float(k):g}% (simulated)", v) for k, v in found["simulated"]["as read"].items()
+    ]
+    lines = ["| Letters wrong | 5 digits right | 1 digit right |", "|---|---|---|"]
+    for name, row in rows:
+        cells = ["{:.1f}% [{:.1f}, {:.1f}]".format(*row[d]) for d in ("5 digits", "1 digit")]
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def pilot(name: str) -> dict[str, Any]:
     result: dict[str, Any] = read("1.5.2")["means on fold 3"][name]
     return result
@@ -381,6 +396,7 @@ def parts() -> dict[Path, dict[str, str]]:
         }
     result[DOCS / "cards" / "read-fin-dates.md"] = {"results": table_of_tuned("")}
     result[DOCS / "cards" / "cell-trust.md"] = {"results": table_of_trust()}
+    result[DOCS / "cards" / "occ-canine.md"] = {"results": table_of_codes()}
     result[DOCS / "cards" / "ledger-v3.md"] = {"results": table_of_ledger()}
     return result
 

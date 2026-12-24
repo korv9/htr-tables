@@ -1,6 +1,6 @@
 # From Scan to Structured Record: Research Report
 
-State on 2026-12-24, after Sprint 1.6's preparation. Everything here is exploratory: measured on training and evaluation cells by rules frozen beforehand, not confirmed on the sealed test pages. Each number links to its experiment.
+State on 2026-12-24, after Sprints 1.5.17 to 1.5.21. Everything here is exploratory: measured on training and evaluation cells by rules frozen beforehand, not confirmed on the sealed test pages. Each number links to its experiment.
 
 ## In short
 
@@ -9,7 +9,8 @@ State on 2026-12-24, after Sprint 1.6's preparation. Everything here is explorat
 3. **Training** on 4,063 Finnish dates helps Finnish dates and ruins Swedish ones. **The mean of the trained and the published weights helps one and does not harm the other:** 72% and 88%.
 4. **Annotation:** a few hundred cells chosen at random give most of the gain that was found. No clever choice did better.
 5. **Review:** where two readers disagree, look first. No answer is shown to be safe unseen.
-6. **Swedish ledger:** dates of birth of 15 folios go from scan to traceable records inside HTRflow. **Nothing in them is verified by people,** and the networks trained on Finnish pages do not find the cells of this form well enough by themselves.
+6. **Words:** the same reader gets 11% of the letters wrong in names, places and occupations. A list of known words mends closed columns by 12 to 24 points and does nothing for names. **HISCO codes bear one wrong letter in ten.**
+7. **Swedish ledger:** dates of birth of 15 folios go from scan to traceable records inside HTRflow. **Nothing in them is verified by people,** and the networks trained on Finnish pages do not find the cells of this form well enough by themselves.
 
 ## Where the gains came from
 
@@ -40,20 +41,36 @@ Whole dates right, in points, each step against the one before. Finnish: cells o
 | 9 | Does the chain work on Rotemansarkivet? | It runs, with rules made for the form. Its accuracy is unknown ([0041](../experiments/0041-the-chain-on-a-swedish-ledger.md)) |
 | 10 | Does it fit HTRflow without changing it? | Yes, as two added steps. Only its JSON keeps rows and columns ([cells in HTRflow](../htrflow-cells.md)) |
 
+## Names, occupations and search
+
+| | Question | Answer |
+|---|---|---|
+| 11 | Special reader or general one? | General. `fin` 11.1% of the letters wrong, `lion` 13.9%, the reader for table cells 14.4% ([0046](../experiments/0046-names-occupations-places.md)). Adapted to the very task it wins, and loses elsewhere |
+| 12 | How well are Swedish names read? | Accuracy unknown. In the ledger 80 of 101 words agree with one reading by eye, nearly all rows struck through ([0048](../experiments/0048-names-in-the-ward-ledger.md)) |
+| 13 | Occupations? | Finnish: 63% of the cells, 87% with a list. Ledger: 14 of 27 words |
+| 14 | Can they be coded? | Nearly: 79.7% of Swedish strikes at five digits, 91.8% at one, on correct text ([0047](../experiments/0047-occupations-to-codes.md)) |
+| 15 | What do reading errors do to that? | Little up to one letter in ten, −3 points; −16 at one in five. The clean wrong word is worse than the garbled one |
+| 16 | Is word spotting of use? | Its task yes, its pictures no. Searching misread text finds the word 95 times in 100, and 17 readings by a person settle 112 of 113 cells of occupations ([0049](../experiments/0049-finding-the-same-word.md)) |
+
+Earlier research beside ours: [six works](earlier-text-research.md), [methods compared](methods-compared.md).
+
 ## What did not work
 
 - Retrieved forms on hand-drawn tables, learned judgement of single lines, a second look in bands, a network for rows (Sprints 1.3 to 1.5.6, [hypotheses](hypotheses.md)).
 - Fields read one by one, removal of printed lines, tighter cuts, a vote of three readers.
 - Clusters of cells, for review and for choosing what to annotate.
 - Distance and picture measures as extra alarms beside confidence and a second reader.
-- Training the whole network: lost when the machine was moved, not repeated because of the budget rule.
+- Training the whole network, by itself: 80% of Finnish dates, but 58% of Swedish ones with the guide and 15% without ([0039](../experiments/0039-learning-from-finnish-dates.md#addendum-2026-12-24-the-arm-whole-trained-again)).
+- A published reader made for table cells: worse than a general one on other books ([0046](../experiments/0046-names-occupations-places.md)).
+- Word lists for names, and in front of the occupation coder when the right word is missing.
+- Search by likeness of pictures: always behind search in the text ([0049](../experiments/0049-finding-the-same-word.md)).
 
 ## Bottlenecks now
 
 1. **No Swedish page has a truth made by people.** Without it no Swedish accuracy of the chain can be stated.
 2. **Rows and columns.** Of Finnish dates, 52% arrive right with the right person and column, against 64% on annotated cells, before the later gains in reading ([0033](../experiments/0033-reading-dates.md)). A new form needs its own rules or some annotated pages.
 3. **Small, stacked digits** in the Finnish books, and scans of 100 dots per inch in the ledger.
-4. **Only dates** have been measured. Names, places and occupations are unknown.
+4. **Names in the ledger** rest on 36 rows and one reader of the truth, who is no expert ([0048](../experiments/0048-names-in-the-ward-ledger.md)). A page for blind reading is ready.
 
 ## Ready for use?
 

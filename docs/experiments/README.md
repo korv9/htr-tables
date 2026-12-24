@@ -60,6 +60,11 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0042: which cells to annotate](0042-which-cells-to-annotate.md) | Done, `exploratory`, [rules frozen first](extension-1.5.13.md), cut short. No way of choosing beats chance |
 | [0043: which dates to check first](0043-which-dates-to-check.md) | Done, `exploratory`, [rules frozen first](extension-1.5.15.md). A second reader is the best alarm; single cells before whole pages |
 | [0044: rehearsal of the final test](0044-rehearsal-of-the-final-test.md) | Done, `validation`, development pages only, by [protocol v2](protocol-v2.md) (`PROPOSED`). M6b-P4 57% whole pages, M3 32%. The test set stays sealed |
+| [0045: weights on the way](0045-weights-on-the-way.md) | Done, `exploratory`, [rules frozen first](extension-1.5.17.md). @@0045@@ |
+| [0046: names, occupations and places in tables](0046-names-occupations-places.md) | Done, `exploratory`, [rules frozen first](extension-1.5.18.md). `fin` best, 11.1% of the letters wrong. Lists mend closed columns and never names |
+| [0047: occupations to codes](0047-occupations-to-codes.md) | Done, `exploratory`, [rules frozen first](extension-1.5.19.md). OccCANINE bears one wrong letter in ten; 79.7% on correct text, just under the limit |
+| [0048: names in the ward ledger](0048-names-in-the-ward-ledger.md) | Done, `exploratory`, [rules frozen first](extension-1.5.20.md). 80 of 101 words in names agree with one reading by eye, 14 of 27 in occupations |
+| [0049: one reading, many cells](0049-finding-the-same-word.md) | Done, `exploratory`, [rules frozen first](extension-1.5.21.md). Search in the reader's text beats pictures. 17 readings settle 112 of 113 occupations |
 | [Fine-tuning a reader on dates](fine-tuning-design.md) | Proposal after 0035, with rules for gain, forgetting and annotation. Nothing trained |
 | [Adapting a reader to dates](date-adaptation-design.md) | Proposal with an annotation study. Nothing trained |
 | [A digit classifier against general readers](specialised-reader-design.md) | Feasibility. Nothing run |
@@ -117,6 +122,9 @@ Records 0001 to 0009 are left as written. Reproduction does not make them confir
 | 2026-12-24 | Extension 1.5.11 | **One of two strategies lost:** Modal moved the machine in the fourth epoch and the time had run out. No weights, no result. Another try would book more than $2 ([0039](0039-learning-from-finnish-dates.md)) |
 | 2026-12-24 | Extension 1.5.13 | **16 of 29 sets trained:** a run with old code was refused after its cost had been booked. Rule 1 is judged on the mean of 5 and 10% instead of four shares ([0042](0042-which-cells-to-annotate.md#deviations)) |
 | 2026-12-24 | Extension 1.5.15 | **A wrong link mended after the hash,** no rule changed. A limit set on development cells was added after the results and is marked so ([0043](0043-which-dates-to-check.md)) |
+| 2026-12-24 | Extension 1.5.11 | **The lost arm trained again** by the owner's leave, same settings, now saved after each epoch ([0039](0039-learning-from-finnish-dates.md#addendum-2026-12-24-the-arm-whole-trained-again)) |
+| 2026-12-24 | Extension 1.5.17 | **Amended before any reserve cell was read:** the arm `whole` is mixed too. Two runs of the sweep ended without a result, for lack of memory; the mixing was rewritten and tested equal |
+| 2026-12-24 | Extension 1.5.18 | **`lion` read twice:** a limit of 32 tokens cut off its long texts. No list for villages, found in one volume only. Distances to list words computed faster, tested equal ([0046](0046-names-occupations-places.md#deviations-and-limits)) |
 
 ## Scorings of the development split
 
@@ -130,6 +138,7 @@ Records 0001 to 0009 are left as written. Reproduction does not make them confir
 | 2026-12-23 | M3 of Sprint 1.5, once, after the method was fixed | No |
 | 2026-12-23 | M4c of Sprint 1.5.1, once, after the method was fixed | No |
 | 2026-12-24 | M6b-P2 and M6b-P4, mean of five networks, once ([0044](0044-rehearsal-of-the-final-test.md)). The older methods gave the same answers again | No |
+| 2026-12-24 | Not a method for columns: four readers on 695 annotated text cells of the development pages ([0046](0046-names-occupations-places.md)) | No |
 
 ## Openings of the test split
 

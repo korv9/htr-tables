@@ -103,6 +103,12 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `models_f1_structure.png` | `python -m htr_tables.experiments.model_docs write` | F1 against whole pages |
 | `models_cost.png` | `python -m htr_tables.experiments.model_docs write` | Whole pages against estimated cost of use |
 | `ledger_anatomy.jpg` | `python -m htr_tables.experiments.ledger_figures` | A real folio of ledger 07393 and its four panels. CC BY, credit in the picture |
+| `ledger_text.jpg` | `python -m htr_tables.experiments.text_figures ledger` | First 14 rows with writing, in an order drawn by hash, of column 1 in ledger 07393: one reading by eye and three readers. CC BY, credit in the picture. Unverified |
+| `text_readers.png` | `python -m htr_tables.experiments.text_figures readers` | Words in Finnish cells: letters wrong of four readers, and what a list of known words does |
+| `spotting.png` | `python -m htr_tables.experiments.text_figures search` | Finding the same word again by string, reading and picture; one reading by a person given to many cells |
+| `occupations.png` | `python -m htr_tables.experiments.text_figures codes` | HISCO codes right against simulated errors in the titles |
+| `blending.png` | `python -m htr_tables.experiments.blending figures` | Dates and running text by share of the trained weights, known cells and 31 new volumes |
+| `blending_examples.png` | `python -m htr_tables.experiments.blending figures` | Cells of DARE (CC BY 4.0) from the new volumes, read by the published and the half-way weights |
 | `ledger_cells.jpg` | `python -m htr_tables.experiments.ledger_figures` | Part of the same folio, with cells found by ledger-v3. CC BY, credit in the picture. Nothing read or checked |
 | `ledger_versions.png` | `python -m htr_tables.experiments.ledger_figures` | Errors of v1 to v3 of the ledger reader, from the earlier project. Development results |
 | `ardis_years.png` | `python -m htr_tables.experiments.ledger_figures` | Years read right by three networks of the earlier project, on ARDIS |

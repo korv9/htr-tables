@@ -14,7 +14,7 @@
 - **Hyperparameters:** None chosen here. It takes the cuts of `fin`.
 - **Preprocessing and postprocessing:** The cell is stretched to 384 × 384. The text is never corrected.
 - **Evaluation methodology:** [Extension 1.5.10.2](../../experiments/extension-1.5.10.2.md).
-- **Quantitative results:** Worse than `fin` nearly everywhere.
+- **Quantitative results:** Worse than `fin` nearly everywhere. Words in Finnish cells: 14.4% of the letters wrong against 11.1%; better only on marital status ([0046](../../experiments/0046-names-occupations-places.md)). Names in the Swedish ledger: 24.9% against 14.7% ([0048](../../experiments/0048-names-in-the-ward-ledger.md)).
 
 <!-- generated: results -->
 | Reader | Swedish, as published | Swedish, guided | Finnish, as published | Finnish, guided |
@@ -27,7 +27,7 @@
 - **Statistical uncertainty:** 95% intervals from 10,000 draws of volumes.
 - **Baseline comparisons:** On development cells as published: 58.0% against 71.8% of `fin` on Swedish dates, 53.6% against 56.5% on Finnish ones.
 - **Ablations:** Guided, development: 74.4% and 63.0%. Nine ways in [0037](../../experiments/0037-dates-written-by-the-calendar.md).
-- **Failure analysis:** Weak on dates of death with month words.
+- **Failure analysis:** Weak on dates of death with month words. Turns Swedish words into Finnish ones.
 - **Known limitations:** Its makers warn that it may not generalise. That holds here.
 - **Generalization evidence:** Poor on Swedish cells.
 - **Training and inference cost:** Reading: 54 cells per second on an L4, 28 to 33 guided.
