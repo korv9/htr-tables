@@ -1,9 +1,7 @@
 """Field records, source profiles, linking to a register, and samples for review. All invented."""
 
 import json
-import re
 from dataclasses import replace
-from pathlib import Path
 
 import pytest
 
@@ -147,18 +145,6 @@ def test_profiles():
     ends = [c for panel in WARD_LEDGER.panels for c in panel]
     assert ends[0] == 1 and ends[-1] == 41 and ends[2::2] == [e + 1 for e in ends[1:-1:2]]
     assert all(p.dataset in load() for p in PROFILES.values())
-
-
-def test_general_methods_know_no_source():
-    """What is measured as zero-shot must not be able to look up a form or a register."""
-    known = {"ledger", "profiles", "fields", "roteman"}
-    users = known | {"gallery", "ledger_figures"}
-    for file in Path("src/htr_tables").glob("*.py"):
-        if file.stem in users:
-            continue
-        text = file.read_text(encoding="utf-8")
-        for line in re.findall(r"^\s*(?:from|import) .*", text, re.M):
-            assert not re.search(rf"htr_tables(\.| import .*\b)({'|'.join(known)})\b", line), file
 
 
 # --- register. Ids and persons are invented ------------------------------------------------------

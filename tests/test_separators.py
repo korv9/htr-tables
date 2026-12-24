@@ -85,6 +85,7 @@ def drawn(rows: np.ndarray) -> np.ndarray:
     return page
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("way", ["distort", "mild"])
 def test_targets_follow_the_page_when_it_is_distorted(way: str) -> None:
     torch = pytest.importorskip("torch")
@@ -129,6 +130,7 @@ def test_a_small_network_learns_and_goes_on_after_a_stop(monkeypatch) -> None:
         assert torch.equal(a, b)
 
 
+@pytest.mark.slow
 def test_both_networks_keep_the_size_of_the_page() -> None:
     torch = pytest.importorskip("torch")
     from htr_tables import segmenter

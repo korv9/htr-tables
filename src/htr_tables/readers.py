@@ -20,7 +20,7 @@ from typing import Any
 import cv2
 import numpy as np
 
-from htr_tables.jobs import file_hash
+from htr_tables.files import file_hash
 
 LONGEST = 32  # tokens; the longest date in the training split has 14 characters
 

@@ -8,6 +8,16 @@ The methods are developed and measured on Finnish migration records. The Swedish
 
 *Source: Stockholms stadsarkiv, Rotemansarkivet, via Stockholmskällan (post 8502), CC BY. Scaled, labels added.*
 
+**Problem.** Archives hold millions of pages of ruled tables filled in by hand. A reader of handwriting gives text; it does not say *who* the text is about or *which column* it stands in.
+
+**Solution tried.** Find columns, tables and rows first, cut the cells, read them with published readers, and keep for every value its place in the picture, its confidence and its origin.
+
+**Result so far.** A small network draws all columns right on 62% of printed and 40% of hand-drawn pages. 52% of the dates end up read correctly *and* with the right person and column. People must still check every record.
+
+**Next question.** Do readers of dates hold up across collections, from Finnish registers to Swedish ones ([order](docs/sprints/ROADMAP.md#order-from-2026-12-24))?
+
+[Try it](#try-it-without-data) · [Findings](#findings-so-far) · [Limits](#limits) · [Architecture](docs/architecture.md) · [Models](docs/models/README.md) · [Datasets](docs/datasets/registry.md) · [Experiments](docs/experiments/README.md) · [Sprints](docs/sprints/README.md)
+
 **This is research, not a product.** All results are from cross-validation on training pages; the official test pages have never been viewed or evaluated, only checked as files. No result has been confirmed by anyone else. The project is independent: it is not made, commissioned or endorsed by Riksarkivet, Stockholms stadsarkiv, SwedPop or any other institution.
 
 ## Findings so far
@@ -47,12 +57,6 @@ Retrieval helps on printed forms and harms hand-drawn tables. A network trained 
 
 More: [data gaps](docs/research/data-gaps.md).
 
-## Objectives
-
-The project began with one question: can automatically retrieved reference documents improve column reconstruction? Many archive forms were printed centrally and used in hundreds of parishes. If the system can find annotated pages that use the same form, it can borrow their columns. The open question is whether that helps on volumes it has never seen, and whether it knows when not to.
-
-Since then the aim is wider: how can Nordic population registers be reconstructed, read and turned into structured data where every value leads back to its place in the picture? [Eight questions](docs/research/project-objectives.md) say what is measured and what is not.
-
 ## Architecture
 
 ```mermaid
@@ -64,6 +68,8 @@ flowchart LR
 
 Every stage hands on the place in the picture, a confidence and its origin. What a model read, what a register says and what a person has verified are separate fields. [Architecture](docs/architecture.md), [stages and sources](docs/source-profiles.md).
 
+`htr_tables` is the library. `htr_tables.experiments` holds the studies behind the numbers, and the library never imports them ([ADR 0025](docs/adr/0025-library-and-studies.md)).
+
 ## Documentation
 
 | Read | For |
@@ -74,12 +80,13 @@ Every stage hands on the place in the picture, a confidence and its origin. What
 | [Evaluation](docs/evaluation.md) | Coordinates, matching, metrics and what they can tell |
 | [Cells](docs/cell-evaluation.md) and [HTRflow](docs/htrflow-cells.md) | What a right cell is, and how cells are handed on |
 | [Related work](docs/research/related-work.md) | What others did first |
-| [Objectives](docs/research/project-objectives.md) | Eight research questions: what is measured, what is not |
+| [Objectives](docs/research/project-objectives.md) | Where the project began, and eight research questions: what is measured, what is not |
 | [Datasets](docs/datasets/registry.md) | Purpose, rights, truth and limits of each |
 | [Source profiles](docs/source-profiles.md) and [register linkage](docs/register-linkage.md) | The whole chain, and how readings and registers are kept apart |
 | [Previous research](docs/research/previous-research.md) | Years on ARDIS and the Swedish ledger, checked again |
 | [Data gaps](docs/research/data-gaps.md) | What is missing, and what it would take |
-| [Integration](docs/integration.md) | HTRflow and Riksarkivet's other open tools |
+| [Integration](docs/integration.md), [comparison](docs/research/engineering-comparison.md) | HTRflow and Riksarkivet's other open tools; how they are built |
+| [Engineering](docs/engineering.md), [resources](docs/resources.md) | Tools, tests, memory, disk and cleaning |
 | [Sprints](docs/sprints/README.md) | History and roadmap |
 
 ## Set up
@@ -91,7 +98,7 @@ uv sync
 uv run python scripts/verify.py quick
 ```
 
-If `uv` is not on `PATH`, use `python -m uv`. Optional extras: `neural` (PyTorch, for M6), `reading` (readers of handwriting), `registers` (DuckDB, PDF) and `cloud` (Modal), as in `uv sync --extra neural`.
+If `uv` is not on `PATH`, use `python -m uv`. Optional extras: `neural` (PyTorch, for M6), `reading` (readers of handwriting), `registers` (DuckDB, PDF), `reports` (figures) and `cloud` (Modal), as in `uv sync --extra neural`.
 
 ## Try it without data
 
@@ -101,14 +108,25 @@ uv run python scripts/example.py
 
 It draws a page with two tables, finds columns and rows, and writes the cells as a picture and as JSON lines to `runs/example/`. The page is invented, so its score says nothing about real records.
 
+In a program of your own, from a scan to cells:
+
+```python
+from pathlib import Path
+from htr_tables.baselines import M0PlusParams, predict
+
+page, _ = predict(Path("page.png"), "page", M0PlusParams())  # columns; rows: scripts/example.py
+```
+
+M0+ needs no trained weights and is the weaker method. The better one, M6b-P4, needs weights that are not published, or pages to train on.
+
 ## Test
 
 ```sh
 uv run python scripts/verify.py quick   # style, documents, publication check, fast tests
-uv run python scripts/verify.py full    # and types, all tests, package build
+uv run python scripts/verify.py full    # and types, slow tests, package build
 ```
 
-No dataset, model, account or graphics card is needed. Tests use invented data only; those that need an extra are skipped without it.
+No dataset, model, account or graphics card is needed. Tests use invented data only; those that need an extra are skipped without it. They take about ten seconds and a minute.
 
 ## Reproduce
 
@@ -122,7 +140,7 @@ Not needed for tests or verification.
 uv run python -m htr_tables.dataset sample   # 24 images, about 31 MB
 uv run python -m htr_tables.dataset full     # 2.55 GB; needs a valid sample
 uv run python -m htr_tables.dataset verify   # check what is on disk
-uv run python -m htr_tables.quality          # rewrite the quality report
+uv run python -m htr_tables.experiments.quality          # rewrite the quality report
 uv run python -m htr_tables.benchmark check  # rebuild folds and cohorts, compare with the manifest
 ```
 
@@ -134,10 +152,11 @@ The Swedish ledger, SwedPop and ARDIS are fetched by hand under their own terms:
 
 ## Roadmap
 
-1. Swedish ledger: does the Finnish system find its cells, untouched? Needs folios annotated by people.
-2. Reading of those cells, checked by people.
-3. A demonstration from scan to structured data, on openly licensed pages.
-4. The frozen final test on the sealed Finnish pages, once.
+1. Reading dates across datasets, with published readers.
+2. Adapting one of them to historical dates, and what it then forgets.
+3. Swedish archive pages, annotated and read by people.
+4. From document to structured records through HTRflow, and the Stockholm ledger as the demonstration.
+5. The frozen final test on the sealed Finnish pages, once.
 
 Everything is a proposal until it is approved: [roadmap](docs/sprints/ROADMAP.md).
 

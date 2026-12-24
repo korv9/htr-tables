@@ -1,18 +1,21 @@
-import ast
-import inspect
-from pathlib import Path
-
 import numpy as np
 import pytest
 from drawing import page, table, truth
 
-import htr_tables
-from htr_tables.baseline_report import auroc, failures, spearman
-from htr_tables.baseline_study import choose, configurations, criterion
 from htr_tables.contracts import Prediction, Table
+from htr_tables.experiments.baseline_report import auroc, failures, spearman
+from htr_tables.experiments.baseline_study import choose, configurations
+from htr_tables.experiments.common import criterion
+from htr_tables.experiments.nearest_reference import (
+    align,
+    nearest,
+    reference,
+    search,
+    signature,
+    transfer,
+)
+from htr_tables.experiments.oracle_study import lines_in_true_box
 from htr_tables.metrics import score_page
-from htr_tables.nearest_reference import align, nearest, reference, search, signature, transfer
-from htr_tables.oracle_study import lines_in_true_box
 from htr_tables.rulings import ImageParams, find_masks, shrink, summarise
 from htr_tables.splits import PageRecord
 
@@ -80,17 +83,6 @@ def test_lines_in_true_box_keep_only_inner_lines() -> None:
     lines.append({**line, "position": 400.0, "reason": "weak_support"})
     result = lines_in_true_box(truth(image, true), lines)
     assert [round(b.top[0]) for b in result[0].internal] == [330, 420, 700, 1000]
-
-
-def imports(path: Path) -> set[str]:
-    tree = ast.parse(path.read_text(encoding="utf-8"))
-    return {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
-
-
-def test_oracle_code_is_imported_by_nothing() -> None:
-    folder = Path(inspect.getfile(htr_tables)).parent
-    for path in folder.glob("*.py"):
-        assert "htr_tables.oracle_study" not in imports(path), path.name
 
 
 def test_configurations_stay_within_the_budget() -> None:

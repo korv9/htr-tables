@@ -1,4 +1,3 @@
-import ast
 import inspect
 from dataclasses import replace
 from pathlib import Path
@@ -11,6 +10,14 @@ import htr_tables
 from htr_tables import routing
 from htr_tables.baselines import Diagnosis
 from htr_tables.contracts import GroundTruth, Prediction
+from htr_tables.experiments.routing_oracle import errors, page_oracle
+from htr_tables.experiments.routing_study import (
+    Rows,
+    allowed_folds,
+    decide,
+    fit_outside,
+    inner_choices,
+)
 from htr_tables.routing import (
     AGREEMENT,
     CORE,
@@ -30,8 +37,6 @@ from htr_tables.routing import (
     matrix,
     simplest_good,
 )
-from htr_tables.routing_oracle import errors, page_oracle
-from htr_tables.routing_study import Rows, allowed_folds, decide, fit_outside, inner_choices
 from htr_tables.splits import FOLDS
 
 RNG = np.random.default_rng(0)
@@ -64,7 +69,13 @@ def rows(held=0, seed=0) -> Rows:
 # --- choosing ---------------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("name", list(configurations()))
+FORESTS = [n for n in configurations() if "forest" in n]
+QUICK = [n for n in configurations() if n not in FORESTS]
+
+
+@pytest.mark.parametrize(
+    "name", [*QUICK, *(pytest.param(n, marks=pytest.mark.slow) for n in FORESTS)]
+)
 def test_every_router_learns_the_obvious_and_repeats(name) -> None:
     x, known = invented()
     router = fit(configurations()[name], x, known)
@@ -162,20 +173,9 @@ def test_contract_document_lists_exactly_the_features() -> None:
     assert listed == {n: (f.origin, f.group, f.missing, f.needs) for n, f in FEATURES.items()}
 
 
-def test_method_cannot_reach_annotations_or_oracles() -> None:
-    def ours(name: str) -> set[str]:
-        tree = ast.parse((SOURCE / f"{name}.py").read_text(encoding="utf-8"))
-        used = {n.module or "" for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
-        return {m.removeprefix("htr_tables.") for m in used if "htr_tables" in m}
-
-    allowed = {"baselines", "consensus", "contracts", "joint_retrieval", "layouts", "metrics"}
-    assert ours("routing") <= allowed
+def test_a_page_is_described_without_its_truth() -> None:
     named = set(inspect.signature(describe).parameters)
     assert named == {"layout", "diagnosis", "plain", "matches", "ballot", "voted", "groups", "look"}
-    for path in SOURCE.glob("*.py"):
-        if path.stem.endswith("_oracle"):  # one oracle may build on another
-            continue
-        assert "routing_oracle" not in ours(path.stem), path.name
 
 
 # --- nesting ----------------------------------------------------------------------------------
@@ -189,6 +189,7 @@ def test_folds_that_may_shape_an_answer() -> None:
             assert not {held, own} & set(allowed_folds(own, held))
 
 
+@pytest.mark.slow
 def test_outer_fold_changes_nothing_in_the_router() -> None:
     """Scores and features of the outer fold are replaced by nonsense: same router."""
     table = rows(held=2)

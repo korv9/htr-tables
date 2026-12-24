@@ -15,8 +15,8 @@ import cv2
 from htr_tables.baselines import M0PlusParams, predict
 from htr_tables.cell_export import records
 from htr_tables.cells import CellPage, Provenance, build
+from htr_tables.drawn import synthetic
 from htr_tables.metrics import score_page
-from htr_tables.page_views import synthetic
 from htr_tables.rows import RowParams, find_rows, grid, read_rows, worth
 
 

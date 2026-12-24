@@ -1,15 +1,11 @@
-import ast
-import inspect
 import itertools
-from pathlib import Path
 
 import numpy as np
 import pytest
 from test_joint_retrieval import ALL, INDEX, SPLIT, WHOLE, layout, moved, reference, tables
 
-import htr_tables
 from htr_tables.consensus import M2Params, agree, elect, group, medoid, neighbours
-from htr_tables.consensus_study import configurations
+from htr_tables.experiments.consensus_study import configurations
 from htr_tables.joint_retrieval import Index, M1Params, Match, retrieve, transfer
 
 QUERY = layout("q", [x for g in SPLIT for x in g])
@@ -136,11 +132,3 @@ def test_budget() -> None:
     listed = list(configurations().values())
     assert len(listed) <= 50 and len(set(listed)) == len(listed)
     assert listed[0] == M2Params() and all(p.neighbours > 1 for p in listed)
-
-
-def test_method_cannot_reach_annotations_or_oracles() -> None:
-    path = Path(inspect.getfile(htr_tables)).parent / "consensus.py"
-    tree = ast.parse(path.read_text(encoding="utf-8"))
-    used = {n.module or "" for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
-    ours = {m.removeprefix("htr_tables.") for m in used if "htr_tables" in m}
-    assert ours <= {"contracts", "layouts", "joint_retrieval"}

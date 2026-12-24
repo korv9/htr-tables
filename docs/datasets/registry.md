@@ -2,23 +2,25 @@
 
 Written by `python -m htr_tables.registry write` from `benchmark/datasets.json`. Do not edit by hand.
 
+*Labels* say what is written, as somebody read it. *Weak* says something about the same person or page.
+
 **Datasets are never pooled into one evaluation.** Each has its own purpose, its own kind of truth and its own table of results. A result on one says nothing about another without an experiment that tests just that.
 
-| Dataset | Role | Truth | Cloud | Images may be shown |
-|---|---|---|---|---|
-| [Finnish migration records](finnish-migration.md) | Main experimental and development dataset | Made by people. Agreement between annotators is unknown here. Known slips are left in | Private, by list | **No** |
-| [Rotemansarkivet, ward ledger 07393](rotemansarkivet.md) | Primary Swedish application and final demonstration | Weak: row numbers ±5 pixels, rulings ±3 pixels, unchecked by a person. No verified transcription | Never | Yes, with credit |
-| [Tax return for 1870, one page](rotemansarkivet.md) | Example of a free layout. Not a part of the ledger | None | Never | Yes, with credit |
-| [SwedPop, Rotemannen](swedpop.md) | Structured reference for linking and agreement | Weak: harmonised values, one birth date per person, not a transcription of any line | Never | **No** |
-| [ARDIS date strings](ardis.md) | Research reference for reading of numbers | Labels of the makers. One wrong label in 104 looked at | Never | **No** |
-| [Riksarkivet, out-of-domain evaluation lines](acquisitions.md) | Evaluation of readers on Swedish running text. Never training | Made by people at or for Riksarkivet. How it was checked is not stated | Never | **No** |
-| [Riksarkivet, evaluation lines 1887 to 1892](acquisitions.md) | Named part of the evaluation lines, nearest to Rotemansarkivet in time | Made by people at or for Riksarkivet. How it was checked is not stated | Never | **No** |
-| [Riksarkivet, Älvsborgs lösen, lines](acquisitions.md) | Development: old numerals and short entries in lists | Made by people. Spelling as written, but some abbreviations are resolved | Never | **No** |
-| [Finnish Court Records, 500 pages](acquisitions.md) | Development: Swedish lines of the 1800s with their place on the page | Made by people. The files say `IN_PROGRESS`, so not all may be proofread | Private, by list | Yes, with credit |
-| [DARE, pieces of the Swedish part: dates of birth and death, 1918 to 1920](acquisitions.md) | Development: dates in Swedish printed tables | Labels of the makers. How they were made and checked was not read. 27 of 28 looked at fit; one picture is blank | Private, by list | Yes, with credit |
-| [SHIBR, Swedish birth records, sample of the training part](acquisitions.md) | Development: weak labels for Swedish birth records | Weak: an index by people for searching, with years and months filled in. Not a transcription | Never | **No** |
-| [Geometrical maps of the 1600s: names and texts](acquisitions.md) | Names of places in old and present spelling | Read and located by a research project. No outline of any name on a map | Private, by list | **No** |
-| [SWENER-1800, named entities in Swedish text](acquisitions.md) | Named entities in Swedish text | Annotated by experts, as the card says | Private, by list | **No** |
+| Dataset | Language, period | Documents | Truth | Amount | Cloud | Pictures may be shown | Seen by a published reader? |
+|---|---|---|---|---|---|---|---|
+| [Finnish migration records](finnish-migration.md) | Swedish and Finnish, 1800 to 1920, mostly | Migration registers of parishes, printed and hand-drawn tables | Labels | 9,445 transcribed training cells | Private, by list | **No** | Published readers: unknown, and cannot be checked by us |
+| [Rotemansarkivet, ward ledger 07393](rotemansarkivet.md) | Swedish, 1878 to 1884 | Ward ledger, printed folios | Weak | 15 folios | Never | Yes, with credit | None known |
+| [Tax return for 1870, one page](rotemansarkivet.md) | Swedish, 1869 | Tax return, printed form | None | 1 page | Never | Yes, with credit | None known |
+| [SwedPop, Rotemannen](swedpop.md) | Swedish, 1878 to 1926 | Database made from ward ledgers | Weak | not stated here: counts are not published | Never | **No** | None known: no pictures |
+| [ARDIS date strings](ardis.md) | Swedish, 1891 to 1978 | Church books, ready-cut years | Labels | 10,000 pictures of years | Never | **No** | Published readers: unknown |
+| [Riksarkivet, out-of-domain evaluation lines](acquisitions.md) | Swedish, 1654 to 1899 | Court and government records, running text | Labels | 6,358 lines | Never | **No** | `lion`: no, say its makers. `fin`, `ctc`: unknown |
+| [Riksarkivet, evaluation lines 1887 to 1892](acquisitions.md) | Swedish, 1887 to 1892 | Running text of one volume | Labels | 784 lines, all of them also in `ra-ood-lines` | Never | **No** | As `ra-ood-lines` |
+| [Riksarkivet, Älvsborgs lösen, lines](acquisitions.md) | Swedish, Around 1600 | Tax lists, lines | Labels | 6,258 lines | Never | **No** | `lion`: yes, trained on it. `fin`, `ctc`: unknown |
+| [Finnish Court Records, 500 pages](acquisitions.md) | Swedish, a little Finnish, 1850s to 1870s | Court records, running text | Labels | 32,177 lines | Private, by list | Yes, with credit | `fin`, `lion` and `ctc`: possible |
+| [DARE, pieces of the Swedish part: dates of birth and death, 1918 to 1920](acquisitions.md) | Swedish, 1918 to 1920 | Death registers in tables, cells with dates | Labels | 2,444 cells here | Private, by list | Yes, with credit | Published readers: unknown |
+| [SHIBR, Swedish birth records, sample of the training part](acquisitions.md) | Swedish, 1800 to 1840 | Birth and baptism books, whole pages | Weak | 133,941 rows of the index; 70 pages here | Never | **No** | Published readers: unknown |
+| [Geometrical maps of the 1600s: names and texts](acquisitions.md) | Swedish, 1630 to 1700 | Names and texts of maps, no pictures | Labels | 46,461 place names | Private, by list | **No** | None: no pictures |
+| [SWENER-1800, named entities in Swedish text](acquisitions.md) | Swedish, 1730 to 1900 | Running text, no pictures | Labels | 847 texts | Private, by list | **No** | Not a reader's data. Language models: unknown |
 
 Research questions: [objectives](../research/project-objectives.md). Is everything in place on this computer? `python -m htr_tables.registry status`; how to say where data lies: [local data](../engineering.md#local-data).
 
@@ -26,6 +28,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Main experimental and development dataset |
+| Language | Swedish and Finnish |
+| Period | 1800 to 1920, mostly |
+| Documents | Migration registers of parishes, printed and hand-drawn tables |
 | Source | Annotations: github.com/TurkuNLP/htr-annotations. Images: zenodo.org/records/15836012 |
 | Version | Annotations at commit 07cea7d; images v1 |
 | Acquired | `python -m htr_tables.dataset full`, 2026-12-22, hashes checked |
@@ -39,10 +45,13 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | Made by people. Agreement between annotators is unknown here. Known slips are left in |
 | Known biases | Pages were drawn by form type; One country, one kind of record; Ten source groups hold a third of the transcribed cells |
 | Dependent sources | Parishes, joined where one place has several. Five folds; test set sealed |
+| Splits that exist | The makers' training, development and test parts. Test part sealed |
+| Seen by a published reader? | Published readers: unknown, and cannot be checked by us |
 | Used for | table segmentation; row and column detection; cell reconstruction; date recognition; fine-tuning of readers; annotation efficiency; primary benchmark |
 | Models | M0 to M6b-P4; R0 to R4; fin, lion, ctc |
 | Suitable for | RQ1; RQ2; RQ3; RQ6 |
 | Not suitable for | RQ5; Accuracy on Swedish registers; Reading of names in general |
+| Checksums | Commit of the annotations and archives of the images, in `htr_tables.dataset` |
 | Location | `FINNISH_DATA_ROOT`, else `data/finnish-migration/` |
 | Key | `finnish-migration` |
 
@@ -50,6 +59,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Primary Swedish application and final demonstration |
+| Language | Swedish |
+| Period | 1878 to 1884 |
+| Documents | Ward ledger, printed folios |
 | Source | Stockholms stadsarkiv, SE_SSA_0032, through Stockholmskällan post 8502 |
 | Version | PDF of 8,488,507 bytes, SHA-256 ee341fc1…, 16 pages |
 | Acquired | Downloaded by the owner; copied here on 2026-12-24 from the earlier project |
@@ -63,10 +76,13 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | Weak: row numbers ±5 pixels, rulings ±3 pixels, unchecked by a person. No verified transcription |
 | Known biases | One property in one ward; Chosen because it is open and has a famous resident; 100 pixels per inch |
 | Dependent sources | One volume is one source. All 15 folios have been looked at: no held-out material |
+| Splits that exist | None. Everything has been looked at |
+| Seen by a published reader? | None known |
 | Used for | transfer to Swedish registers; reconstruction of whole documents; external application; end-to-end demonstration; independent validation, with volumes not yet seen only |
 | Models | ledger-v3 |
 | Suitable for | RQ4; RQ7; RQ8 |
 | Not suitable for | Claims about Swedish registers in general; Held-out evaluation; Training |
+| Checksums | 1 in `benchmark/datasets.json` |
 | Location | `ROTEMANSARKIVET_DATA_ROOT`, else `data/rotemansarkivet/` |
 | Key | `rotemansarkivet` |
 
@@ -74,6 +90,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Example of a free layout. Not a part of the ledger |
+| Language | Swedish |
+| Period | 1869 |
+| Documents | Tax return, printed form |
 | Source | Stockholms stadsarkiv, Överståthållarämbetets mantalsuppgifter, through Stockholmskällan post 8502 |
 | Version | PDF of 784,084 bytes, SHA-256 77708460…, 1 page |
 | Acquired | As above |
@@ -87,10 +107,13 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | None |
 | Known biases | A single page |
 | Dependent sources | One source, dated 1869, before the ledger begins |
+| Splits that exist | None |
+| Seen by a published reader? | None known |
 | Used for | illustration |
 | Models | None |
 | Suitable for | None |
 | Not suitable for | Every evaluation; Linking to Rotemannen, which begins later |
+| Checksums | 1 in `benchmark/datasets.json` |
 | Location | `ROTEMANSARKIVET_DATA_ROOT`, else `data/rotemansarkivet/` |
 | Key | `mantalsuppgift-1870` |
 
@@ -98,6 +121,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Structured reference for linking and agreement |
+| Language | Swedish |
+| Period | 1878 to 1926 |
+| Documents | Database made from ward ledgers |
 | Source | SwedPop portal, database Rotemannen, rectangular files |
 | Version | Rotemannen 2.0; metadata of the files say 2.0, 2026-01-15; part of SwedPop harmonised data 4.0 |
 | Acquired | Ordered by the owner for exploratory analysis and validation of reading models |
@@ -111,10 +138,13 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | Weak: harmonised values, one birth date per person, not a transcription of any line |
 | Known biases | Only Stockholm's ward ledgers; Not every written line has a record; Some dates are estimated or interpolated |
 | Dependent sources | Persons recur in many ledgers; a split must keep a person on one side |
+| Splits that exist | None. A split must keep each person on one side |
+| Seen by a published reader? | None known: no pictures |
 | Used for | linking to a register; weak reference labels; analysis of agreement; quality of data; checks of consistency |
 | Models | None |
 | Suitable for | RQ5; RQ8 |
 | Not suitable for | Ground truth for reading; Ground truth for geometry; RQ1; RQ2 |
+| Checksums | None. Only the columns are checked |
 | Location | `SWEDPOP_DATA_ROOT`, else `data/swedpop/` |
 | Key | `swedpop` |
 
@@ -122,6 +152,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Research reference for reading of numbers |
+| Language | Swedish |
+| Period | 1891 to 1978 |
+| Documents | Church books, ready-cut years |
 | Source | github.com/ardisdataset/ARDIS, branch Updates-Date-String |
 | Version | Commit 71dc5acbc7a59309b262864a8aacfa3aee6649c9 |
 | Acquired | Downloaded in the earlier project, 2026-12-22, Git hashes checked |
@@ -135,10 +169,13 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | Labels of the makers. One wrong label in 104 looked at |
 | Known biases | Years 1891 to 1978 only; The third digit is never 8; Ready-cut years, no table around them |
 | Dependent sources | Volume and parish, in place of writers, who are unknown. 36 groups in the test part |
+| Splits that exist | The makers' training and test parts, joined again by volume and parish |
+| Seen by a published reader? | Published readers: unknown |
 | Used for | recognition of historical numbers; generalisation to unseen digits; specialised baselines; earlier evidence |
 | Models | ardis-m0, ardis-m1, ardis-m2 (earlier project) |
 | Suitable for | RQ3, as a comparison |
 | Not suitable for | RQ1; RQ2; Years before 1891; Whole dates |
+| Checksums | 3 in `benchmark/datasets.json` |
 | Location | `ARDIS_DATA_ROOT`, else `data/ardis/` |
 | Key | `ardis` |
 
@@ -146,6 +183,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Evaluation of readers on Swedish running text. Never training |
+| Language | Swedish |
+| Period | 1654 to 1899 |
+| Documents | Court and government records, running text |
 | Source | huggingface.co/datasets/Riksarkivet/eval_htr_out_of_domain_lines |
 | Version | 9b71f0c96f64766374ea69810f2e10ad82c990b6 |
 | Acquired | `python -m htr_tables.acquire fetch ra-ood-lines`, 2026-12-24, no login, checksums checked |
@@ -159,10 +200,13 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | Made by people at or for Riksarkivet. How it was checked is not stated |
 | Known biases | Lines of running text, no tables; Courts and authorities, mostly; One volume holds 12% of the lines; The way lines were chosen is not stated |
 | Dependent sources | The volume, from the file name. No page or writer is given. 5.1% of the lines are open to be looked at, the others closed |
+| Splits that exist | None. The whole is for evaluation |
+| Seen by a published reader? | `lion`: no, say its makers. `fin`, `ctc`: unknown |
 | Used for | evaluation of published readers; change over centuries; difficulty of volumes |
 | Models | lion (results of its makers) |
 | Suitable for | Readers on Swedish text |
 | Not suitable for | Training, tuning, choice of settings; RQ1; RQ4; RQ8 |
+| Checksums | 19 in `benchmark/datasets.json` |
 | Location | `RA_OOD_LINES_DATA_ROOT`, else `data/ra-ood-lines/` |
 | Key | `ra-ood-lines` |
 
@@ -170,6 +214,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Named part of the evaluation lines, nearest to Rotemansarkivet in time |
+| Language | Swedish |
+| Period | 1887 to 1892 |
+| Documents | Running text of one volume |
 | Source | huggingface.co/datasets/Riksarkivet/eval_htr_out_of_domain_lines |
 | Version | 9b71f0c96f64766374ea69810f2e10ad82c990b6 |
 | Acquired | `python -m htr_tables.acquire fetch ra-ood-lines`, 2026-12-24, no login, checksums checked |
@@ -183,10 +231,13 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | Made by people at or for Riksarkivet. How it was checked is not stated |
 | Known biases | One volume, probably few hands; Running text, not a register; The archive id leads to a volume of 1844 to 1863 in the catalogue |
 | Dependent sources | One volume is one source: no interval over volumes can be given |
+| Splits that exist | Evaluation only |
+| Seen by a published reader? | As `ra-ood-lines` |
 | Used for | a first look at late 1800s handwriting |
 | Models | lion (results of its makers) |
 | Suitable for | Readers on text of the 1880s and 1890s |
 | Not suitable for | Training, tuning, choice of settings; RQ4; Claims about Rotemansarkivet |
+| Checksums | 1 in `benchmark/datasets.json` |
 | Location | `RA_OOD_LINES_DATA_ROOT`, else `data/ra-ood-lines/` |
 | Key | `ra-1887-1892` |
 
@@ -194,6 +245,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Development: old numerals and short entries in lists |
+| Language | Swedish |
+| Period | Around 1600 |
+| Documents | Tax lists, lines |
 | Source | huggingface.co/datasets/Riksarkivet/alvsborgs_losen_lines |
 | Version | d63ed47f6b0deaa2005fcb35a066cc072f66c555 |
 | Acquired | `python -m htr_tables.acquire fetch ra-alvsborgs-losen`, 2026-12-24, no login, checksums checked |
@@ -207,10 +262,13 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | Made by people. Spelling as written, but some abbreviations are resolved |
 | Known biases | Tax lists of around 1600; Same words again and again: 1,248 repeated texts |
 | Dependent sources | Volume and page are not given, so no split by volume is possible |
+| Splits that exist | None |
+| Seen by a published reader? | `lion`: yes, trained on it. `fin`, `ctc`: unknown |
 | Used for | numbers in lists; notation of money and goods; preparation of experiments |
 | Models | lion: trained on it |
 | Suitable for | RQ2, as development |
 | Not suitable for | Any evaluation of Swedish Lion; Independent evaluation; RQ1 |
+| Checksums | 1 in `benchmark/datasets.json` |
 | Location | `RA_ALVSBORGS_LOSEN_DATA_ROOT`, else `data/ra-alvsborgs-losen/` |
 | Key | `ra-alvsborgs-losen` |
 
@@ -218,6 +276,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Development: Swedish lines of the 1800s with their place on the page |
+| Language | Swedish, a little Finnish |
+| Period | 1850s to 1870s |
+| Documents | Court records, running text |
 | Source | zenodo.org/records/3945088 |
 | Version | record 3945088, 2020-07-14 |
 | Acquired | `python -m htr_tables.acquire fetch finnish-court-500`, 2026-12-24, no login, checksums checked |
@@ -231,10 +293,13 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | Made by people. The files say `IN_PROGRESS`, so not all may be proofread |
 | Known biases | Finland only; About 21 pages are in Finnish, by a rough count of common words |
 | Dependent sources | Court, from the file name |
+| Splits that exist | None from the makers |
+| Seen by a published reader? | `fin`, `lion` and `ctc`: possible |
 | Used for | reading of Swedish running text; regions and lines; change of reader |
 | Models | None |
 | Suitable for | RQ2, as development |
 | Not suitable for | RQ1: no rows, columns or cells; Independent evaluation of `fin` or `lion`: both may have seen it |
+| Checksums | Every file in `benchmark/acquisitions.json` |
 | Location | `FINNISH_COURT_500_DATA_ROOT`, else `data/finnish-court-500/` |
 | Key | `finnish-court-500` |
 
@@ -242,6 +307,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Development: dates in Swedish printed tables |
+| Language | Swedish |
+| Period | 1918 to 1920 |
+| Documents | Death registers in tables, cells with dates |
 | Source | zenodo.org/records/17589563, eight pieces of 4 MB; labels from zenodo.org/records/19134652 |
 | Version | record 17589563, 2025-11-12 |
 | Acquired | `python -m htr_tables.acquire fetch dare-swedish`, 2026-12-24, no login, checksums checked |
@@ -255,10 +324,13 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | Labels of the makers. How they were made and checked was not read. 27 of 28 looked at fit; one picture is blank |
 | Known biases | Deaths of 1918 to 1920 only; Eight places in the archive, not a random draw; Half of the cells are empty |
 | Dependent sources | Volume, from the file name. The makers' test part shares volumes and pages with training |
+| Splits that exist | The makers' training and test parts share 20,453 pages: not to be used. Split by volume |
+| Seen by a published reader? | Published readers: unknown |
 | Used for | date recognition; ditto marks; empty cells; change of dataset |
 | Models | None |
 | Suitable for | RQ3; RQ2, as development |
 | Not suitable for | Independent evaluation by the makers' split; Whole tables: pages are not included |
+| Checksums | 8 in `benchmark/datasets.json` |
 | Location | `DARE_SWEDISH_DATA_ROOT`, else `data/dare-swedish/` |
 | Key | `dare-swedish` |
 
@@ -266,6 +338,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Development: weak labels for Swedish birth records |
+| Language | Swedish |
+| Period | 1800 to 1840 |
+| Documents | Birth and baptism books, whole pages |
 | Source | kaggle.com/datasets/cheddad/shibr-the-swedish-historical-birth-records |
 | Version | version 1 |
 | Acquired | `python -m htr_tables.acquire fetch shibr`, 2026-12-24, no login, checksums checked. 70 of 10,500 training pages, one per volume, seed 20261224 |
@@ -279,10 +355,13 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | Weak: an index by people for searching, with years and months filled in. Not a transcription |
 | Known biases | Births of 1800 to 1840; Eight counties; Titles are missing in a third of the rows |
 | Dependent sources | Volume, from the path. 702 of 712 volumes in the makers' test part are in training too |
+| Splits that exist | The makers' parts share 702 of 712 volumes: not to be used. Split by volume |
+| Seen by a published reader? | Published readers: unknown |
 | Used for | linking of rows to an index; weak supervision, as a study of feasibility |
 | Models | None |
 | Suitable for | RQ5, with public data |
 | Not suitable for | Ground truth for reading; Ground truth for geometry; Evaluation by the makers' split |
+| Checksums | 1 in `benchmark/datasets.json` |
 | Location | `SHIBR_DATA_ROOT`, else `data/shibr/` |
 | Key | `shibr` |
 
@@ -290,6 +369,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Names of places in old and present spelling |
+| Language | Swedish |
+| Period | 1630 to 1700 |
+| Documents | Names and texts of maps, no pictures |
 | Source | zenodo.org/records/15121019 (1630 to 1655) and zenodo.org/records/15118501 (1680 to 1700, key `georg-younger-maps`) |
 | Version | record 15121019, 2025-04-01 |
 | Acquired | `python -m htr_tables.acquire fetch georg-older-maps`, 2026-12-24, no login, checksums checked |
@@ -303,10 +386,13 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | Read and located by a research project. No outline of any name on a map |
 | Known biases | 1600s; Provinces are unevenly covered; none in Skåne, Blekinge or Bohuslän; A name can be a part of a village, while the present name is the village |
 | Dependent sources | Map volume |
+| Splits that exist | None |
+| Seen by a published reader? | None: no pictures |
 | Used for | spelling of place names; linking of places; support for reading place names |
 | Models | None |
 | Suitable for | Place names, as text |
 | Not suitable for | Ground truth for reading pictures; RQ1; Parishes of Stockholm |
+| Checksums | Every file in `benchmark/acquisitions.json` |
 | Location | `GEORG_OLDER_MAPS_DATA_ROOT`, else `data/georg-older-maps/` |
 | Key | `georg-older-maps` |
 
@@ -314,6 +400,10 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
+| Role | Named entities in Swedish text |
+| Language | Swedish |
+| Period | 1730 to 1900 |
+| Documents | Running text, no pictures |
 | Source | huggingface.co/datasets/Riksarkivet/swener_1800 |
 | Version | eec7d239d7e4bd3e7961680739c0dbcb9cb8b55d |
 | Acquired | `python -m htr_tables.acquire fetch swener-1800`, 2026-12-24, no login, checksums checked |
@@ -327,9 +417,12 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 | Reliability of the truth | Annotated by experts, as the card says |
 | Known biases | Running text, not registers |
 | Dependent sources | Not given |
+| Splits that exist | The makers' training and evaluation parts |
+| Seen by a published reader? | Not a reader's data. Language models: unknown |
 | Used for | finding persons, places, occupations and dates in text |
 | Models | None |
 | Suitable for | Text after reading |
 | Not suitable for | Every question about pictures |
+| Checksums | 2 in `benchmark/datasets.json` |
 | Location | `SWENER_1800_DATA_ROOT`, else `data/swener-1800/` |
 | Key | `swener-1800` |

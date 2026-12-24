@@ -6,8 +6,8 @@ Seven outside sources, fetched by program on 2026-12-24 without any login. Right
 uv sync --extra reading --extra registers                 # huggingface_hub and duckdb
 uv run python -m htr_tables.acquire status --hashes       # what is here, and is it unchanged?
 uv run python -m htr_tables.acquire fetch KEY...          # only what is missing
-uv run python -m htr_tables.outside_gallery development   # local page with pictures
-uv run python -m htr_tables.outside_gallery evaluation    # the same for open evaluation lines
+uv run python -m htr_tables.experiments.outside_gallery development   # local page with pictures
+uv run python -m htr_tables.experiments.outside_gallery evaluation    # the same for open evaluation lines
 ```
 
 ## Policy

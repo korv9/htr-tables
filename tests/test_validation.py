@@ -5,8 +5,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from htr_tables.validation_report import F1, Validation, origin
-from htr_tables.validation_study import folds_of
+from htr_tables.experiments.validation_report import F1, Validation, origin
+from htr_tables.experiments.validation_study import folds_of
 
 
 def network(train: list[int], check: list[int]) -> dict:

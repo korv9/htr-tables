@@ -7,8 +7,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from htr_tables import acquire, outside, outside_gallery
+from htr_tables import acquire, outside
 from htr_tables.acquire import Checksum, Corrupt, Refused
+from htr_tables.experiments import outside_gallery
 
 BODY = bytes(range(256)) * 400
 SHA = hashlib.sha256(BODY).hexdigest()
@@ -43,7 +44,7 @@ def server(monkeypatch):
 
     monkeypatch.setattr(acquire.time, "sleep", lambda _: None)
     made = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-    threading.Thread(target=made.serve_forever, daemon=True).start()
+    threading.Thread(target=made.serve_forever, args=(0.01,), daemon=True).start()
     yield f"http://127.0.0.1:{made.server_port}", seen
     made.shutdown()
     made.server_close()

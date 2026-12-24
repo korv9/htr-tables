@@ -1,5 +1,5 @@
+from htr_tables.experiments.quality import cell_kinds, table_problems
 from htr_tables.page2013 import Cell, Table
-from htr_tables.quality import cell_kinds, table_problems
 
 
 def box(row, col, x=None, y=None, **kwargs):

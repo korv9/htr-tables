@@ -6,24 +6,21 @@ No image, text or model is real. See docs/htrflow-cells.md.
 """
 
 import json
-import re
 import tempfile
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
 import cv2
 import numpy as np
-from htrflow.document import ImageLoader, Text
+from htrflow.document import Text
+from htrflow.models.base_model import BaseModel
 from htrflow.pipeline import steps
 from htrflow.pipeline.pipeline import Pipeline
-from htrflow.serialization.serialization import (
-    AltoXML,
-    Json,
-    PageXML,
-)
+from htrflow.serialization.serialization import AltoXML, Json, PageXML
 
-from htr_tables.cell_export import page_xml, register
-from htr_tables.cells import CellPage, Grid, Provenance, RowLine, build, to_json
+from htr_tables.cell_export import collect, page_xml, records, register
+from htr_tables.cells import CellPage, Grid, Provenance, RowLine, build, from_json, to_json
 from htr_tables.contracts import Boundary, Table
 
 
@@ -45,6 +42,19 @@ def invented() -> tuple[np.ndarray, CellPage]:
     return image, page
 
 
+class Pretended(BaseModel):
+    """Stands in for a reader, so that no weights are needed. Everything around it is HTRflow's."""
+
+    def __init__(self) -> None:
+        super().__init__(device="cpu")
+        self.metadata |= {"model": "pretended", "model_version": "1"}  # as HTRflow's readers do
+        self.read = 0
+
+    def _predict(self, images: list[Any], **_: Any) -> list[list[Text]]:  # noqa: ANN401
+        first, self.read = self.read, self.read + len(images)
+        return [[Text(f"word{first + k}", 0.875)] for k in range(len(images))]
+
+
 def main() -> None:
     register(steps)
     image, page = invented()
@@ -56,43 +66,56 @@ def main() -> None:
         config += "    least_confidence: 0.5\n"
         (place / "pipeline.yaml").write_text(config, "utf-8")
         pipeline = Pipeline.from_config(str(place / "pipeline.yaml"))
+        reader = Pretended()
+        pipeline.steps.append(steps.TextRecognition(reader, batch_size=2))
         document = pipeline.run(steps.Document(str(place / "page1.png")))
-        cells = document.leaves()
-        worst = 0.0
-        for table in document.regions:
-            for cell in table.regions:
-                exact = np.array(cell.annotations["page_polygon"]).reshape(4, 2)
-                moved = np.array([(x + table.polygon.xmin, y + table.polygon.ymin)
-                                  for x, y in cell.polygon])  # fmt: skip
-                worst = max(worst, float(np.abs(exact - moved).max()))
-        read = list(ImageLoader(document))
-        for number, (cell, _) in enumerate(read):
-            Text(f"word{number}", 0.9).attach(cell)
-        outputs = {f.__class__.__name__: f.serialize(document)
-                   for f in (Json(), PageXML(), AltoXML())}  # fmt: skip
-    result: dict[str, Any] = {
-        "cells": len(cells),
-        "cells read": len(read),
-        "largest rounding in pixels": worst,
-        "first crop": list(read[0][1].size) if hasattr(read[0][1], "size") else None,
+        found = {name: form.serialize(document)
+                 for name, form in (("HTRflow JSON", Json()), ("HTRflow PAGE", PageXML()),
+                                    ("HTRflow ALTO", AltoXML()))}  # fmt: skip
+    worst = 0.0
+    for table in document.regions:
+        for cell in table.regions:
+            exact = np.array(cell.annotations["page_polygon"]).reshape(4, 2)
+            origin = np.array([table.polygon.xmin, table.polygon.ymin])
+            moved = np.array([tuple(p) for p in cell.polygon]) + origin
+            worst = max(worst, float(np.abs(exact - moved).max()))
+    full = collect(page, document, "pretended@1")
+    found["our PAGE 2019"] = page_xml(full)
+    found["our JSON rows"] = "\n".join(json.dumps(r) for r in records(full, "trial"))
+
+    cell = next(c for c in full.cells if c.readings)
+    corner = cell.polygon[1][0]
+    sought = {
+        "document": ("document_id",), "page": ("page1",), "table": ("table_index", "TableRegion"),
+        "row": ("row_index", "rowIndex"), "column": ("col_index", "columnIndex"),
+        "exact polygon": (str(corner), f"{corner:.2f}"),
+        "transcription": ("word0",), "confidence of the text": ("0.875", "0.88"),
+        "confidence of the place": ("geometry_confidence",), "structure model": ("invented 1",),
+        "reader": ("pretended",), "origin of the geometry": ("geometry_origin",),
+    }  # fmt: skip
+    kept = {
+        name: {what: any(s in str(text) for s in signs) for what, signs in sought.items()}
+        for name, text in found.items()
     }
-    for name, text in {**outputs, "our PAGE 2019": page_xml(page)}.items():
-        result[name] = {
-            "readings kept": len(set(re.findall(r"word\d+", text))),
-            "row and column": "row_index" in text or "rowIndex" in text,
-            "confidence": "geometry_confidence" in text,
-            "flags": "uncertain_row" in text,
-            "exact coordinates": "page_polygon" in text,
-            "valid": None,
-        }
-    page_format = PageXML()
-    for name, text in (("PageXML", outputs["PageXML"]), ("our PAGE 2019", page_xml(page))):
+    valid: dict[str, bool | str] = {}
+    for name in ("HTRflow PAGE", "our PAGE 2019"):
         try:
-            page_format.validate(text)
-            result[name]["valid"] = True
+            PageXML().validate(found[name])
+            valid[name] = True
         except Exception as error:
-            result[name]["valid"] = f"{type(error).__name__}: {str(error)[:300]}"
-    print(json.dumps(result, indent=1))
+            valid[name] = f"{type(error).__name__}: {str(error)[:300]}"
+    print(json.dumps({
+        "htrflow": version("htrflow"),
+        "cells": len(page.cells),
+        "cells read": reader.read,
+        "cells found again with their text": sum(bool(c.readings) for c in full.cells),
+        "places unchanged": [(c.table, c.row, c.col, c.polygon) for c in full.cells]
+        == [(c.table, c.row, c.col, c.polygon) for c in page.cells],
+        "our own JSON loses nothing": from_json(to_json(full)) == full,
+        "largest rounding in pixels": round(worst, 3),
+        "valid PAGE 2019": valid,
+        "kept": kept,
+    }, indent=1))  # fmt: skip
 
 
 if __name__ == "__main__":

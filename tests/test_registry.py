@@ -3,7 +3,8 @@ import json
 
 import pytest
 
-from htr_tables import cloud, registry
+from htr_tables import acquire, registry
+from htr_tables.experiments import cloud_data
 
 
 def test_page_is_up_to_date():
@@ -14,7 +15,7 @@ def test_rights_agree_with_the_cloud_module():
     for name, d in registry.load().items():
         assert (registry.PAGE.parent / d["page"]).is_file()
         if d["cloud"] == "never" and name != "mantalsuppgift-1870":  # one page, no task reads it
-            assert name in cloud.FORBIDDEN_REMOTE
+            assert name in cloud_data.FORBIDDEN_REMOTE
 
 
 def test_where_data_lies(tmp_path):
@@ -59,3 +60,18 @@ def test_register_must_be_complete(tmp_path):
     (tmp_path / "d.json").write_text(json.dumps(data), "utf-8")
     with pytest.raises(ValueError, match="licence"):
         registry.load(tmp_path / "d.json")
+
+
+def test_what_is_fetched_is_registered_and_the_two_lists_agree():
+    known = registry.load()
+    for name, pin in acquire.load().items():
+        if name not in known:
+            assert name in ("georg-younger-maps", "dare-sample")  # parts of another entry
+            continue
+        assert known[name]["cloud"] == pin["cloud"]
+        assert known[name]["images_public"] == pin["images_public"]
+        assert known[name]["licence"] == pin["licence"]
+
+
+def test_a_count_from_swedpop_is_never_told():
+    assert registry.load()["swedpop"]["observations"] is None

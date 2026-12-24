@@ -58,7 +58,15 @@
    "images/training-set": null,
    "images/development-set": null
   },
-  "page": "finnish-migration.md"
+  "page": "finnish-migration.md",
+  "language": "Swedish and Finnish",
+  "period": "1800 to 1920, mostly",
+  "documents": "Migration registers of parishes, printed and hand-drawn tables",
+  "truth": "labels",
+  "observations": 9445,
+  "unit": "transcribed training cells",
+  "splits": "The makers' training, development and test parts. Test part sealed",
+  "overlap": "Published readers: unknown, and cannot be checked by us"
  },
  "rotemansarkivet": {
   "title": "Rotemansarkivet, ward ledger 07393",
@@ -109,7 +117,15 @@
   "files": {
    "rotemansarkivet-78-79.pdf": "ee341fc15b8e22be979cef0df9ef5d7f1de68a893e2bcf3735cc6b14698dfdf3"
   },
-  "page": "rotemansarkivet.md"
+  "page": "rotemansarkivet.md",
+  "language": "Swedish",
+  "period": "1878 to 1884",
+  "documents": "Ward ledger, printed folios",
+  "truth": "weak",
+  "observations": 15,
+  "unit": "folios",
+  "splits": "None. Everything has been looked at",
+  "overlap": "None known"
  },
  "mantalsuppgift-1870": {
   "title": "Tax return for 1870, one page",
@@ -147,7 +163,15 @@
   "files": {
    "rotemansarkivet-78-79-en-sida.pdf": "77708460a4e0425a2441c71dcdebeecc1075015a759ce3d3f80aa37d83db4b58"
   },
-  "page": "rotemansarkivet.md"
+  "page": "rotemansarkivet.md",
+  "language": "Swedish",
+  "period": "1869",
+  "documents": "Tax return, printed form",
+  "truth": "none",
+  "observations": 1,
+  "unit": "page",
+  "splits": "None",
+  "overlap": "None known"
  },
  "swedpop": {
   "title": "SwedPop, Rotemannen",
@@ -216,7 +240,15 @@
     "ROTEMAN_ID"
    ]
   },
-  "page": "swedpop.md"
+  "page": "swedpop.md",
+  "language": "Swedish",
+  "period": "1878 to 1926",
+  "documents": "Database made from ward ledgers",
+  "truth": "weak",
+  "observations": null,
+  "unit": "not stated here: counts are not published",
+  "splits": "None. A split must keep each person on one side",
+  "overlap": "None known: no pictures"
  },
  "ardis": {
   "title": "ARDIS date strings",
@@ -273,7 +305,15 @@
    "raw/Date Strings Part II.zip": "7cdd1c08e404212e647e5ee3525494931a5519ec",
    "raw/Date Strings Part III.zip": "b350ee1f1fa280b7ef859b604faac22f9c915520"
   },
-  "page": "ardis.md"
+  "page": "ardis.md",
+  "language": "Swedish",
+  "period": "1891 to 1978",
+  "documents": "Church books, ready-cut years",
+  "truth": "labels",
+  "observations": 10000,
+  "unit": "pictures of years",
+  "splits": "The makers' training and test parts, joined again by volume and parish",
+  "overlap": "Published readers: unknown"
  },
  "ra-ood-lines": {
   "title": "Riksarkivet, out-of-domain evaluation lines",
@@ -340,7 +380,15 @@
    "1871_K0017448_eval_lines_1.parquet": "5f5e47fa6c904dfa148dcef3abb3a0d06bd7409dfdcf964f6c04a836c6307ec1",
    "1887-1892_A0002409_eval_lines_1.parquet": "b64816fb5a35afa18d7b9b90607fa5bb517599630c33a4f47b537bc77fcb2382"
   },
-  "page": "acquisitions.md"
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "1654 to 1899",
+  "documents": "Court and government records, running text",
+  "truth": "labels",
+  "observations": 6358,
+  "unit": "lines",
+  "splits": "None. The whole is for evaluation",
+  "overlap": "`lion`: no, say its makers. `fin`, `ctc`: unknown"
  },
  "ra-1887-1892": {
   "title": "Riksarkivet, evaluation lines 1887 to 1892",
@@ -385,7 +433,15 @@
   "files": {
    "1887-1892_A0002409_eval_lines_1.parquet": "b64816fb5a35afa18d7b9b90607fa5bb517599630c33a4f47b537bc77fcb2382"
   },
-  "page": "acquisitions.md"
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "1887 to 1892",
+  "documents": "Running text of one volume",
+  "truth": "labels",
+  "observations": 784,
+  "unit": "lines, all of them also in `ra-ood-lines`",
+  "splits": "Evaluation only",
+  "overlap": "As `ra-ood-lines`"
  },
  "ra-alvsborgs-losen": {
   "title": "Riksarkivet, Älvsborgs lösen, lines",
@@ -431,7 +487,15 @@
   "files": {
    "alvsborgs_losen_lines_1.parquet": "22da28505e0c2dc3981d66b894b9bdb750045a2f0f0fde18c3be88211b63b639"
   },
-  "page": "acquisitions.md"
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "Around 1600",
+  "documents": "Tax lists, lines",
+  "truth": "labels",
+  "observations": 6258,
+  "unit": "lines",
+  "splits": "None",
+  "overlap": "`lion`: yes, trained on it. `fin`, `ctc`: unknown"
  },
  "finnish-court-500": {
   "title": "Finnish Court Records, 500 pages",
@@ -474,7 +538,15 @@
   "files": {
    "FCR_500.tar.gz": null
   },
-  "page": "acquisitions.md"
+  "page": "acquisitions.md",
+  "language": "Swedish, a little Finnish",
+  "period": "1850s to 1870s",
+  "documents": "Court records, running text",
+  "truth": "labels",
+  "observations": 32177,
+  "unit": "lines",
+  "splits": "None from the makers",
+  "overlap": "`fin`, `lion` and `ctc`: possible"
  },
  "dare-swedish": {
   "title": "DARE, pieces of the Swedish part: dates of birth and death, 1918 to 1920",
@@ -528,7 +600,15 @@
    "death-a3.zippart": "f88315656fa32dcf091ffa30a2468f3e3a7bd146c9ce0d4c299fe41c70c7e3b5",
    "death-b1.zippart": "bf050c7268c95ca325bd8ea35f4f2ca344b3b19addadb192946d6f5fa615c9e3"
   },
-  "page": "acquisitions.md"
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "1918 to 1920",
+  "documents": "Death registers in tables, cells with dates",
+  "truth": "labels",
+  "observations": 2444,
+  "unit": "cells here",
+  "splits": "The makers' training and test parts share 20,453 pages: not to be used. Split by volume",
+  "overlap": "Published readers: unknown"
  },
  "shibr": {
   "title": "SHIBR, Swedish birth records, sample of the training part",
@@ -573,7 +653,15 @@
   "files": {
    "Train/train/index-train.csv.zip": "2870a2d305d9bb40f92babd4dc44d40553c56d9e5d77167acf1dc6030d6fe614"
   },
-  "page": "acquisitions.md"
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "1800 to 1840",
+  "documents": "Birth and baptism books, whole pages",
+  "truth": "weak",
+  "observations": 133941,
+  "unit": "rows of the index; 70 pages here",
+  "splits": "The makers' parts share 702 of 712 volumes: not to be used. Split by volume",
+  "overlap": "Published readers: unknown"
  },
  "georg-older-maps": {
   "title": "Geometrical maps of the 1600s: names and texts",
@@ -658,7 +746,15 @@
    "Map_object-other_v1.0.csv": null,
    "Transcriptions-Oldest_Geometrical_Maps_1630-1655_v1.0.zip": null
   },
-  "page": "acquisitions.md"
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "1630 to 1700",
+  "documents": "Names and texts of maps, no pictures",
+  "truth": "labels",
+  "observations": 46461,
+  "unit": "place names",
+  "splits": "None",
+  "overlap": "None: no pictures"
  },
  "swener-1800": {
   "title": "SWENER-1800, named entities in Swedish text",
@@ -699,6 +795,14 @@
    "data/eval-00000-of-00001.parquet": "68dd9ec7975e4c629b0567dc3f5003f406ebc9ec5c50d3e164bde36a1dfea19f",
    "data/train-00000-of-00001.parquet": "01581935d3bb23d0232bd47a863f1f6ca5ddbcbd35d24987f756a6a5adfb1f33"
   },
-  "page": "acquisitions.md"
+  "page": "acquisitions.md",
+  "language": "Swedish",
+  "period": "1730 to 1900",
+  "documents": "Running text, no pictures",
+  "truth": "labels",
+  "observations": 847,
+  "unit": "texts",
+  "splits": "The makers' training and evaluation parts",
+  "overlap": "Not a reader's data. Language models: unknown"
  }
 }

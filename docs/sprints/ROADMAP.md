@@ -19,11 +19,8 @@ Only the owner marks work `APPROVED`. The order was accepted with Sprint 1.0; ea
 | 1.5.6 | A network for rows, pilot; what the transcribed cells hold | Five rules frozen before scoring | Done, **three of five failed.** R3 stays ([0029](../experiments/0029-neural-rows.md)); committed |
 | 1.5.7 | Reading dates with published readers; what the grid costs in text | Eight rules frozen before scoring | Done: 64% read on annotated cells, 52% delivered. **Two rules failed** (skipping review, vote) ([0033](../experiments/0033-reading-dates.md)) |
 | 1.5.8 | Swedish register, knowledge transfer and roadmap | Knowledge recovered and checked; linking tested on invented data; Swedish protocol written, not run | Done. The first item of the [plan below](#toward-the-swedish-demonstration) |
-| 1.5.9 | Adapt `fin` to dates, stage 1 ([design](../experiments/date-adaptation-design.md)) | +5 points on annotated cells, interval above 0 | `PROPOSED`. Extension |
-| 1.5.10 | Ledger 07393, tables zero-shot ([protocol](../experiments/swedish-validation-protocol-v1.md)) | Scores 1 to 3 for S0 to S3, on folios annotated by people | `PROPOSED`. **Essential** |
-| 1.5.11 | Ledger 07393, cells and reading | Scores 4, 6 and 7 on cells read blind by people | `PROPOSED`. **Essential** |
-| 1.5.12 | Agreement with the register | Every record has a status; numbers stay local | `PROPOSED`. Extension |
-| 1.5.13 | Quality of whole tables | A flag per table finds shifted columns better than chance on both collections | `PROPOSED`. Extension |
+| 1.5.9 | Simpler architecture, dataset integration, verification and resources | `quick` below 10 s, `full` below 60 s, results unchanged | Done, approved ([record](tables/1.5.9-simpler-architecture.md)) |
+| – | Steps 1 to 8 [below](#order-from-2026-12-24) | Each needs its own protocol and approval | `PROPOSED` |
 | – | Segmentation with references (M7, [design](../experiments/m7-design.md)) | If 1.5.4 leaves errors on known forms that references could correct | Deferred by the owner |
 | 1.6 | Generalisation and statistical evaluation: the frozen final test | One of the four interpretations, reported | `PROPOSED`. **Essential** |
 | 1.7 | HTRflow integration | A pipeline runs on a page that may be shown | `PROPOSED`. Extension, thin |
@@ -38,6 +35,40 @@ The gate for 1.2 was measured with a minimal nearest-page copy and missed. The o
 Setting U, consensus over lines detected without annotations, was not part of the approved Sprint 1.4 and has not been tried.
 
 If time is short, drop 1.8 first, then setting U. Keep 1.6 and a thin 1.7. *Added 2026-12-24:* see the order below.
+
+## Order from 2026-12-24
+
+The owner's order, from the brief for Sprint 1.5.9. **It goes before the plans below, which are kept for their details.** A step gets its sprint number when it starts; numbers from 1.5.9 up in older documents mean the plans below.
+
+| | Step | Data | Called before | First gate | Cost |
+|---|---|---|---|---|---|
+| 1 | **Read dates across datasets**, with the published readers as they are | Finnish folds, `dare-swedish` split by volume. ARDIS as a local reference for years | New | A frozen protocol; a number per reader and dataset, never averaged over datasets | $0 here; about 5,000 cells |
+| 2 | Fine-tune `fin` on historical dates | Finnish training folds, then DARE training volumes | 1.5.9 | +5 points on annotated cells, interval above 0 ([design](../experiments/date-adaptation-design.md)) | $1.60, booked $3.20 |
+| 3 | What does it forget? Ordinary handwriting before and after step 2 | `ra-ood-lines`, 19 volumes, evaluation only, on this computer | New | Change in character errors per volume; limit frozen before training | $0 |
+| 4 | External validation on Swedish archive material | Ledger 07393, folios annotated by people | 1.5.10, 1.5.11 | [Swedish protocol](../experiments/swedish-validation-protocol-v1.md) approved | $0; a day of annotation |
+| 5 | HTRflow from document to structured records | A page that may be shown | 1.7 | The [optional test](../htrflow-cells.md#the-optional-test), with a real reader | $0 |
+| 6 | Rotemansarkivet as the final Swedish demonstration | Ledger 07393, CC BY | 1.9 | Every value leads back to its pixels, with its status | $0 |
+| 7 | Annotation efficiency and choice of what to review | Finnish | 1.8 | Spread between seeds below 0.01 | $6.40 for two stages |
+| 8 | Linking to registers, weak supervision | SHIBR in the open, SwedPop here only | 1.5.12 | Wrong links made on purpose are found | $0 |
+
+The frozen final test (1.6) and the report (1.10) stay, after step 6.
+
+### DARE as a bridge
+
+DARE's Swedish part holds dates in cells of tables from 1918 to 1920. Its cells are short dates with ditto marks and empty cells, like the Finnish ones, and they are written much like the dates of Rotemansarkivet: `50 14/4`, `Jan 22` ([looked at](../datasets/acquisitions.md)). No other dataset here lies between the two. What is known, from the 2,444 cells fetched:
+
+| | |
+|---|---|
+| Use | 1,290 cells with digits, 104 ditto marks and 1,154 empty ones: three tasks, reading, ditto and empty, scored apart |
+| **The makers' split** | **Not to be used.** Its training and test lists share 20,453 pages |
+| Our split | By volume, which is in the file name. 98 volumes in the lists, 26 in the pieces here. A volume lies on one side only |
+| Weight | Volumes weigh the same, as source groups do in [evaluation](../evaluation.md) |
+| Too few | 26 volumes give wide intervals. A power estimate comes first; more pieces can be fetched within the limits if it asks for them |
+| Contamination | Whether `fin`, `lion` or `ctc` was trained on these pages is unknown. Compare readers with it said, and trust the *change* from step 2 more than the level |
+| What it cannot show | Tables and rows, since the pages answer 401. Births divided over three columns, as in the ledger |
+| Rights | CC BY 4.0. Private cloud is allowed by the licence; the owner has approved no upload |
+
+**A result on DARE is no result on Rotemansarkivet.** It says whether a gain on Finnish dates survives a change of country and decade.
 
 ## Toward the Swedish demonstration
 
@@ -69,7 +100,7 @@ Solid: essential. Dotted: extension.
 | 1.9 | Show it: scan, cells, text, status, export | Ledger, CC BY | 1.5.10; better with 1.5.11 | One command to JSON lines, then a page to look at | Every value traced to its pixels | $0 | Polishing before results exist | Demonstration without restricted data |
 | 1.10 | Tell it | All public results | 1.6, 1.9 | Report and portfolio text | Owner's review | $0 | Claiming too much | Report |
 
-**Recommended next: 1.5.10.** It is the first answer about Swedish registers, costs nothing and is what the demonstration stands on. It needs a day of annotation from the owner, so 1.5.9 can run while the folios are being annotated, if training is approved. 1.5.9 is the better-founded gain for Finnish dates, but births in the ledger are not written as such dates.
+*Superseded by the [order above](#order-from-2026-12-24).* **Recommended then: 1.5.10.** It is the first answer about Swedish registers, costs nothing and is what the demonstration stands on. It needs a day of annotation from the owner, so 1.5.9 can run while the folios are being annotated, if training is approved. 1.5.9 is the better-founded gain for Finnish dates, but births in the ledger are not written as such dates.
 
 ## What next, by evidence
 
@@ -100,6 +131,8 @@ Learnt embeddings, graph-based records, cell-level active learning, Workbench in
 
 | Question | Needed by |
 |---|---|
+| Review and merge the pull request of Sprint 1.5.9 | Publication on `main` |
+| Approve a protocol for reading dates on Finnish cells and DARE, no training | Step 1 |
 | Approve the [Swedish protocol](../experiments/swedish-validation-protocol-v1.md), and who annotates and reads? | 1.5.10 |
 | Training of `fin`, $3.20 booked; [ADR 0023](../adr/0023-reader-for-dates.md) | 1.5.9 |
 | May totals computed from SwedPop be published? | 1.5.12 |

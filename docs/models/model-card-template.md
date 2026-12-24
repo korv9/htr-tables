@@ -1,6 +1,6 @@
 # Model card template
 
-Copy to `cards/<model>.md`, add the model to `MODELS` in `src/htr_tables/model_docs.py`, and run `uv run --extra neural python -m htr_tables.model_docs write`. `scripts/check_docs_workflow.py` checks that every field is there and filled.
+Copy to `cards/<model>.md`, add the model to `MODELS` in `src/htr_tables/experiments/model_docs.py`, and run `uv run --extra neural python -m htr_tables.experiments.model_docs write`. `scripts/check_docs_workflow.py` checks that every field is there and filled.
 
 Write what was measured. If something was not, write **not measured**. Say which kind of evidence each number is ([kinds](evaluation-methodology.md#kinds-of-evidence)), and never put an oracle beside a result without the word.
 

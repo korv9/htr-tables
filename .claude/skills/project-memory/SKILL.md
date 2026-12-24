@@ -12,7 +12,7 @@ Facts live in one place; other files link to it.
 | `docs/agents/CONTINUITY.md` | Agent | Active handover, at most 40 lines, with the fields that `scripts/check_docs_workflow.py` requires | Agent at handover; replace stale lines, never append history |
 | `docs/sprints/README.md` | Agent | Sprint history | Agent at sprint start and close |
 | `docs/sprints/ROADMAP.md` | Owner | Proposed and approved direction | Agent may add `PROPOSED` items; only the owner marks an item `APPROVED` |
-| `docs/models/` | Agent | Models: cards, registry, comparison, decisions | Agent when a model changes. Generated parts only by `htr_tables.model_docs` |
+| `docs/models/` | Agent | Models: cards, registry, comparison, decisions | Agent when a model changes. Generated parts only by `htr_tables.experiments.model_docs` |
 | `README.md` | Owner | Project purpose and current state | Agent when the described state changes, in the same change |
 
 ## Session Start (SPRINT / Handover Only)

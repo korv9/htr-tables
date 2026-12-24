@@ -8,8 +8,8 @@ import pickle
 from collections import Counter
 from pathlib import Path
 
+from htr_tables.experiments.routing_report import M3, Routing
 from htr_tables.metrics import PageScore
-from htr_tables.routing_report import M3, Routing
 
 OUT = Path("benchmark/m3-errors.json")
 KINDS = ("displaced", "duplicate", "additional", "missing", "in tables without partner")

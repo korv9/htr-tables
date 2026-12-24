@@ -80,59 +80,52 @@ The pipeline as a whole is therefore **not** unsupervised. Setting U is the only
 - Predictions, ground truth and their coordinates are defined in [evaluation](evaluation.md).
 - Reference record: `layouts.ReferenceLayout`, flat numbers per page (rulings, support, slant, boundaries per table). It could be written to Arrow or Lance as it is; no export exists.
 
+## Code
+
+```mermaid
+flowchart LR
+  E["htr_tables.experiments<br>studies, reports, oracles, jobs"] --> L["htr_tables<br>methods, records, metrics, export"]
+  E -.->|only cloud_data, modal_app| M[Modal]
+  L -.->|only segmenter, readers| T[PyTorch, transformers]
+  L -.->|only cell_export.register| H[HTRflow]
+```
+
+Arrows point at what is imported; dotted ones are optional. The library never imports a study ([ADR 0025](adr/0025-library-and-studies.md)), and `tests/test_boundaries.py` checks it.
+
+### Library, `src/htr_tables/`
+
 | Module | Holds |
 |---|---|
-| `dataset`, `catalogue` | Pinned downloads and checks |
-| `page2013`, `truth` | PAGE XML to cells; cells to straight boundaries |
-| `contracts`, `geometry` | Typed records; frames and transforms |
-| `metrics`, `bootstrap` | Scores; grouped, paired intervals |
-| `splits`, `benchmark` | Source groups, folds, pools, cohorts; manifest, study and freeze |
-| `quality` | Dataset quality report |
+| `contracts`, `geometry`, `cells`, `fields` | Typed records; frames and transforms; cells; [field records](register-linkage.md) with reading, register value and review apart |
 | `rulings`, `baselines` | Masks and line evidence; M0 and M0+. May import only `contracts` from this package |
-| `baseline_study`, `baseline_report`, `page_views` | Selection and runs; numbers and figures; local page pictures |
-| `nearest_reference` | Minimal copied layout, a measuring tool |
-| `layouts`, `joint_retrieval` | Page description; index, search, matching and transfer of M1 |
-| `retrieval_study`, `retrieval_report`, `retrieval_views` | Selection, runs and controls; numbers and figures; local page pictures |
-| `consensus` | Vote, representative and optional median of M2 |
-| `consensus_study`, `consensus_report`, `consensus_views` | Selection and runs; numbers and figures; local page pictures |
-| `cells`, `cell_truth`, `cell_metrics` | Records, building and cutting of cells; annotated cells; [scores](cell-evaluation.md) |
-| `rows`, `cell_study`, `cell_report` | R0 to R3; stages of the study; numbers and figures |
-| `row_maps`, `row_study`, `row_report`, `row_figures` | R4: crops, targets and chains without PyTorch; stages of the study; numbers; figures |
-| `forms` | Expected number of columns by votes, and the repair |
-| `text_audit` | Counts of the transcribed cells |
-| `dates`, `crops` | Comparison of dates; ways of cutting a cell. No model |
-| `readers`, `reading` | Pinned weights and the two kinds of reader; jobs that read cells, here or on Modal |
-| `reading_study`, `reading_results`, `reading_posthoc`, `reading_figures` | Manifest and links between annotated and found cells; frozen analyses; later questions; figures |
-| `registry` | [Datasets](datasets/registry.md): rights, place, readiness |
-| `acquire` | [Fetched datasets](datasets/acquisitions.md): pinned versions, checksums, limits of size and disk |
-| `outside`, `outside_gallery` | Readers of these datasets from their packed files; two local pages, with evaluation lines apart |
-| `profiles`, `fields` | What is known about a source; [field records](register-linkage.md) with reading, register value and review apart |
-| `ledger` | Cells of the Stockholm ward ledger, by rules made for its form. **General methods may not import it, `profiles` or `roteman`** |
-| `roteman` | Register ids and linking of records to rows. Local only |
-| `review` | Weighted samples for people to look at |
-| `gallery`, `ledger_figures` | Local page of real examples; public figures of the open ledger |
+| `layouts`, `joint_retrieval`, `consensus` | Page description; index, search, matching and transfer of M1; votes of M2 |
+| `routing`, `fusion`, `learned` | Inputs and models of M3; candidates and best path of M4; models of M5 |
+| `separators`, `segmenter` | Lines and tables read from maps, without PyTorch; networks and training of M6 and R4. **`segmenter` alone trains with PyTorch** |
+| `partition`, `bands` | Division into tables; second look at lines in bands |
+| `rows`, `row_maps`, `forms` | R0 to R3; R4 without PyTorch; expected number of columns by votes |
+| `crops`, `readers`, `dates` | Ways of cutting a cell; pinned readers; comparison of dates |
 | `cell_export` | JSON rows, PAGE 2019 and an optional [HTRflow step](htrflow-cells.md) |
-| `routing` | Inputs, routers and quality models of M3 |
-| `routing_study`, `routing_report`, `routing_views` | Nested evaluation; numbers and figures; local page pictures |
-| `fusion` | Candidates, their worth and the best path of M4 |
-| `fusion_study`, `fusion_report` | Nested evaluation; numbers and figures |
-| `learned`, `learned_study` | Evidence per candidate and models of M5; nested evaluation |
-| `separators` | Page arrays, line targets, lines and tables read from heat maps. No PyTorch |
-| `segmenter` | Networks, augmentation, loss and training of M6. **The only module that imports PyTorch for training** |
-| `neural` | Jobs of M6: prepare pages, train, predict. Runs here or on Modal |
-| `neural_study`, `neural_report` | From maps to columns, choice on the inner fold, checks; numbers and figures |
-| `validation_study`, `validation_report` | M6b on five folds: scoring, choice per inner fold, reading from the image alone; numbers, intervals and figures |
-| `partition`, `bands` | Division into tables; second look at lines in bands. Work on stored lines and maps |
-| `partition_study`, `partition_report` | Nested evaluation of both; numbers, intervals and figures |
-| `numerics` | Precision, rounding and noise in the maps of M6b |
-| `model_docs` | Tables and figures of [docs/models](models/README.md), written from stored results |
-| `jobs` | Experiments as resumable jobs, local running, comparison of results, names for cached results. Knows nothing about Modal |
-| `cloud`, `modal_app` | Commands, allowlists, spending gate; the functions that run on Modal ([guide](cloud.md)) |
-| `oracle_study`, `retrieval_oracle`, `routing_oracle`, `fusion_oracle`, `validation_oracle`, `partition_oracle` | **Oracle.** The only modules that use true outlines, forms or lines of the page being read; nothing may import them, except each other |
+| `truth`, `cell_truth`, `metrics`, `cell_metrics`, `bootstrap` | Annotated boundaries and cells; [scores](cell-evaluation.md); grouped, paired intervals |
+| `splits`, `benchmark` | Source groups, folds, pools, cohorts; manifest, study and freeze |
+| `registry`, `acquire`, `dataset`, `catalogue`, `page2013`, `outside` | [Datasets](datasets/registry.md): rights and place; pinned downloads; readers of their files. No model knows them |
+| `profiles`, `ledger`, `roteman` | What is known about one source. **General methods may not import them** |
+| `review`, `drawn`, `files` | Weighted samples for people; an invented page; hashes and safe writing |
+
+### Studies, `src/htr_tables/experiments/`
+
+| Names | Hold |
+|---|---|
+| `*_study` | Selection, nested evaluation and runs of one question |
+| `*_report`, `*_results`, `*_posthoc`, `quality`, `text_audit` | Numbers |
+| `*_figures`, `*_views`, `gallery`, `outside_gallery`, `model_docs` | Figures; local pictures; tables of [docs/models](models/README.md) |
+| `*_oracle`, `oracle_study`, `nearest_reference` | **Oracle.** Only these may use true outlines, forms or lines of the page being read; nothing may import them, except each other |
+| `common`, `worker`, `jobs` | What studies share; files, checkpoints and cache of a job; resumable experiments. Know nothing about Modal |
+| `neural`, `reading` | Jobs that prepare, train and predict, and that read cells. Run here or on Modal |
+| `cloud`, `cloud_data`, `cloud_cost`, `modal_app` | Commands; allowlists and storage; spending gate; the functions that run on Modal ([guide](cloud.md)) |
 
 ## HTRflow
 
-One step, `TableColumns(PipelineStep)`, in a module of its own that alone imports HTRflow. It registers itself in HTRflow's `STEPS`. Rows and columns survive only in the JSON export; PAGE and ALTO drop them. Checked at HTRflow `ad686f5`.
+One step, `TableCells`, made by `cell_export.register`, which alone imports HTRflow. Rows and columns survive only in the JSON export; PAGE and ALTO drop them. Checked at `ad686f5` by an [optional test](htrflow-cells.md#the-optional-test). How Riksarkivet builds its own tools: [comparison](research/engineering-comparison.md).
 
 ## Lance and Rask
 

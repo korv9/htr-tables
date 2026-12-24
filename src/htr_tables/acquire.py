@@ -16,7 +16,6 @@ Credentials are sent to kaggle.com alone and never printed. No terms are accepte
 
 import argparse
 import base64
-import hashlib
 import json
 import os
 import shutil
@@ -32,6 +31,8 @@ from datetime import UTC, datetime
 from email.message import Message
 from pathlib import Path
 from typing import Any
+
+from htr_tables.files import file_hash
 
 PINS = Path("benchmark/acquisitions.json")
 LOCAL = Path("data/roots.json")
@@ -86,14 +87,6 @@ def root(key: str, env: Mapping[str, str] | None = None, local: Path = LOCAL) ->
     if not chosen and local.is_file():
         chosen = json.loads(local.read_text(encoding="utf-8")).get(name)
     return Path(chosen or f"data/{key}")
-
-
-def digest(path: Path, kind: str = "sha256") -> str:
-    made = hashlib.new(kind, usedforsecurity=False)
-    with path.open("rb") as f:
-        while part := f.read(BLOCK):
-            made.update(part)
-    return made.hexdigest()
 
 
 # --- the net -------------------------------------------------------------------------------------
@@ -184,7 +177,7 @@ def download(
         whole = length + (have if goes_on else 0)
         if length and part.stat().st_size < whole:
             raise OSError(f"{target.name}: broken off")  # the part is kept and continued
-        if check and digest(part, check.kind) != check.value:
+        if check and file_hash(part, check.kind) != check.value:
             part.unlink()
             raise Corrupt(f"{target.name}: other content than stated by the source")
         part.replace(target)
@@ -260,7 +253,7 @@ def _receive(entry: dict[str, Any], folder: Path, name: str, pin: dict[str, Any]
     def once() -> str:
         hf_hub_download(entry["ref"], name, repo_type="dataset", revision=entry["revision"],
                         local_dir=folder)  # fmt: skip
-        if wanted and digest(target, wanted.kind) != wanted.value:
+        if wanted and file_hash(target, wanted.kind) != wanted.value:
             target.unlink()
             raise Corrupt(f"{name}: other content than pinned")
         return f"{wanted.kind}, pinned" if wanted else "by huggingface_hub"
@@ -322,7 +315,7 @@ def fetch(key: str, entry: dict[str, Any], folder: Path, guess: int = 3_000_000)
     def one(name: str) -> None:
         how = _receive(entry, folder, name, files[name])
         path = inside(folder, name)
-        got[name] = {"bytes": path.stat().st_size, "sha256": digest(path), "checked": how,
+        got[name] = {"bytes": path.stat().st_size, "sha256": file_hash(path), "checked": how,
                      "received": datetime.now(UTC).isoformat(timespec="seconds")}  # fmt: skip
 
     try:
@@ -346,7 +339,7 @@ def state(entry: dict[str, Any], folder: Path, hashes: bool = False) -> tuple[st
     if hashes:
         names = list(files)
         with ThreadPoolExecutor(4) as pool:
-            found = pool.map(lambda n: digest(inside(folder, n)), names)
+            found = pool.map(lambda n: file_hash(inside(folder, n)), names)
         wrong = [n for n, sha in zip(names, found, strict=True) if sha != got[n]["sha256"]]
         if wrong:
             return "damaged", [f"{len(wrong)} files changed since they were received"]
