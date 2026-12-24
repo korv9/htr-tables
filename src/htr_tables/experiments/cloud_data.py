@@ -45,6 +45,7 @@ ALLOWED = {
     "finnish-annotations": Path("benchmark/cloud/finnish-annotations.csv"),
     "finnish-images": ROOT / "manifests/finnish-images.csv",
     "finnish-images-pilot": ROOT / "manifests/finnish-images-pilot.csv",
+    "finnish-images-extra": ROOT / "manifests/finnish-images-extra.csv",  # Pielavesi, 1.5.18
     "dare-cells": Path("benchmark/cloud/dare-cells.csv"),
     "dare-reserve": Path("benchmark/cloud/dare-reserve.csv"),  # one confirmation, 1.5.17
 }
@@ -52,6 +53,7 @@ SOURCE = {
     "finnish-annotations": ROOT / "annotations",
     "finnish-images": ROOT / "images",
     "finnish-images-pilot": ROOT / "images",
+    "finnish-images-extra": ROOT / "images",
     "dare-cells": Path("data/dare-cells"),
     "dare-reserve": Path("data/dare-reserve-cells"),
 }

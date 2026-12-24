@@ -24,3 +24,9 @@ The method is WiSE-FT ([Wortsman 2022](https://arxiv.org/abs/2109.01903)): weigh
 Intervals: 10,000 draws of whole volumes. No share, guide, cut or rule is changed afterwards.
 
 **Limits known beforehand:** the reserve volumes are of the same register, years and form as the 41 read before, so this tests new volumes and hands and not a new kind of source. No Finnish cell is left unread outside the sealed test set, so the Finnish gain is not confirmed here. One training run, one seed.
+
+## Amendment, before any reserve cell was read
+
+2026-12-24. The arm `whole` of 1.5.11, lost when Modal moved it, has been trained again with the same settings, now with checkpoints. During training it read more dates right on the check cells than `decoder` ever did. It is therefore mixed in the same way: α in 0.25, 0.5, 0.75, 1 between `fin` as published and `whole`, chosen by the same rule on the same cells and lines, apart from `decoder`.
+
+The predefined hypothesis stays: `decoder` at 0.5 against published. The reserve volumes are read by both mixtures in the same single confirmation. Order of the comparisons there: first the predefined one; second the chosen α of `decoder` against 0.5; third the chosen α of `whole` against `decoder` at 0.5. All else is described.

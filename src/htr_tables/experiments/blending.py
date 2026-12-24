@@ -6,7 +6,7 @@ develop    chooses the share on cells and lines used before
 confirm    the reserve volumes, read once
 figures    docs/figures/blending*.png
 
-`plan_of` gives the two cloud runs, `tune-sweep` and `tune-confirm`.
+`plan_of` gives the cloud runs, `tune-sweep-ARM` and `tune-confirm-ARM`.
 """
 
 import bisect
@@ -40,7 +40,7 @@ from htr_tables.experiments.date_study import CELLS, LABELS, Cell
 from htr_tables.files import read, write_bytes_whole, write_whole
 from htr_tables.outside import dare, dare_labels, pieces
 
-SHARES = (0.0, 0.25, 0.5, 0.75, 1.0)
+SHARES, ARMS = (0.0, 0.25, 0.5, 0.75, 1.0), ("decoder", "whole")
 RESERVE, KEY, PIECE = "dare-reserve", "dare-reserve", 250_000
 OUT = Path("benchmark/blending-v1.json")
 FOLDERS = {"birth": "TypeA_birth-dates-1", "death": "TypeA_death-dates-1"}
@@ -143,11 +143,12 @@ def _reserve_reads() -> list[dict[str, Any]]:
 def plan_of(name: str) -> tuple[worker.Job, ...]:
     """The plan of the half-way run, with other shares or other cells."""
     old = tuning_study.plan_of("tune-half")[0].args
-    if name == "tune-sweep":  # the other shares were read in Sprints 1.5.11 and 1.5.12
-        shares, reads = [0.25, 0.75], old["reads"]
+    _, step, arm = name.split("-")
+    if step == "sweep":  # share 1 was read by the training run, `decoder` at 0.5 in Sprint 1.5.12
+        shares, reads = [0.25, 0.75] if arm == "decoder" else [0.25, 0.5, 0.75], old["reads"]
     else:
-        shares, reads = list(SHARES), _reserve_reads()
-    blend = {"file": old["blend"]["file"], "shares": shares}
+        shares, reads = list(SHARES[1:] if arm == "whole" else SHARES), _reserve_reads()
+    blend = {"file": tuning_study.weights_of(arm), "shares": shares}
     return (worker.Job("tune", {**old, "arm": name, "blend": blend, "reads": reads}),)
 
 
@@ -174,13 +175,13 @@ def _table(run: dict[str, Any], dataset: str, share: float, guided: bool) -> dic
     return found
 
 
-def _developed(share: float, way: str) -> dict[str, list[Verdict]]:
+def _developed(arm: str, share: float, way: str) -> dict[str, list[Verdict]]:
     """Verdicts on cells used before, in the order of `tuning_results.groups`."""
-    arm = {0.0: "published", 0.5: "decoder, half", 1.0: "decoder"}.get(share)
-    if arm:
+    known = {0.0: "published", 1.0: arm} | ({0.5: "decoder, half"} if arm == "decoder" else {})
+    if share in known:
         done = tuning_results.outcomes()
-        return {part: done[part][f"{arm}, {way}"][1] for part in done}
-    run, rows = _result("tune-sweep"), study.targets()
+        return {part: done[part][f"{known[share]}, {way}"][1] for part in done}
+    run, rows = _result(f"tune-sweep-{arm}"), study.targets()
     finnish = _table(run, reading.IMAGES, share, way == "guided")
     swedish = _table(run, CELLS, share, way == "guided")
     return {
@@ -194,15 +195,15 @@ def _right(verdicts: list[Verdict]) -> np.ndarray:
     return np.array([bool(v.date) for v in verdicts])
 
 
-def _text() -> dict[float, dict[str, Any]]:
+def _text(arm: str) -> dict[float, dict[str, Any]]:
     """Errors in running text, and their rise with an interval over volumes and courts."""
     from htr_tables.experiments import forgetting
 
     shown = [i for i in forgetting.lines() if i.dataset != "ra-alvsborgs-losen"]
-    files = {0.0: "published", 0.5: "decoder-half", 1.0: "decoder"}
+    files = {0.0: "published", 0.5: f"{arm}-half", 1.0: arm}
     counts = {}
     for s in SHARES:
-        said = read(forgetting.RUNS / f"{files.get(s, f'decoder-{s}')}.json")
+        said = read(forgetting.RUNS / f"{files.get(s, f'{arm}-{s}')}.json")
         counts[s] = np.array([forgetting._counts(i.text, said[i.id][0]) for i in shown])
     groups = np.array([f"{i.dataset} {i.source}" for i in shown])
     names = sorted(set(groups))
@@ -227,19 +228,24 @@ def chosen(rows: dict[str, dict[str, Any]]) -> float:
 
 
 def develop() -> None:
-    names, text = tuning_results.groups(), _text()
-    rows: dict[str, dict[str, Any]] = {}
-    base = {way: _developed(0.0, way) for way in ("plain", "guided")}
-    for s in SHARES:
-        rows[str(s)] = {"text": text[s]}
-        for way in ("plain", "guided"):
-            for part, verdicts in _developed(s, way).items():
-                right = _right(verdicts)
-                rows[str(s)][f"{part}, {way}"] = interval(right.astype(float), names[part])
-                rows[str(s)][f"{part}, {way}, minus published"] = pair(
-                    right, _right(base[way][part]), names[part])  # fmt: skip
-    write_whole(OUT, {"development": rows, "chosen share": chosen(rows)})
-    print(json.dumps(read(OUT), indent=1))
+    names, made = tuning_results.groups(), read(OUT) if OUT.exists() else {}
+    for arm in ARMS:
+        if not list(Path("runs/cloud").glob(f"tune-sweep-{arm}-*/jobs/*.json")):
+            continue
+        text = _text(arm)
+        rows: dict[str, dict[str, Any]] = {}
+        base = {way: _developed(arm, 0.0, way) for way in ("plain", "guided")}
+        for s in SHARES:
+            rows[str(s)] = {"text": text[s]}
+            for way in ("plain", "guided"):
+                for part, verdicts in _developed(arm, s, way).items():
+                    right = _right(verdicts)
+                    rows[str(s)][f"{part}, {way}"] = interval(right.astype(float), names[part])
+                    rows[str(s)][f"{part}, {way}, minus published"] = pair(
+                        right, _right(base[way][part]), names[part])  # fmt: skip
+        made[arm] = {"development": rows, "chosen share": chosen(rows)}
+        print(arm, made[arm]["chosen share"])
+    write_whole(OUT, made)
 
 
 # --- confirmation --------------------------------------------------------------------------------
@@ -249,63 +255,91 @@ def verdict(low: float) -> str:
     return "confirmed" if low > 0 else "harmless" if low > -2 else "failed"
 
 
+@lru_cache(1)
+def _confirmed() -> dict[tuple[str, float, str], list[Verdict]]:
+    cells, made = reserve_cells(), {}
+    for arm in ARMS:
+        run = _result(f"tune-confirm-{arm}")
+        for s in SHARES[1:] if arm == "whole" else SHARES:
+            for way in ("plain", "guided"):
+                table = _table(run, RESERVE, s, way == "guided")
+                made[arm if s else "published", s, way] = [
+                    judge(c, table[(k,)][0]) for k, c in enumerate(cells)]  # fmt: skip
+    return made
+
+
 def confirm() -> None:
-    known, run, cells = read(OUT), _result("tune-confirm"), reserve_cells()
+    known, cells, said = read(OUT), reserve_cells(), _confirmed()
     names = [c.volume for c in cells]
-    said = {(s, way): [judge(c, table[(k,)][0]) for k, c in enumerate(cells)]
-            for s in SHARES for way in ("plain", "guided")
-            for table in [_table(run, RESERVE, s, way == "guided")]}  # fmt: skip
     right = {k: _right(v) for k, v in said.items()}
     births, rows = np.array([c.kind == "birth" for c in cells]), {}
-    for (s, way), r in right.items():
-        rows[f"{s}, {way}"] = {
+    for (arm, s, way), r in right.items():
+        found = said[arm, s, way]
+        rows[f"{arm} {s}, {way}"] = {
             "date": interval(r.astype(float), names),
             "births": float(r[births].mean()), "deaths": float(r[~births].mean()),
-            "digit error rate": dates.rate([v.digit_edits for v in said[s, way]],
-                                           [v.digit_length for v in said[s, way]]),
-            "minus published": pair(r, right[0.0, way], names)}  # fmt: skip
-    main, best = pair(right[0.5, "guided"], right[0.0, "guided"], names), known["chosen share"]
+            "digit error rate": dates.rate([x.digit_edits for x in found],
+                                           [x.digit_length for x in found]),
+            "minus published": pair(r, right["published", 0.0, way], names)}  # fmt: skip
+    base, half = right["published", 0.0, "guided"], right["decoder", 0.5, "guided"]
+    best = {arm: known[arm]["chosen share"] for arm in ARMS}
     by = {}
     for v in sorted(set(names)):
         own = np.array(names) == v
-        by[v] = [int(own.sum()), *(float(right[s, "guided"][own].mean()) for s in (0.0, 0.5))]
+        by[v] = [int(own.sum()), float(base[own].mean()), float(half[own].mean())]
+    main = pair(half, base, names)
     known["confirmation"] = {
         "cells": len(cells), "volumes": len(by), "births": int(births.sum()), "rows": rows,
-        "predefined, 0.5 minus 0": main, "verdict": verdict(main["points"][1]),
-        "chosen minus 0.5": pair(right[best, "guided"], right[0.5, "guided"], names),
-        "guide, 0 guided minus 0 free": pair(right[0.0, "guided"], right[0.0, "plain"], names),
-        "by volume: cells, 0, 0.5": by, "weights sha256": run["value"]["weights"]}  # fmt: skip
+        "1, predefined: decoder 0.5 minus published": main, "verdict": verdict(main["points"][1]),
+        "2, chosen share of decoder minus 0.5": pair(
+            right["decoder" if best["decoder"] else "published", best["decoder"], "guided"],
+            half, names),
+        "3, chosen share of whole minus decoder 0.5": pair(
+            right["whole" if best["whole"] else "published", best["whole"], "guided"],
+            half, names),
+        "guide: published guided minus free": pair(
+            base, right["published", 0.0, "plain"], names),
+        "by volume: cells, published, decoder 0.5": by}  # fmt: skip
     write_whole(OUT, known)
-    print(json.dumps({k: v for k, v in known["confirmation"].items() if "volume:" not in k},
+    print(json.dumps({k: v for k, v in known["confirmation"].items() if "by volume" not in k},
                      indent=1))  # fmt: skip
 
 
 def figures() -> None:
     import matplotlib.pyplot as plt
 
-    from htr_tables.experiments.cell_report import BLUE, FIGURES, GREY
+    from htr_tables.experiments.cell_report import BLUE, FIGURES
     from htr_tables.experiments.partition_report import finish, plain
 
     known, x = read(OUT), np.array(SHARES)
-    rows, seen = known["development"], known["confirmation"]
-    lines = {"Swedish, new volumes": ("#1baf7a", [seen["rows"][f"{s}, guided"]["date"]
-                                                  for s in SHARES]),
-             "Swedish, used before": (BLUE, [rows[str(s)]["swedish, guided"] for s in SHARES]),
-             "Finnish, used before": ("#eb6834", [rows[str(s)]["finnish, guided"]
-                                                  for s in SHARES])}  # fmt: skip
-    fig, (a, b) = plt.subplots(1, 2, figsize=(9.5, 3.9), dpi=130, width_ratios=(1.5, 1))
-    for label, (colour, v) in lines.items():
-        v = 100 * np.array(v)
-        a.plot(x, v[:, 0], "o-", color=colour, lw=2, label=label)
-        a.fill_between(x, v[:, 1], v[:, 2], color=colour, alpha=0.12, lw=0)
-    a.set_title("Whole dates right, %, guided", loc="left", fontsize=10)
-    a.legend(frameon=False, fontsize=8, loc="lower center")
-    b.plot(x, [rows[str(s)]["text"]["letter error rate"] for s in SHARES], "o-", color=GREY, lw=2)
-    b.set_title("Running text: letters wrong, %", loc="left", fontsize=10)
-    b.set_ylim(0)
-    for ax in (a, b):
-        ax.set_xticks(x, ["0\npublished", ".25", ".5", ".75", "1\ntrained"], fontsize=9)
-        plain(ax)
+    seen = known["confirmation"]["rows"]
+    fig, axes = plt.subplots(2, 3, figsize=(10.5, 6), dpi=130, width_ratios=(1.4, 1.4, 1))
+    for row, arm in zip(axes, ARMS, strict=True):
+        rows = known[arm]["development"]
+        new = [seen[f"{arm} {s}, guided" if s else "published 0.0, guided"]["date"]
+               for s in SHARES]  # fmt: skip
+        lines = (("Swedish dates", (("#1baf7a", "31 new volumes", new),
+                                    (BLUE, "used before", [rows[str(s)]["swedish, guided"]
+                                                           for s in SHARES]))),
+                 ("Finnish dates", (("#eb6834", "used before", [rows[str(s)]["finnish, guided"]
+                                                                for s in SHARES]),)))  # fmt: skip
+        for ax, (title, some) in zip(row, lines, strict=False):
+            for colour, label, values in some:
+                v = 100 * np.array(values)
+                ax.plot(x, v[:, 0], "o-", color=colour, lw=2, label=label)
+                ax.fill_between(x, v[:, 1], v[:, 2], color=colour, alpha=0.12, lw=0)
+            ax.set_ylim(50, 95)
+            ax.set_title(f"{title}, % right ({arm})", loc="left", fontsize=10)
+            ax.legend(frameon=False, fontsize=8, loc="lower left")
+        row[2].plot(x, [rows[str(s)]["text"]["letter error rate"] for s in SHARES], "o-",
+                    color="#52514e", lw=2)  # fmt: skip
+        row[2].set_title("Running text: letters wrong, %", loc="left", fontsize=10)
+        row[2].set_ylim(0, 40)
+        for ax in row:
+            ax.set_xticks(x, ["0", ".25", ".5", ".75", "1"], fontsize=9)
+            plain(ax)
+    for ax in axes[1]:
+        ax.set_xlabel("share of the trained weights", fontsize=9)
     finish(fig, FIGURES / "blending.png")
     _examples()
 
@@ -316,8 +350,8 @@ def _examples() -> None:
 
     from htr_tables.experiments.cell_report import FIGURES
 
-    cells, run = reserve_cells(), _result("tune-confirm")
-    tables = {s: _table(run, RESERVE, s, True) for s in (0.0, 0.5, 1.0)}
+    cells, run = reserve_cells(), _result("tune-confirm-decoder")
+    tables = {s: _table(run, RESERVE, s, True) for s in (0.0, 0.5)}
     ok = {s: _right([judge(c, t[(k,)][0]) for k, c in enumerate(cells)])
           for s, t in tables.items()}  # fmt: skip
     kinds = {"mended by the mean": ok[0.5] & ~ok[0.0], "broken by the mean": ~ok[0.5] & ok[0.0],
