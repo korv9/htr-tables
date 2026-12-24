@@ -12,7 +12,11 @@ The short version is in `AGENTS.md`.
 | Tests | pytest |
 | Build | hatchling |
 
-OpenCV (`opencv-python-headless`, Apache-2.0) came with Sprint 1.2 for image reading and morphology.
+The core needs NumPy and headless OpenCV for image processing. Pillow and scikit-learn are in the `research` extra and the default `dev` group. They support dataset utilities and learned baselines. Use `uv sync --locked` in a research checkout. When disabling development dependencies for studies, include `--extra research` alongside any task-specific extras. The Modal environments do so explicitly.
+
+The wheel and source distribution contain the library, metadata and licences. Experiments, protocols, scripts, tests and figures remain in the checkout. The compatibility importer for legacy study names activates only when the studies are present. See [contributor checks](../CONTRIBUTING.md) and the [public API](api.md).
+
+The `reading` extra supplies Transformers, ONNX Runtime and YAML. For PyTorch readers include `--extra neural` as well. HTRflow is tested separately with [a pinned revision](htrflow-cells.md#the-optional-test).
 
 Modal (`modal`, Apache-2.0) is the optional extra `cloud`. Checks and tests pass without it; one test is then skipped. See [cloud.md](cloud.md).
 

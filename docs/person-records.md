@@ -1,6 +1,20 @@
-# One Record for Each Person
+# From a printed row to a proposed record
 
-What the chain leaves behind for one row of ledger 07393, and how a program or an assistant could ask for it. Made by `python -m htr_tables.experiments.ledger_text records fin` (Sprint 1.5.20). **Everything is unverified**, and how much is right was judged by one reader on 60 rows ([0048](experiments/0048-names-in-the-ward-ledger.md)).
+Open [ledger.html](ledger.html) in a browser **from a local checkout** to toggle the detected cells and reveal each prediction. GitHub displays the HTML source. The same examples appear below.
+
+![Crops with date readings, including disputed dates on the bottom row](figures/ledger_records.jpg)
+
+*Stockholms stadsarkiv, Rotemansarkivet, SE/SSA/0032, ledger 07393, via [Stockholmskällan](https://stockholmskallan.stockholm.se/post/8502), CC BY. Cropped and labelled. “By eye” refers to an AI assistant. The figure includes selected agreements and all four discrepancies in the comparison with the assistant. It cannot estimate accuracy.*
+
+## Trace a date
+
+1. Open [folio 4](../results/rotemansarkivet/images/07393-f004.jpg) and find printed row 25. The [form-specific extractor](models/cards/ledger-v3.md) locates the first seven columns. See the [whole form](figures/ledger_anatomy.jpg) and [ruling detection on folio 5](figures/ledger_cells.jpg) for context.
+2. Filter [cells.csv](../results/rotemansarkivet/cells.csv) by folio 4 and row 25. Columns 4–6 contain year, month and day. Clerks wrote on the lower ruling. The [strip calculation](../src/htr_tables/experiments/ledger_dates.py) shifts the crop down. The resulting box is (788, 1316) to (915, 1366) in original pixels from the upper left.
+3. Look up `07393-f004-r25` in [records.json](../results/rotemansarkivet/records.json). Guided Swedish Lion returned `1817 Juni 4`, normalised to `1817-06-04`. The reader score is 0.9867, geometry 0.8. The combined row flags include `cut_writing`. The date matches the [assistant reading](../results/rotemansarkivet/birth-dates-by-reader.csv). The parser assigned “Piga” to given names and left occupation empty. A researcher counting occupations could lose a servant even when the word survived recognition.
+4. Compare [folio 7](../results/rotemansarkivet/images/07393-f007.jpg), row 24, box (777, 1272) to (904, 1324). Both free and guided readings end in 29. The assistant read 27. Either day passes a calendar check. A strict date join could drop a match. Inspect the last digit, adjacent entries and the ruling before deciding.
+5. For correction, keep the machine output and the review separately. The [local review page](../src/htr_tables/experiments/review_page.py) saves answers by ID in browser storage and downloads JSON. The [field schema](../src/htr_tables/fields.py) separates a human reading from a register comparison. The public CSV contains no adjudication. The scored review queue excludes unread strips, so sample these separately when checking omissions.
+
+The dates come from HTRflow records and the names from a separate run. [Publication code](../src/htr_tables/experiments/publish.py) joins them by row. Compare scores within the same export. The reader comparison uses a separate run and scores can differ.
 
 ## The record
 
@@ -18,7 +32,7 @@ One line of JSON for each row with a date of birth:
 
 **The records are public:** [results/rotemansarkivet](../results/rotemansarkivet/README.md), all 405 rows as CSV and JSON, with flat column names.
 
-The ledger gives 347 records from 15 folios. In 40 of them the reader found no text, although the row holds a date. An example, of the second row of the first folio:
+The earlier nested export contains only the 347 rows with a normalised birth date. The flat public export also includes 52 rows skipped by the ink rule and six empty reader outputs ([counts](experiments/0041-the-chain-on-a-swedish-ledger.md)). A printed row need not correspond to one person. An example, of the second row of the first folio:
 
 ```json
 {
@@ -58,7 +72,7 @@ It is not chosen for being right: the occupation is no word.
 
 The split is a rule for this book: `Surname, Given names, occupation`, or `Relation: Given names`. It is a guess where the clerk left out the comma. The HISCO code of an occupation is a further guess, made from the text ([0047](experiments/0047-occupations-to-codes.md)); it belongs in a field of its own with its model, not in the occupation.
 
-**The mark `struck_through` misses most strokes:** 68 of 347 records carry it, while 31 of the 36 rows read by eye have one. It was made for thick lines in the date columns.
+**Strike detection needs validation.** The flag occurs on 68 of 347 dated rows. The assistant identified strokes on 31 of 36 selected rows. Different denominators preclude estimating recall from these totals. It was made for thick lines in the date columns.
 
 What the record leaves out: who belongs to whom (a `son` belongs to a name above, which one is not told), where a stroke through the row means moved or dead, and the thirty columns to the right.
 

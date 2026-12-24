@@ -1,6 +1,10 @@
 # Architecture
 
-Models side by side, with cards, costs and decisions: [docs/models](models/README.md).
+Start with [the public API](api.md) for software use and [the documentation index](README.md) for navigation. The model descriptions below explain the research behind the library.
+
+The [library](../src/htr_tables) provides page geometry, matching, field records and export. The [studies](../src/htr_tables/experiments) assemble datasets, run comparisons and produce reports from a checkout. Only the library ships in the wheel ([decision](adr/0025-library-and-studies.md)).
+
+For a concrete path through the software, follow [one ledger row](person-records.md). Its form-specific rules differ from the Finnish models below. [Model cards](models/README.md) document training, inference costs and limitations.
 
 **Built:** dataset reader, records, transforms, scoring, splits, statistics and M0 to M6, M6 with one seed on five folds.
 

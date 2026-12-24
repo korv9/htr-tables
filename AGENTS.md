@@ -2,7 +2,7 @@
 
 Canonical instructions for all coding agents. `CLAUDE.md` and `GEMINI.md` import this file; edit only this one.
 
-`htr-tables` studies how Nordic population registers become structured, traceable information. Finnish migration records are the main dataset for development and measurement; Rotemansarkivet is the Swedish application ([ADR 0024](docs/adr/0024-swedish-register-as-application.md)). Its first question, whether automatically retrieved reference pages improve columns, stays with its protocol and findings ([ADR 0018](docs/adr/0018-robust-reconstruction.md)). It is an independent project, not part of Riksarkivet. Design: [docs/architecture.md](docs/architecture.md). Protocol: [docs/experiments/protocol-v1.md](docs/experiments/protocol-v1.md).
+`htr-tables` is a reusable table-aware extension for HTRflow. Preserve the [public API](docs/api.md) and a CPU example that a developer can try within about five minutes. Research on Nordic registers supports the software. Finnish migration records are the main dataset for development and measurement; Rotemansarkivet is the Swedish application ([ADR 0024](docs/adr/0024-swedish-register-as-application.md)). Its first question, whether automatically retrieved reference pages improve columns, stays with its protocol and findings ([ADR 0018](docs/adr/0018-robust-reconstruction.md)). It is an independent project, not part of Riksarkivet. Design: [docs/architecture.md](docs/architecture.md). Protocol: [docs/experiments/protocol-v1.md](docs/experiments/protocol-v1.md).
 
 ## Work Modes (Choose Before Reading Extra Context)
 

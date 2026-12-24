@@ -1,102 +1,69 @@
-# From Scan to Structured Record: Research Report
+# From scanned registers to attributable fields
 
-State on 2026-12-24, after Sprints 1.5.17 to 1.5.21. Everything here is exploratory: measured on training and evaluation cells by rules frozen beforehand, not confirmed on the sealed test pages. Each number links to its experiment.
+**How often does an extracted value match the transcription and belong to the intended person and variable? Which failures can a reviewer detect?** The first question can be measured for selected Finnish fields. The second has been studied through simulations and a Swedish demonstration. Neither establishes the reliability of a complete population register.
 
-## In short
+[Follow a Stockholm row](../person-records.md) · [Evidence audit](review.md) · [Experiment records](../experiments/README.md) · [Result tables](../../results/README.md)
 
-1. **Tables:** a small network finds every column on 62% of printed and 40% of hand-drawn Finnish pages from unseen volumes. Rows are the weak part.
-2. **Text:** the best published reader gets 78% of Swedish and 58% to 61% of Finnish dates right as it is. **Allowed to write nothing but dates, it gets 86% and 64 to 66%, without training.**
-3. **Training** on 3,927 Finnish dates helps Finnish dates and ruins Swedish ones. **Mixing a quarter of the trained weights with the published ones keeps most of the gain and forgets nearly nothing:** 78% and 86%.
-4. **Annotation:** a few hundred cells chosen at random give most of the gain that was found. No clever choice did better.
-5. **Review:** where two readers disagree, look first. No answer is shown to be safe unseen.
-6. **Words:** the same reader gets 11% of the letters wrong in names, places and occupations. A list of known words mends closed columns by 12 to 24 points and does nothing for names. **HISCO codes bear one wrong letter in ten.**
-7. **Swedish ledger:** dates of birth of 15 folios go from scan to traceable records inside HTRflow. **Nothing in them is verified by people,** and the networks trained on Finnish pages do not find the cells of this form well enough by themselves.
+## 1. Locate the entry before reading it
 
-## Where the gains came from
+A missing vertical rule can shift several fields into the wrong variable. Can examples from other volumes restore the layout? On five development folds grouped by source, the fraction of pages passing the whole-column criterion varied sharply by form.
 
-Whole dates right, in points, each step against the one before. Finnish: cells of new source groups. Swedish: DARE, 744 cells.
+| Finnish migration records | Printed (855 pages) | Hand-drawn (397 pages) |
+|---|---:|---:|
+| Detected lines (M0+) | 8.77% | 11.08% |
+| Retrieved annotated references (M2-5) | 50.18% | 0% |
+| Learned separators and table partition (M6b-P4) | 62.22% | 40.30% |
 
-| Step | Costs | Finnish | Swedish | |
-|---|---|---:|---:|---|
-| Published reader | – | 58.4% | 78.0% | [0035](../experiments/0035-dates-across-datasets.md), [0039](../experiments/0039-learning-from-finnish-dates.md) |
-| Cutting and cleaning the picture | Work, no gain | about 0 | about 0 | [0032](../experiments/0032-cutting-cells.md), [0037](../experiments/0037-dates-written-by-the-calendar.md) |
-| **Knowledge of the form:** only dates may be written | A list of possible texts | **+7.5** | **+8.1** | [0037](../experiments/0037-dates-written-by-the-calendar.md) |
-| Training, decoder only, half-way weights | 3,927 annotated cells, ten minutes on a graphics card | **+6.2** | +1.7 | [0040](../experiments/0040-what-the-reader-forgets.md) |
-| Or: training of all weights, a quarter of them | The same cells, 21 minutes | **+12.4** | +0.4 | [0045](../experiments/0045-weights-on-the-way.md) |
-| Best together | | 78.4% | 86.4 to 87.8% | |
+[Method totals](../../results/segmentation/methods.csv) · [Partition study](../experiments/0021-table-division.md) · [Metric definitions](../evaluation.md)
 
-**On 31 Swedish volumes that nobody had read** (1,775 cells, once): guide +8.8 [7.4, 10.3], half-way weights +0.3 [−0.5, 1.1], a quarter of all weights +1.5 [0.3, 2.6]. So the guide holds, and the +1.7 of the half-way weights does not. The Finnish gains could not be tested on unread cells.
+Retrieval helped printed forms but failed the whole-page criterion on hand-drawn pages. The learned partition still uses reference evidence for table count. Its boundary F1 at 2% tolerance reached 0.9598 and 0.9251 respectively. A high average can coexist with many incomplete pages. The [model card](../models/cards/m6b-p4.md) records how earlier errors on these folds informed the design.
 
-**Data quality** sets a ceiling: one Swedish cell in ten cannot give its label, since it is cut aside, blank or labelled otherwise ([0036](../experiments/0036-quality-of-date-cells.md)). Without such cells the published reader stands at 82% instead of 78%. Part of what looks like error of recognition is error of data.
+What happens when rows must also be found? With [annotated rows](../experiments/0025-cells-with-annotated-rows.md), the mean linked-cell rates were 81.9% and 75.8% respectively. With [automatic rows](../experiments/0026-automatic-rows.md) they fell to about 45% and 37% ([macro averages](../../results/segmentation/cells.csv)). A [neural row pilot](../experiments/0029-neural-rows.md) covered only one fold. Reliable row assignment across forms remains open.
 
-## Questions of the programme
+## 2. Count the right digits in the wrong place
 
-| | Question | Answer |
-|---|---|---|
-| 1 | Do published readers carry over between collections? | Their order does, their level does not: `fin`, `lion`, `ctc` in both countries ([0035](../experiments/0035-dates-across-datasets.md)) |
-| 2 | How much error comes from picture, cutting, order and labels? | About a third of the errors of `fin` on DARE. Reading order is no cause ([0036](../experiments/0036-quality-of-date-cells.md)) |
-| 3 | Can the layout help without training? | Yes, the largest and cheapest gain of all ([0037](../experiments/0037-dates-written-by-the-calendar.md)) |
-| 4 | Does Finnish training help Swedish dates? | No as trained, −12.4 points. Mixed in, hardly: the +1.7 seen first shrank to +0.3 on new volumes ([0045](../experiments/0045-weights-on-the-way.md), [0039](../experiments/0039-learning-from-finnish-dates.md), [0040](../experiments/0040-what-the-reader-forgets.md)) |
-| 5 | How much is forgotten? | Letter errors in running text rise from 6.3 to 13.5%; half-way to 6.8%, and to 24% with all weights trained, 6.4% with a quarter of them ([0040](../experiments/0040-what-the-reader-forgets.md)) |
-| 6 | Can formats and odd cells be found without labels? | Odd cells yes, stable formats no ([0038](../experiments/0038-groups-of-alike-cells.md)) |
-| 7 | Which cells should be annotated? | Random ones ([0042](../experiments/0042-which-cells-to-annotate.md)) |
-| 8 | Which answers should be checked? | Those where two readers differ: 55% of the wrong Swedish dates in 10% of the cells ([0043](../experiments/0043-which-dates-to-check.md)) |
-| 9 | Does the chain work on Rotemansarkivet? | It runs, with rules made for the form. Its accuracy is unknown ([0041](../experiments/0041-the-chain-on-a-swedish-ledger.md)) |
-| 10 | Does it fit HTRflow without changing it? | Yes, as two added steps. Only its JSON keeps rows and columns ([cells in HTRflow](../htrflow-cells.md)) |
+The [reader comparison](../experiments/0033-reading-dates.md) held the target set fixed at 4,063 Finnish date fields, including fragments, across 126 pages. The National Archives of Finland reader (`fin`) led the three readers on annotated crops. With supplied geometry it matched all digits in **64.1%** of fields. Literal text matched in 52.9%. Small stacked days and months were particularly difficult.
 
-## Names, occupations and search
+With automatic rows and columns the same reader matched the digits in **59.3%** of targets. Requiring the correct person and variable reduced this to **51.8%** (95% interval 45.0–57.2). Missing outputs count against the method. The [stored comparison](../../benchmark/reading-1.5.7.json) under `segmentation → fin → D` records 308 correct digit strings in the wrong place. An error in the column can turn one event into another even if the handwriting is perfectly legible.
 
-| | Question | Answer |
-|---|---|---|
-| 11 | Special reader or general one? | General. `fin` 11.1% of the letters wrong, `lion` 13.9%, the reader for table cells 14.4% ([0046](../experiments/0046-names-occupations-places.md)). Adapted to the very task it wins, and loses elsewhere |
-| 12 | How well are Swedish names read? | Accuracy unknown. In the ledger 80 of 101 words agree with one reading by eye, nearly all rows struck through ([0048](../experiments/0048-names-in-the-ward-ledger.md)) |
-| 13 | Occupations? | Finnish: 63% of the cells, 87% with a list. Ledger: 14 of 27 words |
-| 14 | Can they be coded? | Nearly: 79.7% of Swedish strikes at five digits, 91.8% at one, on correct text ([0047](../experiments/0047-occupations-to-codes.md)) |
-| 15 | What do reading errors do to that? | Little up to one letter in ten, −3 points; −16 at one in five. The clean wrong word is worse than the garbled one |
-| 16 | Is word spotting of use? | Its task yes, its pictures no. Searching misread text finds the word 95 times in 100, and 17 readings by a person settle 112 of 113 cells of occupations ([0049](../experiments/0049-finding-the-same-word.md)) |
+These scores concern annotated targets. They do not measure false records per page or recovery of complete individuals. Later improvements on supplied cells cannot simply be added to 51.8%.
 
-Earlier research beside ours: [six works](earlier-text-research.md), [methods compared](methods-compared.md).
+## 3. Constrain the date, then test what training changes
 
-## What did not work
+[Separating fields and removing lines](../experiments/0037-dates-written-by-the-calendar.md) gave little benefit. Restricting decoding to possible dates in the expected order helped. Would adapting the reader to Finnish dates preserve its Swedish performance?
 
-- Retrieved forms on hand-drawn tables, learned judgement of single lines, a second look in bands, a network for rows (Sprints 1.3 to 1.5.6, [hypotheses](hypotheses.md)).
-- Fields read one by one, removal of printed lines, tighter cuts, a vote of three readers.
-- Clusters of cells, for review and for choosing what to annotate.
-- Distance and picture measures as extra alarms beside confidence and a second reader.
-- Training the whole network, by itself: 80% of Finnish dates, but 58% of Swedish ones with the guide and 15% without ([0039](../experiments/0039-learning-from-finnish-dates.md#addendum-2026-12-24-the-arm-whole-trained-again)).
-- A published reader made for table cells: worse than a general one on other books ([0046](../experiments/0046-names-occupations-places.md)).
-- **Half-way weights for Swedish dates:** a gain on used volumes that did not hold on new ones ([0045](../experiments/0045-weights-on-the-way.md)).
-- Word lists for names, and in front of the occupation coder when the right word is missing.
-- Search by likeness of pictures: always behind search in the text ([0049](../experiments/0049-finding-the-same-word.md)).
+| Whole dates matching labels on reused crops | Finnish, 1,073 | Swedish DARE, 744 |
+|---|---:|---:|
+| Published reader, free | 58.4% | 78.0% |
+| Published reader, guided | 66.0% | 86.0% |
+| Decoder fine-tuned, guided | 71.5% | 73.7% |
+| All weights fine-tuned, guided | 80.2% | 58.1% |
+| 25% fine-tuned full model and 75% published weights, guided | 78.4% | 86.4% |
 
-## Bottlenecks now
+[Mixture results](../../results/domain-adaptation/mixtures.csv) · [Training and rerun](../experiments/0039-learning-from-finnish-dates.md) · [Running text](../../results/domain-adaptation/running-text-by-mixture.csv)
 
-1. **No Swedish page has a truth made by people.** Without it no Swedish accuracy of the chain can be stated.
-2. **Rows and columns.** Of Finnish dates, 52% arrive right with the right person and column, against 64% on annotated cells, before the later gains in reading ([0033](../experiments/0033-reading-dates.md)). A new form needs its own rules or some annotated pages.
-3. **Small, stacked digits** in the Finnish books, and scans of 100 dots per inch in the ledger.
-4. **Names in the ledger** rest on 36 rows and one reader of the truth, who is no expert ([0048](../experiments/0048-names-in-the-ward-ledger.md)). A page for blind reading is ready.
+The two training strategies used 3,927 Finnish date cells. Interpolation mitigated forgetting on these samples. The Finnish evaluation cells informed the choice of mixture. Its gain needs confirmation elsewhere.
 
-## Ready for use?
+![Performance across interpolation weights](../figures/blending.png)
 
-No. It is a research prototype. What could be used at once in other projects are ideas and small parts: the guide for columns with a known format, a small share of the new weights after fine-tuning, disagreement as an alarm, and the two steps for HTRflow. Before use on a register, 300 to 500 cells of it must be read blind by two people, and limits for review must be set and checked there.
+**One subsequent comparison** used [1,775 DARE cells from 31 reserve volumes](../../results/domain-adaptation/new-swedish-dates.csv). The prespecified half-decoder mixture improved on the guided published reader by only 0.3 percentage points (95% volume interval −0.5 to 1.1). The earlier gain was unconfirmed. Descriptively, the quarter mixture of the full model added 1.5 points (0.3 to 2.6). Guidance alone added 8.8 (7.4 to 10.3), from 1,384 to 1,540 matches. See the [ordered comparisons](../experiments/0045-weights-on-the-way.md).
 
-## What archives may find useful
+The reserve covers the same register type. Even here guided performance differed between births (77.3%) and deaths (95.6%). A new mixture of fields could change the average. The [crop audit](../experiments/0036-quality-of-date-cells.md) also found apparent clipping and label discrepancies. Its single visual reading cannot establish a ceiling.
 
-Our suggestions from public material. **Nobody at an archive has been asked whether they need them.**
+## 4. Choose what to annotate and what to check
 
-- **Transcribed cells of Swedish tables.** Public Swedish training sets hold lines of running text. A few hundred cells per form, drawn at random, seem to be enough for a first gain on dates; whether that holds for names is unknown.
-- **More forms, a few pages each,** before many pages of one.
-- **Scans with more pixels** of narrow columns: a digit of the ledger is 10 to 15 pixels high.
-- **A few pages annotated twice, apart from each other,** to know what people themselves agree on.
-- **HTRflow:** rows and columns in its PAGE export, the name of the reader in its JSON, a way to add a step from a settings file, and a constraint on what a reader may write in a column.
-- **Annotation and review tools:** a cell as an item with its row and column; a blind mode that hides every suggestion and register value.
+[Simulated annotation](../experiments/0042-which-cells-to-annotate.md) used existing Finnish labels. Random sets of 203 cells reached 66.4–68.3% against 58.4% before adaptation and 72.5% with 4,063 cells in that study. None of the tested selection rules consistently beat random sampling. The [learning curves](../../results/annotation-efficiency/sets.csv) reflect a fixed step budget, one training seed and an incomplete sweep. No annotator time was measured.
 
-Details: [data gaps](data-gaps.md), [integration](../integration.md).
+Selecting likely **errors** is a different task. At 10% review coverage on 744 DARE cells, adding a second reader found 55% of 104 errors versus 34% by confidence alone ([study](../experiments/0043-which-dates-to-check.md), [results](../../results/handwriting/date-errors-and-review.csv)). This is retrospective error capture. Agreement can conceal shared mistakes.
 
-## Costs
+For [Finnish records](impact-review/results.md), prioritising missing values before confidence matched the more complex strategy at a 10% budget. Missing outputs are easy to flag. Misplaced values are harder. A practical trial should measure time per resolved field and audit a random sample outside the queue.
 
-Metered cloud use of the whole project on 2026-12-24: $11.62, of which $1.66 after the last approval of $16. Sprints 1.5.17 to 1.5.21 cost at most $2.11 by the upper estimate, and $0.74 of that went to runs that ended without a result for lack of memory. The metering covers the owner's whole account, and it is late. Bookings are higher. Names in the ledger, codes of occupations and running text were computed on a laptop.
+## 5. Decide what a Swedish record can support
 
-## What remains before the seal is broken
+The [Stockholm demonstration](../person-records.md) preserves a route back to the image. Finnish networks agreed poorly with the form-specific extractor on [cell locations](../experiments/0041-the-chain-on-a-swedish-ledger.md). Neither supplies independent truth. Of 60 selected birth strips, 44 of 46 assistant-read dates matched the guided reading. Two of 14 apparent blanks still received dates after filtering. A valid date can therefore merit review even when the score is high.
 
-[Protocol v2](../experiments/protocol-v2.md) is approved for one opening, which waits for the owner to write the approval file. In the [rehearsal](../experiments/0044-rehearsal-of-the-final-test.md) on 188 development pages the final method got 57% whole pages, M3 32%. The command exists and refuses to run without a written approval.
+For [names](../experiments/0048-names-in-the-ward-ledger.md), 80 of 101 words matched an AI assistant on 36 fully read rows. Excluding 11 apparent blanks and 13 uncertain rows favours easier cases. [Finnish text](../experiments/0046-names-occupations-places.md) showed benefits from lists for some closed vocabularies, with no corresponding gain for names. [Text search](../experiments/0049-finding-the-same-word.md) outperformed image similarity in the reported comparisons.
+
+Occupation coding adds a further decision. On Swedish strike records, five-digit HISCO agreement fell from 79.7% on clean titles to 76.4% at 10% **simulated** character corruption ([experiment](../experiments/0047-occupations-to-codes.md), [results](../../results/handwriting/occupation-codes-with-simulated-errors.csv)). A missing title or a plausible substitution is a different failure. No end-to-end Stockholm occupation accuracy follows.
+
+The present use is source inspection and candidate generation. [Independent transcription](../experiments/swedish-validation-protocol-v1.md) is the next test of the ledger. The [Finnish column protocol](../experiments/protocol-v2.md) is a separate proposal awaiting authorisation. Its [development rehearsal](../experiments/0044-rehearsal-of-the-final-test.md) provides no final test result.
