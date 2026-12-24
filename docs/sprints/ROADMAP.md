@@ -17,8 +17,8 @@ Only the owner marks work `APPROVED`. The order was accepted with Sprint 1.0; ea
 | 1.5.4 | Division into tables, bands, reproducibility, model documentation | At least 3 points of structure, chosen on inner folds | Done, **gate narrowly missed** (+2.6 [1.4, 3.9]); the frozen conditions, 1 point among them, are met; committed. M6b-P4 is the incumbent ([ADR 0020](../adr/0020-divide-by-whole-hypotheses.md)) |
 | 1.5.5 | Cells, rows and what errors do downstream | Four rules frozen before scoring | Done, **three met, one failed** (trust per cell). Rows are the weak part ([0026](../experiments/0026-automatic-rows.md)); committed |
 | 1.5.6 | A network for rows, pilot; what the transcribed cells hold | Five rules frozen before scoring | Done, **three of five failed.** R3 stays ([0029](../experiments/0029-neural-rows.md)); committed |
-| 1.5.7 | Reading dates with published readers; what the grid costs in text | Eight rules frozen before scoring | Done: 64% read on annotated cells, 52% delivered. **Two rules failed** (skipping review, vote) ([0033](../experiments/0033-reading-dates.md)); uncommitted |
-| 1.5.8 | Swedish register, knowledge transfer and roadmap | Knowledge recovered and checked; linking tested on invented data; Swedish protocol written, not run | Done; uncommitted. The first item of the [plan below](#toward-the-swedish-demonstration) |
+| 1.5.7 | Reading dates with published readers; what the grid costs in text | Eight rules frozen before scoring | Done: 64% read on annotated cells, 52% delivered. **Two rules failed** (skipping review, vote) ([0033](../experiments/0033-reading-dates.md)) |
+| 1.5.8 | Swedish register, knowledge transfer and roadmap | Knowledge recovered and checked; linking tested on invented data; Swedish protocol written, not run | Done. The first item of the [plan below](#toward-the-swedish-demonstration) |
 | 1.5.9 | Adapt `fin` to dates, stage 1 ([design](../experiments/date-adaptation-design.md)) | +5 points on annotated cells, interval above 0 | `PROPOSED`. Extension |
 | 1.5.10 | Ledger 07393, tables zero-shot ([protocol](../experiments/swedish-validation-protocol-v1.md)) | Scores 1 to 3 for S0 to S3, on folios annotated by people | `PROPOSED`. **Essential** |
 | 1.5.11 | Ledger 07393, cells and reading | Scores 4, 6 and 7 on cells read blind by people | `PROPOSED`. **Essential** |
@@ -107,5 +107,4 @@ Learnt embeddings, graph-based records, cell-level active learning, Workbench in
 | 37 Finnish pages come from volumes that end after 1926: keep them in the cloud? [Correction](../datasets/finnish-migration.md#cloud-processing) | Next use of the images |
 | Budget for the annotation study, about $6.4 for stages 0 and A | 1.8 |
 | Which method the sealed test split is opened for, and a protocol v2 for M6b | 1.6 |
-| Public repository, and when | 1.9 |
 | Ask the Family History Association to confirm private cloud processing? [Uncertainties](../datasets/finnish-migration.md#cloud-processing) | Open; the images were uploaded in private on 2026-12-23 |

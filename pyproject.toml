@@ -1,11 +1,12 @@
 [project]
 name = "htr-tables"
 version = "0.0.1"
-description = "Research on retrieval-augmented column reconstruction in historical tables"
+description = "Research on historical table reconstruction, handwritten text recognition and structured data extraction from Nordic archival documents"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["historical documents", "table structure recognition", "handwritten text recognition"]
 dependencies = [
     "matplotlib>=3.10",
     "numpy>=2",
@@ -13,6 +14,9 @@ dependencies = [
     "pillow>=11",
     "scikit-learn>=1.10",
 ]
+
+[project.urls]
+Repository = "https://github.com/korv9/htr-tables"
 
 [project.optional-dependencies]
 cloud = [
@@ -52,7 +56,7 @@ packages = ["src/htr_tables"]
 
 # Name what goes in: the source archive must never pick up local data.
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "tests", "docs", "benchmark", "scripts", "README.md", "LICENSE", "AGENTS.md"]
+only-include = ["src", "tests", "docs", "benchmark", "scripts", "README.md", "LICENSE", "NOTICE", "AGENTS.md"]
 
 [tool.ruff]
 line-length = 100

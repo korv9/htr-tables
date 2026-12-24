@@ -1,0 +1,35 @@
+htr-tables
+Copyright 2026 korv9 (https://github.com/korv9)
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+The licence covers the code and the documentation of this project. Parts that rest on the work
+of others keep their own terms:
+
+Annotations of Finnish migration records, by TurkuNLP
+  https://github.com/TurkuNLP/htr-annotations, commit 07cea7d, CC BY.
+  Not included. Lists of file names, splits, cell addresses and all measured totals in
+  benchmark/ were made from them.
+
+Images of Finnish migration records, by Finland's Family History Association
+  https://zenodo.org/records/15836012. May not be redistributed. Not included.
+
+Ledger 07393 (docs/figures/ledger_anatomy.jpg, docs/figures/ledger_cells.jpg)
+  Stockholms stadsarkiv, Rotemansarkivet, via Stockholmskallan,
+  https://stockholmskallan.stockholm.se/post/8502, CC BY.
+  Changed: cut, scaled, outlines and labels added.
+
+ARDIS date strings
+  Kusetogullari, H., Yavariabdi, A., Cheddad, A., Grahn, H., Hall, J. (2019),
+  https://doi.org/10.1007/s00521-019-04163-3. Not included; only totals are reported.
+
+SwedPop
+  SwedPop. (2026). Version 4 of Harmonised Data in SwedPop. (Version 4). [Dataset].
+  Demographic Data Base (DDB), Umea University. https://doi.org/10.48524/SWEDPOP-V4-0
+  Not included. No record, identifier, count or result computed from it is published.
+
+Catalogue of printed forms: https://github.com/TurkuNLP/htr-table-pipeline, Apache-2.0.
+  Downloaded when needed. Not included.
+
+Pretrained models and third-party packages are downloaded from their makers and keep their own
+licences. No weights are included.

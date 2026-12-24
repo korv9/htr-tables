@@ -14,7 +14,15 @@ SPRINT = "docs/sprints/tables/1.0-repository-foundation.md"
 @pytest.fixture
 def repo(tmp_path):
     """A copy of the workflow docs, safe to break."""
-    for name in ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "README.md", "LICENSE", "pyproject.toml"):
+    for name in (
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "README.md",
+        "LICENSE",
+        "NOTICE",
+        "pyproject.toml",
+    ):
         shutil.copy(ROOT / name, tmp_path / name)
     for folder in (".claude", "docs", "scripts", "src", "tests"):
         shutil.copytree(ROOT / folder, tmp_path / folder)

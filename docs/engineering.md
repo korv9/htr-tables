@@ -90,4 +90,4 @@ Everything looked at, and why it was or was not taken: [knowledge transfer](rese
 
 ## Git
 
-`main` holds verified work. Sprint branches are named `sprint/<id>-<slug>`. Agents never commit or push without authorization.
+`main` holds verified work and is the only public branch, at [korv9/htr-tables](https://github.com/korv9/htr-tables). Branches from before publication carry a private address and are never pushed ([history](history.md)). New commits use GitHub's noreply address. Sprint branches are named `sprint/<id>-<slug>`. Agents never commit or push without authorization.
