@@ -75,6 +75,8 @@ Experiments: `smoke` (one machine check; also `--on modal-gpu`), `pages` (M0+, M
 
 For M6, all in Europe: `prepare` (pages brought to one size, once), `overfit`, `speed`, `pilot`, `targets`, `folds` (M6b on the four other folds) and `mild` (weaker augmentation) on a GPU, and `try` (four pages, on this computer). They need `uv sync --extra neural` only for `try`; the machines on Modal have their own image with PyTorch.
 
+For R4, rows, also in Europe: `rows-prepare` (single tables cut out, once, on processors), `rows-overfit` (nine tables by heart) and `rows-pilot` (two networks on one fold) on a GPU. The outlines of tables come from `python -m htr_tables.row_study outlines`.
+
 ## When the computer is off
 
 `start --detach` sends the plan and asks the controller to begin. The controller runs on Modal, starts the jobs, tries failed ones again and writes every result to the volume `htr-tables-experiments`. When the command has printed `started`, the computer is no longer needed. Without `--detach` only the waiting happens here, so closing the lid does no harm either.

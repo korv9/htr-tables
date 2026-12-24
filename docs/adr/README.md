@@ -25,5 +25,6 @@ For decisions that outlive a sprint. Small or reversible choices belong in the s
 | [0019](0019-m6b-replaces-m3.md) | M6b replaces M3 as the main method | Accepted by the owner, with an exception to frozen condition 6 |
 | [0020](0020-divide-by-whole-hypotheses.md) | Divide tables by comparing whole hypotheses, with references for the number of tables | Accepted by the owner. P4 incumbent, P2 fallback, P3 alternative |
 | [0021](0021-cells-from-crossed-lines.md) | Cells are crossings of straight rows and columns, and rows are found apart from columns | Accepted by the owner. R3 baseline for rows, R2 fallback |
+| [0022](0022-keep-r3-for-rows.md) | R3 stays the row baseline, and R4 is not trained on five folds | Accepted by the owner. No five folds of R4 |
 
 Each ADR has the seven fields that `scripts/check_docs_workflow.py` checks. To replace one, write a new ADR and mark the old one as superseded.

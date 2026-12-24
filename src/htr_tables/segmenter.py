@@ -23,6 +23,7 @@ from torch import Tensor, nn
 
 from htr_tables.separators import CHANNELS, LINE, TALL, WEIGHTS, WIDE, found_lines
 
+QUIET = 6.0  # pixels past a line where silence begins
 LEAST = (0.3, 0.4, 0.5, 0.6)  # support that a line needs, tried at every validation
 
 
@@ -39,7 +40,7 @@ class M6Params:
     epochs: int = 40
     patience: int = 8  # validations without gain before stopping
     every: int = 2  # epochs between validations
-    augment: bool | str = True  # as in the pilot; "mild" for the weaker one
+    augment: bool | str = True  # as in the pilot; "mild" for the weaker one; "rows": not mirrored
     most_seconds: float = 1200.0
 
 
@@ -157,7 +158,7 @@ def draw_targets(rows: Tensor, params: M6Params) -> tuple[Tensor, Tensor]:
     x = torch.arange(WIDE, device=rows.device) + 0.5
     x0, y0, x1, y1, role = (rows[..., k, None] for k in range(5))
     centre = (x0 + (x1 - x0) * (y - y0) / (y1 - y0).clamp(min=1e-3)) * WIDE  # page, line, row
-    real = role >= 0
+    real = (role >= 0) & (role < 3)  # 3 and 4: silent after, or before, this line
     on, near = (y >= y0) & (y <= y1) & real, (y >= y0 - 0.05) & (y <= y1 + 0.05) & real
     maps = torch.zeros(n, 3, TALL, WIDE, device=rows.device)
     weight = torch.ones(n, 1, TALL, WIDE, device=rows.device)
@@ -174,10 +175,16 @@ def draw_targets(rows: Tensor, params: M6Params) -> tuple[Tensor, Tensor]:
             maps[:, side] = torch.maximum(maps[:, side], this)
         silent = near[:, k, :, None] & ~on[:, k, :, None] & (away <= 4)
         weight[:, 0].masked_fill_(silent, 0.0)
+        if (role[:, k] >= 3).any():
+            beyond, kind = x - centre[:, k, :, None], role[:, k, :, None]
+            quiet = ((kind == 3) & (beyond > QUIET)) | ((kind == 4) & (beyond < -QUIET))
+            weight[:, 0].masked_fill_(quiet, 0.0)
     return maps, weight
 
 
-def distort(pages: Tensor, rows: Tensor, gen: torch.Generator) -> tuple[Tensor, Tensor]:
+def distort(
+    pages: Tensor, rows: Tensor, gen: torch.Generator, mirror: bool = True
+) -> tuple[Tensor, Tensor]:
     """What scans of old forms do: skew, scale, uneven light, faded lines, ink from the other
     side, stains, blur and noise. Works on pages from 0 to 1 and moves the lines along."""
     n, device = len(pages), pages.device
@@ -204,7 +211,7 @@ def distort(pages: Tensor, rows: Tensor, gen: torch.Generator) -> tuple[Tensor, 
         moved[..., k + 1] = (rows[..., k + 1] - d[:, None]) / c[:, None]
         lean = s[:, None] * (moved[..., k + 1] - 0.5)
         moved[..., k] = (rows[..., k] - b[:, None] - lean) / a[:, None]
-    flip = torch.rand(n, device=device, generator=gen) < 0.5
+    flip = (torch.rand(n, device=device, generator=gen) < 0.5) & mirror
     pages = torch.where(flip.view(n, 1, 1, 1), pages.flip(3), pages)
     turned = moved.clone()
     turned[..., 0], turned[..., 2] = 1 - moved[..., 0], 1 - moved[..., 2]
@@ -337,12 +344,20 @@ def train(
     params: M6Params, pages: Pages, check: Pages, seed: int, folder: Path | None = None,
     save: Callable[[bytes], None] = lambda state: None, kept: bytes | None = None,
     note: Callable[[dict[str, Any]], None] = lambda row: None, save_every: float = 60.0,
+    judge: Callable[[nn.Module, Pages], tuple[float, float]] | None = None,
+    begin: dict[str, Tensor] | None = None,
 ) -> tuple[nn.Module, dict[str, Any]]:  # fmt: skip
-    """Best network by line F1 on `check`, and the course of training. Goes on from `kept`."""
+    """Best network by line F1 on `check`, and the course of training. Goes on from `kept`.
+
+    `judge` replaces the measure on `check`. `begin` holds weights of an earlier network.
+    """
     seed_all(seed)
     device = pages.images.device
     fast = device.type == "cuda"
-    net = network(params, folder).to(device)
+    net = network(params, folder)
+    if begin:
+        net.load_state_dict(begin)
+    net = net.to(device)
     early = {id(p) for p in encoder_weights(net)}
     groups = [
         {"params": [p for p in net.parameters() if id(p) not in early], "lr": params.rate},
@@ -376,7 +391,10 @@ def train(
             which = order[step * params.batch : (step + 1) * params.batch].tolist()
             x, rows = pages.batch(which), pad_rows([pages.rows[k] for k in which]).to(device)
             if params.augment:
-                x, rows = (mild if params.augment == "mild" else distort)(x, rows, gen)
+                if params.augment == "mild":
+                    x, rows = mild(x, rows, gen)
+                else:
+                    x, rows = distort(x, rows, gen, mirror=params.augment != "rows")
             maps, weight = draw_targets(rows, params)
             with torch.autocast(device.type, torch.float16, fast):
                 out = net(x)
@@ -395,7 +413,7 @@ def train(
         spent = before + time.time() - start
         last = epoch + 1 == params.epochs or spent > params.most_seconds
         if (epoch + 1) % params.every == 0 or last:
-            f1, least = line_f1(net, check)
+            f1, least = (judge or line_f1)(net, check)
             row |= {"line F1": round(f1, 4), "support": least}
             if f1 > state["best"]:
                 weights = {k: v.detach().cpu().clone() for k, v in net.state_dict().items()}

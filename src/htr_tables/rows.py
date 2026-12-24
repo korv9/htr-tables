@@ -205,20 +205,26 @@ def _tops(value: np.ndarray, gap: int) -> np.ndarray:
     return found[np.insert(np.diff(found) > 1, 0, True)]
 
 
-def chain(value: np.ndarray, pitch: float, price: float, spacing: float) -> np.ndarray:
-    """Heights with the largest sum of worth, less a price per line and for odd rows."""
+def chain(value: np.ndarray, pitch: float, price: float, spacing: float,
+          first: np.ndarray | None = None, last: np.ndarray | None = None,
+          ) -> np.ndarray:  # fmt: skip
+    """Heights with the largest sum of worth, less a price per line and for odd rows.
+
+    `first` and `last` add worth to the height where the chain begins and ends.
+    """
     at = _tops(value, max(1, round(pitch / 10)))
     gain = value[at] - price
-    best, back = gain.copy(), np.full(len(at), -1)
+    begin = np.zeros(len(at)) if first is None else first[at]
+    best, back = gain + begin, np.full(len(at), -1)
     for i in range(1, len(at)):
         tall = (at[i] - at[:i]) / pitch
         cost = np.minimum(np.abs(np.log(np.maximum(tall, 1e-3))) * spacing, 1.5 * spacing)
         cost[tall < 0.4] = np.inf
         score = best[:i] - cost
         j = int(score.argmax())
-        if score[j] > 0:
+        if score[j] > begin[i]:
             best[i], back[i] = gain[i] + score[j], j
-    path = [int(best.argmax())]
+    path = [int((best if last is None else best + last[at]).argmax())]
     while back[path[-1]] >= 0:
         path.append(int(back[path[-1]]))
     return at[path[::-1]]

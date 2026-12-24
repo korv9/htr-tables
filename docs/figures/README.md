@@ -63,6 +63,11 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `cells_trust.png` | `python -m htr_tables.cell_report` | Share wrong among accepted cells, surest first, training split |
 | `cells_steps_invented.png` | `python -m htr_tables.cell_report` | From page to cells, and one missed line, on an invented page. Not a measured result |
 | `cells_wrong_place_invented.png` | `python -m htr_tables.cell_report` | How values change variable or person, with invented persons. Not a measured result |
+| `rows_results.png` | `python -m htr_tables.row_figures` | Cells with rows and columns annotated (oracle) or automatic, with R3 and R4, outer fold 3 of the training split |
+| `rows_lost.png` | `python -m htr_tables.row_figures` | What right places, right counts or annotated columns would add to R4. Oracle and post-hoc, outer fold 3 |
+| `rows_maps_invented.png` | `python -m htr_tables.row_figures` | R4 on an invented page: its map and the rows. Not a measured result |
+| `text_contents.png` | `python -m htr_tables.row_figures` | What the transcribed cells hold: training split, development split and three extra volumes |
+| `chain_planned.png` | `python -m htr_tables.row_figures` | Diagram from page to record. Part built, part planned |
 | `models_evolution.png` | `python -m htr_tables.model_docs write` | M0 to M6b-P4, five folds of the training split |
 | `models_f1_structure.png` | `python -m htr_tables.model_docs write` | F1 against whole pages |
 | `models_cost.png` | `python -m htr_tables.model_docs write` | Whole pages against estimated cost of use |

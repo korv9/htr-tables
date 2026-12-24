@@ -24,6 +24,8 @@ Costs count when results are level. An index of references, a GPU or foreign wei
 | 2026-12-23 | M6b-P4 is the incumbent, P2 the fallback without references, P3 an alternative | All five conditions. **P4 is not shown to beat P3**; the order between them had a flaw | [ADR 0020](../adr/0020-divide-by-whole-hypotheses.md) |
 | 2026-12-24 | Rows by R3, with R2 where no annotated rows exist. Accepted by the owner | Frozen rule 1: +13.6 points of correct cells over R2 | [0026](../experiments/0026-automatic-rows.md), [ADR 0021](../adr/0021-cells-from-crossed-lines.md) |
 | 2026-12-24 | Cell trust rejected for skipping review | Frozen rule 4 failed | [0028](../experiments/0028-can-cells-be-trusted.md) |
+| 2026-12-24 | R4 does not replace R3; no five folds. Accepted by the owner | Three of five frozen rules failed: linked +3.2 points of 5, correct +3.4 of 10, 8% of the gap of 25% | [0029](../experiments/0029-neural-rows.md), [ADR 0022](../adr/0022-keep-r3-for-rows.md) |
+| 2026-12-24 | Repair of the number of columns rejected | +0.4 points of correct cells, 1 asked for | [0030](../experiments/0030-number-of-columns.md) |
 
 ## Lessons for the next rule
 

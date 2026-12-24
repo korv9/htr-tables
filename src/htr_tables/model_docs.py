@@ -192,6 +192,23 @@ def table_of_rows(card: str = "") -> str:
     return "\n".join(lines)
 
 
+def table_of_row_pilot(card: str = "") -> str:
+    """R4 beside R3 on the one fold where R4 exists, on the columns of M6b-P4."""
+    found = read("1.5.6")["rows"]["configurations"]
+    lines = ["| Rows | Row F1 at 0.50 | Row F1 at 0.75 | Row number right | Correct cells | "
+             "Linked cells | Wrong person |", "|---|---|---|---|---|---|---|"]  # fmt: skip
+    folder = "" if card else "cards/"
+    names = {"P4 + R3": f"[R3]({folder}rows-r3.md)", "P4 + R4": f"[R4]({folder}rows-r4.md)",
+             "oracle rows + E: P4": "Annotated rows (`oracle`)"}  # fmt: skip
+    for name, label in names.items():
+        row = {m: {k: v[m][0] for k, v in found[name].items()} for m in (PRINTED, DRAWN)}
+        cells = [label, both(row, "rows F1 at 0.50"), both(row, "rows F1 at 0.75"),
+                 *(both(row, k, True) for k in ("row number", "correct", "linked",
+                                                "wrong person"))]  # fmt: skip
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def table_of_trust() -> str:
     found = read("1.5.5")["trust"]
     lines = ["| Judge | Area under ROC curve | Average precision for wrong cells | "
@@ -239,7 +256,8 @@ def results_of(card: str) -> str:
 
 def parts() -> dict[Path, dict[str, str]]:
     result = {
-        DOCS / "model-registry.md": {"registry": registry(), "rows": table_of_rows()},
+        DOCS / "model-registry.md": {"registry": registry(), "rows": table_of_rows(),
+                                     "rows-pilot": table_of_row_pilot()},
         DOCS / "model-comparison.md": {"methods": table_of_methods(), "errors": table_of_errors(),
                                        "costs": table_of_costs()},
     }  # fmt: skip
@@ -247,6 +265,7 @@ def parts() -> dict[Path, dict[str, str]]:
         result[DOCS / "cards" / f"{card}.md"] = {"results": results_of(card)}
     for card in dict.fromkeys(r.card for r in ROWS):
         result[DOCS / "cards" / f"{card}.md"] = {"results": table_of_rows(card)}
+    result[DOCS / "cards" / "rows-r4.md"] = {"results": table_of_row_pilot("rows-r4")}
     result[DOCS / "cards" / "cell-trust.md"] = {"results": table_of_trust()}
     return result
 

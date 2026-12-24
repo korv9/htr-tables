@@ -41,6 +41,11 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0026: automatic rows](0026-automatic-rows.md) | Done, `exploratory`. End to end 45.1% / 37.2% of the cells have the right person and variable. **Rows are the weak part** |
 | [0027: what one error costs](0027-what-one-error-costs.md) | Done, `simulated` and `oracle`. A lost column line spoils four cells in ten, almost silently; a lost row line hardly any |
 | [0028: can cells be trusted?](0028-can-cells-be-trusted.md) | Done, `exploratory`. **Rule failed:** no cell can skip review |
+| [Extension 1.5.6](extension-1.5.6.md) | **Frozen** before R4 was trained and before repaired columns were scored. Exploratory; does not change protocol v1 |
+| [0029: a network for rows](0029-neural-rows.md) | Done, `exploratory`, **one fold, one seed. Three of five rules failed.** Linked cells +3.2 points over R3 [0.5, 5.7], 8% of the distance to annotated rows. R3 stays |
+| [0030: number of columns](0030-number-of-columns.md) | Done, `exploratory`. Similar pages can **flag** printed pages with a wrong number of columns (62% right). The **repair is rejected** |
+| [0031: audit of cell scores](0031-audit-of-cell-scores.md) | Done, audit. The 53.1 points and the 207,765 cells of 1.5.5 hold |
+| [Reading of cells](handwriting-design.md) | Proposal: the same text from annotated and automatic crops. Nothing run |
 | [Swedish validation](swedish-validation-design.md) | Proposal. Nothing run |
 | [Annotation study](annotation-efficiency-design.md) | Proposal. Nothing run |
 | [Design of M7](m7-design.md) | Proposal: references as input channels, with protection against wrong ones. Nothing built |
@@ -48,7 +53,7 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [Summary of M3](summary-m3.md) | Performance, limits and kinds of errors, for planning. Counts are `post-hoc` |
 | [M3 proposal](m3-proposal.md) | Carried out in Sprint 1.5, with the changes in the extension |
 
-Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json`, `results-1.5.1.json`, `results-1.5.2.json`, `results-1.5.3.json`, `results-1.5.4.json` and `results-1.5.5.json`. Models side by side: [docs/models](../models/README.md). `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
+Numbers are in `benchmark/results-1.2.json`, `results-1.3.json`, `results-1.4.json`, `results-1.5.json`, `results-1.5.1.json`, `results-1.5.2.json`, `results-1.5.3.json`, `results-1.5.4.json`, `results-1.5.5.json` and `results-1.5.6.json`; counts of transcribed cells in `text-1.5.6.json`. Models side by side: [docs/models](../models/README.md). `benchmark/v1/study.json` measures the metric and the intervals on altered training annotations; it says nothing about any method.
 
 ## What a label can claim
 
@@ -87,6 +92,7 @@ Records 0001 to 0009 are left as written. Reproduction does not make them confir
 | 2026-12-23 | v1, 5.5 | The variants of Sprint 1.5.4 came from errors studied on all outer folds of M6b, and stored maps were used again. About 90 informal variants on 752 inner pages of folds 0 to 2, bands on 377 |
 | 2026-12-23 | Extension 1.5.5 | **Two repairs of the scoring code after the freeze:** pages without scored cells stopped the program, and the overlap of very thin cells was computed wrongly by OpenCV (4 of 424,741 pairs). All scores were computed again. No method or rule changed ([0025](0025-cells-with-annotated-rows.md#record)) |
 | 2026-12-24 | Extension 1.5.5 | **Post-hoc measures added after the results:** crops with a margin (0026) and trust at an overlap of 0.50 (0028). Marked as such; the frozen rules are judged without them |
+| 2026-12-24 | Extension 1.5.6 | **Code changed after the freeze, not the method:** the maps of R4 are read a few at a time, since both networks at once took more memory than the computer had; a missing import. Added after the result was seen: what right places or right counts would give, shared mistakes and crops with a margin. Marked `post-hoc`; no rule uses them ([0029](0029-neural-rows.md#record)) |
 
 ## Scorings of the development split
 

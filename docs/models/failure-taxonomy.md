@@ -33,6 +33,18 @@ Share of cells with M6b-P4 and rows from R3, end to end, printed / hand-drawn ([
 
 What one error costs a page, `simulated`: an outer side missed 68% / 58% of the cells, one column line missing 41% / 35%, one row line missing 7% / 6% ([0027](../experiments/0027-what-one-error-costs.md)). **Errors in the number of columns come first.**
 
+### Errors of row lines
+
+Outer fold 3, columns of M6b-P4, printed / hand-drawn ([0029](../experiments/0029-neural-rows.md)). A line is found if it is within a quarter of a row.
+
+| Error | R3 | R4 | Leads to |
+|---|---|---|---|
+| **Extra line** | 757 / 527 | 1,008 / 481 | Split cells, and wrong numbers for every row below |
+| **Missing line** | 572 / 607 | 380 / 480 | Merged cells, and wrong numbers below |
+| **Line in the wrong place,** median of found lines | 7% / 7% of a row | 7% / 6% | Cut writing; the cell fails at an overlap of 0.75 |
+
+Right places would add 21 points of linked cells to R4, right counts 13 (`oracle`, `post-hoc`). Three quarters of the extra lines are made by both methods.
+
 ## Rules for counting
 
 - Count pages for errors of division and lines for errors of place. Say which.

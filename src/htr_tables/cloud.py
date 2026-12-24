@@ -87,6 +87,10 @@ NEURAL: dict[str, dict[str, Any]] = {
     "targets": {"workers": 3, "cores": 2.0, "memory": 12288, "timeout": 600, "deadline": 60},
     "folds": {"workers": 4, "cores": 2.0, "memory": 12288, "timeout": 1400, "deadline": 60},
     "mild": {"workers": 2, "cores": 2.0, "memory": 12288, "timeout": 1400, "deadline": 60},
+    # R4, Sprint 1.5.6.
+    "rows-prepare": {"workers": 4, "memory": 3072, "timeout": 300, "deadline": 420, "batch": 4},
+    "rows-overfit": {"workers": 1, "cores": 2.0, "memory": 6144, "timeout": 300, "deadline": 60},
+    "rows-pilot": {"workers": 2, "cores": 2.0, "memory": 16384, "timeout": 1000, "deadline": 60},
     "try": {"workers": 1, "timeout": 600},
 }
 
@@ -499,7 +503,17 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
         others = "smoke, pages, routers, faults, training, images, m3"
         raise SystemExit(f"experiments: {others}, {', '.join(NEURAL)}")
     if backend == "modal-gpu":
-        if name not in ("smoke", "training", "overfit", "speed", "pilot", "targets", *SPRINT):
+        if name not in (
+            "smoke",
+            "training",
+            "overfit",
+            "speed",
+            "pilot",
+            "targets",
+            "rows-overfit",
+            "rows-pilot",
+            *SPRINT,
+        ):
             raise Refused(f"{name} does not use a GPU")
         plan = replace(plan, gpu=gpu or "T4")
     if backend != "local" and plan.needs & FORBIDDEN_REMOTE:

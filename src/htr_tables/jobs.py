@@ -364,6 +364,18 @@ def segment(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     return neural.segment(args, seed)
 
 
+def prepare_tables(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables import neural
+
+    return neural.prepare_tables(args, seed)
+
+
+def segment_rows(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables import neural
+
+    return neural.segment_rows(args, seed)
+
+
 @dataclass(frozen=True)
 class Task:
     run: Callable[[Mapping[str, Any], int], dict[str, Any]]
@@ -379,6 +391,8 @@ TASKS = {
     "image-lines": Task(image_lines, frozenset({"finnish-images"})),
     "prepare": Task(prepare, frozenset({"finnish-annotations", "finnish-images"})),
     "segment": Task(segment, frozenset({"finnish-annotations", "finnish-images"})),
+    "prepare-tables": Task(prepare_tables, frozenset({"finnish-annotations", "finnish-images"})),
+    "segment-rows": Task(segment_rows, frozenset({"finnish-annotations", "finnish-images"})),
     "router": Task(router, frozenset({"finnish-features"})),
     "study": Task(study, frozenset({"finnish-annotations", "finnish-images"})),
 }

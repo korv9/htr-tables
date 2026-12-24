@@ -1,0 +1,197 @@
+{
+ "training": {
+  "pages": 1252,
+  "pages with text": 300,
+  "volumes with text": 227,
+  "cells with text": 9445,
+  "characters": 63348,
+  "words": 15875,
+  "different characters": 20,
+  "different strings": 6546,
+  "strings seen once": 5701,
+  "share of the 100 most common strings": 0.1627,
+  "content": {
+   "date": 8925,
+   "number": 519,
+   "words": 0,
+   "words and digits": 1,
+   "ditto mark": 0,
+   "dash": 0,
+   "unreadable": 0
+  },
+  "cells with ?": 333,
+  "cells with a ditto mark": 181,
+  "cells of several lines": 24,
+  "cells with a letter": 1,
+  "cells with å, ä or ö": 0,
+  "dates": {
+   "with year of two digits": 3810,
+   "day and month": 2881,
+   "with year of four digits": 2020,
+   "day, month and ditto mark": 177,
+   "other": 37
+  },
+  "dates that cannot be, read as day/month": 46,
+  "same place twice": 0,
+  "same pixels twice": 0,
+  "readable and not a mark": 9112,
+  "median characters of those": 7.0,
+  "median size, pixels": [
+   77.0,
+   62.0
+  ],
+  "most cells on one page": 108,
+  "material": {
+   "hand-drawn": 1730,
+   "printed": 7715
+  },
+  "source groups": 149,
+  "fold": {
+   "0": 1405,
+   "1": 2057,
+   "2": 1814,
+   "3": 2249,
+   "4": 1920
+  },
+  "tables with text": 410,
+  "columns with text": 495,
+  "share of the ten largest groups": 0.3362
+ },
+ "development": {
+  "pages": 188,
+  "pages with text": 41,
+  "volumes with text": 40,
+  "cells with text": 1947,
+  "characters": 17230,
+  "words": 3590,
+  "different characters": 73,
+  "different strings": 1257,
+  "strings seen once": 1061,
+  "share of the 100 most common strings": 0.3564,
+  "content": {
+   "date": 216,
+   "number": 857,
+   "words": 760,
+   "words and digits": 36,
+   "ditto mark": 0,
+   "dash": 44,
+   "unreadable": 34
+  },
+  "cells with ?": 115,
+  "cells with a ditto mark": 47,
+  "cells of several lines": 92,
+  "cells with a letter": 796,
+  "cells with å, ä or ö": 173,
+  "dates": {
+   "day and month": 80,
+   "with year of two digits": 62,
+   "with year of four digits": 60,
+   "other": 9,
+   "day, month and ditto mark": 5
+  },
+  "dates that cannot be, read as day/month": 10,
+  "same place twice": 0,
+  "same pixels twice": 0,
+  "readable and not a mark": 1788,
+  "median characters of those": 5.0,
+  "median size, pixels": [
+   65.0,
+   43.0
+  ],
+  "most cells on one page": 86,
+  "material": {
+   "hand-drawn": 807,
+   "printed": 1140
+  },
+  "source groups": 33
+ },
+ "Pielavesi": {
+  "pages": 89,
+  "pages with text": 89,
+  "volumes with text": 3,
+  "cells with text": 25331,
+  "characters": 178597,
+  "words": 39129,
+  "different characters": 78,
+  "different strings": 6896,
+  "strings seen once": 5732,
+  "share of the 100 most common strings": 0.5936,
+  "content": {
+   "date": 2821,
+   "number": 7097,
+   "words": 8015,
+   "words and digits": 475,
+   "ditto mark": 6286,
+   "dash": 527,
+   "unreadable": 110
+  },
+  "cells with ?": 186,
+  "cells with a ditto mark": 4640,
+  "cells of several lines": 1130,
+  "cells with a letter": 10437,
+  "cells with å, ä or ö": 2084,
+  "dates": {
+   "with year of two digits": 2356,
+   "with year of four digits": 459,
+   "other": 3,
+   "day and month": 3
+  },
+  "dates that cannot be, read as day/month": 3,
+  "same place twice": 0,
+  "same pixels twice": 0,
+  "readable and not a mark": 18332,
+  "median characters of those": 7.0,
+  "median size, pixels": [
+   138.0,
+   45.0
+  ],
+  "most cells on one page": 434,
+  "in the ruled parts, by variable": {
+   "date": {
+    "cells": 3500,
+    "readable and not a mark": 3059,
+    "different strings": 2687
+   },
+   "marital status": {
+    "cells": 1560,
+    "readable and not a mark": 675,
+    "different strings": 34
+   },
+   "month": {
+    "cells": 997,
+    "readable and not a mark": 194,
+    "different strings": 23
+   },
+   "name": {
+    "cells": 2614,
+    "readable and not a mark": 2583,
+    "different strings": 2437
+   },
+   "number": {
+    "cells": 8001,
+    "readable and not a mark": 6877,
+    "different strings": 854
+   },
+   "occupation": {
+    "cells": 1543,
+    "readable and not a mark": 333,
+    "different strings": 83
+   },
+   "parish": {
+    "cells": 4135,
+    "readable and not a mark": 2123,
+    "different strings": 276
+   },
+   "remark": {
+    "cells": 66,
+    "readable and not a mark": 24,
+    "different strings": 28
+   },
+   "village": {
+    "cells": 933,
+    "readable and not a mark": 826,
+    "different strings": 102
+   }
+  }
+ }
+}

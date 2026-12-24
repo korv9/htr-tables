@@ -47,6 +47,29 @@ The guidelines tell annotators to follow persons, not lines. Three things follow
 
 Row lines are straight: corners lie within 0.02 row heights of a fitted line for 95% of printed cells and 0.04 for hand-drawn. Tables side by side have the same number of rows on only 249 of 632 printed openings and 59 of 355 hand-drawn. Rows must be found per table.
 
+## Rows, measured for a network
+
+Added 2026-12-24 for Sprint 1.5.6. Annotated training tables of at least three rows: 1,406 printed and 734 hand-drawn.
+
+| | Printed | Hand-drawn |
+|---|---:|---:|
+| Rows per table, median (largest 1%) | 27 (35) | 26 (46) |
+| Row height, pixels, median (5 to 95%) | 70 (38 to 230) | 55 (35 to 206) |
+| – at 1,024 pixels per page height, median (lowest 5%) | 26.7 (22) | 30.9 (21.8) |
+| Rows over 1.5 times the median of their table | 3.5% | 6.7% |
+| Rows under 0.6 times | 1.2% | 1.6% |
+| First divided row to median height | 1.27 | 1.23 |
+| Worst line against one common slope, at the side of the table, in rows: median (95%) | 0.09 (0.38) | 0.19 (0.47) |
+| A ruling within reach of the annotated line | 97.8% | 96.7% |
+
+- **What the lines stand for:** logical rows, one per person, laid in the gap between lines of writing. Neither physical rulings nor pure guesses: nearly always a ruling is near, but near a dense set of rulings that is a weak test, and it was not compared with random places.
+- **Lines are straight but not parallel.** One slope for the whole table puts the worst line off by 0.4 rows or more in one table of twenty. Each line needs its own fall.
+- Leans are mostly under one degree.
+- Every row crosses all columns of its table. There are no merged cells and no rows that stop half-way.
+- Headings are not part of the data tables. The top edge of a predicted table (M6b-P4) lies between 0.7 rows above and 0.2 below the first line in 98% of printed tables; 2.9 above to 1.0 below in hand-drawn ones.
+- Pages without any visible row line were not counted: there is no annotation for that.
+- Invented pictures: `docs/figures/rows_maps_invented.png`. Pictures of real pages stay in ignored folders.
+
 ## Can cells be rebuilt?
 
 Yes. Crossing a straight line per annotated row and per annotated column gives back 99.8% of the cells at an overlap of 0.75 ([0025](../experiments/0025-cells-with-annotated-rows.md)).

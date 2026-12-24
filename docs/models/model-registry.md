@@ -41,6 +41,22 @@ Parts that work on the columns of M6b-P4, end to end and without annotations. Sa
 | [R3](cards/rows-r3.md) | The same chain, evidence weighed by boosted trees | 0.862 / 0.812 | 0.742 / 0.663 | 34.5% / 17.1% | 45.1% / 37.2% | **Baseline for rows** |
 <!-- end -->
 
+### Pilot of a network for rows
+
+One outer fold, 248 pages, one seed. **Do not compare with the table above,** which has five folds. R3 is shown on the same pages.
+
+<!-- generated: rows-pilot -->
+| Rows | Row F1 at 0.50 | Row F1 at 0.75 | Row number right | Correct cells | Linked cells | Wrong person |
+|---|---|---|---|---|---|---|
+| [R3](cards/rows-r3.md) | 0.867 / 0.805 | 0.754 / 0.655 | 63.0% / 38.0% | 35.1% / 19.1% | 46.0% / 35.1% | 0.0% / 0.9% |
+| [R4](cards/rows-r4.md) | 0.852 / 0.812 | 0.742 / 0.685 | 64.5% / 44.7% | 36.1% / 24.9% | 47.0% / 40.6% | 0.0% / 1.0% |
+| Annotated rows (`oracle`) | 0.996 / 0.982 | 0.996 / 0.982 | 100.0% / 98.6% | 85.9% / 75.1% | 85.9% / 74.5% | 0.0% / 0.9% |
+<!-- end -->
+
+R4 is **not adopted**: three of five frozen rules failed ([0029](../experiments/0029-neural-rows.md)).
+
+A check of the number of columns against similar pages was tried too ([0030](../experiments/0030-number-of-columns.md)). Its repair is **rejected**, its flag met its rule on printed pages. It is a rule on top of M6b-P4 and has no card.
+
 [Cell trust](cards/cell-trust.md) judges how sure each cell is. **Rejected** for skipping review: no cell is safe enough by the frozen rule.
 
 Planned, not built: M7, references as input to the network ([design](../experiments/m7-design.md)). It gets a card when it exists.

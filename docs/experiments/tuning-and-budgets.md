@@ -21,6 +21,8 @@ Protocol v1 allows 50 configurations per held-out fold and says that M0+ gets as
 
 **Sprint 1.5.5.** Rows. About 75 informal settings on 240 pages of folds 0 to 2. Formal, per fold: R0 12, R1 18, R2 24, R3 9, chosen on the inner fold, each outer fold scored once per method. Every fold chose the same settings. Judges of trust: four, one setting each. No neural training. The development split was not scored.
 
+**Sprint 1.5.6.** R4: one training setting with two starts, 48 ways to read, chosen on fold 4; fold 3 was scored once. The way to read was tried on maps drawn from the annotation of 16 pages in folds 0 to 2. Number of columns: 18 settings, chosen for each outer fold on the four others. The development split was not scored; its transcribed cells were counted.
+
 The informal M1 variants are logged by the script in the ignored `runs/1.3/exploration.jsonl`. The deviation for M0+ is in the [experiment index](README.md#deviations-from-a-frozen-protocol) and stands.
 
 ## What each kind can do to a result

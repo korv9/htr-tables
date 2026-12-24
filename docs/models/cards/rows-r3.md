@@ -27,6 +27,7 @@ Trees judge every height of a table, and a chain picks the rows. Not a neural ne
 - **Baseline comparisons:** R3 − R2: correct +13.6 points [12.1, 15.2], linked +10.0 [8.6, 11.6]. Annotated rows are 53.1 points better in correct and 37.7 in linked cells (`oracle`).
 - **Ablations:** Not measured.
 - **Failure analysis:** Rows are found but a few pixels off: F1 0.86 / 0.81 at 0.50 and 0.74 / 0.66 at 0.75. Row number right for 63.2% / 32.9%. Persons mixed up in 0.5% / 0.7% of the cells.
+- **Compared with a network:** On fold 3, [R4](rows-r4.md) gives 3.2 points more linked cells [0.5, 5.7], most of it on hand-drawn pages, and makes mostly the same mistakes ([0029](../../experiments/0029-neural-rows.md)).
 - **Known limitations:** Learns one project's rule for where to cut. Learns inside tables whose networks had seen the outer fold; only outlines pass through.
 - **Generalization evidence:** Folds 3 and 4: linked 46.8% / 35.9%, as all folds. No other archive tried ([design](../../experiments/swedish-validation-design.md)).
 - **Training and inference cost:** Ten minutes for all folds and row methods together on the owner's computer, $0. About 0.14 s per page for rows and cells, M6b not included.
@@ -34,5 +35,5 @@ Trees judge every height of a table, and a chain picks the rows. Not a neural ne
 - **Reproducibility:** Frozen code with hashes in [0025](../../experiments/0025-cells-with-annotated-rows.md#record). Twenty pages again with annotations locked away: same numbers, 0.0 pixels of difference.
 - **Licensing:** Own code, Apache-2.0. Images may not be redistributed; annotations CC BY.
 - **Experiment and commit references:** [0026](../../experiments/0026-automatic-rows.md), [extension 1.5.5](../../experiments/extension-1.5.5.md), [ADR 0021](../../adr/0021-cells-from-crossed-lines.md) . Sprint 1.5.5.
-- **Model-selection decision:** **Automatic row baseline** by the owner's decision of 2026-12-24; it met frozen rule 1.
+- **Model-selection decision:** **Automatic row baseline** by the owner's decision of 2026-12-24; it met frozen rule 1. R4 did not replace it.
 - **Lessons learned:** Learning on the same evidence helps, unlike for columns (M4, M5). The gap that is left calls for new evidence.

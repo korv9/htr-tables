@@ -25,7 +25,7 @@ Since Sprint 1.5.5, by [cell evaluation](../cell-evaluation.md). The page score 
 | Wrong variable, wrong person | The crop is good and the value would be filed in the wrong place. **Silent** |
 | Recovered | The place was found, whatever its number |
 
-"With annotated rows" is an oracle. Only results with rows R0 to R3 on predicted columns are end to end. No score here says that text was read right.
+"With annotated rows" is an oracle. Only results with rows R0 to R4 on predicted columns are end to end. R4 has one fold and is compared with R3 on that fold only. No score here says that text was read right.
 
 ## Pages
 
