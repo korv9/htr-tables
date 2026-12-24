@@ -23,7 +23,7 @@
 | All 188 pages | +0.088 [0.063, 0.114] | **+24.5** [16.8, 31.7] |
 | Printed, 93 | +0.025 [0.001, 0.051] | +14.0 [2.3, 25.5] |
 | Hand-drawn, 95 | +0.150 [0.111, 0.194] | +34.7 [24.7, 44.8] |
-| Volumes without training pages, 90 | +0.092 [0.062, 0.125] | +31.1 [21.5, 40.6] |
+| Volumes without training pages, by name only, 90 | +0.092 [0.062, 0.125] | +31.1 [21.5, 40.6] |
 
 - On this split rules 1 and 2 of the protocol would hold. **That is not the test:** these pages have judged earlier methods, though never this one.
 - P4 and P2 are level here, +0.5 points [0.0, 1.8]. References add next to nothing, so P2 is an equally good and simpler choice.

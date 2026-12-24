@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from htr_tables.experiments.cloud_data import SOURCE, allowlist
-from htr_tables.files import digest, read, write_bytes_whole
+from htr_tables.files import digest, file_hash, read, write_bytes_whole
 
 HERE = Path("runs/cloud")  # one folder per experiment
 
@@ -61,6 +61,24 @@ class Checkpoint:
             data = path.read_bytes() if path.exists() else b""
             if data and hashlib.sha256(data[32:]).digest() == data[:32]:
                 return data[32:]
+        return None
+
+    def save_file(self, step: int, write: Callable[[Path], None]) -> None:
+        """For a state too large to hold twice in memory. The name bears the hash; two are kept."""
+        folder = self.last.parent
+        folder.mkdir(parents=True, exist_ok=True)
+        part = folder / "large.part"
+        write(part)
+        part.replace(folder / f"{step:09d}-{file_hash(part)}.bin")
+        for old in sorted(folder.glob("*-*.bin"))[:-2]:
+            old.unlink()
+        persist["checkpoint"]()
+
+    def load_file(self) -> Path | None:
+        """The latest whole one."""
+        for path in sorted(self.last.parent.glob("*-*.bin"), reverse=True):
+            if file_hash(path) == path.stem.split("-")[1]:
+                return path
         return None
 
 

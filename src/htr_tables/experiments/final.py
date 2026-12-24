@@ -9,6 +9,7 @@ Protocol: docs/experiments/protocol-v2.md. Predictions are made from images only
 any annotation of the split is read.
 """
 
+import csv
 import json
 import sys
 import time
@@ -20,6 +21,7 @@ from typing import Any
 
 import numpy as np
 
+from htr_tables.benchmark import OUT as MANIFEST
 from htr_tables.benchmark import read_manifest, truths
 from htr_tables.bootstrap import compare
 from htr_tables.contracts import GroundTruth, Prediction
@@ -238,6 +240,20 @@ def _truths(records: Sequence[PageRecord], split: str) -> list[GroundTruth]:
     return truths(ROOT, records)
 
 
+@lru_cache(2)
+def _fresh(split: str) -> frozenset[str]:
+    """Pages of volumes without training pages. For test pages the frozen cohort of protocol v1,
+    which also knows volumes photographed twice; development pages have no such list."""
+    with (MANIFEST / "pages.csv").open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    learned = {r["document_id"] for r in rows if r["split"] == "train"}
+    return frozenset(
+        r["page_id"] for r in rows if r["split"] == split and
+        ("no_training_volume" in r["cohorts"].split() if split == "test"
+         else r["document_id"] not in learned)
+    )  # fmt: skip
+
+
 def compared(records: Sequence[PageRecord], split: str, out: Path) -> dict[str, Any]:
     from htr_tables.experiments.baseline_report import MATERIALS, VALUES, Report
 
@@ -245,8 +261,7 @@ def compared(records: Sequence[PageRecord], split: str, out: Path) -> dict[str, 
     names = [p.stem for p in sorted(out.glob("*.jsonl"))]
     for name in names:
         study.load(name, out)
-    learned = {r.document_id for r in read_manifest() if r.split == "train"}
-    fresh = [i for i, r in enumerate(records) if r.document_id not in learned]
+    fresh = [i for i, r in enumerate(records) if r.page_id in _fresh(split)]
     rows = {**{m: study.rows(m) for m in MATERIALS}, "all": list(range(len(records))),
             "volumes without training pages": fresh}  # fmt: skip
     measures = {k: VALUES[k] for k in ("boundary F1 @2%", "structure right")}
@@ -343,12 +358,17 @@ def run(split: str) -> None:
     if known["networks sha256"] != {str(h): file_hash(f) for h, (_, f) in weights().items()}:
         raise SystemExit("the weights are not those that were frozen")
     out = RUNS / split
-    if (out / "hashes.json").exists():
+    if (OUT / f"results-{split}.json").exists():
         raise SystemExit(f"the {split} split is run once per frozen system")
     begun = time.time()
     records = [r for r in read_manifest() if r.split == split]
-    hashes = predict(records, out)
-    write_whole(out / "hashes.json", hashes)
+    if (out / "hashes.json").exists():  # scoring stopped before any score was written
+        hashes = read(out / "hashes.json")
+        if hashes != {n: file_hash(out / f"{n}.jsonl") for n in hashes}:
+            raise SystemExit("the stored predictions are not those that were hashed")
+    else:
+        hashes = predict(records, out)
+        write_whole(out / "hashes.json", hashes)
     report = {"split": split, "pages": len(records), "protocol sha256": file_hash(PROTOCOL),
               "predictions sha256": hashes, **compared(records, split, out),
               "minutes": round((time.time() - begun) / 60, 1)}  # fmt: skip

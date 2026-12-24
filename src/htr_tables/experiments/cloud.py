@@ -43,7 +43,6 @@ from htr_tables.experiments.cloud_cost import (
     LONGEST,
     RATES,
     SMALL,
-    SPRINT,
     STARTUP,
     book,
     budget,
@@ -120,7 +119,8 @@ TUNE_RUNS: dict[str, dict[str, Any]] = {
     "bench": {"timeout": 150, "deadline": 60, "memory": 16384},
     "published": {"timeout": 240, "deadline": 60, "memory": 16384},
     "decoder": {"timeout": 900, "deadline": 60, "memory": 16384},
-    "whole": {"timeout": 1380, "deadline": 60, "memory": 16384},
+    # Moved once and refused at 60 s. Now a machine may take over for as long as a run lasts.
+    "whole": {"timeout": 1800, "deadline": 1500, "memory": 16384},
     "half": {"timeout": 270, "deadline": 60, "memory": 16384},  # 1.5.12
 }
 
@@ -206,7 +206,7 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
         others = "smoke, pages, routers, faults, training, images, m3"
         raise SystemExit(f"experiments: {others}, {', '.join(NEURAL)}")
     if backend == "modal-gpu":
-        if not name.startswith(("read-", "dates-", "tune-", "learn-")) and name not in (
+        if not name.startswith(("read-", "dates-", "tune-", "learn-", "text-")) and name not in (
             "smoke",
             "training",
             "overfit",
@@ -215,7 +215,8 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
             "targets",
             "rows-overfit",
             "rows-pilot",
-            *SPRINT,
+            "folds",
+            "mild",
         ):
             raise Refused(f"{name} does not use a GPU")
         plan = replace(plan, gpu=gpu or "T4")

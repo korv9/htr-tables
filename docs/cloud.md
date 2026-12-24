@@ -25,19 +25,17 @@ When the work takes over ten minutes here, splits into independent jobs and uses
 
 ## Budget
 
-Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.py`; only the owner changes them.
+Set by the owner on 2026-12-24, in place of the $25 and $2 of the day before. The numbers are constants at the top of `cloud_cost.py`; only the owner changes them.
 
 | Rule | Value |
 |---|---:|
-| All use, earlier use included | $25 |
-| One experiment, resumed runs included | $2; more needs approval |
-| Sprint 1.5.3: `folds` and `mild` together | $6, approved for that sprint only |
-| Sprint 1.5.7: everything named `read-` together, weights included | $2 |
-| Sprint 1.5.10: everything named `dates-` together | $2 |
-| Sprints 1.5.11 and 1.5.12: everything named `tune-` together | $2 |
-| Sprint 1.5.13: everything named `learn-` together | $2 |
-| Part of the credit never used | $5 |
+| Further use from 2026-12-24, 18:20 | **$16** |
+| Part of the credit never used | $4 |
+| Booked for one experiment, resumed runs included | $6 |
 | Safety factor on estimates | 2 |
+| Spend limit at Modal | $0, unchanged |
+
+**Reconciled when the budget changed.** The meter stood at $9.96 of the $30 credit for the whole account; $7.20 of it was this project. The ledger had $19.20 booked, since it doubles estimates and keeps runs that never started. No container was alive and no job left: every run had finished, failed or been refused, `learn-sets` ($1.28) and one `dates-ways` ($0.68) before any work began. From then on the meter stands for everything earlier, and only later bookings are added to it. No row of the ledger was changed or removed.
 
 - **Before a run** the estimate is printed. It is the time of the same jobs here × price × 1.6. Without such a time, and always for a GPU, it is the most that the run can use. The ledger books twice the estimate, and never less than the most the run can use: every machine from start to the last timeout. If that passes a limit, nothing starts.
 - **After a run**, `download` frees what was not used and prints what remains. It keeps twice the price of all machines from the request to the end. Since 2026-12-24, by the owner's decision, this also holds for a run that failed or ran out of time, if the controller itself wrote the end. A cancelled run stays booked in full.
@@ -48,7 +46,7 @@ Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.p
 - All runs of an experiment count together, also after the program has changed. Before 2026-12-23 a changed program got a new $2, since it gets a new id.
 - `start` refuses a plan if the code has changed since `deploy`. Before 2026-12-24 Modal refused it after the cost had been booked.
 - **Modal may move a job to another machine.** Its time goes on. Give a training that must finish some room, or let it save checkpoints.
-- Do not split an experiment under several `--tag` names to pass the $2.
+- Do not split an experiment under several `--tag` names to pass its limit.
 
 ## Commands
 

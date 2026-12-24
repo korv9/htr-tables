@@ -15,23 +15,18 @@ from htr_tables.experiments.jobs import Plan
 from htr_tables.experiments.worker import HERE
 from htr_tables.files import read, write_whole
 
-# Budget, set by the owner on 2026-12-23. Dollars. Only the owner changes it.
-PROJECT_LIMIT = 25.00  # in all, earlier use included
-EXPERIMENT_LIMIT = 2.00  # for one experiment without a new approval
-# Approved by the owner on 2026-12-23 for Sprint 1.5.3: these experiments share one limit.
-SPRINT_LIMIT, SPRINT = 6.00, ("folds", "mild")
-# Sprint 1.5.7: everything that reads handwriting shares the $2 that the owner set on 2026-12-24.
-READ_LIMIT, READ = 2.00, ("read",)
-# Sprint 1.5.10: likewise for everything named `dates-`. Set by the owner on 2026-12-24.
-DATES_LIMIT, DATES = 2.00, ("dates",)
-# Sprint 1.5.11: benchmark, both ways of training and what judges them are one experiment.
-TUNING_LIMIT, TUNING = 2.00, ("tune",)
-# Sprint 1.5.13: speed test and all sets of cells are one experiment.
-LEARN_LIMIT, LEARN = 2.00, ("learn",)
+# Budget, set by the owner on 2026-12-24. Dollars. Only the owner changes it.
+APPROVED = "2026-12-24T18:20:00"  # local time, as in the ledger
+METERED_THEN = 9.96  # whole account, other projects included; no run was left, no booking open
+MORE = 16.00  # further use, from then on
+PROJECT_LIMIT = METERED_THEN + MORE
+EXPERIMENT_LIMIT = 6.00  # booked for one experiment, resumed runs included
+# Names that count as one experiment. Earlier bookings of the same name count too.
+FAMILIES = (("folds", "mild"), ("read",), ("dates",), ("tune",), ("learn",), ("text",))
 # The controller wrote its last state itself, so the end of the run is known. Approved by the owner
 # on 2026-12-24; before, only a finished run freed what it had not used.
 ENDED = ("finished", "failed", "out of time")
-RESERVE = 5.00  # of the credit, never used
+RESERVE = 4.00  # of the credit, never used
 SAFETY = 2.0  # times the estimate
 METERED = 1.6  # metered cost over cost calculated from our clocks (experiment 0013)
 FIRST_MONTH = (2026, 12)
@@ -139,25 +134,22 @@ class Use:
 
 
 def remaining(rows: Sequence[Mapping[str, Any]], use: Use, known: Mapping[str, float]) -> float:
-    """What may still be booked: within the owner's budget, and with the reserve untouched."""
-    used = max(use.total, sum(row["cap"] for row in rows))
+    """What may still be booked: within the owner's budget, and with the reserve untouched.
+
+    Runs booked before the budget was approved had all ended, so the meter stands for them.
+    """
+    new = sum(row["cap"] for row in rows if row["at"] > APPROVED)
+    used = max(use.total, METERED_THEN + new)
     credit = known["credit"] - (use.month - known.get("metered then", 0.0)) - (used - use.total)
     return min(PROJECT_LIMIT - used, credit - RESERVE)
 
 
 def limit_of(what: str) -> tuple[float, tuple[str, ...]]:
     """The limit for an experiment, and the starts of the names that share it."""
-    if what.split("-")[0] in SPRINT:
-        return SPRINT_LIMIT, tuple(f"{n}-" for n in SPRINT)
-    if what.split("-")[0] in READ:
-        return READ_LIMIT, tuple(f"{n}-" for n in READ)
-    if what.split("-")[0] in DATES:
-        return DATES_LIMIT, tuple(f"{n}-" for n in DATES)
-    if what.split("-")[0] in TUNING:
-        return TUNING_LIMIT, tuple(f"{n}-" for n in TUNING)
-    if what.split("-")[0] in LEARN:
-        return LEARN_LIMIT, tuple(f"{n}-" for n in LEARN)
-    # A changed program gives a new id, so the id alone would let a retry start a new $2.
+    for family in FAMILIES:
+        if what.split("-")[0] in family:
+            return EXPERIMENT_LIMIT, tuple(f"{n}-" for n in family)
+    # A changed program gives a new id, so the id alone would let a retry start a new limit.
     return EXPERIMENT_LIMIT, (re.sub(r"-modal-(cpu|gpu)-[0-9a-f]{8}$", "-modal-", what),)
 
 
@@ -200,11 +192,12 @@ def settle(what: str, cost: float, here: Path = HERE) -> None:
 
 def budget(use: Use, here: Path = HERE) -> str:
     with ledger(here) as rows:
-        booked = sum(r["cap"] for r in rows)
+        new = [r["cap"] for r in rows if r["at"] > APPROVED]
         left = remaining(rows, use, spending(here))
     return (
-        f"budget ${PROJECT_LIMIT:.2f}: metered ${use.total:.4f}, booked ${booked:.4f}, "
-        f"remaining ${left:.2f}"
+        f"budget ${PROJECT_LIMIT:.2f}: metered ${use.total:.4f}, of which "
+        f"${max(use.total - METERED_THEN, 0):.4f} of the last ${MORE:.2f}; booked since then "
+        f"${sum(new):.4f}, remaining ${left:.2f}"
     )
 
 

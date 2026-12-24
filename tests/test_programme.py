@@ -108,6 +108,10 @@ def test_the_test_split_stays_closed_without_an_approval_of_this_protocol(monkey
     final.approved()
 
 
+def test_pages_of_unseen_volumes_are_the_frozen_cohort():
+    assert len(final._fresh("test")) == 74 and len(final._fresh("dev")) == 90
+
+
 def test_no_approval_has_been_written():
     """Remove this test only together with the logged opening of the test split."""
     assert not (final.OUT / "approval.json").exists()

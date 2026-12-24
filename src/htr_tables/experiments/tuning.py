@@ -63,6 +63,35 @@ def _pace(total: int, share: float) -> Callable[[int], float]:
     return lambda step: min((step + 1) / warm, max((total - step) / max(total - warm, 1), 0.0))
 
 
+def _keep_state(keep: worker.Checkpoint, model: Any, adam: Any, rate: Any, rng: Any,  # noqa: ANN401
+                order: np.random.Generator, now: Mapping[str, Any]) -> None:  # fmt: skip
+    """All that the next epoch depends on, so that a run cut in two learns the same weights."""
+    import torch
+
+    state = {"model": model.state_dict(), "adam": adam.state_dict(), "rate": rate.state_dict(),
+             "varied": rng.get_state(), "order": order.bit_generator.state,
+             "torch": torch.get_rng_state(),
+             "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [],
+             **now}  # fmt: skip
+    keep.save_file(now["done"], lambda path: torch.save(state, path))
+
+
+def _take_up(path: Path, model: Any, adam: Any, rate: Any, rng: Any,  # noqa: ANN401
+             order: np.random.Generator) -> dict[str, Any]:  # fmt: skip
+    import torch
+
+    state: dict[str, Any] = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+    model.load_state_dict(state.pop("model"))
+    adam.load_state_dict(state.pop("adam"))
+    rate.load_state_dict(state.pop("rate"))
+    rng.set_state(state.pop("varied"))
+    order.bit_generator.state = state.pop("order")
+    torch.set_rng_state(state.pop("torch"))
+    if cuda := state.pop("cuda"):
+        torch.cuda.set_rng_state_all(cuda)
+    return state
+
+
 def _train(
     reader: "TrOCR", start: int | None, args: Mapping[str, Any], seed: int, report: dict[str, Any]
 ) -> dict[str, Any]:  # fmt: skip
@@ -76,7 +105,9 @@ def _train(
     known = model.generation_config
     model.config.decoder_start_token_id = known.decoder_start_token_id
     model.config.pad_token_id = known.pad_token_id
-    x = _inputs(args, args["train"], reader.processor).pin_memory()
+    x = _inputs(args, args["train"], reader.processor)
+    if device == "cuda":
+        x = x.pin_memory()
     check, wanted = _inputs(args, args["check"], reader.processor), args["check texts"]
     report["cut s"] = round(time.perf_counter() - begun, 1)
     ids = [([] if start is None else [start]) + words(t, add_special_tokens=False).input_ids
@@ -94,11 +125,13 @@ def _train(
     rng, order = torch.Generator(device).manual_seed(seed), np.random.default_rng(seed)
     torch.manual_seed(seed)
 
+    keep = worker.checkpoint()
+
     def score() -> list[float]:
         model.eval()
         right, edits, length = 0, 0, 0
         options = {**reader.options, "output_scores": False}
-        with torch.inference_mode(), torch.autocast("cuda", torch.bfloat16):
+        with torch.inference_mode(), torch.autocast(device, torch.bfloat16):
             for k in range(0, len(check), 64):
                 part = check[k : k + 64].to(device).float() / 127.5 - 1
                 made = model.generate(part, **options).sequences
@@ -110,10 +143,18 @@ def _train(
                     length += s.digit_length
         return [right / len(check), edits / length]
 
-    report["curve"] = [] if steps else [[0, None, *score()]]
     best: dict[str, Any] = {"right": -1.0}
-    done, clock = 0, time.perf_counter()
-    for epoch in range(1, args["epochs"] + 1):
+    done, first = 0, 1
+    if found := keep.load_file():
+        old = _take_up(found, model, adam, rate, rng, order)
+        report["curve"], best, done = old["curve"], old["best"], old["done"]
+        first = len(report["curve"])  # row 0 is before training
+        report["taken up after epochs"] = [*old["taken up"], first - 1]
+        print(f"goes on after epoch {first - 1}, step {done}", flush=True)
+    else:
+        report["curve"] = [] if steps else [[0, None, *score()]]
+    clock = time.perf_counter()
+    for epoch in range(first, args["epochs"] + 1):
         model.train()
         losses, turn = [], order.permutation(len(ids))
         for k in range(0, len(ids) - size + 1, size):
@@ -121,7 +162,7 @@ def _train(
             for part in np.split(turn[k : k + size], args["parts"]):  # what memory allows
                 use = torch.from_numpy(part)
                 shown = _varied(x[use].to(device).float() / 127.5 - 1, rng)
-                with torch.autocast("cuda", torch.bfloat16):
+                with torch.autocast(device, torch.bfloat16):
                     one = model(pixel_values=shown, labels=labels[use.to(device)],
                                 interpolate_pos_encoding=True).loss / args["parts"]  # fmt: skip
                 one.backward()
@@ -132,7 +173,7 @@ def _train(
             adam.zero_grad(set_to_none=True)
             losses.append(loss)
             done += 1
-            if done == 3:  # the first steps are slow
+            if steps and done == 3:  # the first steps are slow
                 torch.cuda.synchronize()
                 clock = time.perf_counter()
             if done == steps:
@@ -147,7 +188,11 @@ def _train(
         if row[2] > best["right"]:
             state = {n: v.half().cpu().clone() for n, v in model.state_dict().items()}
             best = {"right": row[2], "epoch": epoch, "state": state}
-    report["GPU MiB"] = round(torch.cuda.max_memory_allocated() / 2**20)
+        _keep_state(keep, model, adam, rate, rng, order, {
+            "curve": report["curve"], "best": best, "done": done,
+            "taken up": report.get("taken up after epochs", [])})  # fmt: skip
+    if device == "cuda":
+        report["GPU MiB"] = round(torch.cuda.max_memory_allocated() / 2**20)
     report["train s"] = round(time.perf_counter() - begun, 1)
     report["kept epoch"] = best["epoch"]
     kept: dict[str, Any] = best["state"]

@@ -1,6 +1,6 @@
 # ADR 0026: Fine-tune `fin` for dates, and judge it on two countries
 
-- **Status:** Proposed 2026-12-24, after Sprint 1.5.10. Waits for the owner.
+- **Status:** Accepted by the owner, 2026-12-24. Carried out in Sprint 1.5.11: the reader as trained was rejected by its own rule, and [ADR 0028](0028-half-way-weights-for-dates.md) follows from it.
 - **Context:** [ADR 0023](0023-reader-for-dates.md) proposed `fin` from Finnish cells only. The Swedish application could have asked for Swedish Lion instead.
 - **Decision:** `fin` is the model to fine-tune. It learns from Finnish folds 2 to 4 first and is judged on Finnish folds 0 and 1 and on reserve volumes of DARE. Full fine-tuning is the main arm, LoRA the rival. Forgetting is measured on lines of text before and after, with a limit frozen in advance. The original `fin` stays in use for everything but dates.
 - **Alternatives considered:** `lion`: 5 points worse on Swedish dates, 21 on Finnish ones. `ctc`: cheapest, 22 points worse. `tablecell-htr` as a start: relevant, not run, needs approval of its weights. A list of months instead of training: at most 3 points for `fin`. No training: the room is large enough by the frozen rule.
