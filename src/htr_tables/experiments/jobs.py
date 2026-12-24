@@ -6,6 +6,7 @@ write at once, and an interrupted experiment goes on by running the jobs that ha
 """
 
 import json
+import multiprocessing
 import os
 import platform
 import shutil
@@ -440,7 +441,9 @@ def control(folder: Path, submit: Submit, sync: Callable[[], None] = lambda: Non
 
 def local_submit(folder: Path, workers: int) -> Submit:
     def submit(jobs: list[Job]) -> Iterator[object]:
-        with ProcessPoolExecutor(workers, initializer=quiet_worker) as pool:
+        # A copy of this process (`fork`, usual on Linux) can hang when a pool follows a broken one.
+        fresh = multiprocessing.get_context("spawn")
+        with ProcessPoolExecutor(workers, fresh, quiet_worker) as pool:
             for future in as_completed([pool.submit(run_job, folder, j, "local") for j in jobs]):
                 yield future.exception() or 1  # the job has stored its error; `control` tries again
 

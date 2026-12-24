@@ -12,19 +12,19 @@ def steps(monkeypatch, level):
     return dict(verify.plan(level))
 
 
-def test_every_test_file_is_in_one_fast_part_and_in_the_slow_one(monkeypatch):
+def test_every_test_file_is_in_one_fast_and_one_slow_part(monkeypatch):
     plan = steps(monkeypatch, "full")
     there = sorted(f"tests/{p.name}" for p in (verify.ROOT / "tests").glob("test_*.py"))
-    fast = [f for n, c in plan.items() if n.startswith("tests-fast") for f in c if f in there]
-    assert sorted(fast) == there
-    assert [f for f in plan["tests-slow"] if f in there] == there
+    for kind in ("tests-fast", "tests-slow"):
+        found = [f for n, c in plan.items() if n.startswith(kind) for f in c if f in there]
+        assert sorted(found) == there
 
 
 def test_full_does_all_of_quick_and_more(monkeypatch):
     quick, full = (steps(monkeypatch, level) for level in ("quick", "full"))
     assert quick.items() < full.items()
     assert {"publication", "docs-workflow"} <= quick.keys()
-    assert {"uv-lock", "mypy", "tests-slow", "build"} <= full.keys()
+    assert {"uv-lock", "mypy", "tests-slow-1", "build"} <= full.keys()
 
 
 def test_ordinary_levels_start_no_cloud_job_and_no_optional_integration(monkeypatch):

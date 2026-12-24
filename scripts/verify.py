@@ -27,6 +27,7 @@ AT_ONCE = min(8, os.cpu_count() or 1)  # processes; together they stay below 3 G
 FAST = "not slow and not regression and not htrflow"
 REST = "(slow or regression) and not htrflow"
 PARTS = 5  # of the fast tests
+SLOW_PARTS = 3
 LONGEST = 300  # seconds for one step; one that hangs is stopped and shown
 
 
@@ -60,7 +61,8 @@ def plan(level: str) -> list[tuple[str, list[str]]]:
         return quick
     uv = _uv()
     return [
-        _tests("tests-slow", REST, files),  # the longest first
+        # The longest first.
+        *(_tests(f"tests-slow-{k + 1}", REST, files[k::SLOW_PARTS]) for k in range(SLOW_PARTS)),
         ("mypy", [py, "-m", "mypy"]),
         ("build", [uv, "build", "--out-dir", str(LOG_DIR / "dist")]),
         ("uv-lock", [uv, "lock", "--check"]),
