@@ -122,6 +122,8 @@ TUNE_RUNS: dict[str, dict[str, Any]] = {
     # Moved once and refused at 60 s. Now a machine may take over for as long as a run lasts.
     "whole": {"timeout": 1800, "deadline": 1500, "memory": 16384},
     "half": {"timeout": 270, "deadline": 60, "memory": 16384},  # 1.5.12
+    "sweep": {"timeout": 400, "deadline": 60, "memory": 16384},  # 1.5.17
+    "confirm": {"timeout": 900, "deadline": 60, "memory": 16384},
 }
 
 DEPLOYED = HERE / "deployed.json"  # hash of the code that Modal has
@@ -186,7 +188,10 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
         limits = DATES_RUNS[name.split("-")[1]]
         plan = Plan(name, backend, (plan_dates(name),), workers=1, cores=2.0, **limits)
     elif name.startswith("tune-"):
-        from htr_tables.experiments.tuning_study import plan_of as plan_tuning
+        if name in ("tune-sweep", "tune-confirm"):
+            from htr_tables.experiments.blending import plan_of as plan_tuning
+        else:
+            from htr_tables.experiments.tuning_study import plan_of as plan_tuning
 
         limits = TUNE_RUNS["-".join(name.split("-")[1:])]
         plan = Plan(name, backend, (plan_tuning(name),), workers=1, cores=2.0, **limits)

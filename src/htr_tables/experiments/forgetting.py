@@ -1,6 +1,6 @@
 """Sprint 1.5.12: what a reader trained on dates forgets of running text. This computer only.
 
-read ARM     by the published reader, the arm and the weights half-way; into runs/1.5.12/
+read ARM [SHARES]  by the published reader and weights on the way to the arm; into runs/1.5.12/
 results      benchmark/forgetting-v1.json, totals only
 figures      docs/figures/forgetting.png
 
@@ -12,6 +12,7 @@ import io
 import sys
 import time
 from collections import defaultdict
+from collections.abc import Sequence
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -69,8 +70,8 @@ def _published() -> readers.TrOCR:
     return readers.TrOCR("fin", state=state)
 
 
-def read_lines(arm: str) -> None:
-    """The published reader, then half of the way to `arm`, then the whole way."""
+def read_lines(arm: str, shares: Sequence[float] = (tuning_study.HALF, 1.0)) -> None:
+    """The published reader, then the given shares of the way to `arm`, in rising order."""
     import torch
 
     shown = lines()
@@ -81,10 +82,12 @@ def read_lines(arm: str) -> None:
         return
     trained = _state("experiments", tuning_study.weights_of(arm))
     with torch.no_grad():
-        for share, name in ((tuning_study.HALF, f"{arm}, half"), (1.0, arm)):
+        at = 0.0
+        for share in shares:
             for n, v in reader.model.state_dict().items():  # in place: memory is short
                 if v.is_floating_point():
-                    v.lerp_(trained[n].to(v), share)
+                    v.lerp_(trained[n].to(v), (share - at) / (1 - at))
+            at, name = share, {0.5: f"{arm}, half", 1.0: arm}.get(share, f"{arm}, {share}")
             _read(reader, name, shown)
 
 
@@ -193,7 +196,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "figures":
         figures()
     elif sys.argv[1] == "read":
-        read_lines(sys.argv[2])
+        read_lines(sys.argv[2], *([tuple(map(float, sys.argv[3:]))] if sys.argv[3:] else []))
     else:
         import json
 

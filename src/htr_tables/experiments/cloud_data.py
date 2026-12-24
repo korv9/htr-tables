@@ -46,12 +46,14 @@ ALLOWED = {
     "finnish-images": ROOT / "manifests/finnish-images.csv",
     "finnish-images-pilot": ROOT / "manifests/finnish-images-pilot.csv",
     "dare-cells": Path("benchmark/cloud/dare-cells.csv"),
+    "dare-reserve": Path("benchmark/cloud/dare-reserve.csv"),  # one confirmation, 1.5.17
 }
 SOURCE = {
     "finnish-annotations": ROOT / "annotations",
     "finnish-images": ROOT / "images",
     "finnish-images-pilot": ROOT / "images",
     "dare-cells": Path("data/dare-cells"),
+    "dare-reserve": Path("data/dare-reserve-cells"),
 }
 PILOT = 20  # training pages, spread evenly
 ATTRIBUTION = f"""Page annotations of Finnish migration records, by TurkuNLP and Finland's Family
@@ -200,7 +202,9 @@ def upload(dataset: str, store: Store) -> dict[str, Any]:
         wanted[name] = base / row["path"]
     store.put([(path, name) for name, path in wanted.items()])
     label = dataset_version(rows)
-    note = {"finnish-annotations": ATTRIBUTION, "dare-cells": DARE}.get(dataset, RESTRICTED)
+    note = {"finnish-annotations": ATTRIBUTION, "dare-cells": DARE, "dare-reserve": DARE}.get(
+        dataset, RESTRICTED
+    )
     store.put(
         [
             (note.encode(), f"manifests/{dataset}/ATTRIBUTION.md"),

@@ -237,12 +237,16 @@ def tune(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
         report["weights"] = hashlib.sha256(found).hexdigest()
         trained = torch.load(io.BytesIO(found), map_location="cpu", weights_only=True)
         base = {n: v.cpu() for n, v in loaded("").model.float().state_dict().items()}
-        state = blended(base, trained, where["share"])
+        if "share" in where:
+            state = blended(base, trained, where["share"])
     for one in args["reads"]:  # by the same program as the published weights
         ready = loaded(one["variant"])
-        if state:
-            ready.model.load_state_dict(state)
-        report["reads"].append({**one, **reading.read_cells({**one, "reader": name}, seed)})
+        for share in args.get("blend", {}).get("shares", [None]):
+            now = state if share is None else blended(base, trained, share)
+            if now:
+                ready.model.load_state_dict(now)
+            made = {**one, **reading.read_cells({**one, "reader": name}, seed)}
+            report["reads"].append(made if share is None else made | {"share": share})
     return report
 
 
