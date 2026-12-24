@@ -81,6 +81,16 @@ Whole dates of two datasets, with the cuts frozen for each ([0035](../experiment
 | [ctc](cards/read-ctc.md) | 56.5% [50.9, 61.5] | 12.5% / 10.6% | 20.5% [15.0, 25.3] | 30.8% / 28.2% | 0.0018 |
 <!-- end -->
 
+Readers that may only write what is a date in the order of the form ([0037](../experiments/0037-dates-written-by-the-calendar.md)). [tab](cards/read-tab.md), a reader for table cells, was added here. The Finnish cells are 964 of the same folds:
+
+<!-- generated: guided -->
+| Reader | Swedish, as published | Swedish, guided | Finnish, as published | Finnish, guided |
+|---|---|---|---|---|
+| [fin](cards/read-fin.md) | 78.0% [71.8, 83.1] | 86.0% [80.1, 90.6] | 57.5% [52.0, 62.0] | 64.3% [58.8, 68.8] |
+| [lion](cards/read-lion.md) | 72.6% [66.5, 78.0] | 84.4% [78.7, 89.1] | 39.2% [32.6, 45.6] | not read |
+| [tab](cards/read-tab.md) | not read | 78.8% [71.9, 84.3] | not read | not read |
+<!-- end -->
+
 Whether the makers trained on these pages is unknown.
 
 ## Made for one source

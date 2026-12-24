@@ -9,6 +9,9 @@ normalised results can be reported apart.
 `day month year`  Finnish migration records: `28/8 74`
 """
 
+from collections.abc import Iterator
+from dataclasses import dataclass
+
 from htr_tables.dates import DITTO, Date, date_of, edits, parts
 
 LAYOUTS = ("year day month", "month day", "day month year")
@@ -112,3 +115,89 @@ def written(date: Date, layout: str) -> tuple[str, ...]:
         words = (DITTO,) if date.month == DITTO else MONTHS[date.month]
         return tuple(f"{w} {date.day}" for w in words)
     raise ValueError("the text of this material is annotated as written")
+
+
+# --- added after Sprint 1.5.10 -------------------------------------------------------------------
+
+
+def guess_layout(text: str) -> str:
+    """The order of a date from how it is written, when the form is not known. Empty: not told."""
+    found = parts(text)
+    size = [len(p) if p[0].isdigit() else 0 for p in found]
+    words = [p for p in found if p[0].isalpha()]
+    if any(month_of(w, loose=True) for w in words) or (len(found) == 2 and size[:1] == [0]):
+        return "month day"
+    if len(size) != 3:
+        return "day month year" if len(size) == 2 and max(size) <= 2 else ""
+    if size[0] == 4 or size[2] == 4:
+        return "year day month" if size[0] == 4 else "day month year"
+    marks = [c for c in text if c in "/ "]  # the stroke joins day and month
+    if marks.count("/") == 1 and len(marks) >= 2:
+        return "day month year" if marks.index("/") == 0 else "year day month"
+    return ""
+
+
+def understood(text: str, layout: str) -> Date | None:
+    """`normalise`, and what it misses: a month as a word after the year (`1829 14 nov`), a nearly
+    spelled month, and day and month without a stroke if only one reading is a real date."""
+    if layout != "year day month":
+        return normalise(text, layout, loose=True)
+    found = [p for p in parts(text)]
+    months = [m for p in found if p[0].isalpha() and (m := month_of(p, loose=True))]
+    numbers = [p for p in found if p[0].isdigit()]
+    if months and len(numbers) == 2 and len(numbers[1]) <= 2 and len(numbers[0]) in (2, 4):
+        return _short(Date(numbers[1], months[0], numbers[0]))
+    return normalise(text, layout)
+
+
+def days() -> Iterator[tuple[int, int]]:
+    for month, longest in enumerate((31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31), 1):
+        yield from ((day, month) for day in range(1, longest + 1))
+
+
+def texts_of(layout: str) -> list[str]:
+    """Every way a date of this order is written, day by day of the calendar. No answers."""
+    if layout == "month day":
+        words = {str(k): [w for m in names for w in (m, m.capitalize())]
+                 for k, names in MONTHS.items()}  # fmt: skip
+        made = [f"{w}{dot} {d}" for d, m in days() for w in words[str(m)] for dot in ("", ".")]
+        return made + [f"{DITTO} {d}" for d in range(1, 32)]
+    short = [f"{y:02d}" for y in range(100)]
+    whole = [str(y) for y in range(1780, 1930)]
+    if layout == "year day month":
+        return [f"{y} {d}/{m}" for y in (*short, *whole) for d, m in days()]
+    if layout == "day month year":
+        years = ("", f" {DITTO}", *(f" {y}" for y in (*short, *whole)))
+        return [f"{d}/{m}{y}{dot}" for d, m in days() for y in years for dot in ("", ".")]
+    if layout == "any":  # the form is not known
+        return [t for one in LAYOUTS for t in texts_of(one)]
+    raise ValueError(f"unknown layout: {layout}")
+
+
+@dataclass(frozen=True)
+class Record:
+    """What was read and what was made of it, side by side. Empty: not known."""
+
+    raw_text: str
+    layout: str
+    day: str
+    month: str
+    year: str  # as written: `46`, `1846` or a ditto mark
+    year_source: str  # written, ditto mark or missing
+    normalized_date: str  # EDTF: `XX46-03-31` if no century is written, `XXXX-06-02` without year
+
+
+def record(text: str, layout: str = "") -> Record:
+    """`layout` comes from the form, or else is guessed from the text. No century is ever added."""
+    layout = layout or guess_layout(text)
+    found = understood(text, layout) if layout else None
+    if found is None:
+        return Record(text, layout, "", "", "", "missing", "")
+    whole = [p for p in parts(text) if p.isdigit() and len(p) == 4 and p.endswith(found.year)]
+    year = whole[0] if whole and found.year.isdigit() else found.year
+    source = "ditto mark" if year == DITTO else "written" if year else "missing"
+    made = ""
+    if possible(found):
+        made = f"{year.rjust(4, 'X') if year.isdigit() else 'XXXX'}-{int(found.month):02d}-"
+        made += f"{int(found.day):02d}"
+    return Record(text, layout, found.day, found.month, year, source, made)

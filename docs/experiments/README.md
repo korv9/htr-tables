@@ -52,6 +52,8 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0034: confidence and review](0034-confidence-and-review.md) | Done, `exploratory`. **Two rules failed:** hardly any record can skip review at 95% right, and a vote of three is worse than the best reader |
 | [0035: dates across datasets](0035-dates-across-datasets.md) | Done, `exploratory`. Rules in [extension 1.5.10](extension-1.5.10.md). `fin` reads 78.0% of Swedish dates in DARE right, `lion` 72.6%, `ctc` 56.5%. Room for training about 15 points at most; no safe way to skip review |
 | [0036: quality of date cells](0036-quality-of-date-cells.md) | Done, `exploratory`. Blank, shifted or cut pictures and doubtful labels in about 10% of the Swedish cells, a sixth or more of the errors of `fin`. Flags for four faults hold, one was rejected |
+| [0037: dates written by the calendar](0037-dates-written-by-the-calendar.md) | Done, `exploratory`, [rules frozen first](extension-1.5.10.2.md). Guided writing +8.1 points on Swedish and +6.8 on Finnish dates. Fields apart, cleaning, tighter cuts and a vote rejected |
+| [0038: groups of alike cells](0038-groups-of-alike-cells.md) | Done, `exploratory`, [rules frozen first](extension-1.5.10.3.md). Negative: groups are unstable and add nothing to confidence. Distances find faulty pictures |
 | [Fine-tuning a reader on dates](fine-tuning-design.md) | Proposal after 0035, with rules for gain, forgetting and annotation. Nothing trained |
 | [Adapting a reader to dates](date-adaptation-design.md) | Proposal with an annotation study. Nothing trained |
 | [A digit classifier against general readers](specialised-reader-design.md) | Feasibility. Nothing run |

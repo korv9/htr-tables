@@ -87,6 +87,10 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `dates_two_kinds.png` | `python -m htr_tables.experiments.date_views figures` | Two real cells of DARE, CC BY 4.0, credit in the picture, beside a drawn Finnish date |
 | `dates_quality_flags.png` | `python -m htr_tables.experiments.date_quality figures` | Real cells of DARE by flag, with label and answer. CC BY 4.0, credit in the picture |
 | `dates_quality.png` | `python -m htr_tables.experiments.date_quality figures` | Dates right by flag, and causes of wrong answers |
+| `dates_layout.png` | `python -m htr_tables.experiments.date_layout figures` | Dates right as published and guided by the calendar, evaluation cells |
+| `dates_layout_examples.png` | `python -m htr_tables.experiments.date_layout figures` | Real cells of DARE: mended, still wrong, invented. First by hash. CC BY 4.0 |
+| `dates_clusters.png` | `python -m htr_tables.experiments.date_clusters figures` | Groups of alike cells of DARE: typical ones and the oddest. CC BY 4.0 |
+| `dates_clusters_use.png` | `python -m htr_tables.experiments.date_clusters figures` | Embeddings in two directions; wrong answers among odd and unsure cells |
 | `models_evolution.png` | `python -m htr_tables.experiments.model_docs write` | M0 to M6b-P4, five folds of the training split |
 | `models_f1_structure.png` | `python -m htr_tables.experiments.model_docs write` | F1 against whole pages |
 | `models_cost.png` | `python -m htr_tables.experiments.model_docs write` | Whole pages against estimated cost of use |

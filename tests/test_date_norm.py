@@ -67,3 +67,60 @@ def test_finnish_dates_keep_unread_digits_and_the_written_form():
     assert judge_finnish("2?/8 1874", "28/8 74").date
     assert not judge_finnish("28/8", "28/8 74").date  # a year was made up
     assert judge_finnish("28/8", "28.8").exact
+
+
+def test_layout_is_guessed_from_how_a_date_is_written() -> None:
+    from htr_tables.date_norm import guess_layout
+
+    known = {"49 31/7": "year day month", "1846 31/3": "year day month", "Jan 22": "month day",
+             '" 7': "month day", "31/7 49": "day month year", "31/7 1849": "day month year",
+             "2/7": "day month year", "2 7 49": ""}  # fmt: skip
+    assert {t: guess_layout(t) for t in known} == known
+
+
+def test_a_month_word_after_the_year_is_understood() -> None:
+    from htr_tables.date_norm import understood
+
+    assert understood("1829 14 nov", "year day month") == Date("14", "11", "29")
+    assert understood("Noo. 4", "month day") == Date("4", "11", "")
+    assert understood("49 31/7", "year day month") == Date("31", "7", "49")
+
+
+def test_every_text_a_guided_reader_may_write_is_a_date_of_its_layout() -> None:
+    from htr_tables.date_norm import LAYOUTS, normalise, possible, texts_of
+
+    for layout in LAYOUTS:
+        for text in texts_of(layout)[::997]:
+            found = normalise(text, layout)
+            assert found and (possible(found) or '"' in text), text
+
+
+def test_a_guide_follows_its_texts() -> None:
+    import numpy as np
+
+    from htr_tables.readers import Guide
+
+    class Words:
+        all_special_ids = (0, 1)
+
+        def __call__(self, texts, add_special_tokens):
+            assert not add_special_tokens
+            return type("R", (), {"input_ids": [[ord(c) for c in t] for t in texts]})
+
+    guide = Guide(["1/2", "1/3"], Words(), 0, 1)
+    assert guide(0, np.array([1])) == [0]  # the sign for the start comes first
+    assert guide(0, np.array([1, 0])) == [ord("1"), 1]  # or nothing at all
+    assert guide(0, np.array([1, 0, ord("1"), ord("/")])) == [ord("2"), ord("3")]
+    assert guide(0, np.array([1, 0, *map(ord, "1/2")])) == [1]
+    assert guide(0, np.array([1, 0, *map(ord, "9")])) == [1]
+
+
+def test_a_record_keeps_raw_text_and_adds_no_century() -> None:
+    from htr_tables.date_norm import record
+
+    known = {"46 31/3": ("XX46-03-31", "written"), "1846 31/3": ("1846-03-31", "written"),
+             "Juni 2": ("XXXX-06-02", "missing"), '28/8 "': ("XXXX-08-28", "ditto mark"),
+             "31/2": ("", "missing"), "Anders": ("", "missing")}  # fmt: skip
+    for text, (date, source) in known.items():
+        made = record(text)
+        assert (made.raw_text, made.normalized_date, made.year_source) == (text, date, source)

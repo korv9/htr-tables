@@ -10,7 +10,7 @@ import subprocess
 import time
 from collections.abc import Iterator, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -18,6 +18,7 @@ from typing import Any
 import cv2
 import numpy as np
 
+from htr_tables.cell_layout import without_rules
 from htr_tables.crops import Recipe, cut, pad
 from htr_tables.experiments import cloud_data, worker
 from htr_tables.experiments.neural import IMAGES, listed
@@ -26,7 +27,9 @@ from htr_tables.files import read
 RUNS = Path("runs/cloud")
 FIT = {"stretch": 0.0, "half": 0.5, "pad": 1.0}  # white added, as a share of all that fits
 TASK = {IMAGES: "read-cells"}  # other data is open and needs no machine in Europe
-BATCH = {"lion": 64, "fin": 64, "ctc": 32}
+SHORT = 256  # numbers kept of an embedding
+BATCH = {"lion": 64, "fin": 64, "ctc": 32, "tab": 64}
+CLEAN = "no rules"  # a tone: printed vertical rules are painted over after cutting
 Polygon = Sequence[float]  # eight coordinates in the image, clockwise from top left
 Place = tuple[int, Polygon]  # page and polygon
 
@@ -40,7 +43,11 @@ def _pictures(
     if image is None:
         raise ValueError(f"row {page[0]}: not a readable image")
     image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-    return [cut(image, np.array(p, float).reshape(4, 2), recipe) for p in page[1]]
+    clean = recipe.tone == CLEAN
+    if clean:
+        recipe = replace(recipe, tone="colour")
+    made = [cut(image, np.array(p, float).reshape(4, 2), recipe) for p in page[1]]
+    return [without_rules(m) if clean and m is not None else m for m in made]
 
 
 def _gpu_memory() -> int | None:
@@ -85,6 +92,33 @@ def read_cells(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     read(1)
     return {"cells": found, "load s": round(loaded, 2), "read s": round(reading, 2),
             "all s": round(time.perf_counter() - begun, 2), "GPU MiB": _gpu_memory()}  # fmt: skip
+
+
+def embed_cells(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    """What the picture encoder of a reader makes of each cell: the mean over the picture, turned
+    into `SHORT` numbers by a fixed random projection, which keeps distances nearly as they are."""
+    import base64
+
+    from htr_tables import readers
+
+    model, recipe = readers.load(args["reader"]), Recipe(**args["recipe"])
+    assert isinstance(model, readers.TrOCR)
+    torch, made, size = model.torch, [], 96
+    pages = [(int(k), list(p)) for k, p in args["pages"]]
+    with ThreadPoolExecutor(int(os.environ.get("OMP_NUM_THREADS", "2"))) as pool:
+        dataset, waiting = args.get("dataset", IMAGES), []
+        shown = pool.map(partial(_pictures, args["images"], recipe, dataset=dataset), pages)
+        blank = np.full((60, 200, 3), 255, np.uint8)
+        waiting = [blank if m is None else m for page in shown for m in page]
+    with torch.inference_mode():
+        for k in range(0, len(waiting), size):
+            pixels = model.prepared(waiting[k : k + size]).to(model.device, model.model.dtype)
+            states = model.model.encoder(pixels, interpolate_pos_encoding=True).last_hidden_state
+            made.append(states.float().mean(1).cpu().numpy())
+    whole = np.concatenate(made)
+    turn = np.random.default_rng(0).normal(size=(whole.shape[1], SHORT)) / SHORT**0.5
+    short = (whole @ turn).astype(np.float16)
+    return {"shape": list(short.shape), "float16": base64.b64encode(short.tobytes()).decode()}
 
 
 def read_speed(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
@@ -139,7 +173,7 @@ def read_drawn(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
         model = readers.load(name, variant)
         loaded = time.perf_counter()
         texts = [r.text for r in model.read([pad(m, model.aspect) for m in made])]
-        report[name] = {"load s": round(loaded - start, 2), "texts": texts,
+        report[f"{name} {variant}".strip()] = {"load s": round(loaded - start, 2), "texts": texts,
                         "read s": round(time.perf_counter() - loaded, 2)}  # fmt: skip
     return {**report, "GPU MiB": _gpu_memory()}
 

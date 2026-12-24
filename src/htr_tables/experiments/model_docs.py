@@ -291,6 +291,24 @@ def table_of_dates(folder: str = "cards/") -> str:
     return "\n".join(lines)
 
 
+def table_of_guided(folder: str = "cards/") -> str:
+    """Readers that may write dates only, beside themselves as published."""
+    found = json.loads(Path("benchmark/dates-layout-v1.json").read_text("utf-8"))
+
+    def share(part: str, name: str) -> str:
+        v = found[part]["ways"].get(name, {}).get("date")
+        return f"{100 * v[0]:.1f}% [{100 * v[1]:.1f}, {100 * v[2]:.1f}]" if v else "not read"
+
+    lines = ["| Reader | Swedish, as published | Swedish, guided | Finnish, as published | "
+             "Finnish, guided |", "|---|---|---|---|---|"]  # fmt: skip
+    for name in ("fin", "lion", "tab"):
+        cells = [f"[{name}]({folder}read-{name}.md)"]
+        cells += [share(part, f"{name}, {way}") for part in ("swedish", "finnish")
+                  for way in ("plain", "lower, guided")]  # fmt: skip
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def pilot(name: str) -> dict[str, Any]:
     result: dict[str, Any] = read("1.5.2")["means on fold 3"][name]
     return result
@@ -322,7 +340,8 @@ def parts() -> dict[Path, dict[str, str]]:
         DOCS / "model-registry.md": {"registry": registry(), "rows": table_of_rows(),
                                      "rows-pilot": table_of_row_pilot(),
                                      "readers": table_of_readers(),
-                                     "dates": table_of_dates()},
+                                     "dates": table_of_dates(),
+                                     "guided": table_of_guided()},
         DOCS / "model-comparison.md": {"methods": table_of_methods(), "errors": table_of_errors(),
                                        "costs": table_of_costs()},
     }  # fmt: skip
@@ -334,6 +353,12 @@ def parts() -> dict[Path, dict[str, str]]:
     for card, _, _ in TEXT.values():
         result[DOCS / "cards" / f"{card}.md"] = {
             "results": table_of_readers(""), "dates": table_of_dates("")}  # fmt: skip
+    for name in ("fin", "lion", "tab"):
+        card_ = DOCS / "cards" / f"read-{name}.md"
+        result[card_] = {
+            **result.get(card_, {}),
+            "results" if name == "tab" else "guided": table_of_guided(""),
+        }
     result[DOCS / "cards" / "cell-trust.md"] = {"results": table_of_trust()}
     result[DOCS / "cards" / "ledger-v3.md"] = {"results": table_of_ledger()}
     return result

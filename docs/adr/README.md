@@ -30,5 +30,6 @@ For decisions that outlive a sprint. Small or reversible choices belong in the s
 | [0024](0024-swedish-register-as-application.md) | Rotemansarkivet is the Swedish application, and sources are described by profiles | Scope accepted by the owner; technical part proposed |
 | [0025](0025-library-and-studies.md) | One library, one subpackage of studies | Accepted by the owner |
 | [0026](0026-fine-tune-the-finnish-reader.md) | Fine-tune `fin` for dates, and judge it on two countries | Proposed |
+| [0027](0027-guided-reading-of-dates.md) | A column of dates is read by a guided reader | Proposed |
 
 Each ADR has the seven fields that `scripts/check_docs_workflow.py` checks. To replace one, write a new ADR and mark the old one as superseded.

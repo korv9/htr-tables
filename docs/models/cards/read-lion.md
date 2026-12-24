@@ -51,3 +51,15 @@ Sprint 1.5.10, frozen cut (lower three quarters of DARE cells), `exploratory` ([
 <!-- end -->
 
 ![Examples](../../figures/dates_examples.png)
+
+## Guided by the calendar
+
+Sprint 1.5.10.2, `exploratory` ([0037](../../experiments/0037-dates-written-by-the-calendar.md)). +11.8 points on Swedish cells [9.3, 14.5]. Guided it is nearly as good as `fin` there.
+
+<!-- generated: guided -->
+| Reader | Swedish, as published | Swedish, guided | Finnish, as published | Finnish, guided |
+|---|---|---|---|---|
+| [fin](read-fin.md) | 78.0% [71.8, 83.1] | 86.0% [80.1, 90.6] | 57.5% [52.0, 62.0] | 64.3% [58.8, 68.8] |
+| [lion](read-lion.md) | 72.6% [66.5, 78.0] | 84.4% [78.7, 89.1] | 39.2% [32.6, 45.6] | not read |
+| [tab](read-tab.md) | not read | 78.8% [71.9, 84.3] | not read | not read |
+<!-- end -->

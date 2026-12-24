@@ -107,6 +107,12 @@ DATES_RUNS: dict[str, dict[str, Any]] = {
     "smoke": {"timeout": 240, "deadline": 60, "memory": 12288},
     "develop": {"timeout": 240, "deadline": 420, "memory": 12288},
     "formal": {"timeout": 240, "deadline": 420, "memory": 12288},
+    # Sprint 1.5.10.2, `date_layout`
+    "guide": {"timeout": 300, "deadline": 60, "memory": 14336},
+    "ways": {"timeout": 120, "deadline": 150, "memory": 14336},
+    "layout": {"timeout": 90, "deadline": 240, "memory": 14336},
+    "layoutfinnish": {"timeout": 50, "deadline": 30, "memory": 14336},
+    "embed": {"timeout": 300, "deadline": 420, "memory": 12288},  # 1.5.10.3
 }
 
 
@@ -154,7 +160,12 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
 
         plan = Plan(name, backend, (plan_of(name, backend == "modal-gpu"),), **NEURAL[name])
     elif name.startswith("dates-"):
-        from htr_tables.experiments.date_study import plan_of as plan_dates
+        if name.split("-")[1] in ("guide", "ways", "layout", "layoutfinnish"):
+            from htr_tables.experiments.date_layout import plan_of as plan_dates
+        elif name == "dates-embed":
+            from htr_tables.experiments.date_clusters import plan_of as plan_dates
+        else:
+            from htr_tables.experiments.date_study import plan_of as plan_dates
 
         limits = DATES_RUNS[name.split("-")[1]]
         plan = Plan(name, backend, (plan_dates(name),), workers=1, cores=2.0, **limits)
