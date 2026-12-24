@@ -1,0 +1,59 @@
+trained_part,share_of_trained_weights,cells,way,dates_right,low_95,high_95,chosen,digit_error_rate
+decoder,0.0,"swedish, used before",plain,0.7796,0.7179,0.8314,False,
+decoder,0.0,"swedish, used before",guided,0.8602,0.8014,0.9055,False,
+decoder,0.0,"finnish, used before",plain,0.5843,0.5362,0.6306,False,
+decoder,0.0,"finnish, used before",guided,0.6598,0.6149,0.709,False,
+decoder,0.25,"swedish, used before",plain,0.754,0.6942,0.8047,False,
+decoder,0.25,"swedish, used before",guided,0.8696,0.8112,0.9135,False,
+decoder,0.25,"finnish, used before",plain,0.6999,0.6576,0.7463,False,
+decoder,0.25,"finnish, used before",guided,0.713,0.6683,0.7629,False,
+decoder,0.5,"swedish, used before",plain,0.7043,0.6474,0.7552,True,
+decoder,0.5,"swedish, used before",guided,0.8777,0.8256,0.9186,True,
+decoder,0.5,"finnish, used before",plain,0.7241,0.6822,0.7705,True,
+decoder,0.5,"finnish, used before",guided,0.7223,0.6787,0.7711,True,
+decoder,0.75,"swedish, used before",plain,0.5551,0.4915,0.6142,False,
+decoder,0.75,"swedish, used before",guided,0.8401,0.7801,0.8895,False,
+decoder,0.75,"finnish, used before",plain,0.7241,0.6796,0.7746,False,
+decoder,0.75,"finnish, used before",guided,0.7213,0.6761,0.7712,False,
+decoder,1.0,"swedish, used before",plain,0.3239,0.2786,0.3681,False,
+decoder,1.0,"swedish, used before",guided,0.7366,0.6709,0.7943,False,
+decoder,1.0,"finnish, used before",plain,0.7185,0.6748,0.765,False,
+decoder,1.0,"finnish, used before",guided,0.7148,0.6676,0.7645,False,
+whole,0.0,"swedish, used before",plain,0.7796,0.7179,0.8314,False,
+whole,0.0,"swedish, used before",guided,0.8602,0.8014,0.9055,False,
+whole,0.0,"finnish, used before",plain,0.5843,0.5362,0.6306,False,
+whole,0.0,"finnish, used before",guided,0.6598,0.6149,0.709,False,
+whole,0.25,"swedish, used before",plain,0.7621,0.7052,0.81,True,
+whole,0.25,"swedish, used before",guided,0.8642,0.8078,0.909,True,
+whole,0.25,"finnish, used before",plain,0.7689,0.7303,0.8108,True,
+whole,0.25,"finnish, used before",guided,0.7838,0.7426,0.8284,True,
+whole,0.5,"swedish, used before",plain,0.6358,0.5714,0.6934,False,
+whole,0.5,"swedish, used before",guided,0.8185,0.7612,0.8677,False,
+whole,0.5,"finnish, used before",plain,0.8211,0.79,0.8537,False,
+whole,0.5,"finnish, used before",guided,0.8201,0.788,0.8552,False,
+whole,0.75,"swedish, used before",plain,0.3884,0.3234,0.452,False,
+whole,0.75,"swedish, used before",guided,0.707,0.6386,0.7698,False,
+whole,0.75,"finnish, used before",plain,0.8211,0.7898,0.8529,False,
+whole,0.75,"finnish, used before",guided,0.822,0.7901,0.8554,False,
+whole,1.0,"swedish, used before",plain,0.1532,0.1217,0.1863,False,
+whole,1.0,"swedish, used before",guided,0.5806,0.5071,0.6507,False,
+whole,1.0,"finnish, used before",plain,0.8071,0.7714,0.8427,False,
+whole,1.0,"finnish, used before",guided,0.8024,0.7654,0.8404,False,
+published,0.0,"swedish, 31 new volumes",plain,0.7797,0.7519,0.8064,False,0.0712
+published,0.0,"swedish, 31 new volumes",guided,0.8676,0.8449,0.8901,False,0.0554
+decoder,0.25,"swedish, 31 new volumes",plain,0.7763,0.7479,0.8043,False,0.0742
+decoder,0.25,"swedish, 31 new volumes",guided,0.8744,0.8501,0.8982,False,0.054
+decoder,0.5,"swedish, 31 new volumes",plain,0.72,0.6942,0.746,True,0.1143
+decoder,0.5,"swedish, 31 new volumes",guided,0.8704,0.8471,0.8931,True,0.0551
+decoder,0.75,"swedish, 31 new volumes",plain,0.5583,0.5301,0.5863,False,0.2325
+decoder,0.75,"swedish, 31 new volumes",guided,0.8428,0.8209,0.8637,False,0.0687
+decoder,1.0,"swedish, 31 new volumes",plain,0.3363,0.3112,0.3613,False,0.4154
+decoder,1.0,"swedish, 31 new volumes",guided,0.7611,0.7367,0.7849,False,0.1078
+whole,0.25,"swedish, 31 new volumes",plain,0.7859,0.7573,0.8147,True,0.0814
+whole,0.25,"swedish, 31 new volumes",guided,0.8823,0.8612,0.9033,True,0.052
+whole,0.5,"swedish, 31 new volumes",plain,0.6423,0.6115,0.6738,False,0.1693
+whole,0.5,"swedish, 31 new volumes",guided,0.8361,0.8144,0.8566,False,0.0711
+whole,0.75,"swedish, 31 new volumes",plain,0.4259,0.393,0.4601,False,0.3127
+whole,0.75,"swedish, 31 new volumes",guided,0.7296,0.7103,0.7485,False,0.1282
+whole,1.0,"swedish, 31 new volumes",plain,0.1685,0.1442,0.1935,False,0.5411
+whole,1.0,"swedish, 31 new volumes",guided,0.5994,0.5787,0.6213,False,0.2124

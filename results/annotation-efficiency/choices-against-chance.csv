@@ -1,0 +1,8 @@
+choice,mean_of_5_and_10_percent,minus_random,low_95,high_95,better_than_chance
+random,0.6692,-0.0123,-0.0225,-0.004,False
+random 2,0.6845,0.0031,-0.0052,0.0123,False
+random 3,0.6906,0.0092,0.0004,0.0184,False
+spread,0.6719,-0.0095,-0.0229,0.0085,False
+unsure,0.6701,-0.0113,-0.0256,0.0063,False
+varied,0.6719,-0.0095,-0.0204,0.0024,False
+both,0.6771,-0.0043,-0.018,0.0114,False

@@ -1,0 +1,115 @@
+run,where,jobs,processor,seconds,upper_cost_usd,booked_usd
+dates-develop-modal-gpu-49afbae7,Modal,15,,222.1541,0.0821,0.1643
+dates-embed-modal-gpu-d43b2008,Modal,12,,400.5147,0.1422,0.2845
+dates-formal-modal-gpu-3c4cac2d,Modal,3,,65.5564,0.0225,0.0449
+dates-guide-modal-gpu-8566cb08,Modal,1,,29.7149,0.013,0.026
+dates-layout-modal-gpu-94cc22a2,Modal,13,,202.1072,0.0686,0.1371
+dates-layoutfinnish-modal-gpu-0042cbe7,Modal,1,,41.6044,0.0191,0.0383
+dates-layoutfinnish-modal-gpu-e88d0c67,Modal,2,,53.5753,0.0244,0.0488
+dates-smoke-modal-gpu-e0b5d835,Modal,1,,20.0686,0.0097,0.0193
+dates-ways-modal-gpu-0666b452,Modal,,,,,0.682
+dates-ways-modal-gpu-c86ea946,Modal,41,,562.1392,0.2119,0.4237
+dates-ways-modal-gpu-f341316a,Modal,4,,107.0608,0.0408,0.0816
+faults-modal-cpu-1a396f32,Modal,4,,0.1847,,0.002
+folds-modal-gpu-15c6cad8,Modal,4,NVIDIA A10,3344.3425,1.3128,2.6256
+image build,"Modal, building the image",,,,,2.2006
+images-local-518f0fa6,this computer,5,,2.1975,,
+images-local-647f744d,this computer,5,,2.2559,,
+images-modal-cpu-518f0fa6,Modal,5,,12.0282,0.0013,0.0026
+images-modal-cpu-647f744d,Modal,5,,7.9438,0.0011,0.0023
+learn-bench-modal-gpu-9bef5b74,Modal,1,NVIDIA A10,175.896,0.0783,0.1566
+learn-sets-modal-gpu-f5b72729,Modal,,,,,1.2799
+learn-some-modal-gpu-33eba3b8,Modal,1,NVIDIA A10,539.0589,0.2214,0.4428
+m3-local-e623727d,this computer,174,,124.3587,,
+maps-modal-gpu-0968c3b1,Modal,,,,,0.5464
+maps-modal-gpu-f6dc32fa,Modal,,,,,1.3897
+mild-modal-gpu-200f904a,Modal,2,NVIDIA A10,1223.8716,0.6642,1.3284
+overfit-modal-gpu-69de1461,Modal,2,Tesla T4,222.0379,0.0549,0.1099
+pages-b1-modal-cpu-0fe86fa5,Modal,24,,22.0575,,0.0018
+pages-b2-modal-cpu-0fe86fa5,Modal,24,,25.8421,,0.0017
+pages-b4-modal-cpu-0fe86fa5,Modal,24,,24.723,,0.0018
+pages-cache1-modal-cpu-5512cba3,Modal,24,,27.7869,0.0021,0.0041
+pages-cache2-modal-cpu-5512cba3,Modal,24,,17.8757,0.0016,0.0032
+pages-half4-modal-cpu-0fe86fa5,Modal,24,,58.3122,,0.0018
+pages-w1-local-f1b29a25,this computer,24,,23.9803,,
+pages-w1-modal-cpu-7e808b2d,Modal,24,,23.0518,,0.003
+pages-w1-modal-cpu-e02f1a87,Modal,,,,,0.001
+pages-w2-local-f1b29a25,this computer,24,,27.6079,,
+pages-w2-modal-cpu-7e808b2d,Modal,24,,25.5134,,0.0021
+pages-w2-modal-cpu-e02f1a87,Modal,,,,,0.001
+pages-w4-local-f1b29a25,this computer,24,,35.5465,,
+pages-w4-modal-cpu-7e808b2d,Modal,24,,24.4388,,0.0029
+pages-w4-modal-cpu-e02f1a87,Modal,,,,,0.001
+pilot-modal-gpu-48a737e8,Modal,2,NVIDIA A10,1789.9132,0.715,1.43
+prepare-modal-cpu-3d818db4,Modal,36,,816.1722,0.0255,0.0511
+read-develop-ctc-modal-gpu-0b3108e2,Modal,20,,113.6874,0.0534,0.1067
+read-develop-fin-modal-gpu-0bc5a4cd,Modal,,,,0.1323,0.2647
+read-develop-fin-modal-gpu-4bc0af78,Modal,15,,210.4188,0.079,0.1579
+read-develop-lion-modal-gpu-9c5d97d3,Modal,15,,213.8395,0.1278,0.2555
+read-develop-lion-modal-gpu-b5495e07,Modal,7,,134.8404,0.051,0.1019
+read-formal-ctc-modal-gpu-2fbc9b66,Modal,11,,82.1476,0.0394,0.0789
+read-formal-fin-modal-gpu-ada72de9,Modal,13,,501.9811,0.1683,0.3366
+read-formal-lion-modal-gpu-8cbfed46,Modal,11,,428.1792,0.1443,0.2885
+read-speed-l4-modal-gpu-5c7f4633,Modal,,,,0.0119,0.0237
+read-speed-l4-modal-gpu-ae47e988,Modal,1,NVIDIA L4,102.6005,0.0378,0.0757
+read-speed-t4-modal-gpu-5c7f4633,Modal,,,,0.0116,0.0231
+read-speed-t4-modal-gpu-ae47e988,Modal,1,Tesla T4,136.6526,0.0373,0.0745
+read-weights-ctc,"Modal, building the image",,,,,0.02
+read-weights-fin,"Modal, building the image",,,,,0.02
+read-weights-lion,"Modal, building the image",,,,,0.02
+read-weights-tab,"Modal, building the image",,,,,0.02
+routers-b1-modal-cpu-8a9a0f1e,Modal,58,,55.7534,,0.0032
+routers-b2-modal-cpu-8a9a0f1e,Modal,58,,60.6384,,0.0034
+routers-b4-modal-cpu-8a9a0f1e,Modal,58,,61.5279,,0.0037
+routers-cut-modal-cpu-8a9a0f1e,Modal,58,,52.8256,,0.003
+routers-killed-local-6c51a033,this computer,58,,50.883,,
+routers-w1-local-6c51a033,this computer,58,,44.8356,,
+routers-w1-modal-cpu-b9ac2dfe,Modal,58,,60.1665,,0.0047
+routers-w1-modal-cpu-f4529c59,Modal,,,,,0.001
+routers-w2-local-6c51a033,this computer,58,,47.9151,,
+routers-w2-modal-cpu-b9ac2dfe,Modal,58,,45.3911,,0.0042
+routers-w2-modal-cpu-f4529c59,Modal,,,,,0.001
+routers-w4-local-6c51a033,this computer,58,,54.1343,,
+routers-w4-modal-cpu-b9ac2dfe,Modal,58,,68.5782,,0.0057
+routers-w4-modal-cpu-f4529c59,Modal,,,,,0.001
+rows-overfit-modal-gpu-7ae6a4b4,Modal,1,NVIDIA A10,94.1433,0.0424,0.0848
+rows-overfit-modal-gpu-c45a9808,Modal,1,NVIDIA A10,38.4271,0.0212,0.0424
+rows-pilot-modal-gpu-b4f439e5,Modal,2,NVIDIA A10,1799.7173,0.7225,1.445
+rows-prepare-modal-cpu-9973f882,Modal,32,,486.7563,0.0161,0.0323
+smoke-a0-modal-cpu-543fd557,Modal,1,,0.0001,,0.0003
+smoke-a1-modal-cpu-543fd557,Modal,1,,0.0004,,0.0003
+smoke-a10-modal-gpu-8ea7f503,Modal,1,NVIDIA A10,0.0302,0.0045,0.009
+smoke-a2-modal-cpu-543fd557,Modal,1,,0.0001,,0.0003
+smoke-b0-modal-cpu-543fd557,Modal,1,,0.0002,,0.0005
+smoke-b1-modal-cpu-543fd557,Modal,1,,0.0003,,0.0008
+smoke-b2-modal-cpu-543fd557,Modal,1,,0.0002,,0.0007
+smoke-l4-modal-gpu-8ea7f503,Modal,1,NVIDIA L4,0.0409,0.0049,0.0099
+smoke-modal-cpu-62324f7f,Modal,1,,0.0003,,0.0004
+smoke-t4-modal-gpu-8ea7f503,Modal,1,Tesla T4,0.0376,0.005,0.0101
+speed-a10-modal-gpu-f1dc93e1,Modal,2,NVIDIA A10,86.4153,0.0405,0.081
+speed-l4-modal-gpu-f1dc93e1,Modal,2,NVIDIA L4,119.6866,0.0431,0.0862
+speed-t4-modal-gpu-f1dc93e1,Modal,2,Tesla T4,161.9229,0.0417,0.0835
+targets-modal-gpu-873279b8,Modal,3,NVIDIA A10,1091.0779,0.4438,0.8875
+text-embed-modal-gpu-b441fdff,Modal,2,,169.4281,0.074,0.1479
+text-read-long-modal-gpu-4e5bc736,Modal,2,,138.9794,0.0628,0.1256
+text-read-modal-gpu-e886d1f5,Modal,8,,445.6884,0.1884,0.3767
+training-final-modal-gpu-636efeb0,Modal,2,NVIDIA L4,1.6163,0.0064,0.0127
+training-local-1db2d9f4,this computer,2,CPU,0.021,,
+training-modal-cpu-1db2d9f4,Modal,2,CPU,6.3298,0.0007,0.0015
+training-modal-gpu-27e647f5,Modal,2,Tesla T4,10.0674,0.0099,0.0198
+try-local-d019e954,this computer,2,CPU,47.3168,,
+tune-bench-modal-gpu-19f60c8c,Modal,1,NVIDIA A10,13.2502,0.024,0.048
+tune-bench-modal-gpu-7d52bb57,Modal,1,NVIDIA A10,35.5386,0.0222,0.0445
+tune-confirm-decoder-modal-gpu-ce896839,Modal,1,NVIDIA A10,392.5783,0.1634,0.3267
+tune-confirm-whole-modal-gpu-b0a5e373,Modal,1,NVIDIA A10,307.8066,0.1296,0.2592
+tune-decoder-modal-gpu-cee9a30c,Modal,1,NVIDIA A10,546.992,0.2228,0.4456
+tune-half-modal-gpu-b57add77,Modal,1,NVIDIA A10,115.1941,0.0529,0.1059
+tune-published-modal-gpu-496c65d7,Modal,1,NVIDIA A10,67.282,0.0357,0.0714
+tune-sweep-decoder-modal-gpu-16c9e45f,Modal,,,,0.0627,0.1253
+tune-sweep-decoder-modal-gpu-22ea6ebf,Modal,,,,0.3113,0.6227
+tune-sweep-decoder-modal-gpu-4f9a466f,Modal,1,NVIDIA A10,178.431,0.0776,0.1552
+tune-sweep-whole-modal-gpu-7a35260d,Modal,1,NVIDIA A10,243.7585,0.1703,0.3407
+tune-sweep-whole-modal-gpu-8886582c,Modal,,,,0.0567,0.1134
+tune-sweep-whole-modal-gpu-f80aae0c,Modal,,,,0.3059,0.6119
+tune-whole-modal-gpu-66fe7ebe,Modal,1,NVIDIA A10,1271.2629,0.5111,1.0222
+tune-whole-modal-gpu-b0ea61b0,Modal,,,,0.2929,0.5858

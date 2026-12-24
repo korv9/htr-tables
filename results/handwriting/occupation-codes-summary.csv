@@ -1,0 +1,57 @@
+level_1,level_2,level_3,level_4,level_5,value,low_95,high_95
+occupations,titles,,,,307,,
+occupations,strikes,,,,1432,,
+occupations,correct text,flat,5,,79.6788,70.0522,86.8777
+occupations,correct text,flat,3,,85.9637,79.4699,90.6836
+occupations,correct text,flat,1,,91.7598,86.59,95.1563
+occupations,correct text,greedy,5,,79.8184,70.2178,87.0287
+occupations,correct text,greedy,3,,86.243,79.7954,90.9465
+occupations,correct text,greedy,1,,91.8994,86.8074,95.3025
+occupations,simulated,random,0.025,5 digits,78.4683,68.9942,85.8791
+occupations,simulated,random,0.025,1 digit,90.4097,85.1184,94.2687
+occupations,simulated,random,0.025,lost,1.2104,0.0257,3.5238
+occupations,simulated,random,0.05,5 digits,78.0493,68.2801,85.3582
+occupations,simulated,random,0.05,1 digit,90.2002,84.8175,93.8358
+occupations,simulated,random,0.05,lost,1.6294,0.7412,2.8031
+occupations,simulated,random,0.1,5 digits,76.1639,66.7085,83.3035
+occupations,simulated,random,0.1,1 digit,87.6164,82.7612,91.4724
+occupations,simulated,random,0.1,lost,3.5149,0.7417,6.8868
+occupations,simulated,random,0.2,5 digits,68.2495,59.0155,75.6818
+occupations,simulated,random,0.2,1 digit,78.8873,72.9359,83.8509
+occupations,simulated,random,0.2,lost,11.4292,6.3116,16.7299
+occupations,simulated,random,0.3,5 digits,54.0736,44.5377,62.5524
+occupations,simulated,random,0.3,1 digit,65.5028,57.6573,72.4904
+occupations,simulated,random,0.3,lost,25.6052,19.3346,32.4443
+occupations,simulated,as read,0.025,5 digits,77.1648,67.6535,84.5068
+occupations,simulated,as read,0.025,1 digit,90.4562,85.0401,94.0709
+occupations,simulated,as read,0.025,lost,2.514,0.5474,5.5682
+occupations,simulated,as read,0.05,5 digits,78.2123,68.4118,85.4913
+occupations,simulated,as read,0.05,1 digit,89.8045,84.3939,93.4624
+occupations,simulated,as read,0.05,lost,1.4665,0.5307,2.6966
+occupations,simulated,as read,0.1,5 digits,76.4199,66.4909,83.881
+occupations,simulated,as read,0.1,1 digit,88.5009,82.8305,92.3565
+occupations,simulated,as read,0.1,lost,3.2588,1.875,5.088
+occupations,simulated,as read,0.2,5 digits,63.9898,54.6452,72.1559
+occupations,simulated,as read,0.2,1 digit,76.4199,69.3284,82.3579
+occupations,simulated,as read,0.2,lost,15.689,9.3764,22.2066
+occupations,simulated,as read,0.3,5 digits,52.3743,43.9525,60.1192
+occupations,simulated,as read,0.3,1 digit,63.757,58.002,69.0799
+occupations,simulated,as read,0.3,lost,27.3045,20.818,33.9919
+occupations,lists at 10%,random,whole list,,2.514,0.0237,5.511
+occupations,lists at 10%,random,without the true title,,-27.8864,-37.0788,-18.7723
+occupations,lists at 10%,as read,whole list,,1.6993,-0.941,4.0183
+occupations,lists at 10%,as read,without the true title,,-26.2104,-34.9843,-17.3182
+occupations,real readings,titles,,,302,,
+occupations,real readings,different,,,69,,
+occupations,real readings,groups,,,39,,
+occupations,real readings,letter error rate,,,1.2971,,
+occupations,real readings,read without error,,,95.6954,,
+occupations,real readings,"same code, 5 digits",B as read,,98.3444,96.5909,99.6923
+occupations,real readings,"same code, 5 digits","B, slower decoder",,98.3444,96.5909,99.6923
+occupations,real readings,"same code, 5 digits",C with list,,98.6755,97.0696,100.0
+occupations,real readings,"same code, 5 digits",D simulated,,98.5651,97.1976,99.5868
+occupations,real readings,"same code, 1 digit",B as read,,98.3444,96.5909,99.6923
+occupations,real readings,"same code, 1 digit",D simulated,,98.6755,97.2656,99.6848
+occupations,real readings,C minus B,,,0.3311,0.0,1.1905
+occupations,real readings,B minus D,,,-0.2208,-1.9878,1.1905
+occupations,real readings,same code when read wrong,,,61.5385,,

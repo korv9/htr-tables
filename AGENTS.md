@@ -30,6 +30,7 @@ Explicit user instructions override automatic mode selection. A mention of a pas
 
 - Every new or changed model gets a card, a row in the registry and generated comparisons in [docs/models](docs/models/README.md), rejected ones too, in the same sprint.
 - **Every evaluation of a model that works on images includes pictures**: original, actual input, prediction, truth, successes, failures, doubtful cases, and versions side by side ([how](docs/figures/README.md#pictures-with-every-evaluation)). Restricted images only in local galleries.
+- Results that may be shown lie in [results/](results/README.md), written by `publish.py` only. Never add a source there without checking its rights.
 - Never fabricate, round away or cherry-pick results. Keep negative and inconclusive ones.
 - Automatic methods receive an image and a reference index. Never give them true table boxes, form identities, column counts or layout labels. Oracle runs are separate and labelled.
 - Protocol v1 and [docs/evaluation.md](docs/evaluation.md) are frozen. Never edit them; log deviations in `docs/experiments/README.md` or make a new version.

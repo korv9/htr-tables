@@ -60,9 +60,11 @@ def plan(level: str) -> list[tuple[str, list[str]]]:
     if level == "quick":
         return quick
     uv = _uv()
+    # Files with such tests first, so that every part gets some: pytest fails when it has none.
+    spread = sorted(files, key=lambda f: "mark.slow" not in (ROOT / f).read_text("utf-8"))
     return [
         # The longest first.
-        *(_tests(f"tests-slow-{k + 1}", REST, files[k::SLOW_PARTS]) for k in range(SLOW_PARTS)),
+        *(_tests(f"tests-slow-{k + 1}", REST, spread[k::SLOW_PARTS]) for k in range(SLOW_PARTS)),
         ("mypy", [py, "-m", "mypy"]),
         ("build", [uv, "build", "--out-dir", str(LOG_DIR / "dist")]),
         ("uv-lock", [uv, "lock", "--check"]),

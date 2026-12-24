@@ -1,0 +1,1475 @@
+level_1,level_2,level_3,level_4,level_5,value,low_95,high_95
+rows,pages,printed,,,169,,
+rows,pages,hand-drawn,,,79,,
+rows,pages,source groups,,,67,,
+rows,selection,chosen,start,,ImageNet,,
+rows,selection,chosen,price,,0.4,,
+rows,selection,chosen,spacing,,0.15,,
+rows,selection,chosen,ends,,0.5,,
+rows,selection,chosen,cells,,0.3767,,
+rows,selection,chosen,row F1,,0.7967,,
+rows,selection,by row F1,start,,ImageNet,,
+rows,selection,by row F1,price,,0.4,,
+rows,selection,by row F1,spacing,,0.15,,
+rows,selection,by row F1,ends,,0.0,,
+rows,selection,by row F1,cells,,0.3637,,
+rows,selection,by row F1,row F1,,0.7982,,
+rows,selection,tried,,,"[{""start"": ""ImageNet"", ""price"": 0.2, ""spacing"": 0.0, ""ends"": 0.0, ""cells"": 0.33546, ""row F1"": 0.749}, {""start"": ""ImageNet"", ""price"": 0.2, ""spacing"": 0.0, ""ends"": 0.5, ""cells"": 0.3371, ""row F1"": 0.74986}, {""start"": ""ImageNet"", ""price"": 0.2, ""spacing"": 0.15, ""ends"": 0.0, ""cells"": 0.36229, ""row F1"": 0.77175}, {""start"": ""ImageNet"", ""price"": 0.2, ""spacing"": 0.15, ""ends"": 0.5, ""cells"": 0.3636, ""row F1"": 0.77193}, {""start"": ""ImageNet"", ""price"": 0.2, ""spacing"": 0.3, ""ends"": 0.0, ""cells"": 0.36504, ""row F1"": 0.78061}, {""start"": ""ImageNet"", ""price"": 0.2, ""spacing"": 0.3, ""ends"": 0.5, ""cells"": 0.36556, ""row F1"": 0.78049}, {""start"": ""ImageNet"", ""price"": 0.3, ""spacing"": 0.0, ""ends"": 0.0, ""cells"": 0.36757, ""row F1"": 0.77163}, {""start"": ""ImageNet"", ""price"": 0.3, ""spacing"": 0.0, ""ends"": 0.5, ""cells"": 0.36727, ""row F1"": 0.77187}, {""start"": ""ImageNet"", ""price"": 0.3, ""spacing"": 0.15, ""ends"": 0.0, ""cells"": 0.3722, ""row F1"": 0.79058}, {""start"": ""ImageNet"", ""price"": 0.3, ""spacing"": 0.15, ""ends"": 0.5, ""cells"": 0.37266, ""row F1"": 0.79026}, {""start"": ""ImageNet"", ""price"": 0.3, ""spacing"": 0.3, ""ends"": 0.0, ""cells"": 0.36843, ""row F1"": 0.7919}, {""start"": ""ImageNet"", ""price"": 0.3, ""spacing"": 0.3, ""ends"": 0.5, ""cells"": 0.37184, ""row F1"": 0.79117}, {""start"": ""ImageNet"", ""price"": 0.4, ""spacing"": 0.0, ""ends"": 0.0, ""cells"": 0.37258, ""row F1"": 0.79084}, {""start"": ""ImageNet"", ""price"": 0.4, ""spacing"": 0.0, ""ends"": 0.5, ""cells"": 0.37274, ""row F1"": 0.79035}, {""start"": ""ImageNet"", ""price"": 0.4, ""spacing"": 0.15, ""ends"": 0.0, ""cells"": 0.36367, ""row F1"": 0.79816}, {""start"": ""ImageNet"", ""price"": 0.4, ""spacing"": 0.15, ""ends"": 0.5, ""cells"": 0.37667, ""row F1"": 0.79671}, {""start"": ""ImageNet"", ""price"": 0.4, ""spacing"": 0.3, ""ends"": 0.0, ""cells"": 0.35372, ""row F1"": 0.7957}, {""start"": ""ImageNet"", ""price"": 0.4, ""spacing"": 0.3, ""ends"": 0.5, ""cells"": 0.36766, ""row F1"": 0.7948}, {""start"": ""ImageNet"", ""price"": 0.5, ""spacing"": 0.0, ""ends"": 0.0, ""cells"": 0.3451, ""row F1"": 0.79452}, {""start"": ""ImageNet"", ""price"": 0.5, ""spacing"": 0.0, ""ends"": 0.5, ""cells"": 0.3601, ""row F1"": 0.79182}, {""start"": ""ImageNet"", ""price"": 0.5, ""spacing"": 0.15, ""ends"": 0.0, ""cells"": 0.327, ""row F1"": 0.79172}, {""start"": ""ImageNet"", ""price"": 0.5, ""spacing"": 0.15, ""ends"": 0.5, ""cells"": 0.35215, ""row F1"": 0.79168}, {""start"": ""ImageNet"", ""price"": 0.5, ""spacing"": 0.3, ""ends"": 0.0, ""cells"": 0.30114, ""row F1"": 0.78722}, {""start"": ""ImageNet"", ""price"": 0.5, ""spacing"": 0.3, ""ends"": 0.5, ""cells"": 0.33435, ""row F1"": 0.78908}, {""start"": ""M6b"", ""price"": 0.2, ""spacing"": 0.0, ""ends"": 0.0, ""cells"": 0.34379, ""row F1"": 0.74665}, {""start"": ""M6b"", ""price"": 0.2, ""spacing"": 0.0, ""ends"": 0.5, ""cells"": 0.34486, ""row F1"": 0.74738}, {""start"": ""M6b"", ""price"": 0.2, ""spacing"": 0.15, ""ends"": 0.0, ""cells"": 0.36047, ""row F1"": 0.76754}, {""start"": ""M6b"", ""price"": 0.2, ""spacing"": 0.15, ""ends"": 0.5, ""cells"": 0.36172, ""row F1"": 0.76796}, {""start"": ""M6b"", ""price"": 0.2, ""spacing"": 0.3, ""ends"": 0.0, ""cells"": 0.36777, ""row F1"": 0.77356}, {""start"": ""M6b"", ""price"": 0.2, ""spacing"": 0.3, ""ends"": 0.5, ""cells"": 0.36821, ""row F1"": 0.77362}, {""start"": ""M6b"", ""price"": 0.3, ""spacing"": 0.0, ""ends"": 0.0, ""cells"": 0.35832, ""row F1"": 0.7677}, {""start"": ""M6b"", ""price"": 0.3, ""spacing"": 0.0, ""ends"": 0.5, ""cells"": 0.35782, ""row F1"": 0.768}, {""start"": ""M6b"", ""price"": 0.3, ""spacing"": 0.15, ""ends"": 0.0, ""cells"": 0.37417, ""row F1"": 0.78353}, {""start"": ""M6b"", ""price"": 0.3, ""spacing"": 0.15, ""ends"": 0.5, ""cells"": 0.37372, ""row F1"": 0.7834}, {""start"": ""M6b"", ""price"": 0.3, ""spacing"": 0.3, ""ends"": 0.0, ""cells"": 0.37427, ""row F1"": 0.78518}, {""start"": ""M6b"", ""price"": 0.3, ""spacing"": 0.3, ""ends"": 0.5, ""cells"": 0.3742, ""row F1"": 0.78444}, {""start"": ""M6b"", ""price"": 0.4, ""spacing"": 0.0, ""ends"": 0.0, ""cells"": 0.37244, ""row F1"": 0.78552}, {""start"": ""M6b"", ""price"": 0.4, ""spacing"": 0.0, ""ends"": 0.5, ""cells"": 0.37273, ""row F1"": 0.78511}, {""start"": ""M6b"", ""price"": 0.4, ""spacing"": 0.15, ""ends"": 0.0, ""cells"": 0.3728, ""row F1"": 0.79361}, {""start"": ""M6b"", ""price"": 0.4, ""spacing"": 0.15, ""ends"": 0.5, ""cells"": 0.3739, ""row F1"": 0.79292}, {""start"": ""M6b"", ""price"": 0.4, ""spacing"": 0.3, ""ends"": 0.0, ""cells"": 0.3553, ""row F1"": 0.79167}, {""start"": ""M6b"", ""price"": 0.4, ""spacing"": 0.3, ""ends"": 0.5, ""cells"": 0.37235, ""row F1"": 0.79185}, {""start"": ""M6b"", ""price"": 0.5, ""spacing"": 0.0, ""ends"": 0.0, ""cells"": 0.34704, ""row F1"": 0.78657}, {""start"": ""M6b"", ""price"": 0.5, ""spacing"": 0.0, ""ends"": 0.5, ""cells"": 0.3535, ""row F1"": 0.78543}, {""start"": ""M6b"", ""price"": 0.5, ""spacing"": 0.15, ""ends"": 0.0, ""cells"": 0.33613, ""row F1"": 0.7901}, {""start"": ""M6b"", ""price"": 0.5, ""spacing"": 0.15, ""ends"": 0.5, ""cells"": 0.35628, ""row F1"": 0.78892}, {""start"": ""M6b"", ""price"": 0.5, ""spacing"": 0.3, ""ends"": 0.0, ""cells"": 0.30474, ""row F1"": 0.7827}, {""start"": ""M6b"", ""price"": 0.5, ""spacing"": 0.3, ""ends"": 0.5, ""cells"": 0.34246, ""row F1"": 0.78603}]",,
+rows,configurations,A: oracle rows + oracle columns,recovered at 0.50,printed,1.0,0.9999,1.0
+rows,configurations,A: oracle rows + oracle columns,recovered at 0.50,hand-drawn,0.9999,0.9997,1.0
+rows,configurations,A: oracle rows + oracle columns,recovered at 0.50,averaged,0.9999,0.9999,1.0
+rows,configurations,A: oracle rows + oracle columns,recovered at 0.75,printed,0.9989,0.9974,0.9998
+rows,configurations,A: oracle rows + oracle columns,recovered at 0.75,hand-drawn,0.998,0.9959,0.9995
+rows,configurations,A: oracle rows + oracle columns,recovered at 0.75,averaged,0.9985,0.9973,0.9994
+rows,configurations,A: oracle rows + oracle columns,recovered at 0.90,printed,0.9849,0.9748,0.9917
+rows,configurations,A: oracle rows + oracle columns,recovered at 0.90,hand-drawn,0.9844,0.9739,0.9938
+rows,configurations,A: oracle rows + oracle columns,recovered at 0.90,averaged,0.9847,0.9782,0.9905
+rows,configurations,A: oracle rows + oracle columns,correct,printed,0.9989,0.9974,0.9998
+rows,configurations,A: oracle rows + oracle columns,correct,hand-drawn,0.998,0.9959,0.9995
+rows,configurations,A: oracle rows + oracle columns,correct,averaged,0.9985,0.9973,0.9994
+rows,configurations,A: oracle rows + oracle columns,correct at 0.50,printed,1.0,0.9999,1.0
+rows,configurations,A: oracle rows + oracle columns,correct at 0.50,hand-drawn,0.9999,0.9997,1.0
+rows,configurations,A: oracle rows + oracle columns,correct at 0.50,averaged,0.9999,0.9999,1.0
+rows,configurations,A: oracle rows + oracle columns,correct at 0.90,printed,0.9849,0.9748,0.9917
+rows,configurations,A: oracle rows + oracle columns,correct at 0.90,hand-drawn,0.9844,0.9739,0.9938
+rows,configurations,A: oracle rows + oracle columns,correct at 0.90,averaged,0.9847,0.9782,0.9905
+rows,configurations,A: oracle rows + oracle columns,linked,printed,0.9989,0.9974,0.9998
+rows,configurations,A: oracle rows + oracle columns,linked,hand-drawn,0.998,0.9959,0.9995
+rows,configurations,A: oracle rows + oracle columns,linked,averaged,0.9985,0.9973,0.9994
+rows,configurations,A: oracle rows + oracle columns,right column number,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,right column number,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,right column number,averaged,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,right row number,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,right row number,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,right row number,averaged,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,person kept together,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,person kept together,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,person kept together,averaged,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,wrong variable,printed,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,wrong variable,hand-drawn,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,wrong variable,averaged,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,wrong person,printed,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,wrong person,hand-drawn,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,wrong person,averaged,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,foreign,printed,0.0001,0.0,0.0004
+rows,configurations,A: oracle rows + oracle columns,foreign,hand-drawn,0.0003,0.0001,0.0007
+rows,configurations,A: oracle rows + oracle columns,foreign,averaged,0.0002,0.0001,0.0004
+rows,configurations,A: oracle rows + oracle columns,missing,printed,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,missing,hand-drawn,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,missing,averaged,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,merged,printed,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,merged,hand-drawn,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,merged,averaged,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,split,printed,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,split,hand-drawn,0.0,0.0,0.0001
+rows,configurations,A: oracle rows + oracle columns,split,averaged,0.0,0.0,0.0
+rows,configurations,A: oracle rows + oracle columns,mean IoU,printed,0.9868,0.984,0.989
+rows,configurations,A: oracle rows + oracle columns,mean IoU,hand-drawn,0.9861,0.9828,0.9892
+rows,configurations,A: oracle rows + oracle columns,mean IoU,averaged,0.9865,0.9845,0.9884
+rows,configurations,A: oracle rows + oracle columns,precision at 0.75,printed,0.9989,0.9974,0.9998
+rows,configurations,A: oracle rows + oracle columns,precision at 0.75,hand-drawn,0.998,0.9959,0.9995
+rows,configurations,A: oracle rows + oracle columns,precision at 0.75,averaged,0.9984,0.9973,0.9994
+rows,configurations,A: oracle rows + oracle columns,GriTS,printed,0.9868,0.984,0.989
+rows,configurations,A: oracle rows + oracle columns,GriTS,hand-drawn,0.9861,0.9828,0.9892
+rows,configurations,A: oracle rows + oracle columns,GriTS,averaged,0.9864,0.9845,0.9884
+rows,configurations,A: oracle rows + oracle columns,rows F1 at 0.50,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,rows F1 at 0.50,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,rows F1 at 0.50,averaged,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,rows F1 at 0.75,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,rows F1 at 0.75,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,rows F1 at 0.75,averaged,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,rows F1 at 0.90,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,rows F1 at 0.90,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,rows F1 at 0.90,averaged,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,columns F1 at 0.50,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,columns F1 at 0.50,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,columns F1 at 0.50,averaged,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,columns F1 at 0.75,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,columns F1 at 0.75,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,columns F1 at 0.75,averaged,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,columns F1 at 0.90,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,columns F1 at 0.90,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,columns F1 at 0.90,averaged,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,row precision at 0.75,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,row precision at 0.75,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,row precision at 0.75,averaged,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,row recall at 0.75,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,row recall at 0.75,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,row recall at 0.75,averaged,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,row number,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,row number,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,row number,averaged,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,column number,printed,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,column number,hand-drawn,1.0,1.0,1.0
+rows,configurations,A: oracle rows + oracle columns,column number,averaged,1.0,1.0,1.0
+rows,configurations,oracle rows + E: P4,recovered at 0.50,printed,0.9897,0.9859,0.9942
+rows,configurations,oracle rows + E: P4,recovered at 0.50,hand-drawn,0.9492,0.9088,0.9757
+rows,configurations,oracle rows + E: P4,recovered at 0.50,averaged,0.9695,0.9479,0.9835
+rows,configurations,oracle rows + E: P4,recovered at 0.75,printed,0.9228,0.9051,0.9423
+rows,configurations,oracle rows + E: P4,recovered at 0.75,hand-drawn,0.8968,0.8486,0.9319
+rows,configurations,oracle rows + E: P4,recovered at 0.75,averaged,0.9098,0.8828,0.9319
+rows,configurations,oracle rows + E: P4,recovered at 0.90,printed,0.5815,0.5365,0.6303
+rows,configurations,oracle rows + E: P4,recovered at 0.90,hand-drawn,0.6163,0.5724,0.652
+rows,configurations,oracle rows + E: P4,recovered at 0.90,averaged,0.5989,0.5669,0.6308
+rows,configurations,oracle rows + E: P4,correct,printed,0.8593,0.8271,0.9021
+rows,configurations,oracle rows + E: P4,correct,hand-drawn,0.7507,0.6668,0.8221
+rows,configurations,oracle rows + E: P4,correct,averaged,0.805,0.7556,0.8526
+rows,configurations,oracle rows + E: P4,correct at 0.50,printed,0.9183,0.8878,0.9562
+rows,configurations,oracle rows + E: P4,correct at 0.50,hand-drawn,0.7857,0.7014,0.8569
+rows,configurations,oracle rows + E: P4,correct at 0.50,averaged,0.852,0.8027,0.8975
+rows,configurations,oracle rows + E: P4,correct at 0.90,printed,0.5414,0.493,0.6012
+rows,configurations,oracle rows + E: P4,correct at 0.90,hand-drawn,0.521,0.4577,0.5757
+rows,configurations,oracle rows + E: P4,correct at 0.90,averaged,0.5312,0.4863,0.5775
+rows,configurations,oracle rows + E: P4,linked,printed,0.8593,0.8271,0.9021
+rows,configurations,oracle rows + E: P4,linked,hand-drawn,0.745,0.6585,0.8185
+rows,configurations,oracle rows + E: P4,linked,averaged,0.8022,0.7522,0.8506
+rows,configurations,oracle rows + E: P4,right column number,printed,0.9248,0.8951,0.961
+rows,configurations,oracle rows + E: P4,right column number,hand-drawn,0.818,0.7369,0.8863
+rows,configurations,oracle rows + E: P4,right column number,averaged,0.8714,0.8252,0.9139
+rows,configurations,oracle rows + E: P4,right row number,printed,0.9944,0.9846,1.0
+rows,configurations,oracle rows + E: P4,right row number,hand-drawn,0.9522,0.9008,0.9904
+rows,configurations,oracle rows + E: P4,right row number,averaged,0.9733,0.9473,0.993
+rows,configurations,oracle rows + E: P4,person kept together,printed,1.0,1.0,1.0
+rows,configurations,oracle rows + E: P4,person kept together,hand-drawn,0.9881,0.968,1.0
+rows,configurations,oracle rows + E: P4,person kept together,averaged,0.994,0.984,1.0
+rows,configurations,oracle rows + E: P4,wrong variable,printed,0.0714,0.0372,0.0996
+rows,configurations,oracle rows + E: P4,wrong variable,hand-drawn,0.1635,0.1013,0.2382
+rows,configurations,oracle rows + E: P4,wrong variable,averaged,0.1174,0.078,0.1606
+rows,configurations,oracle rows + E: P4,wrong person,printed,0.0,0.0,0.0
+rows,configurations,oracle rows + E: P4,wrong person,hand-drawn,0.009,0.0,0.0248
+rows,configurations,oracle rows + E: P4,wrong person,averaged,0.0045,0.0,0.0124
+rows,configurations,oracle rows + E: P4,foreign,printed,0.0153,0.009,0.0209
+rows,configurations,oracle rows + E: P4,foreign,hand-drawn,0.011,0.0061,0.0174
+rows,configurations,oracle rows + E: P4,foreign,averaged,0.0132,0.009,0.0173
+rows,configurations,oracle rows + E: P4,missing,printed,0.0056,0.0021,0.0089
+rows,configurations,oracle rows + E: P4,missing,hand-drawn,0.0362,0.0141,0.0715
+rows,configurations,oracle rows + E: P4,missing,averaged,0.0209,0.0099,0.0383
+rows,configurations,oracle rows + E: P4,merged,printed,0.01,0.0036,0.016
+rows,configurations,oracle rows + E: P4,merged,hand-drawn,0.0266,0.009,0.0567
+rows,configurations,oracle rows + E: P4,merged,averaged,0.0183,0.0082,0.0342
+rows,configurations,oracle rows + E: P4,split,printed,0.0063,0.003,0.01
+rows,configurations,oracle rows + E: P4,split,hand-drawn,0.0168,0.0088,0.0268
+rows,configurations,oracle rows + E: P4,split,averaged,0.0115,0.0072,0.0166
+rows,configurations,oracle rows + E: P4,mean IoU,printed,0.889,0.8796,0.9002
+rows,configurations,oracle rows + E: P4,mean IoU,hand-drawn,0.8659,0.8276,0.8915
+rows,configurations,oracle rows + E: P4,mean IoU,averaged,0.8774,0.8573,0.8924
+rows,configurations,oracle rows + E: P4,precision at 0.75,printed,0.9198,0.901,0.9394
+rows,configurations,oracle rows + E: P4,precision at 0.75,hand-drawn,0.8961,0.8613,0.9251
+rows,configurations,oracle rows + E: P4,precision at 0.75,averaged,0.9079,0.886,0.9278
+rows,configurations,oracle rows + E: P4,GriTS,printed,0.8821,0.8707,0.8945
+rows,configurations,oracle rows + E: P4,GriTS,hand-drawn,0.8555,0.8202,0.8814
+rows,configurations,oracle rows + E: P4,GriTS,averaged,0.8688,0.8486,0.8845
+rows,configurations,oracle rows + E: P4,rows F1 at 0.50,printed,0.996,0.989,1.0
+rows,configurations,oracle rows + E: P4,rows F1 at 0.50,hand-drawn,0.9821,0.9621,0.9959
+rows,configurations,oracle rows + E: P4,rows F1 at 0.50,averaged,0.9891,0.9786,0.9967
+rows,configurations,oracle rows + E: P4,rows F1 at 0.75,printed,0.996,0.989,1.0
+rows,configurations,oracle rows + E: P4,rows F1 at 0.75,hand-drawn,0.9821,0.9621,0.9959
+rows,configurations,oracle rows + E: P4,rows F1 at 0.75,averaged,0.9891,0.9786,0.9967
+rows,configurations,oracle rows + E: P4,rows F1 at 0.90,printed,0.996,0.989,1.0
+rows,configurations,oracle rows + E: P4,rows F1 at 0.90,hand-drawn,0.9821,0.9621,0.9959
+rows,configurations,oracle rows + E: P4,rows F1 at 0.90,averaged,0.9891,0.9786,0.9967
+rows,configurations,oracle rows + E: P4,columns F1 at 0.50,printed,0.9834,0.9726,0.9921
+rows,configurations,oracle rows + E: P4,columns F1 at 0.50,hand-drawn,0.9341,0.8949,0.9633
+rows,configurations,oracle rows + E: P4,columns F1 at 0.50,averaged,0.9587,0.9369,0.975
+rows,configurations,oracle rows + E: P4,columns F1 at 0.75,printed,0.9409,0.9241,0.9601
+rows,configurations,oracle rows + E: P4,columns F1 at 0.75,hand-drawn,0.9029,0.8572,0.9374
+rows,configurations,oracle rows + E: P4,columns F1 at 0.75,averaged,0.9219,0.8958,0.9433
+rows,configurations,oracle rows + E: P4,columns F1 at 0.90,printed,0.6386,0.5954,0.6837
+rows,configurations,oracle rows + E: P4,columns F1 at 0.90,hand-drawn,0.6644,0.6155,0.7078
+rows,configurations,oracle rows + E: P4,columns F1 at 0.90,averaged,0.6515,0.6186,0.6844
+rows,configurations,oracle rows + E: P4,row precision at 0.75,printed,0.994,0.9835,1.0
+rows,configurations,oracle rows + E: P4,row precision at 0.75,hand-drawn,0.9871,0.9643,1.0
+rows,configurations,oracle rows + E: P4,row precision at 0.75,averaged,0.9905,0.9785,0.9987
+rows,configurations,oracle rows + E: P4,row recall at 0.75,printed,1.0,1.0,1.0
+rows,configurations,oracle rows + E: P4,row recall at 0.75,hand-drawn,0.9858,0.9645,1.0
+rows,configurations,oracle rows + E: P4,row recall at 0.75,averaged,0.9929,0.9822,1.0
+rows,configurations,oracle rows + E: P4,row number,printed,1.0,1.0,1.0
+rows,configurations,oracle rows + E: P4,row number,hand-drawn,0.9858,0.9645,1.0
+rows,configurations,oracle rows + E: P4,row number,averaged,0.9929,0.9822,1.0
+rows,configurations,oracle rows + E: P4,column number,printed,0.916,0.8865,0.9519
+rows,configurations,oracle rows + E: P4,column number,hand-drawn,0.817,0.7426,0.8806
+rows,configurations,oracle rows + E: P4,column number,averaged,0.8665,0.8236,0.9067
+rows,configurations,P4 + R3,recovered at 0.50,printed,0.8255,0.7509,0.8818
+rows,configurations,P4 + R3,recovered at 0.50,hand-drawn,0.7412,0.6841,0.7982
+rows,configurations,P4 + R3,recovered at 0.50,averaged,0.7834,0.7299,0.8285
+rows,configurations,P4 + R3,recovered at 0.75,printed,0.4985,0.4454,0.5529
+rows,configurations,P4 + R3,recovered at 0.75,hand-drawn,0.4417,0.39,0.4971
+rows,configurations,P4 + R3,recovered at 0.75,averaged,0.4701,0.4293,0.5122
+rows,configurations,P4 + R3,recovered at 0.90,printed,0.0675,0.0586,0.0774
+rows,configurations,P4 + R3,recovered at 0.90,hand-drawn,0.0621,0.0514,0.0744
+rows,configurations,P4 + R3,recovered at 0.90,averaged,0.0648,0.0577,0.0726
+rows,configurations,P4 + R3,correct,printed,0.3515,0.2913,0.4299
+rows,configurations,P4 + R3,correct,hand-drawn,0.1912,0.1344,0.2513
+rows,configurations,P4 + R3,correct,averaged,0.2714,0.2284,0.3239
+rows,configurations,P4 + R3,correct at 0.50,printed,0.5629,0.4791,0.6688
+rows,configurations,P4 + R3,correct at 0.50,hand-drawn,0.3076,0.2221,0.3937
+rows,configurations,P4 + R3,correct at 0.50,averaged,0.4352,0.3721,0.508
+rows,configurations,P4 + R3,correct at 0.90,printed,0.0484,0.0386,0.0617
+rows,configurations,P4 + R3,correct at 0.90,hand-drawn,0.0287,0.0178,0.0419
+rows,configurations,P4 + R3,correct at 0.90,averaged,0.0385,0.0307,0.0481
+rows,configurations,P4 + R3,linked,printed,0.4602,0.4081,0.5209
+rows,configurations,P4 + R3,linked,hand-drawn,0.3512,0.2904,0.412
+rows,configurations,P4 + R3,linked,averaged,0.4057,0.363,0.4528
+rows,configurations,P4 + R3,right column number,printed,0.9249,0.8945,0.9619
+rows,configurations,P4 + R3,right column number,hand-drawn,0.8155,0.7319,0.8838
+rows,configurations,P4 + R3,right column number,averaged,0.8702,0.8229,0.9132
+rows,configurations,P4 + R3,right row number,printed,0.6878,0.613,0.7821
+rows,configurations,P4 + R3,right row number,hand-drawn,0.4211,0.3228,0.5166
+rows,configurations,P4 + R3,right row number,averaged,0.5545,0.4946,0.6204
+rows,configurations,P4 + R3,person kept together,printed,0.9998,0.9996,1.0
+rows,configurations,P4 + R3,person kept together,hand-drawn,0.9889,0.972,0.9995
+rows,configurations,P4 + R3,person kept together,averaged,0.9944,0.9859,0.9997
+rows,configurations,P4 + R3,wrong variable,printed,0.064,0.0339,0.0885
+rows,configurations,P4 + R3,wrong variable,hand-drawn,0.1375,0.082,0.204
+rows,configurations,P4 + R3,wrong variable,averaged,0.1007,0.0666,0.1385
+rows,configurations,P4 + R3,wrong person,printed,0.0001,0.0,0.0002
+rows,configurations,P4 + R3,wrong person,hand-drawn,0.009,0.0004,0.0235
+rows,configurations,P4 + R3,wrong person,averaged,0.0045,0.0002,0.0118
+rows,configurations,P4 + R3,foreign,printed,0.0678,0.0551,0.0782
+rows,configurations,P4 + R3,foreign,hand-drawn,0.0694,0.0596,0.0793
+rows,configurations,P4 + R3,foreign,averaged,0.0686,0.0602,0.0759
+rows,configurations,P4 + R3,missing,printed,0.0581,0.0459,0.0688
+rows,configurations,P4 + R3,missing,hand-drawn,0.1297,0.0932,0.1687
+rows,configurations,P4 + R3,missing,averaged,0.0939,0.0743,0.1143
+rows,configurations,P4 + R3,merged,printed,0.0429,0.0277,0.0558
+rows,configurations,P4 + R3,merged,hand-drawn,0.0754,0.0469,0.1076
+rows,configurations,P4 + R3,merged,averaged,0.0591,0.0416,0.0776
+rows,configurations,P4 + R3,split,printed,0.0946,0.0357,0.1804
+rows,configurations,P4 + R3,split,hand-drawn,0.0905,0.0572,0.1309
+rows,configurations,P4 + R3,split,averaged,0.0925,0.0548,0.1456
+rows,configurations,P4 + R3,mean IoU,printed,0.6794,0.6485,0.7067
+rows,configurations,P4 + R3,mean IoU,hand-drawn,0.6168,0.5777,0.6556
+rows,configurations,P4 + R3,mean IoU,averaged,0.6481,0.6207,0.6735
+rows,configurations,P4 + R3,precision at 0.75,printed,0.5089,0.4467,0.5679
+rows,configurations,P4 + R3,precision at 0.75,hand-drawn,0.4487,0.3994,0.5005
+rows,configurations,P4 + R3,precision at 0.75,averaged,0.4788,0.4353,0.5217
+rows,configurations,P4 + R3,GriTS,printed,0.667,0.6179,0.706
+rows,configurations,P4 + R3,GriTS,hand-drawn,0.6032,0.5647,0.6411
+rows,configurations,P4 + R3,GriTS,averaged,0.6351,0.6006,0.6654
+rows,configurations,P4 + R3,rows F1 at 0.50,printed,0.8665,0.7902,0.9239
+rows,configurations,P4 + R3,rows F1 at 0.50,hand-drawn,0.8052,0.7613,0.8501
+rows,configurations,P4 + R3,rows F1 at 0.50,averaged,0.8359,0.7863,0.8765
+rows,configurations,P4 + R3,rows F1 at 0.75,printed,0.7545,0.6659,0.8235
+rows,configurations,P4 + R3,rows F1 at 0.75,hand-drawn,0.6546,0.5899,0.7203
+rows,configurations,P4 + R3,rows F1 at 0.75,averaged,0.7046,0.6438,0.7578
+rows,configurations,P4 + R3,rows F1 at 0.90,printed,0.3091,0.2742,0.3396
+rows,configurations,P4 + R3,rows F1 at 0.90,hand-drawn,0.2634,0.2213,0.3083
+rows,configurations,P4 + R3,rows F1 at 0.90,averaged,0.2863,0.2574,0.3146
+rows,configurations,P4 + R3,columns F1 at 0.50,printed,0.9834,0.9726,0.9921
+rows,configurations,P4 + R3,columns F1 at 0.50,hand-drawn,0.9341,0.8949,0.9633
+rows,configurations,P4 + R3,columns F1 at 0.50,averaged,0.9587,0.9369,0.975
+rows,configurations,P4 + R3,columns F1 at 0.75,printed,0.9409,0.9241,0.9601
+rows,configurations,P4 + R3,columns F1 at 0.75,hand-drawn,0.9029,0.8572,0.9374
+rows,configurations,P4 + R3,columns F1 at 0.75,averaged,0.9219,0.8958,0.9433
+rows,configurations,P4 + R3,columns F1 at 0.90,printed,0.6386,0.5954,0.6837
+rows,configurations,P4 + R3,columns F1 at 0.90,hand-drawn,0.6644,0.6155,0.7078
+rows,configurations,P4 + R3,columns F1 at 0.90,averaged,0.6515,0.6186,0.6844
+rows,configurations,P4 + R3,row precision at 0.75,printed,0.7645,0.6687,0.8387
+rows,configurations,P4 + R3,row precision at 0.75,hand-drawn,0.6743,0.6104,0.7392
+rows,configurations,P4 + R3,row precision at 0.75,averaged,0.7194,0.656,0.7746
+rows,configurations,P4 + R3,row recall at 0.75,printed,0.7536,0.6737,0.8163
+rows,configurations,P4 + R3,row recall at 0.75,hand-drawn,0.6516,0.5849,0.7214
+rows,configurations,P4 + R3,row recall at 0.75,averaged,0.7026,0.644,0.7543
+rows,configurations,P4 + R3,row number,printed,0.6303,0.5448,0.7303
+rows,configurations,P4 + R3,row number,hand-drawn,0.3805,0.2875,0.4746
+rows,configurations,P4 + R3,row number,averaged,0.5054,0.4409,0.5756
+rows,configurations,P4 + R3,column number,printed,0.916,0.8865,0.9519
+rows,configurations,P4 + R3,column number,hand-drawn,0.817,0.7426,0.8806
+rows,configurations,P4 + R3,column number,averaged,0.8665,0.8236,0.9067
+rows,configurations,P4 + R4,recovered at 0.50,printed,0.8272,0.7347,0.8971
+rows,configurations,P4 + R4,recovered at 0.50,hand-drawn,0.7653,0.6802,0.8411
+rows,configurations,P4 + R4,recovered at 0.50,averaged,0.7963,0.7263,0.8554
+rows,configurations,P4 + R4,recovered at 0.75,printed,0.5116,0.4466,0.5673
+rows,configurations,P4 + R4,recovered at 0.75,hand-drawn,0.5023,0.4353,0.5667
+rows,configurations,P4 + R4,recovered at 0.75,averaged,0.507,0.4556,0.5543
+rows,configurations,P4 + R4,recovered at 0.90,printed,0.0716,0.0611,0.0817
+rows,configurations,P4 + R4,recovered at 0.90,hand-drawn,0.0864,0.0725,0.1
+rows,configurations,P4 + R4,recovered at 0.90,averaged,0.079,0.07,0.0877
+rows,configurations,P4 + R4,correct,printed,0.3615,0.3031,0.4336
+rows,configurations,P4 + R4,correct,hand-drawn,0.2495,0.1787,0.3192
+rows,configurations,P4 + R4,correct,averaged,0.3055,0.2572,0.3584
+rows,configurations,P4 + R4,correct at 0.50,printed,0.5732,0.4879,0.6746
+rows,configurations,P4 + R4,correct at 0.50,hand-drawn,0.3587,0.2574,0.4579
+rows,configurations,P4 + R4,correct at 0.50,averaged,0.466,0.3946,0.5429
+rows,configurations,P4 + R4,correct at 0.90,printed,0.0498,0.0407,0.0614
+rows,configurations,P4 + R4,correct at 0.90,hand-drawn,0.0443,0.0303,0.058
+rows,configurations,P4 + R4,correct at 0.90,averaged,0.0471,0.0389,0.0561
+rows,configurations,P4 + R4,linked,printed,0.47,0.4115,0.5283
+rows,configurations,P4 + R4,linked,hand-drawn,0.4057,0.3316,0.4748
+rows,configurations,P4 + R4,linked,averaged,0.4379,0.3864,0.4874
+rows,configurations,P4 + R4,right column number,printed,0.9253,0.8953,0.9618
+rows,configurations,P4 + R4,right column number,hand-drawn,0.8142,0.7281,0.8852
+rows,configurations,P4 + R4,right column number,averaged,0.8697,0.8213,0.9139
+rows,configurations,P4 + R4,right row number,printed,0.6834,0.6016,0.7705
+rows,configurations,P4 + R4,right row number,hand-drawn,0.4759,0.369,0.5788
+rows,configurations,P4 + R4,right row number,averaged,0.5797,0.5136,0.6481
+rows,configurations,P4 + R4,person kept together,printed,1.0,1.0,1.0
+rows,configurations,P4 + R4,person kept together,hand-drawn,0.9872,0.9689,0.999
+rows,configurations,P4 + R4,person kept together,averaged,0.9936,0.9845,0.9995
+rows,configurations,P4 + R4,wrong variable,printed,0.0667,0.0349,0.0929
+rows,configurations,P4 + R4,wrong variable,hand-drawn,0.137,0.0804,0.2044
+rows,configurations,P4 + R4,wrong variable,averaged,0.1019,0.0657,0.1413
+rows,configurations,P4 + R4,wrong person,printed,0.0,0.0,0.0
+rows,configurations,P4 + R4,wrong person,hand-drawn,0.0099,0.0004,0.0258
+rows,configurations,P4 + R4,wrong person,averaged,0.0049,0.0002,0.0129
+rows,configurations,P4 + R4,foreign,printed,0.0624,0.0529,0.0695
+rows,configurations,P4 + R4,foreign,hand-drawn,0.0593,0.0485,0.0729
+rows,configurations,P4 + R4,foreign,averaged,0.0609,0.0533,0.0686
+rows,configurations,P4 + R4,missing,printed,0.0445,0.0243,0.067
+rows,configurations,P4 + R4,missing,hand-drawn,0.127,0.071,0.1911
+rows,configurations,P4 + R4,missing,averaged,0.0858,0.0535,0.1218
+rows,configurations,P4 + R4,merged,printed,0.047,0.0242,0.073
+rows,configurations,P4 + R4,merged,hand-drawn,0.1273,0.0708,0.1914
+rows,configurations,P4 + R4,merged,averaged,0.0871,0.0551,0.122
+rows,configurations,P4 + R4,split,printed,0.1214,0.0513,0.2212
+rows,configurations,P4 + R4,split,hand-drawn,0.0865,0.054,0.126
+rows,configurations,P4 + R4,split,averaged,0.104,0.0596,0.1648
+rows,configurations,P4 + R4,mean IoU,printed,0.6881,0.6471,0.7224
+rows,configurations,P4 + R4,mean IoU,hand-drawn,0.6378,0.5782,0.6907
+rows,configurations,P4 + R4,mean IoU,averaged,0.663,0.624,0.6985
+rows,configurations,P4 + R4,precision at 0.75,printed,0.5062,0.4355,0.5648
+rows,configurations,P4 + R4,precision at 0.75,hand-drawn,0.5015,0.4418,0.5619
+rows,configurations,P4 + R4,precision at 0.75,averaged,0.5038,0.4537,0.5495
+rows,configurations,P4 + R4,GriTS,printed,0.6613,0.6034,0.7062
+rows,configurations,P4 + R4,GriTS,hand-drawn,0.6185,0.5645,0.6683
+rows,configurations,P4 + R4,GriTS,averaged,0.6399,0.5968,0.6776
+rows,configurations,P4 + R4,rows F1 at 0.50,printed,0.852,0.7623,0.9194
+rows,configurations,P4 + R4,rows F1 at 0.50,hand-drawn,0.8124,0.7435,0.8755
+rows,configurations,P4 + R4,rows F1 at 0.50,averaged,0.8322,0.771,0.8839
+rows,configurations,P4 + R4,rows F1 at 0.75,printed,0.7423,0.6374,0.8245
+rows,configurations,P4 + R4,rows F1 at 0.75,hand-drawn,0.6849,0.6059,0.762
+rows,configurations,P4 + R4,rows F1 at 0.75,averaged,0.7136,0.642,0.7756
+rows,configurations,P4 + R4,rows F1 at 0.90,printed,0.3197,0.2734,0.3589
+rows,configurations,P4 + R4,rows F1 at 0.90,hand-drawn,0.3414,0.2957,0.3886
+rows,configurations,P4 + R4,rows F1 at 0.90,averaged,0.3306,0.2963,0.3615
+rows,configurations,P4 + R4,columns F1 at 0.50,printed,0.9834,0.9726,0.9921
+rows,configurations,P4 + R4,columns F1 at 0.50,hand-drawn,0.9341,0.8949,0.9633
+rows,configurations,P4 + R4,columns F1 at 0.50,averaged,0.9587,0.9369,0.975
+rows,configurations,P4 + R4,columns F1 at 0.75,printed,0.9409,0.9241,0.9601
+rows,configurations,P4 + R4,columns F1 at 0.75,hand-drawn,0.9029,0.8572,0.9374
+rows,configurations,P4 + R4,columns F1 at 0.75,averaged,0.9219,0.8958,0.9433
+rows,configurations,P4 + R4,columns F1 at 0.90,printed,0.6386,0.5954,0.6837
+rows,configurations,P4 + R4,columns F1 at 0.90,hand-drawn,0.6644,0.6155,0.7078
+rows,configurations,P4 + R4,columns F1 at 0.90,averaged,0.6515,0.6186,0.6844
+rows,configurations,P4 + R4,row precision at 0.75,printed,0.7415,0.633,0.8286
+rows,configurations,P4 + R4,row precision at 0.75,hand-drawn,0.7009,0.6275,0.7741
+rows,configurations,P4 + R4,row precision at 0.75,averaged,0.7212,0.651,0.7826
+rows,configurations,P4 + R4,row recall at 0.75,printed,0.7541,0.6537,0.8325
+rows,configurations,P4 + R4,row recall at 0.75,hand-drawn,0.6848,0.6006,0.766
+rows,configurations,P4 + R4,row recall at 0.75,averaged,0.7194,0.6475,0.7821
+rows,configurations,P4 + R4,row number,printed,0.6446,0.5553,0.7361
+rows,configurations,P4 + R4,row number,hand-drawn,0.4468,0.3452,0.5444
+rows,configurations,P4 + R4,row number,averaged,0.5457,0.4757,0.6149
+rows,configurations,P4 + R4,column number,printed,0.916,0.8865,0.9519
+rows,configurations,P4 + R4,column number,hand-drawn,0.817,0.7426,0.8806
+rows,configurations,P4 + R4,column number,averaged,0.8665,0.8236,0.9067
+rows,configurations,oracle columns + R3,recovered at 0.50,printed,0.868,0.8031,0.9165
+rows,configurations,oracle columns + R3,recovered at 0.50,hand-drawn,0.826,0.7879,0.8659
+rows,configurations,oracle columns + R3,recovered at 0.50,averaged,0.847,0.8045,0.8819
+rows,configurations,oracle columns + R3,recovered at 0.75,printed,0.6987,0.6196,0.7588
+rows,configurations,oracle columns + R3,recovered at 0.75,hand-drawn,0.6109,0.5602,0.667
+rows,configurations,oracle columns + R3,recovered at 0.75,averaged,0.6548,0.603,0.6996
+rows,configurations,oracle columns + R3,recovered at 0.90,printed,0.2475,0.2185,0.2721
+rows,configurations,oracle columns + R3,recovered at 0.90,hand-drawn,0.2002,0.1775,0.2268
+rows,configurations,oracle columns + R3,recovered at 0.90,averaged,0.2238,0.2048,0.2418
+rows,configurations,oracle columns + R3,correct,printed,0.5236,0.45,0.6034
+rows,configurations,oracle columns + R3,correct,hand-drawn,0.3535,0.2719,0.4412
+rows,configurations,oracle columns + R3,correct,averaged,0.4385,0.3801,0.5008
+rows,configurations,oracle columns + R3,correct at 0.50,printed,0.627,0.5437,0.719
+rows,configurations,oracle columns + R3,correct at 0.50,hand-drawn,0.4373,0.3409,0.5353
+rows,configurations,oracle columns + R3,correct at 0.50,averaged,0.5321,0.4655,0.6015
+rows,configurations,oracle columns + R3,correct at 0.90,printed,0.1872,0.1584,0.2183
+rows,configurations,oracle columns + R3,correct at 0.90,hand-drawn,0.1263,0.0955,0.1604
+rows,configurations,oracle columns + R3,correct at 0.90,averaged,0.1567,0.1349,0.1801
+rows,configurations,oracle columns + R3,linked,printed,0.6987,0.6196,0.7588
+rows,configurations,oracle columns + R3,linked,hand-drawn,0.6104,0.5599,0.6665
+rows,configurations,oracle columns + R3,linked,averaged,0.6546,0.603,0.6993
+rows,configurations,oracle columns + R3,right column number,printed,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,right column number,hand-drawn,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,right column number,averaged,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,right row number,printed,0.6829,0.6026,0.7747
+rows,configurations,oracle columns + R3,right row number,hand-drawn,0.4944,0.3919,0.5966
+rows,configurations,oracle columns + R3,right row number,averaged,0.5887,0.5215,0.6586
+rows,configurations,oracle columns + R3,person kept together,printed,0.9997,0.9995,0.9999
+rows,configurations,oracle columns + R3,person kept together,hand-drawn,0.9978,0.9955,0.9995
+rows,configurations,oracle columns + R3,person kept together,averaged,0.9988,0.9976,0.9996
+rows,configurations,oracle columns + R3,wrong variable,printed,0.0,0.0,0.0
+rows,configurations,oracle columns + R3,wrong variable,hand-drawn,0.0,0.0,0.0
+rows,configurations,oracle columns + R3,wrong variable,averaged,0.0,0.0,0.0
+rows,configurations,oracle columns + R3,wrong person,printed,0.0002,0.0001,0.0004
+rows,configurations,oracle columns + R3,wrong person,hand-drawn,0.0018,0.0004,0.0038
+rows,configurations,oracle columns + R3,wrong person,averaged,0.001,0.0003,0.002
+rows,configurations,oracle columns + R3,foreign,printed,0.0298,0.0243,0.0367
+rows,configurations,oracle columns + R3,foreign,hand-drawn,0.0555,0.0438,0.0681
+rows,configurations,oracle columns + R3,foreign,averaged,0.0426,0.0361,0.0497
+rows,configurations,oracle columns + R3,missing,printed,0.0519,0.0397,0.0663
+rows,configurations,oracle columns + R3,missing,hand-drawn,0.0907,0.0642,0.1153
+rows,configurations,oracle columns + R3,missing,averaged,0.0713,0.0564,0.0857
+rows,configurations,oracle columns + R3,merged,printed,0.0419,0.0239,0.0643
+rows,configurations,oracle columns + R3,merged,hand-drawn,0.0607,0.0344,0.0885
+rows,configurations,oracle columns + R3,merged,averaged,0.0513,0.0348,0.0694
+rows,configurations,oracle columns + R3,split,printed,0.0945,0.0335,0.1864
+rows,configurations,oracle columns + R3,split,hand-drawn,0.0847,0.0488,0.1268
+rows,configurations,oracle columns + R3,split,averaged,0.0896,0.0475,0.1487
+rows,configurations,oracle columns + R3,mean IoU,printed,0.7511,0.7131,0.7806
+rows,configurations,oracle columns + R3,mean IoU,hand-drawn,0.7025,0.6738,0.7343
+rows,configurations,oracle columns + R3,mean IoU,averaged,0.7268,0.701,0.7499
+rows,configurations,oracle columns + R3,precision at 0.75,printed,0.7105,0.6206,0.7796
+rows,configurations,oracle columns + R3,precision at 0.75,hand-drawn,0.6324,0.5794,0.6896
+rows,configurations,oracle columns + R3,precision at 0.75,averaged,0.6714,0.6132,0.7206
+rows,configurations,oracle columns + R3,GriTS,printed,0.7417,0.6837,0.7849
+rows,configurations,oracle columns + R3,GriTS,hand-drawn,0.7029,0.6725,0.7362
+rows,configurations,oracle columns + R3,GriTS,averaged,0.7223,0.6859,0.7522
+rows,configurations,oracle columns + R3,rows F1 at 0.50,printed,0.8679,0.7881,0.9267
+rows,configurations,oracle columns + R3,rows F1 at 0.50,hand-drawn,0.8411,0.8011,0.8819
+rows,configurations,oracle columns + R3,rows F1 at 0.50,averaged,0.8545,0.8035,0.8945
+rows,configurations,oracle columns + R3,rows F1 at 0.75,printed,0.7629,0.668,0.8354
+rows,configurations,oracle columns + R3,rows F1 at 0.75,hand-drawn,0.6997,0.6406,0.7611
+rows,configurations,oracle columns + R3,rows F1 at 0.75,averaged,0.7313,0.6691,0.7845
+rows,configurations,oracle columns + R3,rows F1 at 0.90,printed,0.3185,0.2772,0.3524
+rows,configurations,oracle columns + R3,rows F1 at 0.90,hand-drawn,0.2955,0.2591,0.3322
+rows,configurations,oracle columns + R3,rows F1 at 0.90,averaged,0.307,0.2785,0.3322
+rows,configurations,oracle columns + R3,columns F1 at 0.50,printed,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,columns F1 at 0.50,hand-drawn,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,columns F1 at 0.50,averaged,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,columns F1 at 0.75,printed,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,columns F1 at 0.75,hand-drawn,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,columns F1 at 0.75,averaged,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,columns F1 at 0.90,printed,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,columns F1 at 0.90,hand-drawn,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,columns F1 at 0.90,averaged,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,row precision at 0.75,printed,0.7737,0.6729,0.8507
+rows,configurations,oracle columns + R3,row precision at 0.75,hand-drawn,0.7169,0.655,0.7797
+rows,configurations,oracle columns + R3,row precision at 0.75,averaged,0.7453,0.6797,0.801
+rows,configurations,oracle columns + R3,row recall at 0.75,printed,0.7601,0.6731,0.827
+rows,configurations,oracle columns + R3,row recall at 0.75,hand-drawn,0.6922,0.6335,0.7533
+rows,configurations,oracle columns + R3,row recall at 0.75,averaged,0.7261,0.6672,0.7769
+rows,configurations,oracle columns + R3,row number,printed,0.6307,0.547,0.723
+rows,configurations,oracle columns + R3,row number,hand-drawn,0.4396,0.3431,0.5385
+rows,configurations,oracle columns + R3,row number,averaged,0.5351,0.4689,0.6047
+rows,configurations,oracle columns + R3,column number,printed,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,column number,hand-drawn,1.0,1.0,1.0
+rows,configurations,oracle columns + R3,column number,averaged,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,recovered at 0.50,printed,0.8717,0.7943,0.9302
+rows,configurations,oracle columns + R4,recovered at 0.50,hand-drawn,0.8271,0.7534,0.8938
+rows,configurations,oracle columns + R4,recovered at 0.50,averaged,0.8494,0.7942,0.897
+rows,configurations,oracle columns + R4,recovered at 0.75,printed,0.703,0.6079,0.7786
+rows,configurations,oracle columns + R4,recovered at 0.75,hand-drawn,0.6472,0.5768,0.7184
+rows,configurations,oracle columns + R4,recovered at 0.75,averaged,0.6751,0.6105,0.7322
+rows,configurations,oracle columns + R4,recovered at 0.90,printed,0.2527,0.2143,0.2867
+rows,configurations,oracle columns + R4,recovered at 0.90,hand-drawn,0.2518,0.2229,0.2821
+rows,configurations,oracle columns + R4,recovered at 0.90,averaged,0.2523,0.2271,0.2753
+rows,configurations,oracle columns + R4,correct,printed,0.5484,0.4705,0.6311
+rows,configurations,oracle columns + R4,correct,hand-drawn,0.4189,0.331,0.5155
+rows,configurations,oracle columns + R4,correct,averaged,0.4837,0.4229,0.5465
+rows,configurations,oracle columns + R4,correct at 0.50,printed,0.6569,0.5708,0.7489
+rows,configurations,oracle columns + R4,correct at 0.50,hand-drawn,0.51,0.4138,0.6125
+rows,configurations,oracle columns + R4,correct at 0.50,averaged,0.5835,0.5167,0.6534
+rows,configurations,oracle columns + R4,correct at 0.90,printed,0.197,0.166,0.2298
+rows,configurations,oracle columns + R4,correct at 0.90,hand-drawn,0.1593,0.1226,0.2006
+rows,configurations,oracle columns + R4,correct at 0.90,averaged,0.1781,0.1546,0.2038
+rows,configurations,oracle columns + R4,linked,printed,0.703,0.6079,0.7786
+rows,configurations,oracle columns + R4,linked,hand-drawn,0.647,0.5766,0.7182
+rows,configurations,oracle columns + R4,linked,averaged,0.675,0.6104,0.7321
+rows,configurations,oracle columns + R4,right column number,printed,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,right column number,hand-drawn,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,right column number,averaged,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,right row number,printed,0.7068,0.6233,0.799
+rows,configurations,oracle columns + R4,right row number,hand-drawn,0.5714,0.4774,0.6709
+rows,configurations,oracle columns + R4,right row number,averaged,0.6391,0.5741,0.71
+rows,configurations,oracle columns + R4,person kept together,printed,0.9999,0.9998,1.0
+rows,configurations,oracle columns + R4,person kept together,hand-drawn,0.9979,0.9958,0.9995
+rows,configurations,oracle columns + R4,person kept together,averaged,0.9989,0.9978,0.9997
+rows,configurations,oracle columns + R4,wrong variable,printed,0.0,0.0,0.0
+rows,configurations,oracle columns + R4,wrong variable,hand-drawn,0.0,0.0,0.0
+rows,configurations,oracle columns + R4,wrong variable,averaged,0.0,0.0,0.0
+rows,configurations,oracle columns + R4,wrong person,printed,0.0,0.0,0.0001
+rows,configurations,oracle columns + R4,wrong person,hand-drawn,0.0012,0.0003,0.0023
+rows,configurations,oracle columns + R4,wrong person,averaged,0.0006,0.0002,0.0011
+rows,configurations,oracle columns + R4,foreign,printed,0.0263,0.0198,0.0345
+rows,configurations,oracle columns + R4,foreign,hand-drawn,0.0458,0.0338,0.0611
+rows,configurations,oracle columns + R4,foreign,averaged,0.036,0.0293,0.0444
+rows,configurations,oracle columns + R4,missing,printed,0.039,0.0187,0.0654
+rows,configurations,oracle columns + R4,missing,hand-drawn,0.1016,0.0498,0.1596
+rows,configurations,oracle columns + R4,missing,averaged,0.0703,0.0425,0.1002
+rows,configurations,oracle columns + R4,merged,printed,0.0339,0.0159,0.0543
+rows,configurations,oracle columns + R4,merged,hand-drawn,0.1167,0.0627,0.1756
+rows,configurations,oracle columns + R4,merged,averaged,0.0753,0.0466,0.1055
+rows,configurations,oracle columns + R4,split,printed,0.1182,0.048,0.2186
+rows,configurations,oracle columns + R4,split,hand-drawn,0.0768,0.0427,0.1181
+rows,configurations,oracle columns + R4,split,averaged,0.0975,0.0522,0.1604
+rows,configurations,oracle columns + R4,mean IoU,printed,0.7584,0.71,0.7974
+rows,configurations,oracle columns + R4,mean IoU,hand-drawn,0.7104,0.6555,0.7615
+rows,configurations,oracle columns + R4,mean IoU,averaged,0.7344,0.6967,0.769
+rows,configurations,oracle columns + R4,precision at 0.75,printed,0.6943,0.5918,0.7759
+rows,configurations,oracle columns + R4,precision at 0.75,hand-drawn,0.6699,0.6113,0.7305
+rows,configurations,oracle columns + R4,precision at 0.75,averaged,0.6821,0.6181,0.7371
+rows,configurations,oracle columns + R4,GriTS,printed,0.7353,0.6686,0.7874
+rows,configurations,oracle columns + R4,GriTS,hand-drawn,0.7097,0.6621,0.7555
+rows,configurations,oracle columns + R4,GriTS,averaged,0.7225,0.679,0.761
+rows,configurations,oracle columns + R4,rows F1 at 0.50,printed,0.8572,0.7674,0.9254
+rows,configurations,oracle columns + R4,rows F1 at 0.50,hand-drawn,0.8333,0.7677,0.8948
+rows,configurations,oracle columns + R4,rows F1 at 0.50,averaged,0.8452,0.7869,0.8962
+rows,configurations,oracle columns + R4,rows F1 at 0.75,printed,0.7499,0.6412,0.8352
+rows,configurations,oracle columns + R4,rows F1 at 0.75,hand-drawn,0.7068,0.6328,0.7811
+rows,configurations,oracle columns + R4,rows F1 at 0.75,averaged,0.7283,0.6562,0.7909
+rows,configurations,oracle columns + R4,rows F1 at 0.90,printed,0.3267,0.2774,0.3696
+rows,configurations,oracle columns + R4,rows F1 at 0.90,hand-drawn,0.3589,0.3149,0.4033
+rows,configurations,oracle columns + R4,rows F1 at 0.90,averaged,0.3428,0.3072,0.3749
+rows,configurations,oracle columns + R4,columns F1 at 0.50,printed,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,columns F1 at 0.50,hand-drawn,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,columns F1 at 0.50,averaged,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,columns F1 at 0.75,printed,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,columns F1 at 0.75,hand-drawn,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,columns F1 at 0.75,averaged,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,columns F1 at 0.90,printed,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,columns F1 at 0.90,hand-drawn,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,columns F1 at 0.90,averaged,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,row precision at 0.75,printed,0.7486,0.6363,0.8382
+rows,configurations,oracle columns + R4,row precision at 0.75,hand-drawn,0.7249,0.6589,0.791
+rows,configurations,oracle columns + R4,row precision at 0.75,averaged,0.7367,0.6649,0.7973
+rows,configurations,oracle columns + R4,row recall at 0.75,printed,0.7575,0.6537,0.8388
+rows,configurations,oracle columns + R4,row recall at 0.75,hand-drawn,0.7023,0.621,0.7813
+rows,configurations,oracle columns + R4,row recall at 0.75,averaged,0.7299,0.657,0.7931
+rows,configurations,oracle columns + R4,row number,printed,0.6613,0.5746,0.7537
+rows,configurations,oracle columns + R4,row number,hand-drawn,0.512,0.4157,0.6145
+rows,configurations,oracle columns + R4,row number,averaged,0.5867,0.5197,0.6572
+rows,configurations,oracle columns + R4,column number,printed,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,column number,hand-drawn,1.0,1.0,1.0
+rows,configurations,oracle columns + R4,column number,averaged,1.0,1.0,1.0
+rows,configurations,"P4 + R4, by row F1",recovered at 0.50,printed,0.8156,0.7196,0.8897
+rows,configurations,"P4 + R4, by row F1",recovered at 0.50,hand-drawn,0.7615,0.6754,0.8381
+rows,configurations,"P4 + R4, by row F1",recovered at 0.50,averaged,0.7886,0.7163,0.8499
+rows,configurations,"P4 + R4, by row F1",recovered at 0.75,printed,0.5067,0.4404,0.5643
+rows,configurations,"P4 + R4, by row F1",recovered at 0.75,hand-drawn,0.5011,0.4342,0.565
+rows,configurations,"P4 + R4, by row F1",recovered at 0.75,averaged,0.5039,0.4518,0.552
+rows,configurations,"P4 + R4, by row F1",recovered at 0.90,printed,0.0711,0.0605,0.0814
+rows,configurations,"P4 + R4, by row F1",recovered at 0.90,hand-drawn,0.0861,0.0722,0.0997
+rows,configurations,"P4 + R4, by row F1",recovered at 0.90,averaged,0.0786,0.0695,0.0874
+rows,configurations,"P4 + R4, by row F1",correct,printed,0.3557,0.2983,0.4268
+rows,configurations,"P4 + R4, by row F1",correct,hand-drawn,0.2469,0.177,0.3162
+rows,configurations,"P4 + R4, by row F1",correct,averaged,0.3013,0.254,0.3536
+rows,configurations,"P4 + R4, by row F1",correct at 0.50,printed,0.5599,0.4764,0.6588
+rows,configurations,"P4 + R4, by row F1",correct at 0.50,hand-drawn,0.3533,0.2548,0.4514
+rows,configurations,"P4 + R4, by row F1",correct at 0.50,averaged,0.4566,0.387,0.5319
+rows,configurations,"P4 + R4, by row F1",correct at 0.90,printed,0.0493,0.0404,0.0607
+rows,configurations,"P4 + R4, by row F1",correct at 0.90,hand-drawn,0.044,0.0301,0.0578
+rows,configurations,"P4 + R4, by row F1",correct at 0.90,averaged,0.0466,0.0386,0.0555
+rows,configurations,"P4 + R4, by row F1",linked,printed,0.4652,0.4054,0.5244
+rows,configurations,"P4 + R4, by row F1",linked,hand-drawn,0.4046,0.3306,0.4735
+rows,configurations,"P4 + R4, by row F1",linked,averaged,0.4349,0.3824,0.4849
+rows,configurations,"P4 + R4, by row F1",right column number,printed,0.9243,0.8937,0.9615
+rows,configurations,"P4 + R4, by row F1",right column number,hand-drawn,0.8142,0.7281,0.8852
+rows,configurations,"P4 + R4, by row F1",right column number,averaged,0.8693,0.8206,0.9136
+rows,configurations,"P4 + R4, by row F1",right row number,printed,0.6819,0.5984,0.7695
+rows,configurations,"P4 + R4, by row F1",right row number,hand-drawn,0.47,0.365,0.5727
+rows,configurations,"P4 + R4, by row F1",right row number,averaged,0.5759,0.5125,0.642
+rows,configurations,"P4 + R4, by row F1",person kept together,printed,1.0,1.0,1.0
+rows,configurations,"P4 + R4, by row F1",person kept together,hand-drawn,0.9872,0.9689,0.999
+rows,configurations,"P4 + R4, by row F1",person kept together,averaged,0.9936,0.9845,0.9995
+rows,configurations,"P4 + R4, by row F1",wrong variable,printed,0.0665,0.0348,0.0924
+rows,configurations,"P4 + R4, by row F1",wrong variable,hand-drawn,0.1367,0.0802,0.2042
+rows,configurations,"P4 + R4, by row F1",wrong variable,averaged,0.1016,0.0657,0.1409
+rows,configurations,"P4 + R4, by row F1",wrong person,printed,0.0,0.0,0.0
+rows,configurations,"P4 + R4, by row F1",wrong person,hand-drawn,0.0099,0.0004,0.0258
+rows,configurations,"P4 + R4, by row F1",wrong person,averaged,0.0049,0.0002,0.0129
+rows,configurations,"P4 + R4, by row F1",foreign,printed,0.0602,0.0503,0.0677
+rows,configurations,"P4 + R4, by row F1",foreign,hand-drawn,0.0591,0.0483,0.0727
+rows,configurations,"P4 + R4, by row F1",foreign,averaged,0.0596,0.0521,0.0674
+rows,configurations,"P4 + R4, by row F1",missing,printed,0.06,0.0317,0.0947
+rows,configurations,"P4 + R4, by row F1",missing,hand-drawn,0.1353,0.0774,0.2023
+rows,configurations,"P4 + R4, by row F1",missing,averaged,0.0976,0.0618,0.1382
+rows,configurations,"P4 + R4, by row F1",merged,printed,0.0371,0.0148,0.068
+rows,configurations,"P4 + R4, by row F1",merged,hand-drawn,0.1121,0.0584,0.1746
+rows,configurations,"P4 + R4, by row F1",merged,averaged,0.0746,0.043,0.1106
+rows,configurations,"P4 + R4, by row F1",split,printed,0.1191,0.0497,0.2172
+rows,configurations,"P4 + R4, by row F1",split,hand-drawn,0.0841,0.0521,0.1237
+rows,configurations,"P4 + R4, by row F1",split,averaged,0.1016,0.0579,0.1617
+rows,configurations,"P4 + R4, by row F1",mean IoU,printed,0.6784,0.6334,0.7163
+rows,configurations,"P4 + R4, by row F1",mean IoU,hand-drawn,0.6337,0.5727,0.6876
+rows,configurations,"P4 + R4, by row F1",mean IoU,averaged,0.6561,0.6145,0.6932
+rows,configurations,"P4 + R4, by row F1",precision at 0.75,printed,0.5044,0.4312,0.5647
+rows,configurations,"P4 + R4, by row F1",precision at 0.75,hand-drawn,0.5045,0.4444,0.5649
+rows,configurations,"P4 + R4, by row F1",precision at 0.75,averaged,0.5044,0.4526,0.5516
+rows,configurations,"P4 + R4, by row F1",GriTS,printed,0.6548,0.5936,0.7033
+rows,configurations,"P4 + R4, by row F1",GriTS,hand-drawn,0.6169,0.5621,0.6673
+rows,configurations,"P4 + R4, by row F1",GriTS,averaged,0.6358,0.5904,0.6755
+rows,configurations,"P4 + R4, by row F1",rows F1 at 0.50,printed,0.8431,0.7503,0.9145
+rows,configurations,"P4 + R4, by row F1",rows F1 at 0.50,hand-drawn,0.8103,0.7395,0.8745
+rows,configurations,"P4 + R4, by row F1",rows F1 at 0.50,averaged,0.8267,0.763,0.8805
+rows,configurations,"P4 + R4, by row F1",rows F1 at 0.75,printed,0.7381,0.6309,0.8232
+rows,configurations,"P4 + R4, by row F1",rows F1 at 0.75,hand-drawn,0.6856,0.6067,0.763
+rows,configurations,"P4 + R4, by row F1",rows F1 at 0.75,averaged,0.7119,0.6392,0.775
+rows,configurations,"P4 + R4, by row F1",rows F1 at 0.90,printed,0.3191,0.2712,0.3597
+rows,configurations,"P4 + R4, by row F1",rows F1 at 0.90,hand-drawn,0.3422,0.2964,0.3893
+rows,configurations,"P4 + R4, by row F1",rows F1 at 0.90,averaged,0.3307,0.2954,0.3623
+rows,configurations,"P4 + R4, by row F1",columns F1 at 0.50,printed,0.9834,0.9726,0.9921
+rows,configurations,"P4 + R4, by row F1",columns F1 at 0.50,hand-drawn,0.9341,0.8949,0.9633
+rows,configurations,"P4 + R4, by row F1",columns F1 at 0.50,averaged,0.9587,0.9369,0.975
+rows,configurations,"P4 + R4, by row F1",columns F1 at 0.75,printed,0.9409,0.9241,0.9601
+rows,configurations,"P4 + R4, by row F1",columns F1 at 0.75,hand-drawn,0.9029,0.8572,0.9374
+rows,configurations,"P4 + R4, by row F1",columns F1 at 0.75,averaged,0.9219,0.8958,0.9433
+rows,configurations,"P4 + R4, by row F1",columns F1 at 0.90,printed,0.6386,0.5954,0.6837
+rows,configurations,"P4 + R4, by row F1",columns F1 at 0.90,hand-drawn,0.6644,0.6155,0.7078
+rows,configurations,"P4 + R4, by row F1",columns F1 at 0.90,averaged,0.6515,0.6186,0.6844
+rows,configurations,"P4 + R4, by row F1",row precision at 0.75,printed,0.7397,0.6283,0.8308
+rows,configurations,"P4 + R4, by row F1",row precision at 0.75,hand-drawn,0.7057,0.6324,0.7785
+rows,configurations,"P4 + R4, by row F1",row precision at 0.75,averaged,0.7227,0.6507,0.7855
+rows,configurations,"P4 + R4, by row F1",row recall at 0.75,printed,0.7464,0.6443,0.8277
+rows,configurations,"P4 + R4, by row F1",row recall at 0.75,hand-drawn,0.6829,0.5991,0.764
+rows,configurations,"P4 + R4, by row F1",row recall at 0.75,averaged,0.7147,0.6414,0.7785
+rows,configurations,"P4 + R4, by row F1",row number,printed,0.6304,0.5413,0.721
+rows,configurations,"P4 + R4, by row F1",row number,hand-drawn,0.4402,0.3408,0.5381
+rows,configurations,"P4 + R4, by row F1",row number,averaged,0.5353,0.4671,0.6039
+rows,configurations,"P4 + R4, by row F1",column number,printed,0.916,0.8865,0.9519
+rows,configurations,"P4 + R4, by row F1",column number,hand-drawn,0.817,0.7426,0.8806
+rows,configurations,"P4 + R4, by row F1",column number,averaged,0.8665,0.8236,0.9067
+rows,configurations,"P4 + R4, other start",recovered at 0.50,printed,0.8377,0.7434,0.906
+rows,configurations,"P4 + R4, other start",recovered at 0.50,hand-drawn,0.7846,0.7059,0.8542
+rows,configurations,"P4 + R4, other start",recovered at 0.50,averaged,0.8112,0.7421,0.8682
+rows,configurations,"P4 + R4, other start",recovered at 0.75,printed,0.5126,0.4467,0.5683
+rows,configurations,"P4 + R4, other start",recovered at 0.75,hand-drawn,0.5046,0.4375,0.5684
+rows,configurations,"P4 + R4, other start",recovered at 0.75,averaged,0.5086,0.4573,0.5557
+rows,configurations,"P4 + R4, other start",recovered at 0.90,printed,0.0726,0.0619,0.0827
+rows,configurations,"P4 + R4, other start",recovered at 0.90,hand-drawn,0.0855,0.0718,0.0988
+rows,configurations,"P4 + R4, other start",recovered at 0.90,averaged,0.079,0.07,0.0878
+rows,configurations,"P4 + R4, other start",correct,printed,0.3708,0.3117,0.4351
+rows,configurations,"P4 + R4, other start",correct,hand-drawn,0.2616,0.195,0.3275
+rows,configurations,"P4 + R4, other start",correct,averaged,0.3162,0.2683,0.3659
+rows,configurations,"P4 + R4, other start",correct at 0.50,printed,0.5858,0.4954,0.675
+rows,configurations,"P4 + R4, other start",correct at 0.50,hand-drawn,0.3851,0.2861,0.4808
+rows,configurations,"P4 + R4, other start",correct at 0.50,averaged,0.4854,0.4132,0.5585
+rows,configurations,"P4 + R4, other start",correct at 0.90,printed,0.0525,0.0435,0.0636
+rows,configurations,"P4 + R4, other start",correct at 0.90,hand-drawn,0.0445,0.0321,0.0571
+rows,configurations,"P4 + R4, other start",correct at 0.90,averaged,0.0485,0.0407,0.0568
+rows,configurations,"P4 + R4, other start",linked,printed,0.4713,0.4115,0.5288
+rows,configurations,"P4 + R4, other start",linked,hand-drawn,0.408,0.3326,0.4774
+rows,configurations,"P4 + R4, other start",linked,averaged,0.4397,0.3863,0.4898
+rows,configurations,"P4 + R4, other start",right column number,printed,0.9254,0.8955,0.9619
+rows,configurations,"P4 + R4, other start",right column number,hand-drawn,0.8109,0.7252,0.8819
+rows,configurations,"P4 + R4, other start",right column number,averaged,0.8682,0.8201,0.9121
+rows,configurations,"P4 + R4, other start",right row number,printed,0.683,0.5866,0.7677
+rows,configurations,"P4 + R4, other start",right row number,hand-drawn,0.5097,0.4088,0.6064
+rows,configurations,"P4 + R4, other start",right row number,averaged,0.5964,0.5241,0.6644
+rows,configurations,"P4 + R4, other start",person kept together,printed,0.9999,0.9998,1.0
+rows,configurations,"P4 + R4, other start",person kept together,hand-drawn,0.9869,0.9684,0.999
+rows,configurations,"P4 + R4, other start",person kept together,averaged,0.9934,0.9842,0.9995
+rows,configurations,"P4 + R4, other start",wrong variable,printed,0.0669,0.0349,0.0933
+rows,configurations,"P4 + R4, other start",wrong variable,hand-drawn,0.1408,0.0825,0.2105
+rows,configurations,"P4 + R4, other start",wrong variable,averaged,0.1039,0.0672,0.1442
+rows,configurations,"P4 + R4, other start",wrong person,printed,0.0001,0.0,0.0001
+rows,configurations,"P4 + R4, other start",wrong person,hand-drawn,0.0103,0.0006,0.0266
+rows,configurations,"P4 + R4, other start",wrong person,averaged,0.0052,0.0003,0.0133
+rows,configurations,"P4 + R4, other start",foreign,printed,0.0632,0.0529,0.0708
+rows,configurations,"P4 + R4, other start",foreign,hand-drawn,0.0597,0.0495,0.0718
+rows,configurations,"P4 + R4, other start",foreign,averaged,0.0615,0.0539,0.0686
+rows,configurations,"P4 + R4, other start",missing,printed,0.0302,0.0174,0.0456
+rows,configurations,"P4 + R4, other start",missing,hand-drawn,0.0892,0.0476,0.1385
+rows,configurations,"P4 + R4, other start",missing,averaged,0.0597,0.0359,0.0881
+rows,configurations,"P4 + R4, other start",merged,printed,0.0301,0.0131,0.05
+rows,configurations,"P4 + R4, other start",merged,hand-drawn,0.0833,0.0465,0.1246
+rows,configurations,"P4 + R4, other start",merged,averaged,0.0567,0.0347,0.0817
+rows,configurations,"P4 + R4, other start",split,printed,0.1285,0.0562,0.2289
+rows,configurations,"P4 + R4, other start",split,hand-drawn,0.1106,0.0697,0.1566
+rows,configurations,"P4 + R4, other start",split,averaged,0.1196,0.0711,0.1826
+rows,configurations,"P4 + R4, other start",mean IoU,printed,0.6966,0.6566,0.7281
+rows,configurations,"P4 + R4, other start",mean IoU,hand-drawn,0.6588,0.6069,0.7047
+rows,configurations,"P4 + R4, other start",mean IoU,averaged,0.6777,0.6412,0.7094
+rows,configurations,"P4 + R4, other start",precision at 0.75,printed,0.4967,0.4261,0.5553
+rows,configurations,"P4 + R4, other start",precision at 0.75,hand-drawn,0.485,0.4269,0.5431
+rows,configurations,"P4 + R4, other start",precision at 0.75,averaged,0.4908,0.4403,0.5363
+rows,configurations,"P4 + R4, other start",GriTS,printed,0.6637,0.6053,0.7083
+rows,configurations,"P4 + R4, other start",GriTS,hand-drawn,0.6239,0.5744,0.6688
+rows,configurations,"P4 + R4, other start",GriTS,averaged,0.6438,0.6014,0.6798
+rows,configurations,"P4 + R4, other start",rows F1 at 0.50,printed,0.8545,0.7641,0.9216
+rows,configurations,"P4 + R4, other start",rows F1 at 0.50,hand-drawn,0.8176,0.7593,0.8717
+rows,configurations,"P4 + R4, other start",rows F1 at 0.50,averaged,0.8361,0.777,0.8848
+rows,configurations,"P4 + R4, other start",rows F1 at 0.75,printed,0.7408,0.6352,0.8251
+rows,configurations,"P4 + R4, other start",rows F1 at 0.75,hand-drawn,0.6822,0.6029,0.758
+rows,configurations,"P4 + R4, other start",rows F1 at 0.75,averaged,0.7115,0.6379,0.7749
+rows,configurations,"P4 + R4, other start",rows F1 at 0.90,printed,0.3152,0.27,0.3531
+rows,configurations,"P4 + R4, other start",rows F1 at 0.90,hand-drawn,0.3279,0.284,0.3733
+rows,configurations,"P4 + R4, other start",rows F1 at 0.90,averaged,0.3215,0.2876,0.3521
+rows,configurations,"P4 + R4, other start",columns F1 at 0.50,printed,0.9834,0.9726,0.9921
+rows,configurations,"P4 + R4, other start",columns F1 at 0.50,hand-drawn,0.9341,0.8949,0.9633
+rows,configurations,"P4 + R4, other start",columns F1 at 0.50,averaged,0.9587,0.9369,0.975
+rows,configurations,"P4 + R4, other start",columns F1 at 0.75,printed,0.9409,0.9241,0.9601
+rows,configurations,"P4 + R4, other start",columns F1 at 0.75,hand-drawn,0.9029,0.8572,0.9374
+rows,configurations,"P4 + R4, other start",columns F1 at 0.75,averaged,0.9219,0.8958,0.9433
+rows,configurations,"P4 + R4, other start",columns F1 at 0.90,printed,0.6386,0.5954,0.6837
+rows,configurations,"P4 + R4, other start",columns F1 at 0.90,hand-drawn,0.6644,0.6155,0.7078
+rows,configurations,"P4 + R4, other start",columns F1 at 0.90,averaged,0.6515,0.6186,0.6844
+rows,configurations,"P4 + R4, other start",row precision at 0.75,printed,0.7308,0.622,0.8193
+rows,configurations,"P4 + R4, other start",row precision at 0.75,hand-drawn,0.682,0.6095,0.7538
+rows,configurations,"P4 + R4, other start",row precision at 0.75,averaged,0.7064,0.6344,0.7693
+rows,configurations,"P4 + R4, other start",row recall at 0.75,printed,0.7583,0.6565,0.8376
+rows,configurations,"P4 + R4, other start",row recall at 0.75,hand-drawn,0.6973,0.611,0.7794
+rows,configurations,"P4 + R4, other start",row recall at 0.75,averaged,0.7278,0.654,0.7921
+rows,configurations,"P4 + R4, other start",row number,printed,0.654,0.5491,0.7438
+rows,configurations,"P4 + R4, other start",row number,hand-drawn,0.4787,0.3832,0.5724
+rows,configurations,"P4 + R4, other start",row number,averaged,0.5664,0.4907,0.6375
+rows,configurations,"P4 + R4, other start",column number,printed,0.916,0.8865,0.9519
+rows,configurations,"P4 + R4, other start",column number,hand-drawn,0.817,0.7426,0.8806
+rows,configurations,"P4 + R4, other start",column number,averaged,0.8665,0.8236,0.9067
+rows,cell-weighted,A: oracle rows + oracle columns,recovered at 0.75,printed,0.9989,0.9974,0.9997
+rows,cell-weighted,A: oracle rows + oracle columns,recovered at 0.75,hand-drawn,0.9976,0.9954,0.9994
+rows,cell-weighted,A: oracle rows + oracle columns,recovered at 0.75,averaged,0.9982,0.9971,0.9992
+rows,cell-weighted,A: oracle rows + oracle columns,correct,printed,0.9989,0.9974,0.9997
+rows,cell-weighted,A: oracle rows + oracle columns,correct,hand-drawn,0.9976,0.9954,0.9994
+rows,cell-weighted,A: oracle rows + oracle columns,correct,averaged,0.9982,0.9971,0.9992
+rows,cell-weighted,A: oracle rows + oracle columns,linked,printed,0.9989,0.9974,0.9997
+rows,cell-weighted,A: oracle rows + oracle columns,linked,hand-drawn,0.9976,0.9954,0.9994
+rows,cell-weighted,A: oracle rows + oracle columns,linked,averaged,0.9982,0.9971,0.9992
+rows,cell-weighted,oracle rows + E: P4,recovered at 0.75,printed,0.9184,0.9052,0.9359
+rows,cell-weighted,oracle rows + E: P4,recovered at 0.75,hand-drawn,0.8949,0.8451,0.9298
+rows,cell-weighted,oracle rows + E: P4,recovered at 0.75,averaged,0.9067,0.8803,0.9277
+rows,cell-weighted,oracle rows + E: P4,correct,printed,0.8437,0.8079,0.8913
+rows,cell-weighted,oracle rows + E: P4,correct,hand-drawn,0.7525,0.6612,0.8316
+rows,cell-weighted,oracle rows + E: P4,correct,averaged,0.7981,0.7437,0.8518
+rows,cell-weighted,oracle rows + E: P4,linked,printed,0.8437,0.8079,0.8913
+rows,cell-weighted,oracle rows + E: P4,linked,hand-drawn,0.7472,0.6538,0.8281
+rows,cell-weighted,oracle rows + E: P4,linked,averaged,0.7955,0.7406,0.8497
+rows,cell-weighted,P4 + R3,recovered at 0.75,printed,0.5221,0.4806,0.5696
+rows,cell-weighted,P4 + R3,recovered at 0.75,hand-drawn,0.4704,0.4175,0.5214
+rows,cell-weighted,P4 + R3,recovered at 0.75,averaged,0.4963,0.4611,0.5327
+rows,cell-weighted,P4 + R3,correct,printed,0.37,0.312,0.4434
+rows,cell-weighted,P4 + R3,correct,hand-drawn,0.2169,0.1528,0.2807
+rows,cell-weighted,P4 + R3,correct,averaged,0.2934,0.2487,0.3464
+rows,cell-weighted,P4 + R3,linked,printed,0.4746,0.4301,0.5328
+rows,cell-weighted,P4 + R3,linked,hand-drawn,0.3818,0.3145,0.445
+rows,cell-weighted,P4 + R3,linked,averaged,0.4282,0.3848,0.4753
+rows,cell-weighted,P4 + R4,recovered at 0.75,printed,0.5543,0.5067,0.5965
+rows,cell-weighted,P4 + R4,recovered at 0.75,hand-drawn,0.5454,0.4843,0.5991
+rows,cell-weighted,P4 + R4,recovered at 0.75,averaged,0.5498,0.5079,0.5872
+rows,cell-weighted,P4 + R4,correct,printed,0.3975,0.3373,0.467
+rows,cell-weighted,P4 + R4,correct,hand-drawn,0.2604,0.1822,0.3357
+rows,cell-weighted,P4 + R4,correct,averaged,0.3289,0.2774,0.3824
+rows,cell-weighted,P4 + R4,linked,printed,0.5034,0.4579,0.5531
+rows,cell-weighted,P4 + R4,linked,hand-drawn,0.4471,0.3697,0.5144
+rows,cell-weighted,P4 + R4,linked,averaged,0.4752,0.4265,0.522
+rows,cell-weighted,oracle columns + R3,recovered at 0.75,printed,0.7417,0.6833,0.7866
+rows,cell-weighted,oracle columns + R3,recovered at 0.75,hand-drawn,0.6489,0.5951,0.7014
+rows,cell-weighted,oracle columns + R3,recovered at 0.75,averaged,0.6953,0.6525,0.7313
+rows,cell-weighted,oracle columns + R3,correct,printed,0.58,0.5134,0.6498
+rows,cell-weighted,oracle columns + R3,correct,hand-drawn,0.3849,0.2908,0.4789
+rows,cell-weighted,oracle columns + R3,correct,averaged,0.4825,0.4234,0.542
+rows,cell-weighted,oracle columns + R3,linked,printed,0.7417,0.6833,0.7866
+rows,cell-weighted,oracle columns + R3,linked,hand-drawn,0.6483,0.5948,0.7011
+rows,cell-weighted,oracle columns + R3,linked,averaged,0.695,0.6523,0.731
+rows,cell-weighted,oracle columns + R4,recovered at 0.75,printed,0.7646,0.6916,0.8154
+rows,cell-weighted,oracle columns + R4,recovered at 0.75,hand-drawn,0.7075,0.6449,0.7664
+rows,cell-weighted,oracle columns + R4,recovered at 0.75,averaged,0.736,0.6849,0.778
+rows,cell-weighted,oracle columns + R4,correct,printed,0.6118,0.5406,0.6842
+rows,cell-weighted,oracle columns + R4,correct,hand-drawn,0.4632,0.3574,0.5741
+rows,cell-weighted,oracle columns + R4,correct,averaged,0.5375,0.4753,0.6009
+rows,cell-weighted,oracle columns + R4,linked,printed,0.7646,0.6916,0.8154
+rows,cell-weighted,oracle columns + R4,linked,hand-drawn,0.7073,0.6447,0.7662
+rows,cell-weighted,oracle columns + R4,linked,averaged,0.7359,0.6849,0.7779
+rows,cell-weighted,"P4 + R4, by row F1",recovered at 0.75,printed,0.5509,0.5022,0.5939
+rows,cell-weighted,"P4 + R4, by row F1",recovered at 0.75,hand-drawn,0.5443,0.4834,0.598
+rows,cell-weighted,"P4 + R4, by row F1",recovered at 0.75,averaged,0.5476,0.5048,0.5854
+rows,cell-weighted,"P4 + R4, by row F1",correct,printed,0.393,0.3338,0.4611
+rows,cell-weighted,"P4 + R4, by row F1",correct,hand-drawn,0.2584,0.1803,0.3336
+rows,cell-weighted,"P4 + R4, by row F1",correct,averaged,0.3257,0.2747,0.3783
+rows,cell-weighted,"P4 + R4, by row F1",linked,printed,0.5001,0.4534,0.5502
+rows,cell-weighted,"P4 + R4, by row F1",linked,hand-drawn,0.4461,0.369,0.5136
+rows,cell-weighted,"P4 + R4, by row F1",linked,averaged,0.4731,0.424,0.5202
+rows,cell-weighted,"P4 + R4, other start",recovered at 0.75,printed,0.5537,0.506,0.5955
+rows,cell-weighted,"P4 + R4, other start",recovered at 0.75,hand-drawn,0.5457,0.4854,0.5989
+rows,cell-weighted,"P4 + R4, other start",recovered at 0.75,averaged,0.5497,0.5074,0.5873
+rows,cell-weighted,"P4 + R4, other start",correct,printed,0.4037,0.3472,0.4654
+rows,cell-weighted,"P4 + R4, other start",correct,hand-drawn,0.2839,0.21,0.358
+rows,cell-weighted,"P4 + R4, other start",correct,averaged,0.3438,0.2927,0.397
+rows,cell-weighted,"P4 + R4, other start",linked,printed,0.5031,0.4572,0.5523
+rows,cell-weighted,"P4 + R4, other start",linked,hand-drawn,0.4472,0.37,0.5137
+rows,cell-weighted,"P4 + R4, other start",linked,averaged,0.4751,0.4256,0.5221
+rows,differences,P4 + R4 - P4 + R3,recovered at 0.50,printed,0.0017,-0.0427,0.0342
+rows,differences,P4 + R4 - P4 + R3,recovered at 0.50,hand-drawn,0.0241,-0.0265,0.071
+rows,differences,P4 + R4 - P4 + R3,recovered at 0.50,averaged,0.0129,-0.019,0.0415
+rows,differences,P4 + R4 - P4 + R3,recovered at 0.75,printed,0.0131,-0.029,0.045
+rows,differences,P4 + R4 - P4 + R3,recovered at 0.75,hand-drawn,0.0606,0.0241,0.0963
+rows,differences,P4 + R4 - P4 + R3,recovered at 0.75,averaged,0.0368,0.0075,0.0628
+rows,differences,P4 + R4 - P4 + R3,recovered at 0.90,printed,0.0041,-0.0042,0.0107
+rows,differences,P4 + R4 - P4 + R3,recovered at 0.90,hand-drawn,0.0243,0.0119,0.0363
+rows,differences,P4 + R4 - P4 + R3,recovered at 0.90,averaged,0.0142,0.0063,0.0214
+rows,differences,P4 + R4 - P4 + R3,correct,printed,0.01,-0.0368,0.0472
+rows,differences,P4 + R4 - P4 + R3,correct,hand-drawn,0.0583,-0.0031,0.1191
+rows,differences,P4 + R4 - P4 + R3,correct,averaged,0.0342,-0.0007,0.0678
+rows,differences,P4 + R4 - P4 + R3,correct at 0.50,printed,0.0104,-0.0546,0.0607
+rows,differences,P4 + R4 - P4 + R3,correct at 0.50,hand-drawn,0.0511,-0.0439,0.1482
+rows,differences,P4 + R4 - P4 + R3,correct at 0.50,averaged,0.0307,-0.0236,0.0849
+rows,differences,P4 + R4 - P4 + R3,correct at 0.90,printed,0.0014,-0.0069,0.0084
+rows,differences,P4 + R4 - P4 + R3,correct at 0.90,hand-drawn,0.0156,0.0035,0.0274
+rows,differences,P4 + R4 - P4 + R3,correct at 0.90,averaged,0.0085,0.0017,0.015
+rows,differences,P4 + R4 - P4 + R3,linked,printed,0.0098,-0.0306,0.0402
+rows,differences,P4 + R4 - P4 + R3,linked,hand-drawn,0.0545,0.0213,0.0883
+rows,differences,P4 + R4 - P4 + R3,linked,averaged,0.0322,0.005,0.0567
+rows,differences,P4 + R4 - P4 + R3,right column number,printed,0.0004,-0.0007,0.0017
+rows,differences,P4 + R4 - P4 + R3,right column number,hand-drawn,-0.0013,-0.0162,0.0091
+rows,differences,P4 + R4 - P4 + R3,right column number,averaged,-0.0004,-0.0079,0.0047
+rows,differences,P4 + R4 - P4 + R3,right row number,printed,-0.0044,-0.0671,0.0436
+rows,differences,P4 + R4 - P4 + R3,right row number,hand-drawn,0.0547,-0.0545,0.1657
+rows,differences,P4 + R4 - P4 + R3,right row number,averaged,0.0252,-0.0345,0.0828
+rows,differences,P4 + R4 - P4 + R3,person kept together,printed,0.0002,0.0,0.0004
+rows,differences,P4 + R4 - P4 + R3,person kept together,hand-drawn,-0.0018,-0.0049,0.0005
+rows,differences,P4 + R4 - P4 + R3,person kept together,averaged,-0.0008,-0.0024,0.0004
+rows,differences,P4 + R4 - P4 + R3,wrong variable,printed,0.0028,0.0003,0.0057
+rows,differences,P4 + R4 - P4 + R3,wrong variable,hand-drawn,-0.0006,-0.0136,0.0085
+rows,differences,P4 + R4 - P4 + R3,wrong variable,averaged,0.0011,-0.0059,0.0062
+rows,differences,P4 + R4 - P4 + R3,wrong person,printed,-0.0001,-0.0002,-0.0
+rows,differences,P4 + R4 - P4 + R3,wrong person,hand-drawn,0.0009,-0.0005,0.0028
+rows,differences,P4 + R4 - P4 + R3,wrong person,averaged,0.0004,-0.0003,0.0014
+rows,differences,P4 + R4 - P4 + R3,foreign,printed,-0.0054,-0.0111,0.0016
+rows,differences,P4 + R4 - P4 + R3,foreign,hand-drawn,-0.01,-0.0202,0.0015
+rows,differences,P4 + R4 - P4 + R3,foreign,averaged,-0.0077,-0.0135,-0.0009
+rows,differences,P4 + R4 - P4 + R3,missing,printed,-0.0136,-0.0348,0.0114
+rows,differences,P4 + R4 - P4 + R3,missing,hand-drawn,-0.0027,-0.0485,0.0479
+rows,differences,P4 + R4 - P4 + R3,missing,averaged,-0.0081,-0.0342,0.0193
+rows,differences,P4 + R4 - P4 + R3,merged,printed,0.0041,-0.0192,0.0303
+rows,differences,P4 + R4 - P4 + R3,merged,hand-drawn,0.0518,-0.0048,0.1117
+rows,differences,P4 + R4 - P4 + R3,merged,averaged,0.028,-0.0029,0.06
+rows,differences,P4 + R4 - P4 + R3,split,printed,0.0268,0.0089,0.0503
+rows,differences,P4 + R4 - P4 + R3,split,hand-drawn,-0.0039,-0.0161,0.0058
+rows,differences,P4 + R4 - P4 + R3,split,averaged,0.0114,0.0003,0.025
+rows,differences,P4 + R4 - P4 + R3,mean IoU,printed,0.0087,-0.0205,0.0304
+rows,differences,P4 + R4 - P4 + R3,mean IoU,hand-drawn,0.021,-0.018,0.0571
+rows,differences,P4 + R4 - P4 + R3,mean IoU,averaged,0.0149,-0.0088,0.0367
+rows,differences,P4 + R4 - P4 + R3,precision at 0.75,printed,-0.0026,-0.0434,0.0282
+rows,differences,P4 + R4 - P4 + R3,precision at 0.75,hand-drawn,0.0528,0.0232,0.0826
+rows,differences,P4 + R4 - P4 + R3,precision at 0.75,averaged,0.0251,-0.0004,0.0473
+rows,differences,P4 + R4 - P4 + R3,GriTS,printed,-0.0057,-0.0337,0.0142
+rows,differences,P4 + R4 - P4 + R3,GriTS,hand-drawn,0.0153,-0.017,0.045
+rows,differences,P4 + R4 - P4 + R3,GriTS,averaged,0.0048,-0.0161,0.0235
+rows,differences,P4 + R4 - P4 + R3,rows F1 at 0.50,printed,-0.0146,-0.0526,0.0136
+rows,differences,P4 + R4 - P4 + R3,rows F1 at 0.50,hand-drawn,0.0072,-0.0372,0.0484
+rows,differences,P4 + R4 - P4 + R3,rows F1 at 0.50,averaged,-0.0037,-0.0309,0.0213
+rows,differences,P4 + R4 - P4 + R3,rows F1 at 0.75,printed,-0.0122,-0.0599,0.0236
+rows,differences,P4 + R4 - P4 + R3,rows F1 at 0.75,hand-drawn,0.0303,-0.0135,0.075
+rows,differences,P4 + R4 - P4 + R3,rows F1 at 0.75,averaged,0.009,-0.0216,0.0376
+rows,differences,P4 + R4 - P4 + R3,rows F1 at 0.90,printed,0.0106,-0.0165,0.0319
+rows,differences,P4 + R4 - P4 + R3,rows F1 at 0.90,hand-drawn,0.078,0.0455,0.1098
+rows,differences,P4 + R4 - P4 + R3,rows F1 at 0.90,averaged,0.0443,0.0235,0.0633
+rows,differences,P4 + R4 - P4 + R3,columns F1 at 0.50,printed,0.0,0.0,0.0
+rows,differences,P4 + R4 - P4 + R3,columns F1 at 0.50,hand-drawn,0.0,0.0,0.0
+rows,differences,P4 + R4 - P4 + R3,columns F1 at 0.50,averaged,0.0,0.0,0.0
+rows,differences,P4 + R4 - P4 + R3,columns F1 at 0.75,printed,0.0,0.0,0.0
+rows,differences,P4 + R4 - P4 + R3,columns F1 at 0.75,hand-drawn,0.0,0.0,0.0
+rows,differences,P4 + R4 - P4 + R3,columns F1 at 0.75,averaged,0.0,0.0,0.0
+rows,differences,P4 + R4 - P4 + R3,columns F1 at 0.90,printed,0.0,0.0,0.0
+rows,differences,P4 + R4 - P4 + R3,columns F1 at 0.90,hand-drawn,0.0,0.0,0.0
+rows,differences,P4 + R4 - P4 + R3,columns F1 at 0.90,averaged,0.0,0.0,0.0
+rows,differences,P4 + R4 - P4 + R3,row precision at 0.75,printed,-0.023,-0.0683,0.01
+rows,differences,P4 + R4 - P4 + R3,row precision at 0.75,hand-drawn,0.0267,-0.0134,0.0699
+rows,differences,P4 + R4 - P4 + R3,row precision at 0.75,averaged,0.0018,-0.0264,0.0284
+rows,differences,P4 + R4 - P4 + R3,row recall at 0.75,printed,0.0005,-0.0486,0.0396
+rows,differences,P4 + R4 - P4 + R3,row recall at 0.75,hand-drawn,0.0332,-0.0141,0.0812
+rows,differences,P4 + R4 - P4 + R3,row recall at 0.75,averaged,0.0168,-0.016,0.0482
+rows,differences,P4 + R4 - P4 + R3,row number,printed,0.0142,-0.0581,0.0667
+rows,differences,P4 + R4 - P4 + R3,row number,hand-drawn,0.0663,-0.0366,0.1706
+rows,differences,P4 + R4 - P4 + R3,row number,averaged,0.0402,-0.019,0.097
+rows,differences,P4 + R4 - P4 + R3,column number,printed,0.0,0.0,0.0
+rows,differences,P4 + R4 - P4 + R3,column number,hand-drawn,0.0,0.0,0.0
+rows,differences,P4 + R4 - P4 + R3,column number,averaged,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,recovered at 0.50,printed,0.1624,0.0928,0.2556
+rows,differences,oracle rows + E: P4 - P4 + R4,recovered at 0.50,hand-drawn,0.184,0.1203,0.2537
+rows,differences,oracle rows + E: P4 - P4 + R4,recovered at 0.50,averaged,0.1732,0.1211,0.2365
+rows,differences,oracle rows + E: P4 - P4 + R4,recovered at 0.75,printed,0.4112,0.3629,0.4667
+rows,differences,oracle rows + E: P4 - P4 + R4,recovered at 0.75,hand-drawn,0.3944,0.3379,0.4498
+rows,differences,oracle rows + E: P4 - P4 + R4,recovered at 0.75,averaged,0.4028,0.3631,0.4444
+rows,differences,oracle rows + E: P4 - P4 + R4,recovered at 0.90,printed,0.51,0.4689,0.5558
+rows,differences,oracle rows + E: P4 - P4 + R4,recovered at 0.90,hand-drawn,0.5298,0.492,0.5614
+rows,differences,oracle rows + E: P4 - P4 + R4,recovered at 0.90,averaged,0.5199,0.4923,0.549
+rows,differences,oracle rows + E: P4 - P4 + R4,correct,printed,0.4977,0.4435,0.5498
+rows,differences,oracle rows + E: P4 - P4 + R4,correct,hand-drawn,0.5012,0.4306,0.5685
+rows,differences,oracle rows + E: P4 - P4 + R4,correct,averaged,0.4995,0.4583,0.5385
+rows,differences,oracle rows + E: P4 - P4 + R4,correct at 0.50,printed,0.3451,0.2577,0.4317
+rows,differences,oracle rows + E: P4 - P4 + R4,correct at 0.50,hand-drawn,0.4271,0.3435,0.5085
+rows,differences,oracle rows + E: P4 - P4 + R4,correct at 0.50,averaged,0.3861,0.3272,0.4422
+rows,differences,oracle rows + E: P4 - P4 + R4,correct at 0.90,printed,0.4916,0.4482,0.5447
+rows,differences,oracle rows + E: P4 - P4 + R4,correct at 0.90,hand-drawn,0.4767,0.42,0.5257
+rows,differences,oracle rows + E: P4 - P4 + R4,correct at 0.90,averaged,0.4842,0.4449,0.5248
+rows,differences,oracle rows + E: P4 - P4 + R4,linked,printed,0.3893,0.3383,0.4509
+rows,differences,oracle rows + E: P4 - P4 + R4,linked,hand-drawn,0.3393,0.2788,0.3981
+rows,differences,oracle rows + E: P4 - P4 + R4,linked,averaged,0.3643,0.3217,0.4087
+rows,differences,oracle rows + E: P4 - P4 + R4,right column number,printed,-0.0005,-0.0024,0.0006
+rows,differences,oracle rows + E: P4 - P4 + R4,right column number,hand-drawn,0.0038,-0.0138,0.0254
+rows,differences,oracle rows + E: P4 - P4 + R4,right column number,averaged,0.0017,-0.0072,0.0125
+rows,differences,oracle rows + E: P4 - P4 + R4,right row number,printed,0.311,0.2235,0.393
+rows,differences,oracle rows + E: P4 - P4 + R4,right row number,hand-drawn,0.4763,0.3834,0.5693
+rows,differences,oracle rows + E: P4 - P4 + R4,right row number,averaged,0.3936,0.3281,0.4555
+rows,differences,oracle rows + E: P4 - P4 + R4,person kept together,printed,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,person kept together,hand-drawn,0.0009,-0.0017,0.0038
+rows,differences,oracle rows + E: P4 - P4 + R4,person kept together,averaged,0.0004,-0.0009,0.0019
+rows,differences,oracle rows + E: P4 - P4 + R4,wrong variable,printed,0.0046,0.0014,0.0075
+rows,differences,oracle rows + E: P4 - P4 + R4,wrong variable,hand-drawn,0.0265,0.0096,0.0478
+rows,differences,oracle rows + E: P4 - P4 + R4,wrong variable,averaged,0.0156,0.0068,0.0263
+rows,differences,oracle rows + E: P4 - P4 + R4,wrong person,printed,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,wrong person,hand-drawn,-0.0009,-0.0017,-0.0003
+rows,differences,oracle rows + E: P4 - P4 + R4,wrong person,averaged,-0.0005,-0.0008,-0.0001
+rows,differences,oracle rows + E: P4 - P4 + R4,foreign,printed,-0.0471,-0.0557,-0.0349
+rows,differences,oracle rows + E: P4 - P4 + R4,foreign,hand-drawn,-0.0484,-0.0624,-0.0365
+rows,differences,oracle rows + E: P4 - P4 + R4,foreign,averaged,-0.0477,-0.0564,-0.0385
+rows,differences,oracle rows + E: P4 - P4 + R4,missing,printed,-0.0389,-0.0625,-0.0193
+rows,differences,oracle rows + E: P4 - P4 + R4,missing,hand-drawn,-0.0908,-0.1417,-0.0454
+rows,differences,oracle rows + E: P4 - P4 + R4,missing,averaged,-0.0649,-0.0919,-0.0397
+rows,differences,oracle rows + E: P4 - P4 + R4,merged,printed,-0.037,-0.062,-0.017
+rows,differences,oracle rows + E: P4 - P4 + R4,merged,hand-drawn,-0.1007,-0.1636,-0.046
+rows,differences,oracle rows + E: P4 - P4 + R4,merged,averaged,-0.0689,-0.1009,-0.0403
+rows,differences,oracle rows + E: P4 - P4 + R4,split,printed,-0.1151,-0.2153,-0.0446
+rows,differences,oracle rows + E: P4 - P4 + R4,split,hand-drawn,-0.0698,-0.1051,-0.0396
+rows,differences,oracle rows + E: P4 - P4 + R4,split,averaged,-0.0924,-0.1523,-0.0481
+rows,differences,oracle rows + E: P4 - P4 + R4,mean IoU,printed,0.2009,0.1685,0.24
+rows,differences,oracle rows + E: P4 - P4 + R4,mean IoU,hand-drawn,0.2281,0.1845,0.2751
+rows,differences,oracle rows + E: P4 - P4 + R4,mean IoU,averaged,0.2145,0.1863,0.2447
+rows,differences,oracle rows + E: P4 - P4 + R4,precision at 0.75,printed,0.4136,0.3629,0.4744
+rows,differences,oracle rows + E: P4 - P4 + R4,precision at 0.75,hand-drawn,0.3946,0.3361,0.4526
+rows,differences,oracle rows + E: P4 - P4 + R4,precision at 0.75,averaged,0.4041,0.3609,0.4493
+rows,differences,oracle rows + E: P4 - P4 + R4,GriTS,printed,0.2208,0.1778,0.2749
+rows,differences,oracle rows + E: P4 - P4 + R4,GriTS,hand-drawn,0.237,0.1937,0.283
+rows,differences,oracle rows + E: P4 - P4 + R4,GriTS,averaged,0.2289,0.1954,0.2661
+rows,differences,oracle rows + E: P4 - P4 + R4,rows F1 at 0.50,printed,0.144,0.0768,0.234
+rows,differences,oracle rows + E: P4 - P4 + R4,rows F1 at 0.50,hand-drawn,0.1697,0.1031,0.2409
+rows,differences,oracle rows + E: P4 - P4 + R4,rows F1 at 0.50,averaged,0.1569,0.1046,0.2179
+rows,differences,oracle rows + E: P4 - P4 + R4,rows F1 at 0.75,printed,0.2537,0.1714,0.3585
+rows,differences,oracle rows + E: P4 - P4 + R4,rows F1 at 0.75,hand-drawn,0.2973,0.2179,0.3778
+rows,differences,oracle rows + E: P4 - P4 + R4,rows F1 at 0.75,averaged,0.2755,0.2126,0.3473
+rows,differences,oracle rows + E: P4 - P4 + R4,rows F1 at 0.90,printed,0.6763,0.6376,0.7232
+rows,differences,oracle rows + E: P4 - P4 + R4,rows F1 at 0.90,hand-drawn,0.6407,0.5892,0.6892
+rows,differences,oracle rows + E: P4 - P4 + R4,rows F1 at 0.90,averaged,0.6585,0.6262,0.6933
+rows,differences,oracle rows + E: P4 - P4 + R4,columns F1 at 0.50,printed,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,columns F1 at 0.50,hand-drawn,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,columns F1 at 0.50,averaged,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,columns F1 at 0.75,printed,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,columns F1 at 0.75,hand-drawn,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,columns F1 at 0.75,averaged,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,columns F1 at 0.90,printed,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,columns F1 at 0.90,hand-drawn,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,columns F1 at 0.90,averaged,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,row precision at 0.75,printed,0.2525,0.1657,0.3611
+rows,differences,oracle rows + E: P4 - P4 + R4,row precision at 0.75,hand-drawn,0.2861,0.207,0.3638
+rows,differences,oracle rows + E: P4 - P4 + R4,row precision at 0.75,averaged,0.2693,0.2065,0.3415
+rows,differences,oracle rows + E: P4 - P4 + R4,row recall at 0.75,printed,0.2459,0.1675,0.3463
+rows,differences,oracle rows + E: P4 - P4 + R4,row recall at 0.75,hand-drawn,0.3011,0.2216,0.3823
+rows,differences,oracle rows + E: P4 - P4 + R4,row recall at 0.75,averaged,0.2735,0.2124,0.3436
+rows,differences,oracle rows + E: P4 - P4 + R4,row number,printed,0.3554,0.2639,0.4447
+rows,differences,oracle rows + E: P4 - P4 + R4,row number,hand-drawn,0.5391,0.4434,0.6377
+rows,differences,oracle rows + E: P4 - P4 + R4,row number,averaged,0.4473,0.3796,0.5161
+rows,differences,oracle rows + E: P4 - P4 + R4,column number,printed,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,column number,hand-drawn,0.0,0.0,0.0
+rows,differences,oracle rows + E: P4 - P4 + R4,column number,averaged,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,recovered at 0.50,printed,0.0037,-0.0326,0.0351
+rows,differences,oracle columns + R4 - oracle columns + R3,recovered at 0.50,hand-drawn,0.0011,-0.057,0.056
+rows,differences,oracle columns + R4 - oracle columns + R3,recovered at 0.50,averaged,0.0024,-0.0288,0.0326
+rows,differences,oracle columns + R4 - oracle columns + R3,recovered at 0.75,printed,0.0043,-0.042,0.0415
+rows,differences,oracle columns + R4 - oracle columns + R3,recovered at 0.75,hand-drawn,0.0363,-0.0097,0.0825
+rows,differences,oracle columns + R4 - oracle columns + R3,recovered at 0.75,averaged,0.0203,-0.0112,0.0502
+rows,differences,oracle columns + R4 - oracle columns + R3,recovered at 0.90,printed,0.0052,-0.0179,0.025
+rows,differences,oracle columns + R4 - oracle columns + R3,recovered at 0.90,hand-drawn,0.0516,0.0269,0.075
+rows,differences,oracle columns + R4 - oracle columns + R3,recovered at 0.90,averaged,0.0284,0.01,0.045
+rows,differences,oracle columns + R4 - oracle columns + R3,correct,printed,0.0248,-0.0321,0.0732
+rows,differences,oracle columns + R4 - oracle columns + R3,correct,hand-drawn,0.0655,-0.0097,0.1392
+rows,differences,oracle columns + R4 - oracle columns + R3,correct,averaged,0.0451,0.0001,0.0886
+rows,differences,oracle columns + R4 - oracle columns + R3,correct at 0.50,printed,0.03,-0.03,0.0808
+rows,differences,oracle columns + R4 - oracle columns + R3,correct at 0.50,hand-drawn,0.0727,-0.0203,0.1661
+rows,differences,oracle columns + R4 - oracle columns + R3,correct at 0.50,averaged,0.0513,-0.0018,0.1042
+rows,differences,oracle columns + R4 - oracle columns + R3,correct at 0.90,printed,0.0098,-0.0135,0.0304
+rows,differences,oracle columns + R4 - oracle columns + R3,correct at 0.90,hand-drawn,0.033,0.0023,0.0616
+rows,differences,oracle columns + R4 - oracle columns + R3,correct at 0.90,averaged,0.0214,0.0027,0.0382
+rows,differences,oracle columns + R4 - oracle columns + R3,linked,printed,0.0043,-0.042,0.0415
+rows,differences,oracle columns + R4 - oracle columns + R3,linked,hand-drawn,0.0366,-0.0095,0.0828
+rows,differences,oracle columns + R4 - oracle columns + R3,linked,averaged,0.0205,-0.0111,0.0505
+rows,differences,oracle columns + R4 - oracle columns + R3,right column number,printed,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,right column number,hand-drawn,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,right column number,averaged,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,right row number,printed,0.0239,-0.0295,0.071
+rows,differences,oracle columns + R4 - oracle columns + R3,right row number,hand-drawn,0.077,-0.0166,0.1707
+rows,differences,oracle columns + R4 - oracle columns + R3,right row number,averaged,0.0504,-0.0036,0.1036
+rows,differences,oracle columns + R4 - oracle columns + R3,person kept together,printed,0.0002,0.0,0.0005
+rows,differences,oracle columns + R4 - oracle columns + R3,person kept together,hand-drawn,0.0001,-0.0025,0.0023
+rows,differences,oracle columns + R4 - oracle columns + R3,person kept together,averaged,0.0002,-0.0011,0.0012
+rows,differences,oracle columns + R4 - oracle columns + R3,wrong variable,printed,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,wrong variable,hand-drawn,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,wrong variable,averaged,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,wrong person,printed,-0.0002,-0.0004,-0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,wrong person,hand-drawn,-0.0006,-0.002,0.0008
+rows,differences,oracle columns + R4 - oracle columns + R3,wrong person,averaged,-0.0004,-0.0011,0.0003
+rows,differences,oracle columns + R4 - oracle columns + R3,foreign,printed,-0.0035,-0.0099,0.0035
+rows,differences,oracle columns + R4 - oracle columns + R3,foreign,hand-drawn,-0.0097,-0.0183,-0.0001
+rows,differences,oracle columns + R4 - oracle columns + R3,foreign,averaged,-0.0066,-0.0125,-0.0005
+rows,differences,oracle columns + R4 - oracle columns + R3,missing,printed,-0.0129,-0.0353,0.0145
+rows,differences,oracle columns + R4 - oracle columns + R3,missing,hand-drawn,0.0109,-0.0426,0.0689
+rows,differences,oracle columns + R4 - oracle columns + R3,missing,averaged,-0.001,-0.0293,0.029
+rows,differences,oracle columns + R4 - oracle columns + R3,merged,printed,-0.008,-0.034,0.0152
+rows,differences,oracle columns + R4 - oracle columns + R3,merged,hand-drawn,0.056,0.004,0.1095
+rows,differences,oracle columns + R4 - oracle columns + R3,merged,averaged,0.024,-0.0053,0.0525
+rows,differences,oracle columns + R4 - oracle columns + R3,split,printed,0.0237,0.0103,0.0412
+rows,differences,oracle columns + R4 - oracle columns + R3,split,hand-drawn,-0.0079,-0.0211,0.004
+rows,differences,oracle columns + R4 - oracle columns + R3,split,averaged,0.0079,-0.0017,0.0186
+rows,differences,oracle columns + R4 - oracle columns + R3,mean IoU,printed,0.0073,-0.0232,0.0314
+rows,differences,oracle columns + R4 - oracle columns + R3,mean IoU,hand-drawn,0.0078,-0.038,0.051
+rows,differences,oracle columns + R4 - oracle columns + R3,mean IoU,averaged,0.0076,-0.0184,0.0321
+rows,differences,oracle columns + R4 - oracle columns + R3,precision at 0.75,printed,-0.0162,-0.0594,0.0188
+rows,differences,oracle columns + R4 - oracle columns + R3,precision at 0.75,hand-drawn,0.0375,0.0058,0.0681
+rows,differences,oracle columns + R4 - oracle columns + R3,precision at 0.75,averaged,0.0107,-0.0146,0.0334
+rows,differences,oracle columns + R4 - oracle columns + R3,GriTS,printed,-0.0064,-0.0347,0.0157
+rows,differences,oracle columns + R4 - oracle columns + R3,GriTS,hand-drawn,0.0068,-0.0251,0.0374
+rows,differences,oracle columns + R4 - oracle columns + R3,GriTS,averaged,0.0002,-0.0204,0.0189
+rows,differences,oracle columns + R4 - oracle columns + R3,rows F1 at 0.50,printed,-0.0107,-0.0431,0.0171
+rows,differences,oracle columns + R4 - oracle columns + R3,rows F1 at 0.50,hand-drawn,-0.0078,-0.0507,0.0331
+rows,differences,oracle columns + R4 - oracle columns + R3,rows F1 at 0.50,averaged,-0.0093,-0.0338,0.0144
+rows,differences,oracle columns + R4 - oracle columns + R3,rows F1 at 0.75,printed,-0.0131,-0.0571,0.0223
+rows,differences,oracle columns + R4 - oracle columns + R3,rows F1 at 0.75,hand-drawn,0.0071,-0.0295,0.0444
+rows,differences,oracle columns + R4 - oracle columns + R3,rows F1 at 0.75,averaged,-0.003,-0.0294,0.0214
+rows,differences,oracle columns + R4 - oracle columns + R3,rows F1 at 0.90,printed,0.0081,-0.0182,0.0319
+rows,differences,oracle columns + R4 - oracle columns + R3,rows F1 at 0.90,hand-drawn,0.0634,0.0342,0.0941
+rows,differences,oracle columns + R4 - oracle columns + R3,rows F1 at 0.90,averaged,0.0358,0.0161,0.0554
+rows,differences,oracle columns + R4 - oracle columns + R3,columns F1 at 0.50,printed,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,columns F1 at 0.50,hand-drawn,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,columns F1 at 0.50,averaged,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,columns F1 at 0.75,printed,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,columns F1 at 0.75,hand-drawn,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,columns F1 at 0.75,averaged,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,columns F1 at 0.90,printed,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,columns F1 at 0.90,hand-drawn,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,columns F1 at 0.90,averaged,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,row precision at 0.75,printed,-0.025,-0.0672,0.0098
+rows,differences,oracle columns + R4 - oracle columns + R3,row precision at 0.75,hand-drawn,0.0079,-0.0235,0.0369
+rows,differences,oracle columns + R4 - oracle columns + R3,row precision at 0.75,averaged,-0.0085,-0.0318,0.012
+rows,differences,oracle columns + R4 - oracle columns + R3,row recall at 0.75,printed,-0.0026,-0.0488,0.0343
+rows,differences,oracle columns + R4 - oracle columns + R3,row recall at 0.75,hand-drawn,0.0102,-0.0348,0.0557
+rows,differences,oracle columns + R4 - oracle columns + R3,row recall at 0.75,averaged,0.0038,-0.0266,0.0323
+rows,differences,oracle columns + R4 - oracle columns + R3,row number,printed,0.0306,-0.0291,0.0807
+rows,differences,oracle columns + R4 - oracle columns + R3,row number,hand-drawn,0.0724,-0.0202,0.1658
+rows,differences,oracle columns + R4 - oracle columns + R3,row number,averaged,0.0515,-0.0015,0.1044
+rows,differences,oracle columns + R4 - oracle columns + R3,column number,printed,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,column number,hand-drawn,0.0,0.0,0.0
+rows,differences,oracle columns + R4 - oracle columns + R3,column number,averaged,0.0,0.0,0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",recovered at 0.50,printed,-0.0099,-0.0622,0.0275
+rows,differences,"P4 + R4, by row F1 - P4 + R3",recovered at 0.50,hand-drawn,0.0203,-0.0308,0.0666
+rows,differences,"P4 + R4, by row F1 - P4 + R3",recovered at 0.50,averaged,0.0052,-0.0291,0.0354
+rows,differences,"P4 + R4, by row F1 - P4 + R3",recovered at 0.75,printed,0.0082,-0.0368,0.0423
+rows,differences,"P4 + R4, by row F1 - P4 + R3",recovered at 0.75,hand-drawn,0.0593,0.0234,0.0945
+rows,differences,"P4 + R4, by row F1 - P4 + R3",recovered at 0.75,averaged,0.0337,0.0032,0.0604
+rows,differences,"P4 + R4, by row F1 - P4 + R3",recovered at 0.90,printed,0.0037,-0.0048,0.0104
+rows,differences,"P4 + R4, by row F1 - P4 + R3",recovered at 0.90,hand-drawn,0.024,0.0115,0.0361
+rows,differences,"P4 + R4, by row F1 - P4 + R3",recovered at 0.90,averaged,0.0138,0.0058,0.0211
+rows,differences,"P4 + R4, by row F1 - P4 + R3",correct,printed,0.0042,-0.0443,0.042
+rows,differences,"P4 + R4, by row F1 - P4 + R3",correct,hand-drawn,0.0557,-0.0037,0.1137
+rows,differences,"P4 + R4, by row F1 - P4 + R3",correct,averaged,0.0299,-0.004,0.0621
+rows,differences,"P4 + R4, by row F1 - P4 + R3",correct at 0.50,printed,-0.003,-0.0727,0.0494
+rows,differences,"P4 + R4, by row F1 - P4 + R3",correct at 0.50,hand-drawn,0.0457,-0.0446,0.1379
+rows,differences,"P4 + R4, by row F1 - P4 + R3",correct at 0.50,averaged,0.0214,-0.0316,0.0729
+rows,differences,"P4 + R4, by row F1 - P4 + R3",correct at 0.90,printed,0.0009,-0.0077,0.008
+rows,differences,"P4 + R4, by row F1 - P4 + R3",correct at 0.90,hand-drawn,0.0153,0.0034,0.0269
+rows,differences,"P4 + R4, by row F1 - P4 + R3",correct at 0.90,averaged,0.0081,0.0014,0.0145
+rows,differences,"P4 + R4, by row F1 - P4 + R3",linked,printed,0.005,-0.0388,0.0379
+rows,differences,"P4 + R4, by row F1 - P4 + R3",linked,hand-drawn,0.0534,0.0206,0.0863
+rows,differences,"P4 + R4, by row F1 - P4 + R3",linked,averaged,0.0292,0.0005,0.0543
+rows,differences,"P4 + R4, by row F1 - P4 + R3",right column number,printed,-0.0006,-0.002,0.0003
+rows,differences,"P4 + R4, by row F1 - P4 + R3",right column number,hand-drawn,-0.0013,-0.0162,0.009
+rows,differences,"P4 + R4, by row F1 - P4 + R3",right column number,averaged,-0.0009,-0.0085,0.0043
+rows,differences,"P4 + R4, by row F1 - P4 + R3",right row number,printed,-0.006,-0.0743,0.0463
+rows,differences,"P4 + R4, by row F1 - P4 + R3",right row number,hand-drawn,0.0488,-0.0557,0.1545
+rows,differences,"P4 + R4, by row F1 - P4 + R3",right row number,averaged,0.0214,-0.0368,0.0768
+rows,differences,"P4 + R4, by row F1 - P4 + R3",person kept together,printed,0.0002,0.0,0.0004
+rows,differences,"P4 + R4, by row F1 - P4 + R3",person kept together,hand-drawn,-0.0018,-0.0049,0.0005
+rows,differences,"P4 + R4, by row F1 - P4 + R3",person kept together,averaged,-0.0008,-0.0024,0.0004
+rows,differences,"P4 + R4, by row F1 - P4 + R3",wrong variable,printed,0.0025,0.0003,0.0051
+rows,differences,"P4 + R4, by row F1 - P4 + R3",wrong variable,hand-drawn,-0.0008,-0.0138,0.0083
+rows,differences,"P4 + R4, by row F1 - P4 + R3",wrong variable,averaged,0.0009,-0.0061,0.0059
+rows,differences,"P4 + R4, by row F1 - P4 + R3",wrong person,printed,-0.0001,-0.0002,-0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",wrong person,hand-drawn,0.0009,-0.0005,0.0028
+rows,differences,"P4 + R4, by row F1 - P4 + R3",wrong person,averaged,0.0004,-0.0003,0.0014
+rows,differences,"P4 + R4, by row F1 - P4 + R3",foreign,printed,-0.0076,-0.013,-0.0013
+rows,differences,"P4 + R4, by row F1 - P4 + R3",foreign,hand-drawn,-0.0102,-0.0204,0.0014
+rows,differences,"P4 + R4, by row F1 - P4 + R3",foreign,averaged,-0.0089,-0.0146,-0.0024
+rows,differences,"P4 + R4, by row F1 - P4 + R3",missing,printed,0.0019,-0.0271,0.0397
+rows,differences,"P4 + R4, by row F1 - P4 + R3",missing,hand-drawn,0.0056,-0.0412,0.0579
+rows,differences,"P4 + R4, by row F1 - P4 + R3",missing,averaged,0.0037,-0.0244,0.0341
+rows,differences,"P4 + R4, by row F1 - P4 + R3",merged,printed,-0.0058,-0.0282,0.022
+rows,differences,"P4 + R4, by row F1 - P4 + R3",merged,hand-drawn,0.0366,-0.0201,0.0949
+rows,differences,"P4 + R4, by row F1 - P4 + R3",merged,averaged,0.0154,-0.0151,0.047
+rows,differences,"P4 + R4, by row F1 - P4 + R3",split,printed,0.0245,0.0079,0.0463
+rows,differences,"P4 + R4, by row F1 - P4 + R3",split,hand-drawn,-0.0064,-0.0184,0.0042
+rows,differences,"P4 + R4, by row F1 - P4 + R3",split,averaged,0.009,-0.0016,0.022
+rows,differences,"P4 + R4, by row F1 - P4 + R3",mean IoU,printed,-0.001,-0.0374,0.0255
+rows,differences,"P4 + R4, by row F1 - P4 + R3",mean IoU,hand-drawn,0.0169,-0.0225,0.0529
+rows,differences,"P4 + R4, by row F1 - P4 + R3",mean IoU,averaged,0.008,-0.0182,0.0313
+rows,differences,"P4 + R4, by row F1 - P4 + R3",precision at 0.75,printed,-0.0045,-0.0495,0.0299
+rows,differences,"P4 + R4, by row F1 - P4 + R3",precision at 0.75,hand-drawn,0.0558,0.0254,0.0863
+rows,differences,"P4 + R4, by row F1 - P4 + R3",precision at 0.75,averaged,0.0256,-0.0021,0.0495
+rows,differences,"P4 + R4, by row F1 - P4 + R3",GriTS,printed,-0.0122,-0.0475,0.0124
+rows,differences,"P4 + R4, by row F1 - P4 + R3",GriTS,hand-drawn,0.0137,-0.0194,0.0434
+rows,differences,"P4 + R4, by row F1 - P4 + R3",GriTS,averaged,0.0008,-0.0227,0.0211
+rows,differences,"P4 + R4, by row F1 - P4 + R3",rows F1 at 0.50,printed,-0.0234,-0.0695,0.0101
+rows,differences,"P4 + R4, by row F1 - P4 + R3",rows F1 at 0.50,hand-drawn,0.0052,-0.0408,0.0468
+rows,differences,"P4 + R4, by row F1 - P4 + R3",rows F1 at 0.50,averaged,-0.0091,-0.0393,0.018
+rows,differences,"P4 + R4, by row F1 - P4 + R3",rows F1 at 0.75,printed,-0.0164,-0.0691,0.0229
+rows,differences,"P4 + R4, by row F1 - P4 + R3",rows F1 at 0.75,hand-drawn,0.0311,-0.0122,0.0755
+rows,differences,"P4 + R4, by row F1 - P4 + R3",rows F1 at 0.75,averaged,0.0073,-0.025,0.037
+rows,differences,"P4 + R4, by row F1 - P4 + R3",rows F1 at 0.90,printed,0.01,-0.0196,0.0328
+rows,differences,"P4 + R4, by row F1 - P4 + R3",rows F1 at 0.90,hand-drawn,0.0788,0.0462,0.1106
+rows,differences,"P4 + R4, by row F1 - P4 + R3",rows F1 at 0.90,averaged,0.0444,0.0228,0.0639
+rows,differences,"P4 + R4, by row F1 - P4 + R3",columns F1 at 0.50,printed,0.0,0.0,0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",columns F1 at 0.50,hand-drawn,0.0,0.0,0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",columns F1 at 0.50,averaged,0.0,0.0,0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",columns F1 at 0.75,printed,0.0,0.0,0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",columns F1 at 0.75,hand-drawn,0.0,0.0,0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",columns F1 at 0.75,averaged,0.0,0.0,0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",columns F1 at 0.90,printed,0.0,0.0,0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",columns F1 at 0.90,hand-drawn,0.0,0.0,0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",columns F1 at 0.90,averaged,0.0,0.0,0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",row precision at 0.75,printed,-0.0248,-0.0762,0.0134
+rows,differences,"P4 + R4, by row F1 - P4 + R3",row precision at 0.75,hand-drawn,0.0314,-0.0093,0.0754
+rows,differences,"P4 + R4, by row F1 - P4 + R3",row precision at 0.75,averaged,0.0033,-0.027,0.0317
+rows,differences,"P4 + R4, by row F1 - P4 + R3",row recall at 0.75,printed,-0.0072,-0.061,0.0349
+rows,differences,"P4 + R4, by row F1 - P4 + R3",row recall at 0.75,hand-drawn,0.0313,-0.0149,0.078
+rows,differences,"P4 + R4, by row F1 - P4 + R3",row recall at 0.75,averaged,0.0121,-0.0223,0.0442
+rows,differences,"P4 + R4, by row F1 - P4 + R3",row number,printed,0.0,-0.0767,0.0551
+rows,differences,"P4 + R4, by row F1 - P4 + R3",row number,hand-drawn,0.0598,-0.0385,0.1577
+rows,differences,"P4 + R4, by row F1 - P4 + R3",row number,averaged,0.0299,-0.0284,0.0843
+rows,differences,"P4 + R4, by row F1 - P4 + R3",column number,printed,0.0,0.0,0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",column number,hand-drawn,0.0,0.0,0.0
+rows,differences,"P4 + R4, by row F1 - P4 + R3",column number,averaged,0.0,0.0,0.0
+rows,differences,"P4 + R4, other start - P4 + R3",recovered at 0.50,printed,0.0122,-0.0267,0.0418
+rows,differences,"P4 + R4, other start - P4 + R3",recovered at 0.50,hand-drawn,0.0434,-0.0012,0.0856
+rows,differences,"P4 + R4, other start - P4 + R3",recovered at 0.50,averaged,0.0278,-0.0008,0.054
+rows,differences,"P4 + R4, other start - P4 + R3",recovered at 0.75,printed,0.0141,-0.0278,0.0459
+rows,differences,"P4 + R4, other start - P4 + R3",recovered at 0.75,hand-drawn,0.0629,0.0244,0.1
+rows,differences,"P4 + R4, other start - P4 + R3",recovered at 0.75,averaged,0.0385,0.0091,0.0643
+rows,differences,"P4 + R4, other start - P4 + R3",recovered at 0.90,printed,0.0051,-0.003,0.0115
+rows,differences,"P4 + R4, other start - P4 + R3",recovered at 0.90,hand-drawn,0.0234,0.0097,0.0364
+rows,differences,"P4 + R4, other start - P4 + R3",recovered at 0.90,averaged,0.0142,0.0061,0.022
+rows,differences,"P4 + R4, other start - P4 + R3",correct,printed,0.0192,-0.0377,0.0617
+rows,differences,"P4 + R4, other start - P4 + R3",correct,hand-drawn,0.0704,0.0146,0.1242
+rows,differences,"P4 + R4, other start - P4 + R3",correct,averaged,0.0448,0.0063,0.0782
+rows,differences,"P4 + R4, other start - P4 + R3",correct at 0.50,printed,0.0229,-0.0621,0.0855
+rows,differences,"P4 + R4, other start - P4 + R3",correct at 0.50,hand-drawn,0.0775,-0.0108,0.1679
+rows,differences,"P4 + R4, other start - P4 + R3",correct at 0.50,averaged,0.0502,-0.01,0.104
+rows,differences,"P4 + R4, other start - P4 + R3",correct at 0.90,printed,0.0041,-0.0049,0.011
+rows,differences,"P4 + R4, other start - P4 + R3",correct at 0.90,hand-drawn,0.0159,0.0028,0.0283
+rows,differences,"P4 + R4, other start - P4 + R3",correct at 0.90,averaged,0.01,0.002,0.0173
+rows,differences,"P4 + R4, other start - P4 + R3",linked,printed,0.0111,-0.029,0.0416
+rows,differences,"P4 + R4, other start - P4 + R3",linked,hand-drawn,0.0568,0.0214,0.092
+rows,differences,"P4 + R4, other start - P4 + R3",linked,averaged,0.034,0.0066,0.0588
+rows,differences,"P4 + R4, other start - P4 + R3",right column number,printed,0.0005,-0.0003,0.0018
+rows,differences,"P4 + R4, other start - P4 + R3",right column number,hand-drawn,-0.0046,-0.0207,0.0075
+rows,differences,"P4 + R4, other start - P4 + R3",right column number,averaged,-0.002,-0.0102,0.004
+rows,differences,"P4 + R4, other start - P4 + R3",right row number,printed,-0.0048,-0.0985,0.0737
+rows,differences,"P4 + R4, other start - P4 + R3",right row number,hand-drawn,0.0885,-0.0092,0.1908
+rows,differences,"P4 + R4, other start - P4 + R3",right row number,averaged,0.0419,-0.0246,0.1015
+rows,differences,"P4 + R4, other start - P4 + R3",person kept together,printed,0.0001,0.0,0.0002
+rows,differences,"P4 + R4, other start - P4 + R3",person kept together,hand-drawn,-0.0021,-0.0057,0.0004
+rows,differences,"P4 + R4, other start - P4 + R3",person kept together,averaged,-0.001,-0.0028,0.0002
+rows,differences,"P4 + R4, other start - P4 + R3",wrong variable,printed,0.003,0.0004,0.0062
+rows,differences,"P4 + R4, other start - P4 + R3",wrong variable,hand-drawn,0.0033,-0.007,0.0113
+rows,differences,"P4 + R4, other start - P4 + R3",wrong variable,averaged,0.0031,-0.0027,0.008
+rows,differences,"P4 + R4, other start - P4 + R3",wrong person,printed,-0.0001,-0.0002,-0.0
+rows,differences,"P4 + R4, other start - P4 + R3",wrong person,hand-drawn,0.0014,-0.0003,0.0037
+rows,differences,"P4 + R4, other start - P4 + R3",wrong person,averaged,0.0007,-0.0002,0.0018
+rows,differences,"P4 + R4, other start - P4 + R3",foreign,printed,-0.0046,-0.0102,0.0022
+rows,differences,"P4 + R4, other start - P4 + R3",foreign,hand-drawn,-0.0096,-0.0193,0.0006
+rows,differences,"P4 + R4, other start - P4 + R3",foreign,averaged,-0.0071,-0.0126,-0.0009
+rows,differences,"P4 + R4, other start - P4 + R3",missing,printed,-0.0279,-0.0427,-0.0114
+rows,differences,"P4 + R4, other start - P4 + R3",missing,hand-drawn,-0.0405,-0.0757,-0.0034
+rows,differences,"P4 + R4, other start - P4 + R3",missing,averaged,-0.0342,-0.0531,-0.0142
+rows,differences,"P4 + R4, other start - P4 + R3",merged,printed,-0.0127,-0.03,0.0053
+rows,differences,"P4 + R4, other start - P4 + R3",merged,hand-drawn,0.0079,-0.0323,0.0463
+rows,differences,"P4 + R4, other start - P4 + R3",merged,averaged,-0.0024,-0.0243,0.0189
+rows,differences,"P4 + R4, other start - P4 + R3",split,printed,0.0339,0.0114,0.0657
+rows,differences,"P4 + R4, other start - P4 + R3",split,hand-drawn,0.0202,0.0019,0.0408
+rows,differences,"P4 + R4, other start - P4 + R3",split,averaged,0.027,0.0111,0.0463
+rows,differences,"P4 + R4, other start - P4 + R3",mean IoU,printed,0.0172,-0.0059,0.0352
+rows,differences,"P4 + R4, other start - P4 + R3",mean IoU,hand-drawn,0.042,0.0088,0.0735
+rows,differences,"P4 + R4, other start - P4 + R3",mean IoU,averaged,0.0296,0.0091,0.0484
+rows,differences,"P4 + R4, other start - P4 + R3",precision at 0.75,printed,-0.0122,-0.055,0.0205
+rows,differences,"P4 + R4, other start - P4 + R3",precision at 0.75,hand-drawn,0.0363,0.0093,0.0632
+rows,differences,"P4 + R4, other start - P4 + R3",precision at 0.75,averaged,0.0121,-0.0142,0.034
+rows,differences,"P4 + R4, other start - P4 + R3",GriTS,printed,-0.0033,-0.0288,0.0156
+rows,differences,"P4 + R4, other start - P4 + R3",GriTS,hand-drawn,0.0207,-0.0069,0.0465
+rows,differences,"P4 + R4, other start - P4 + R3",GriTS,averaged,0.0087,-0.0103,0.0255
+rows,differences,"P4 + R4, other start - P4 + R3",rows F1 at 0.50,printed,-0.012,-0.0471,0.0138
+rows,differences,"P4 + R4, other start - P4 + R3",rows F1 at 0.50,hand-drawn,0.0125,-0.0203,0.044
+rows,differences,"P4 + R4, other start - P4 + R3",rows F1 at 0.50,averaged,0.0002,-0.0225,0.0203
+rows,differences,"P4 + R4, other start - P4 + R3",rows F1 at 0.75,printed,-0.0137,-0.063,0.0236
+rows,differences,"P4 + R4, other start - P4 + R3",rows F1 at 0.75,hand-drawn,0.0276,-0.016,0.0706
+rows,differences,"P4 + R4, other start - P4 + R3",rows F1 at 0.75,averaged,0.0069,-0.0251,0.0358
+rows,differences,"P4 + R4, other start - P4 + R3",rows F1 at 0.90,printed,0.006,-0.0203,0.0276
+rows,differences,"P4 + R4, other start - P4 + R3",rows F1 at 0.90,hand-drawn,0.0645,0.0306,0.0985
+rows,differences,"P4 + R4, other start - P4 + R3",rows F1 at 0.90,averaged,0.0353,0.0136,0.0559
+rows,differences,"P4 + R4, other start - P4 + R3",columns F1 at 0.50,printed,0.0,0.0,0.0
+rows,differences,"P4 + R4, other start - P4 + R3",columns F1 at 0.50,hand-drawn,0.0,0.0,0.0
+rows,differences,"P4 + R4, other start - P4 + R3",columns F1 at 0.50,averaged,0.0,0.0,0.0
+rows,differences,"P4 + R4, other start - P4 + R3",columns F1 at 0.75,printed,0.0,0.0,0.0
+rows,differences,"P4 + R4, other start - P4 + R3",columns F1 at 0.75,hand-drawn,0.0,0.0,0.0
+rows,differences,"P4 + R4, other start - P4 + R3",columns F1 at 0.75,averaged,0.0,0.0,0.0
+rows,differences,"P4 + R4, other start - P4 + R3",columns F1 at 0.90,printed,0.0,0.0,0.0
+rows,differences,"P4 + R4, other start - P4 + R3",columns F1 at 0.90,hand-drawn,0.0,0.0,0.0
+rows,differences,"P4 + R4, other start - P4 + R3",columns F1 at 0.90,averaged,0.0,0.0,0.0
+rows,differences,"P4 + R4, other start - P4 + R3",row precision at 0.75,printed,-0.0338,-0.0824,0.0022
+rows,differences,"P4 + R4, other start - P4 + R3",row precision at 0.75,hand-drawn,0.0077,-0.0278,0.042
+rows,differences,"P4 + R4, other start - P4 + R3",row precision at 0.75,averaged,-0.013,-0.0421,0.0129
+rows,differences,"P4 + R4, other start - P4 + R3",row recall at 0.75,printed,0.0046,-0.0445,0.0436
+rows,differences,"P4 + R4, other start - P4 + R3",row recall at 0.75,hand-drawn,0.0458,-0.0033,0.0938
+rows,differences,"P4 + R4, other start - P4 + R3",row recall at 0.75,averaged,0.0252,-0.0091,0.057
+rows,differences,"P4 + R4, other start - P4 + R3",row number,printed,0.0237,-0.0721,0.0987
+rows,differences,"P4 + R4, other start - P4 + R3",row number,hand-drawn,0.0982,0.0041,0.1952
+rows,differences,"P4 + R4, other start - P4 + R3",row number,averaged,0.061,-0.0041,0.1191
+rows,differences,"P4 + R4, other start - P4 + R3",column number,printed,0.0,0.0,0.0
+rows,differences,"P4 + R4, other start - P4 + R3",column number,hand-drawn,0.0,0.0,0.0
+rows,differences,"P4 + R4, other start - P4 + R3",column number,averaged,0.0,0.0,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",recovered at 0.50,printed,-0.0105,-0.0241,0.002
+rows,differences,"P4 + R4 - P4 + R4, other start",recovered at 0.50,hand-drawn,-0.0193,-0.0322,-0.0074
+rows,differences,"P4 + R4 - P4 + R4, other start",recovered at 0.50,averaged,-0.0149,-0.0235,-0.0062
+rows,differences,"P4 + R4 - P4 + R4, other start",recovered at 0.75,printed,-0.001,-0.0068,0.0056
+rows,differences,"P4 + R4 - P4 + R4, other start",recovered at 0.75,hand-drawn,-0.0023,-0.013,0.0066
+rows,differences,"P4 + R4 - P4 + R4, other start",recovered at 0.75,averaged,-0.0016,-0.0075,0.0041
+rows,differences,"P4 + R4 - P4 + R4, other start",recovered at 0.90,printed,-0.001,-0.0033,0.0013
+rows,differences,"P4 + R4 - P4 + R4, other start",recovered at 0.90,hand-drawn,0.001,-0.0036,0.0057
+rows,differences,"P4 + R4 - P4 + R4, other start",recovered at 0.90,averaged,-0.0,-0.0026,0.0026
+rows,differences,"P4 + R4 - P4 + R4, other start",correct,printed,-0.0092,-0.0311,0.011
+rows,differences,"P4 + R4 - P4 + R4, other start",correct,hand-drawn,-0.0121,-0.0441,0.0165
+rows,differences,"P4 + R4 - P4 + R4, other start",correct,averaged,-0.0107,-0.0301,0.0088
+rows,differences,"P4 + R4 - P4 + R4, other start",correct at 0.50,printed,-0.0126,-0.052,0.0236
+rows,differences,"P4 + R4 - P4 + R4, other start",correct at 0.50,hand-drawn,-0.0264,-0.0733,0.0169
+rows,differences,"P4 + R4 - P4 + R4, other start",correct at 0.50,averaged,-0.0195,-0.051,0.012
+rows,differences,"P4 + R4 - P4 + R4, other start",correct at 0.90,printed,-0.0027,-0.0048,-0.0002
+rows,differences,"P4 + R4 - P4 + R4, other start",correct at 0.90,hand-drawn,-0.0002,-0.0067,0.0067
+rows,differences,"P4 + R4 - P4 + R4, other start",correct at 0.90,averaged,-0.0014,-0.0049,0.0023
+rows,differences,"P4 + R4 - P4 + R4, other start",linked,printed,-0.0013,-0.0071,0.0054
+rows,differences,"P4 + R4 - P4 + R4, other start",linked,hand-drawn,-0.0023,-0.0115,0.0052
+rows,differences,"P4 + R4 - P4 + R4, other start",linked,averaged,-0.0018,-0.0071,0.0034
+rows,differences,"P4 + R4 - P4 + R4, other start",right column number,printed,-0.0001,-0.0003,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",right column number,hand-drawn,0.0033,-0.0023,0.0147
+rows,differences,"P4 + R4 - P4 + R4, other start",right column number,averaged,0.0016,-0.0012,0.0073
+rows,differences,"P4 + R4 - P4 + R4, other start",right row number,printed,0.0004,-0.0426,0.0418
+rows,differences,"P4 + R4 - P4 + R4, other start",right row number,hand-drawn,-0.0338,-0.0888,0.0189
+rows,differences,"P4 + R4 - P4 + R4, other start",right row number,averaged,-0.0167,-0.0529,0.0205
+rows,differences,"P4 + R4 - P4 + R4, other start",person kept together,printed,0.0001,0.0,0.0002
+rows,differences,"P4 + R4 - P4 + R4, other start",person kept together,hand-drawn,0.0003,-0.0005,0.0011
+rows,differences,"P4 + R4 - P4 + R4, other start",person kept together,averaged,0.0002,-0.0002,0.0006
+rows,differences,"P4 + R4 - P4 + R4, other start",wrong variable,printed,-0.0002,-0.0006,0.0003
+rows,differences,"P4 + R4 - P4 + R4, other start",wrong variable,hand-drawn,-0.0039,-0.0104,0.0002
+rows,differences,"P4 + R4 - P4 + R4, other start",wrong variable,averaged,-0.002,-0.0053,0.0001
+rows,differences,"P4 + R4 - P4 + R4, other start",wrong person,printed,-0.0001,-0.0001,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",wrong person,hand-drawn,-0.0005,-0.0012,0.0002
+rows,differences,"P4 + R4 - P4 + R4, other start",wrong person,averaged,-0.0003,-0.0006,0.0001
+rows,differences,"P4 + R4 - P4 + R4, other start",foreign,printed,-0.0008,-0.0023,0.0009
+rows,differences,"P4 + R4 - P4 + R4, other start",foreign,hand-drawn,-0.0004,-0.005,0.0042
+rows,differences,"P4 + R4 - P4 + R4, other start",foreign,averaged,-0.0006,-0.0027,0.0017
+rows,differences,"P4 + R4 - P4 + R4, other start",missing,printed,0.0143,0.0006,0.0313
+rows,differences,"P4 + R4 - P4 + R4, other start",missing,hand-drawn,0.0379,0.0192,0.0584
+rows,differences,"P4 + R4 - P4 + R4, other start",missing,averaged,0.0261,0.0143,0.0385
+rows,differences,"P4 + R4 - P4 + R4, other start",merged,printed,0.0169,0.0048,0.0328
+rows,differences,"P4 + R4 - P4 + R4, other start",merged,hand-drawn,0.0439,0.021,0.0705
+rows,differences,"P4 + R4 - P4 + R4, other start",merged,averaged,0.0304,0.0173,0.0449
+rows,differences,"P4 + R4 - P4 + R4, other start",split,printed,-0.0071,-0.0184,-0.0004
+rows,differences,"P4 + R4 - P4 + R4, other start",split,hand-drawn,-0.0241,-0.0435,-0.0096
+rows,differences,"P4 + R4 - P4 + R4, other start",split,averaged,-0.0156,-0.0263,-0.0067
+rows,differences,"P4 + R4 - P4 + R4, other start",mean IoU,printed,-0.0085,-0.0195,0.0008
+rows,differences,"P4 + R4 - P4 + R4, other start",mean IoU,hand-drawn,-0.021,-0.0324,-0.0102
+rows,differences,"P4 + R4 - P4 + R4, other start",mean IoU,averaged,-0.0148,-0.0221,-0.0076
+rows,differences,"P4 + R4 - P4 + R4, other start",precision at 0.75,printed,0.0095,0.0013,0.0194
+rows,differences,"P4 + R4 - P4 + R4, other start",precision at 0.75,hand-drawn,0.0165,0.0045,0.0291
+rows,differences,"P4 + R4 - P4 + R4, other start",precision at 0.75,averaged,0.013,0.0058,0.0209
+rows,differences,"P4 + R4 - P4 + R4, other start",GriTS,printed,-0.0024,-0.0075,0.0031
+rows,differences,"P4 + R4 - P4 + R4, other start",GriTS,hand-drawn,-0.0054,-0.0154,0.0045
+rows,differences,"P4 + R4 - P4 + R4, other start",GriTS,averaged,-0.0039,-0.0093,0.0019
+rows,differences,"P4 + R4 - P4 + R4, other start",rows F1 at 0.50,printed,-0.0026,-0.0108,0.0063
+rows,differences,"P4 + R4 - P4 + R4, other start",rows F1 at 0.50,hand-drawn,-0.0052,-0.025,0.0144
+rows,differences,"P4 + R4 - P4 + R4, other start",rows F1 at 0.50,averaged,-0.0039,-0.0144,0.0068
+rows,differences,"P4 + R4 - P4 + R4, other start",rows F1 at 0.75,printed,0.0015,-0.0061,0.0105
+rows,differences,"P4 + R4 - P4 + R4, other start",rows F1 at 0.75,hand-drawn,0.0027,-0.0114,0.017
+rows,differences,"P4 + R4 - P4 + R4, other start",rows F1 at 0.75,averaged,0.0021,-0.0058,0.0108
+rows,differences,"P4 + R4 - P4 + R4, other start",rows F1 at 0.90,printed,0.0046,-0.0028,0.0105
+rows,differences,"P4 + R4 - P4 + R4, other start",rows F1 at 0.90,hand-drawn,0.0135,0.0004,0.0275
+rows,differences,"P4 + R4 - P4 + R4, other start",rows F1 at 0.90,averaged,0.009,0.0018,0.0164
+rows,differences,"P4 + R4 - P4 + R4, other start",columns F1 at 0.50,printed,0.0,0.0,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",columns F1 at 0.50,hand-drawn,0.0,0.0,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",columns F1 at 0.50,averaged,0.0,0.0,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",columns F1 at 0.75,printed,0.0,0.0,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",columns F1 at 0.75,hand-drawn,0.0,0.0,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",columns F1 at 0.75,averaged,0.0,0.0,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",columns F1 at 0.90,printed,0.0,0.0,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",columns F1 at 0.90,hand-drawn,0.0,0.0,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",columns F1 at 0.90,averaged,0.0,0.0,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",row precision at 0.75,printed,0.0108,-0.0006,0.0245
+rows,differences,"P4 + R4 - P4 + R4, other start",row precision at 0.75,hand-drawn,0.019,0.0027,0.038
+rows,differences,"P4 + R4 - P4 + R4, other start",row precision at 0.75,averaged,0.0149,0.0046,0.027
+rows,differences,"P4 + R4 - P4 + R4, other start",row recall at 0.75,printed,-0.0042,-0.0114,0.0043
+rows,differences,"P4 + R4 - P4 + R4, other start",row recall at 0.75,hand-drawn,-0.0126,-0.0253,-0.0011
+rows,differences,"P4 + R4 - P4 + R4, other start",row recall at 0.75,averaged,-0.0084,-0.0153,-0.0011
+rows,differences,"P4 + R4 - P4 + R4, other start",row number,printed,-0.0095,-0.0525,0.0297
+rows,differences,"P4 + R4 - P4 + R4, other start",row number,hand-drawn,-0.032,-0.0849,0.0168
+rows,differences,"P4 + R4 - P4 + R4, other start",row number,averaged,-0.0207,-0.055,0.0143
+rows,differences,"P4 + R4 - P4 + R4, other start",column number,printed,0.0,0.0,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",column number,hand-drawn,0.0,0.0,0.0
+rows,differences,"P4 + R4 - P4 + R4, other start",column number,averaged,0.0,0.0,0.0
+rows,lines,P4 + R3,printed,line precision,0.9017,,
+rows,lines,P4 + R3,printed,line recall,0.9239,,
+rows,lines,P4 + R3,printed,line F1,0.9126,,
+rows,lines,P4 + R3,printed,"displacement of found lines, rows",0.0703,,
+rows,lines,P4 + R3,printed,lines missing,572,,
+rows,lines,P4 + R3,printed,lines extra,757,,
+rows,lines,P4 + R3,printed,tables,298,,
+rows,lines,P4 + R3,printed,tables with the right number of rows,0.3691,,
+rows,lines,P4 + R3,hand-drawn,line precision,0.8603,,
+rows,lines,P4 + R3,hand-drawn,line recall,0.8425,,
+rows,lines,P4 + R3,hand-drawn,line F1,0.8513,,
+rows,lines,P4 + R3,hand-drawn,"displacement of found lines, rows",0.0708,,
+rows,lines,P4 + R3,hand-drawn,lines missing,607,,
+rows,lines,P4 + R3,hand-drawn,lines extra,527,,
+rows,lines,P4 + R3,hand-drawn,tables,149,,
+rows,lines,P4 + R3,hand-drawn,tables with the right number of rows,0.2282,,
+rows,lines,P4 + R4,printed,line precision,0.8762,,
+rows,lines,P4 + R4,printed,line recall,0.9494,,
+rows,lines,P4 + R4,printed,line F1,0.9113,,
+rows,lines,P4 + R4,printed,"displacement of found lines, rows",0.0668,,
+rows,lines,P4 + R4,printed,lines missing,380,,
+rows,lines,P4 + R4,printed,lines extra,1008,,
+rows,lines,P4 + R4,printed,tables,298,,
+rows,lines,P4 + R4,printed,tables with the right number of rows,0.3423,,
+rows,lines,P4 + R4,hand-drawn,line precision,0.8752,,
+rows,lines,P4 + R4,hand-drawn,line recall,0.8754,,
+rows,lines,P4 + R4,hand-drawn,line F1,0.8753,,
+rows,lines,P4 + R4,hand-drawn,"displacement of found lines, rows",0.0623,,
+rows,lines,P4 + R4,hand-drawn,lines missing,480,,
+rows,lines,P4 + R4,hand-drawn,lines extra,481,,
+rows,lines,P4 + R4,hand-drawn,tables,149,,
+rows,lines,P4 + R4,hand-drawn,tables with the right number of rows,0.2617,,
+rows,lines,oracle columns + R4,printed,line precision,0.8845,,
+rows,lines,oracle columns + R4,printed,line recall,0.9524,,
+rows,lines,oracle columns + R4,printed,line F1,0.9172,,
+rows,lines,oracle columns + R4,printed,"displacement of found lines, rows",0.0661,,
+rows,lines,oracle columns + R4,printed,lines missing,358,,
+rows,lines,oracle columns + R4,printed,lines extra,934,,
+rows,lines,oracle columns + R4,printed,tables,298,,
+rows,lines,oracle columns + R4,printed,tables with the right number of rows,0.396,,
+rows,lines,oracle columns + R4,hand-drawn,line precision,0.8836,,
+rows,lines,oracle columns + R4,hand-drawn,line recall,0.9001,,
+rows,lines,oracle columns + R4,hand-drawn,line F1,0.8917,,
+rows,lines,oracle columns + R4,hand-drawn,"displacement of found lines, rows",0.0631,,
+rows,lines,oracle columns + R4,hand-drawn,lines missing,385,,
+rows,lines,oracle columns + R4,hand-drawn,lines extra,457,,
+rows,lines,oracle columns + R4,hand-drawn,tables,149,,
+rows,lines,oracle columns + R4,hand-drawn,tables with the right number of rows,0.2617,,
+rows,lines,"P4 + R4, by row F1",printed,line precision,0.8795,,
+rows,lines,"P4 + R4, by row F1",printed,line recall,0.9405,,
+rows,lines,"P4 + R4, by row F1",printed,line F1,0.909,,
+rows,lines,"P4 + R4, by row F1",printed,"displacement of found lines, rows",0.0665,,
+rows,lines,"P4 + R4, by row F1",printed,lines missing,447,,
+rows,lines,"P4 + R4, by row F1",printed,lines extra,968,,
+rows,lines,"P4 + R4, by row F1",printed,tables,298,,
+rows,lines,"P4 + R4, by row F1",printed,tables with the right number of rows,0.302,,
+rows,lines,"P4 + R4, by row F1",hand-drawn,line precision,0.8779,,
+rows,lines,"P4 + R4, by row F1",hand-drawn,line recall,0.87,,
+rows,lines,"P4 + R4, by row F1",hand-drawn,line F1,0.8739,,
+rows,lines,"P4 + R4, by row F1",hand-drawn,"displacement of found lines, rows",0.0621,,
+rows,lines,"P4 + R4, by row F1",hand-drawn,lines missing,501,,
+rows,lines,"P4 + R4, by row F1",hand-drawn,lines extra,466,,
+rows,lines,"P4 + R4, by row F1",hand-drawn,tables,149,,
+rows,lines,"P4 + R4, by row F1",hand-drawn,tables with the right number of rows,0.255,,
+rows,lines,"P4 + R4, other start",printed,line precision,0.8709,,
+rows,lines,"P4 + R4, other start",printed,line recall,0.9563,,
+rows,lines,"P4 + R4, other start",printed,line F1,0.9116,,
+rows,lines,"P4 + R4, other start",printed,"displacement of found lines, rows",0.0668,,
+rows,lines,"P4 + R4, other start",printed,lines missing,328,,
+rows,lines,"P4 + R4, other start",printed,lines extra,1065,,
+rows,lines,"P4 + R4, other start",printed,tables,298,,
+rows,lines,"P4 + R4, other start",printed,tables with the right number of rows,0.3389,,
+rows,lines,"P4 + R4, other start",hand-drawn,line precision,0.8522,,
+rows,lines,"P4 + R4, other start",hand-drawn,line recall,0.8933,,
+rows,lines,"P4 + R4, other start",hand-drawn,line F1,0.8723,,
+rows,lines,"P4 + R4, other start",hand-drawn,"displacement of found lines, rows",0.0626,,
+rows,lines,"P4 + R4, other start",hand-drawn,lines missing,411,,
+rows,lines,"P4 + R4, other start",hand-drawn,lines extra,597,,
+rows,lines,"P4 + R4, other start",hand-drawn,tables,149,,
+rows,lines,"P4 + R4, other start",hand-drawn,tables with the right number of rows,0.2953,,
+rows,oracle gap closed,recovered at 0.75,printed,,0.0309,,
+rows,oracle gap closed,recovered at 0.75,hand-drawn,,0.1332,,
+rows,oracle gap closed,recovered at 0.75,averaged,,0.0839,,
+rows,oracle gap closed,correct,printed,,0.0197,,
+rows,oracle gap closed,correct,hand-drawn,,0.1042,,
+rows,oracle gap closed,correct,averaged,,0.0639,,
+rows,oracle gap closed,linked,printed,,0.0246,,
+rows,oracle gap closed,linked,hand-drawn,,0.1384,,
+rows,oracle gap closed,linked,averaged,,0.0812,,
+rows,rules,1 correct +10 points,,,False,,
+rows,rules,2 linked +5 points,,,False,,
+rows,rules,3 no material falls,,,True,,
+rows,rules,4 wrong person at most +1 point,,,True,,
+rows,rules,5 a quarter of the gap in linked cells,,,False,,
+after,if places or counts were right (oracle),"P4 + R4, place right",recovered at 0.75,printed,0.7722,0.6828,0.8429
+after,if places or counts were right (oracle),"P4 + R4, place right",recovered at 0.75,hand-drawn,0.7122,0.6194,0.7968
+after,if places or counts were right (oracle),"P4 + R4, place right",recovered at 0.75,averaged,0.7422,0.6707,0.8045
+after,if places or counts were right (oracle),"P4 + R4, place right",correct,printed,0.5468,0.4638,0.6474
+after,if places or counts were right (oracle),"P4 + R4, place right",correct,hand-drawn,0.35,0.25,0.4484
+after,if places or counts were right (oracle),"P4 + R4, place right",correct,averaged,0.4484,0.3779,0.5252
+after,if places or counts were right (oracle),"P4 + R4, place right",linked,printed,0.7125,0.6318,0.7856
+after,if places or counts were right (oracle),"P4 + R4, place right",linked,hand-drawn,0.5868,0.4811,0.6826
+after,if places or counts were right (oracle),"P4 + R4, place right",linked,averaged,0.6497,0.577,0.7172
+after,if places or counts were right (oracle),"P4 + R4, place right",row number,printed,0.651,0.5622,0.742
+after,if places or counts were right (oracle),"P4 + R4, place right",row number,hand-drawn,0.4496,0.3471,0.5481
+after,if places or counts were right (oracle),"P4 + R4, place right",row number,averaged,0.5503,0.4807,0.6191
+after,if places or counts were right (oracle),"P4 + R4, count right",recovered at 0.75,printed,0.6369,0.6156,0.6633
+after,if places or counts were right (oracle),"P4 + R4, count right",recovered at 0.75,hand-drawn,0.6668,0.6168,0.7069
+after,if places or counts were right (oracle),"P4 + R4, count right",recovered at 0.75,averaged,0.6519,0.6234,0.6777
+after,if places or counts were right (oracle),"P4 + R4, count right",correct,printed,0.5933,0.5614,0.6337
+after,if places or counts were right (oracle),"P4 + R4, count right",correct,hand-drawn,0.5538,0.4851,0.6113
+after,if places or counts were right (oracle),"P4 + R4, count right",correct,averaged,0.5736,0.5325,0.6122
+after,if places or counts were right (oracle),"P4 + R4, count right",linked,printed,0.5933,0.5614,0.6337
+after,if places or counts were right (oracle),"P4 + R4, count right",linked,hand-drawn,0.5486,0.4774,0.6077
+after,if places or counts were right (oracle),"P4 + R4, count right",linked,averaged,0.571,0.5297,0.6098
+after,if places or counts were right (oracle),"P4 + R4, count right",row number,printed,0.9951,0.9875,0.9995
+after,if places or counts were right (oracle),"P4 + R4, count right",row number,hand-drawn,0.977,0.9506,0.9953
+after,if places or counts were right (oracle),"P4 + R4, count right",row number,averaged,0.9861,0.9699,0.9967
+after,if places or counts were right (oracle),"P4 + R3, place right",recovered at 0.75,printed,0.7786,0.6981,0.8405
+after,if places or counts were right (oracle),"P4 + R3, place right",recovered at 0.75,hand-drawn,0.7049,0.6426,0.7663
+after,if places or counts were right (oracle),"P4 + R3, place right",recovered at 0.75,averaged,0.7417,0.6858,0.7898
+after,if places or counts were right (oracle),"P4 + R3, place right",correct,printed,0.539,0.4569,0.644
+after,if places or counts were right (oracle),"P4 + R3, place right",correct,hand-drawn,0.3012,0.2157,0.3869
+after,if places or counts were right (oracle),"P4 + R3, place right",correct,averaged,0.4201,0.3569,0.4924
+after,if places or counts were right (oracle),"P4 + R3, place right",linked,printed,0.7202,0.6463,0.7894
+after,if places or counts were right (oracle),"P4 + R3, place right",linked,hand-drawn,0.5762,0.4911,0.653
+after,if places or counts were right (oracle),"P4 + R3, place right",linked,averaged,0.6482,0.5889,0.7054
+after,if places or counts were right (oracle),"P4 + R3, place right",row number,printed,0.6366,0.5519,0.7363
+after,if places or counts were right (oracle),"P4 + R3, place right",row number,hand-drawn,0.3876,0.2934,0.4823
+after,if places or counts were right (oracle),"P4 + R3, place right",row number,averaged,0.5121,0.4486,0.5815
+after,if places or counts were right (oracle),"P4 + R3, count right",recovered at 0.75,printed,0.6094,0.5761,0.6503
+after,if places or counts were right (oracle),"P4 + R3, count right",recovered at 0.75,hand-drawn,0.6005,0.5555,0.6386
+after,if places or counts were right (oracle),"P4 + R3, count right",recovered at 0.75,averaged,0.605,0.5752,0.6361
+after,if places or counts were right (oracle),"P4 + R3, count right",correct,printed,0.5685,0.5273,0.6211
+after,if places or counts were right (oracle),"P4 + R3, count right",correct,hand-drawn,0.4965,0.4318,0.5522
+after,if places or counts were right (oracle),"P4 + R3, count right",correct,averaged,0.5325,0.49,0.5765
+after,if places or counts were right (oracle),"P4 + R3, count right",linked,printed,0.5685,0.5273,0.6211
+after,if places or counts were right (oracle),"P4 + R3, count right",linked,hand-drawn,0.4931,0.4272,0.5498
+after,if places or counts were right (oracle),"P4 + R3, count right",linked,averaged,0.5308,0.4881,0.5749
+after,if places or counts were right (oracle),"P4 + R3, count right",row number,printed,0.9935,0.9836,0.9989
+after,if places or counts were right (oracle),"P4 + R3, count right",row number,hand-drawn,0.9727,0.9491,0.9908
+after,if places or counts were right (oracle),"P4 + R3, count right",row number,averaged,0.9831,0.9681,0.994
+after,same mistakes,printed,extra lines of R4,,932,,
+after,same mistakes,printed,extra in R3 as well,,682,,
+after,same mistakes,printed,"extra, inside a tall annotated row",,334,,
+after,same mistakes,printed,lines R4 missed,,372,,
+after,same mistakes,printed,missed by R3 as well,,204,,
+after,same mistakes,hand-drawn,extra lines of R4,,439,,
+after,same mistakes,hand-drawn,extra in R3 as well,,325,,
+after,same mistakes,hand-drawn,"extra, inside a tall annotated row",,205,,
+after,same mistakes,hand-drawn,lines R4 missed,,409,,
+after,same mistakes,hand-drawn,missed by R3 as well,,239,,
+after,crops,P4 + R3,printed,right person and variable at 0.50,0.7615,,
+after,crops,P4 + R3,printed,and 95% of the cell in a crop with margin 0,0.1804,,
+after,crops,P4 + R3,printed,and 95% of the cell in a crop with margin 0.15,0.6935,,
+after,crops,P4 + R3,printed,and 95% of the cell in a crop with margin 0.3,0.7422,,
+after,crops,P4 + R3,hand-drawn,right person and variable at 0.50,0.5977,,
+after,crops,P4 + R3,hand-drawn,and 95% of the cell in a crop with margin 0,0.1603,,
+after,crops,P4 + R3,hand-drawn,and 95% of the cell in a crop with margin 0.15,0.5156,,
+after,crops,P4 + R3,hand-drawn,and 95% of the cell in a crop with margin 0.3,0.5703,,
+after,crops,P4 + R4,printed,right person and variable at 0.50,0.7605,,
+after,crops,P4 + R4,printed,and 95% of the cell in a crop with margin 0,0.1866,,
+after,crops,P4 + R4,printed,and 95% of the cell in a crop with margin 0.15,0.6955,,
+after,crops,P4 + R4,printed,and 95% of the cell in a crop with margin 0.3,0.7396,,
+after,crops,P4 + R4,hand-drawn,right person and variable at 0.50,0.6219,,
+after,crops,P4 + R4,hand-drawn,and 95% of the cell in a crop with margin 0,0.1958,,
+after,crops,P4 + R4,hand-drawn,and 95% of the cell in a crop with margin 0.15,0.5533,,
+after,crops,P4 + R4,hand-drawn,and 95% of the cell in a crop with margin 0.3,0.5951,,

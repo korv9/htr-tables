@@ -25,7 +25,9 @@ The methods are developed and measured on Finnish migration records. The Swedish
 
 A small network draws all columns right on 62% of printed and 40% of hand-drawn Finnish pages. **People must still check every record.** The whole story: [research report](docs/research/report.md).
 
-[Try it](#try-it-without-data) · [Findings](#findings-so-far) · [Limits](#limits) · [Architecture](docs/architecture.md) · [Models](docs/models/README.md) · [Datasets](docs/datasets/registry.md) · [Experiments](docs/experiments/README.md) · [Sprints](docs/sprints/README.md)
+**[All results as tables](results/README.md)**, among them [405 rows of the Stockholm ledger](results/rotemansarkivet/records.csv) with names, occupations, dates of birth, confidence and places on the scan.
+
+[Try it](#try-it-without-data) · [Results](results/README.md) · [Findings](#findings-so-far) · [Limits](#limits) · [Architecture](docs/architecture.md) · [Models](docs/models/README.md) · [Datasets](docs/datasets/registry.md) · [Experiments](docs/experiments/README.md) · [Sprints](docs/sprints/README.md)
 
 **This is research, not a product.** All results are from cross-validation on training pages; the official test pages have never been viewed or evaluated, only checked as files. No result has been confirmed by anyone else. The project is independent: it is not made, commissioned or endorsed by Riksarkivet, Stockholms stadsarkiv, SwedPop or any other institution.
 
@@ -51,7 +53,7 @@ Retrieval helps on printed forms and harms hand-drawn tables. A network trained 
 
 ![Dates and running text by share of the trained weights](docs/figures/blending.png)
 
-**Annotating and checking.** 203 cells chosen at random give two thirds of the gain of 4,063 ([0042](docs/experiments/0042-which-cells-to-annotate.md)). Where two readers disagree, errors are most common: the 10% most doubtful Swedish cells hold 55% of the errors ([0043](docs/experiments/0043-which-dates-to-check.md)).
+**Annotating and checking.** 203 cells chosen at random give two thirds of the gain of 4,063 ([0042](docs/experiments/0042-which-cells-to-annotate.md)). Where two readers disagree, errors are most common: the 10% most doubtful Swedish cells hold 55% of the errors ([0043](docs/experiments/0043-which-dates-to-check.md)). If only some records can be checked, begin with those without a usable value, then the least sure: on Finnish records that is, up to 20%, as good as knowing the errors ([impact review](docs/research/impact-review/results.md)).
 
 **Names, occupations and places.** The same reader gets 11% of the letters wrong in Finnish tables, better than a reader made for table cells. A list of known words mends closed columns and never names ([0046](docs/experiments/0046-names-occupations-places.md)). In the Stockholm ledger 80 of 101 words of names agree with one reading by eye, made by the assistant ([0048](docs/experiments/0048-names-in-the-ward-ledger.md)). A published model turns occupations into HISCO codes and bears one wrong letter in ten ([0047](docs/experiments/0047-occupations-to-codes.md)). How this stands beside earlier research: [methods compared](docs/research/methods-compared.md).
 
@@ -97,6 +99,7 @@ Every stage hands on the place in the picture, a confidence and its origin. What
 
 | Read | For |
 |---|---|
+| [Results as data](results/README.md) | Predictions, scores, learning curves and costs as CSV; what stays local and why |
 | [Research report](docs/research/report.md) | Questions, answers, failures, bottlenecks and suggestions, on two pages |
 | [Architecture](docs/architecture.md) | Methods M0 to M6 and what is and is not unsupervised |
 | [Models](docs/models/README.md) | Every model compared, with cards, costs and decisions |

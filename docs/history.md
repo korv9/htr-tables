@@ -24,4 +24,13 @@ Records written before publication name the old numbers. They are left as they w
 | `9ba55d3` | [`5fa2bca`](https://github.com/korv9/htr-tables/commit/5fa2bca) | feat: read dates with three published models, and find out where records are lost |
 | `d26b1d1` | [`4705adf`](https://github.com/korv9/htr-tables/commit/4705adf) | feat: bring in the Stockholm ledger, source profiles and register linkage |
 
+**Second time, 2026-12-24.** The newest twelve commits, not yet published, were copied once more before they left the computer. The author address was replaced, and a few family names from Finnish records, quoted as examples of errors, were taken out of one document and one test. Results, dates and order are the same. Records of the impact review name the old numbers:
+
+| In the records | Here | Commit |
+|---|---|---|
+| `edc6644` | `c04a4ae` | start of the impact review |
+| `06ef0ae` | `4e17204` | its protocol, frozen before any result |
+| `0b87c83` | `8ca50f0` | occupations, sprint 1.5.19 |
+| `7cff5f5` | `2027735` | end of the dates programme |
+
 What was looked at before publication: every version of every file in this history, by program, for secrets, addresses, local paths and data files; every figure, by eye. Restricted material was never committed, so nothing had to be removed from old versions.

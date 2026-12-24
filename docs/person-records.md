@@ -16,6 +16,8 @@ One line of JSON for each row with a date of birth:
 | `models` | Reader and revision for text and date | |
 | `status` | `unverified` until a person has read the row blind | |
 
+**The records are public:** [results/rotemansarkivet](../results/rotemansarkivet/README.md), all 405 rows as CSV and JSON, with flat column names.
+
 The ledger gives 347 records from 15 folios. In 40 of them the reader found no text, although the row holds a date. An example, of the second row of the first folio:
 
 ```json

@@ -1,0 +1,13 @@
+run,trained_part,epoch,training_loss,check_dates_right,check_letter_error_rate
+tune-decoder-modal-gpu-cee9a30c,decoder,0,,0.5602,0.134
+tune-decoder-modal-gpu-cee9a30c,decoder,1,0.3578,0.6389,0.1135
+tune-decoder-modal-gpu-cee9a30c,decoder,2,0.2233,0.698,0.0904
+tune-decoder-modal-gpu-cee9a30c,decoder,3,0.1497,0.709,0.0849
+tune-decoder-modal-gpu-cee9a30c,decoder,4,0.0932,0.709,0.0875
+tune-decoder-modal-gpu-cee9a30c,decoder,5,0.0525,0.7155,0.0858
+tune-whole-modal-gpu-66fe7ebe,whole,0,,0.5602,0.134
+tune-whole-modal-gpu-66fe7ebe,whole,1,0.3149,0.7024,0.0845
+tune-whole-modal-gpu-66fe7ebe,whole,2,0.1887,0.7637,0.0772
+tune-whole-modal-gpu-66fe7ebe,whole,3,0.1219,0.7659,0.0653
+tune-whole-modal-gpu-66fe7ebe,whole,4,0.069,0.7702,0.0648
+tune-whole-modal-gpu-66fe7ebe,whole,5,0.0338,0.8228,0.0525
