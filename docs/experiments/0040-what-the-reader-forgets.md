@@ -4,6 +4,8 @@
 
 ## Short answer
 
+*Later, 2026-12-24: on 31 volumes that nobody had read the +1.7 below was not confirmed, +0.3 [−0.5, 1.1] ([0045](0045-weights-on-the-way.md)).*
+
 **Go half-way.** The reader trained on Finnish dates makes twice as many mistakes in running Swedish text and loses Swedish dates. The plain mean of its weights and the published ones keeps the whole gain on Finnish dates (+6.2 points), loses nothing on Swedish dates (+1.7) and nearly nothing on text (+0.5 points of letter errors). It costs no training and no annotation.
 
 ## Against the frozen rules

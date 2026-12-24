@@ -9,12 +9,19 @@ Ours and earlier research in one place, 2026-12-24. **Numbers in different rows 
 | `fin`, published | Nothing | Swedish dates, DARE, 41 volumes | 78.0 whole dates | A |
 | `fin` with calendar guide (ours) | Order of the date in the form | as above | **86.0** | A |
 | `fin`, decoder half-way (ours, after WiSE-FT), guided | 3,927 Finnish dates | as above | **87.8** | A |
+| `fin`, a quarter of all weights trained, guided | 3,927 Finnish dates | as above | 86.4 | A |
 | `fin`, all weights trained, guided | 3,927 Finnish dates | as above | 58.1 | A |
+| `fin`, published | Nothing | Swedish dates, DARE, **31 volumes read once** | 78.0 | A2 |
+| `fin` with guide | Order of the date | as above | 86.8 | A2 |
+| `fin`, decoder half-way, guided | 3,927 Finnish dates | as above | 87.0 | A2 |
+| `fin`, a quarter of all weights trained, guided | 3,927 Finnish dates | as above | **88.2** | A2 |
 | DARE's own network | About 600,000 Swedish dates | Its makers' split, pages shared with training | 94.5 to 94.7 | **No** |
 | `fin`, published | Nothing | Finnish dates, unseen source groups | 58.4 | B |
 | `fin` with guide | as above | as above | 66.0 | B |
 | `fin`, decoder half-way, guided | 3,927 Finnish dates | as above | 72.2 | B |
-| `fin`, all weights trained, guided | 3,927 Finnish dates | as above | **80.2** | B |
+| `fin`, a quarter of all weights trained, guided | 3,927 Finnish dates | as above | 78.4 | B |
+| `fin`, half of all weights trained, guided | 3,927 Finnish dates | as above | **82.0** | B |
+| `fin`, all weights trained, guided | 3,927 Finnish dates | as above | 80.2 | B |
 | `fin` | Nothing | Words in Finnish cells, 38 volumes | **11.1** letters wrong | C |
 | `lion` (Riksarkivet) | Nothing | as above | 13.9 | C |
 | `tab` (Kansallisarkisto, for table cells) | Nothing | as above | 14.4 | C |
@@ -48,9 +55,9 @@ Ours and earlier research in one place, 2026-12-24. **Numbers in different rows 
 
 By what we found, which is no proof that nobody did it before:
 
-1. **A calendar as a constraint on a published reader, without training**, measured on two countries: +8 points each.
-2. **Weights on the way for a handwriting reader**, with the whole curve, two countries, two depths of training and running text as control, and one confirmation on volumes nobody had read ([0045](../experiments/0045-weights-on-the-way.md)).
+1. **A calendar as a constraint on a published reader, without training**, measured on two countries: +8 points each, and +8.8 [7.4, 10.3] on 31 volumes nobody had read, with 160 cells mended and 4 broken ([0037](../experiments/0037-dates-written-by-the-calendar.md)). Constrained decoding as such is well known.
+2. **Weights on the way for a handwriting reader**, with the whole curve, two countries, two depths of training and running text as control, and one test on volumes nobody had read, which **refuted** the expected gain of the half-way point ([0045](../experiments/0045-weights-on-the-way.md)).
 3. **How reading errors reach the occupation code**, for Swedish: the curve, and the kind of error that does the harm ([0047](../experiments/0047-occupations-to-codes.md)).
 4. **When a word list helps**: the share of cells whose word is already known decides ([0046](../experiments/0046-names-occupations-places.md)).
 
-The second is the best defended, since its main hypothesis was written down before its test and the test had not been touched.
+The first is the best defended: the largest gain, no training, the same in two countries, and held on untouched volumes.

@@ -16,7 +16,47 @@ One line of JSON for each row with a date of birth:
 | `models` | Reader and revision for text and date | |
 | `status` | `unverified` until a person has read the row blind | |
 
+The ledger gives 347 records from 15 folios. In 40 of them the reader found no text, although the row holds a date. An example, of the second row of the first folio:
+
+```json
+{
+ "id": "07393-f001-r02",
+ "document": "SE/SSA/0032, ledger 07393",
+ "folio": 1,
+ "row": 2,
+ "text": "Nordström, Karl Georg, kammanhusikas",
+ "person": {
+  "surname": "Nordström",
+  "given": "Karl Georg",
+  "occupation": "kammanhusikas",
+  "relation": ""
+ },
+ "text confidence": 0.8198,
+ "text polygon": [
+  64,
+  265,
+  704,
+  315
+ ],
+ "birth": "1851 Dec. 6",
+ "birth confidence": 0.9697951078414917,
+ "flags": [
+  "cut_writing",
+  "struck_through"
+ ],
+ "models": {
+  "text": "fin@fe70dcf3",
+  "date": "Riksarkivet/swedish-lion-trocr-large-handwritten-char@211e6b9c, guided"
+ },
+ "status": "unverified"
+}
+```
+
+It is not chosen for being right: the occupation is no word.
+
 The split is a rule for this book: `Surname, Given names, occupation`, or `Relation: Given names`. It is a guess where the clerk left out the comma. The HISCO code of an occupation is a further guess, made from the text ([0047](experiments/0047-occupations-to-codes.md)); it belongs in a field of its own with its model, not in the occupation.
+
+**The mark `struck_through` misses most strokes:** 68 of 347 records carry it, while 31 of the 36 rows read by eye have one. It was made for thick lines in the date columns.
 
 What the record leaves out: who belongs to whom (a `son` belongs to a name above, which one is not told), where a stroke through the row means moved or dead, and the thirty columns to the right.
 

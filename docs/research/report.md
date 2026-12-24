@@ -6,7 +6,7 @@ State on 2026-12-24, after Sprints 1.5.17 to 1.5.21. Everything here is explorat
 
 1. **Tables:** a small network finds every column on 62% of printed and 40% of hand-drawn Finnish pages from unseen volumes. Rows are the weak part.
 2. **Text:** the best published reader gets 78% of Swedish and 58% to 61% of Finnish dates right as it is. **Allowed to write nothing but dates, it gets 86% and 64 to 66%, without training.**
-3. **Training** on 3,927 Finnish dates helps Finnish dates and ruins Swedish ones. **The mean of the trained and the published weights helps one and does not harm the other:** 72% and 88%.
+3. **Training** on 3,927 Finnish dates helps Finnish dates and ruins Swedish ones. **Mixing a quarter of the trained weights with the published ones keeps most of the gain and forgets nearly nothing:** 78% and 86%.
 4. **Annotation:** a few hundred cells chosen at random give most of the gain that was found. No clever choice did better.
 5. **Review:** where two readers disagree, look first. No answer is shown to be safe unseen.
 6. **Words:** the same reader gets 11% of the letters wrong in names, places and occupations. A list of known words mends closed columns by 12 to 24 points and does nothing for names. **HISCO codes bear one wrong letter in ten.**
@@ -21,8 +21,11 @@ Whole dates right, in points, each step against the one before. Finnish: cells o
 | Published reader | – | 58.4% | 78.0% | [0035](../experiments/0035-dates-across-datasets.md), [0039](../experiments/0039-learning-from-finnish-dates.md) |
 | Cutting and cleaning the picture | Work, no gain | about 0 | about 0 | [0032](../experiments/0032-cutting-cells.md), [0037](../experiments/0037-dates-written-by-the-calendar.md) |
 | **Knowledge of the form:** only dates may be written | A list of possible texts | **+7.5** | **+8.1** | [0037](../experiments/0037-dates-written-by-the-calendar.md) |
-| **Training, half-way weights** | 3,927 annotated cells, ten minutes on a graphics card | **+6.2** | +1.7 | [0040](../experiments/0040-what-the-reader-forgets.md) |
-| Together | | 72.2% | 87.8% | |
+| Training, decoder only, half-way weights | 3,927 annotated cells, ten minutes on a graphics card | **+6.2** | +1.7 | [0040](../experiments/0040-what-the-reader-forgets.md) |
+| Or: training of all weights, a quarter of them | The same cells, 21 minutes | **+12.4** | +0.4 | [0045](../experiments/0045-weights-on-the-way.md) |
+| Best together | | 78.4% | 86.4 to 87.8% | |
+
+**On 31 Swedish volumes that nobody had read** (1,775 cells, once): guide +8.8 [7.4, 10.3], half-way weights +0.3 [−0.5, 1.1], a quarter of all weights +1.5 [0.3, 2.6]. So the guide holds, and the +1.7 of the half-way weights does not. The Finnish gains could not be tested on unread cells.
 
 **Data quality** sets a ceiling: one Swedish cell in ten cannot give its label, since it is cut aside, blank or labelled otherwise ([0036](../experiments/0036-quality-of-date-cells.md)). Without such cells the published reader stands at 82% instead of 78%. Part of what looks like error of recognition is error of data.
 
@@ -33,8 +36,8 @@ Whole dates right, in points, each step against the one before. Finnish: cells o
 | 1 | Do published readers carry over between collections? | Their order does, their level does not: `fin`, `lion`, `ctc` in both countries ([0035](../experiments/0035-dates-across-datasets.md)) |
 | 2 | How much error comes from picture, cutting, order and labels? | About a third of the errors of `fin` on DARE. Reading order is no cause ([0036](../experiments/0036-quality-of-date-cells.md)) |
 | 3 | Can the layout help without training? | Yes, the largest and cheapest gain of all ([0037](../experiments/0037-dates-written-by-the-calendar.md)) |
-| 4 | Does Finnish training help Swedish dates? | No as trained, −12.4 points. A little half-way, +1.7 ([0039](../experiments/0039-learning-from-finnish-dates.md), [0040](../experiments/0040-what-the-reader-forgets.md)) |
-| 5 | How much is forgotten? | Letter errors in running text rise from 6.3 to 13.5%; half-way to 6.8% ([0040](../experiments/0040-what-the-reader-forgets.md)) |
+| 4 | Does Finnish training help Swedish dates? | No as trained, −12.4 points. Mixed in, hardly: the +1.7 seen first shrank to +0.3 on new volumes ([0045](../experiments/0045-weights-on-the-way.md), [0039](../experiments/0039-learning-from-finnish-dates.md), [0040](../experiments/0040-what-the-reader-forgets.md)) |
+| 5 | How much is forgotten? | Letter errors in running text rise from 6.3 to 13.5%; half-way to 6.8%, and to 24% with all weights trained, 6.4% with a quarter of them ([0040](../experiments/0040-what-the-reader-forgets.md)) |
 | 6 | Can formats and odd cells be found without labels? | Odd cells yes, stable formats no ([0038](../experiments/0038-groups-of-alike-cells.md)) |
 | 7 | Which cells should be annotated? | Random ones ([0042](../experiments/0042-which-cells-to-annotate.md)) |
 | 8 | Which answers should be checked? | Those where two readers differ: 55% of the wrong Swedish dates in 10% of the cells ([0043](../experiments/0043-which-dates-to-check.md)) |
@@ -62,6 +65,7 @@ Earlier research beside ours: [six works](earlier-text-research.md), [methods co
 - Distance and picture measures as extra alarms beside confidence and a second reader.
 - Training the whole network, by itself: 80% of Finnish dates, but 58% of Swedish ones with the guide and 15% without ([0039](../experiments/0039-learning-from-finnish-dates.md#addendum-2026-12-24-the-arm-whole-trained-again)).
 - A published reader made for table cells: worse than a general one on other books ([0046](../experiments/0046-names-occupations-places.md)).
+- **Half-way weights for Swedish dates:** a gain on used volumes that did not hold on new ones ([0045](../experiments/0045-weights-on-the-way.md)).
 - Word lists for names, and in front of the occupation coder when the right word is missing.
 - Search by likeness of pictures: always behind search in the text ([0049](../experiments/0049-finding-the-same-word.md)).
 
@@ -74,7 +78,7 @@ Earlier research beside ours: [six works](earlier-text-research.md), [methods co
 
 ## Ready for use?
 
-No. It is a research prototype. What could be used at once in other projects are ideas and small parts: the guide for columns with a known format, weights half-way after fine-tuning, disagreement as an alarm, and the two steps for HTRflow. Before use on a register, 300 to 500 cells of it must be read blind by two people, and limits for review must be set and checked there.
+No. It is a research prototype. What could be used at once in other projects are ideas and small parts: the guide for columns with a known format, a small share of the new weights after fine-tuning, disagreement as an alarm, and the two steps for HTRflow. Before use on a register, 300 to 500 cells of it must be read blind by two people, and limits for review must be set and checked there.
 
 ## What archives may find useful
 
@@ -91,8 +95,8 @@ Details: [data gaps](data-gaps.md), [integration](../integration.md).
 
 ## Costs
 
-Metered cloud use of the whole project: about $10 of $25. Runs of Sprints 1.5.10 to 1.5.13 that finished add up to $1.59 by the upper estimate. The metering covers the owner's whole account, and it is late. Bookings are higher, since runs that did not end by themselves stay booked in full. The rest of these sprints ran on a laptop.
+Metered cloud use of the whole project on 2026-12-24: $11.62, of which $1.66 after the last approval of $16. Sprints 1.5.17 to 1.5.21 cost at most $2.11 by the upper estimate, and $0.74 of that went to runs that ended without a result for lack of memory. The metering covers the owner's whole account, and it is late. Bookings are higher. Names in the ledger, codes of occupations and running text were computed on a laptop.
 
 ## What remains before the seal is broken
 
-[Protocol v2](../experiments/protocol-v2.md) awaits the owner. In the [rehearsal](../experiments/0044-rehearsal-of-the-final-test.md) on 188 development pages the final method got 57% whole pages, M3 32%. The command exists and refuses to run without a written approval.
+[Protocol v2](../experiments/protocol-v2.md) is approved for one opening, which waits for the owner to write the approval file. In the [rehearsal](../experiments/0044-rehearsal-of-the-final-test.md) on 188 development pages the final method got 57% whole pages, M3 32%. The command exists and refuses to run without a written approval.

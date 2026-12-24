@@ -206,7 +206,7 @@ def records(reader: str) -> None:
             "text polygon": s.box, "birth": born.get("raw_text"),
             "birth confidence": born.get("confidence"), "flags": s.flags,
             "models": {"text": f"{reader}@{readers.READERS[reader].revision[:8]}",
-                       "date": born.get("model")},
+                       "date": born.get("reader")},
             "status": "unverified"}, ensure_ascii=False))  # fmt: skip
     (RUNS / "persons.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(len(lines), "persons")

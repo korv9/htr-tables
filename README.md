@@ -20,7 +20,8 @@ The methods are developed and measured on Finnish migration records. The Swedish
 |---|---:|---:|
 | Best published reader | 78% | 58% |
 | Allowed to write dates only, no training | 86% | 66% |
-| And half-way to weights trained on 3,927 Finnish dates | **88%** | **72%** |
+| And a quarter of the way to weights trained on 3,927 Finnish dates | 86% | **78%** |
+| *The three rows above on 31 Swedish volumes read only once* | *78, 87, 88%* | – |
 
 A small network draws all columns right on 62% of printed and 40% of hand-drawn Finnish pages. **People must still check every record.** The whole story: [research report](docs/research/report.md).
 
@@ -46,9 +47,9 @@ Retrieval helps on printed forms and harms hand-drawn tables. A network trained 
 
 **Text.** Three published readers were tried on 4,063 dates. The best, from the National Archives of Finland, gets every digit right in 64% of the annotated cells. Through the automatic chain 52% are right *and* belong to the right person and variable. The reader is now the largest cause of loss ([0033](docs/experiments/0033-reading-dates.md)), and hardly any record can skip review ([0034](docs/experiments/0034-confidence-and-review.md)). On Swedish dates of another collection the same reader is also the best, 78% against 73% for Swedish Lion ([0035](docs/experiments/0035-dates-across-datasets.md)).
 
-**Reading better.** A reader that may only write possible dates gains 7 to 8 points in both countries ([0037](docs/experiments/0037-dates-written-by-the-calendar.md)). Training on Finnish dates helps there and costs 12 points on Swedish ones; the mean of old and new weights keeps the gain and loses nothing measurable on Swedish dates ([0040](docs/experiments/0040-what-the-reader-forgets.md)).
+**Reading better.** A reader that may only write possible dates gains 7 to 8 points in both countries ([0037](docs/experiments/0037-dates-written-by-the-calendar.md)). Training on Finnish dates helps there and costs 12 points on Swedish ones; a mixture of old and new weights keeps the gain and forgets nearly nothing. **On 31 Swedish volumes that nobody had read,** the guide gave +8.8 points, half-way weights +0.3 and not the +1.7 seen before, a quarter of the fully trained weights +1.5 ([0045](docs/experiments/0045-weights-on-the-way.md)).
 
-![Letter errors in running text after training](docs/figures/forgetting.png)
+![Dates and running text by share of the trained weights](docs/figures/blending.png)
 
 **Annotating and checking.** 203 cells chosen at random give two thirds of the gain of 4,063 ([0042](docs/experiments/0042-which-cells-to-annotate.md)). Where two readers disagree, errors are most common: the 10% most doubtful Swedish cells hold 55% of the errors ([0043](docs/experiments/0043-which-dates-to-check.md)).
 

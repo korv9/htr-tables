@@ -60,7 +60,7 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0042: which cells to annotate](0042-which-cells-to-annotate.md) | Done, `exploratory`, [rules frozen first](extension-1.5.13.md), cut short. No way of choosing beats chance |
 | [0043: which dates to check first](0043-which-dates-to-check.md) | Done, `exploratory`, [rules frozen first](extension-1.5.15.md). A second reader is the best alarm; single cells before whole pages |
 | [0044: rehearsal of the final test](0044-rehearsal-of-the-final-test.md) | Done, `validation`, development pages only, by [protocol v2](protocol-v2.md) (`PROPOSED`). M6b-P4 57% whole pages, M3 32%. The test set stays sealed |
-| [0045: weights on the way](0045-weights-on-the-way.md) | Done, `exploratory`, [rules frozen first](extension-1.5.17.md). @@0045@@ |
+| [0045: weights on the way](0045-weights-on-the-way.md) | Done, `exploratory`, [rules frozen first](extension-1.5.17.md). On 31 new volumes half-way weights gain nothing on Swedish dates (+0.3), a quarter of the fully trained ones +1.5, the guide +8.8 |
 | [0046: names, occupations and places in tables](0046-names-occupations-places.md) | Done, `exploratory`, [rules frozen first](extension-1.5.18.md). `fin` best, 11.1% of the letters wrong. Lists mend closed columns and never names |
 | [0047: occupations to codes](0047-occupations-to-codes.md) | Done, `exploratory`, [rules frozen first](extension-1.5.19.md). OccCANINE bears one wrong letter in ten; 79.7% on correct text, just under the limit |
 | [0048: names in the ward ledger](0048-names-in-the-ward-ledger.md) | Done, `exploratory`, [rules frozen first](extension-1.5.20.md). 80 of 101 words in names agree with one reading by eye, 14 of 27 in occupations |
