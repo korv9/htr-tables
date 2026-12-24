@@ -1,7 +1,7 @@
 [project]
 name = "htr-tables"
 version = "0.0.1"
-description = "Research on historical table reconstruction, handwritten text recognition and structured data extraction from Nordic archival documents"
+description = "Table cell detection, structured export and an optional HTRflow adapter for historical documents"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
@@ -10,8 +10,6 @@ keywords = ["historical documents", "table structure recognition", "handwritten 
 dependencies = [
     "numpy>=2",
     "opencv-python-headless>=4.10",
-    "pillow>=11",
-    "scikit-learn>=1.10",
 ]
 
 [project.urls]
@@ -39,15 +37,21 @@ registers = [
 reports = [
     "matplotlib>=3.10",
 ]
+research = [
+    "pillow>=11",
+    "scikit-learn>=1.10",
+]
 
 [dependency-groups]
 dev = [
     "duckdb>=1.4",
     "matplotlib>=3.10",
     "mypy>=1.13",
+    "pillow>=11",
     "pypdf>=6",
     "pytest>=8",
     "ruff>=0.8",
+    "scikit-learn>=1.10",
 ]
 
 [build-system]
@@ -60,7 +64,8 @@ exclude = ["src/htr_tables/experiments"]  # studies: run them from a clone
 
 # Name what goes in: the source archive must never pick up local data.
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "tests", "docs", "benchmark", "scripts", "README.md", "LICENSE", "NOTICE", "AGENTS.md"]
+only-include = ["src/htr_tables", "README.md", "LICENSE", "NOTICE"]
+exclude = ["src/htr_tables/experiments"]
 
 [tool.ruff]
 line-length = 100

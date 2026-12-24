@@ -25,7 +25,13 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from PIL import Image
+
+try:
+    from PIL import Image
+except ModuleNotFoundError as exc:
+    if exc.name != "PIL":
+        raise
+    raise ModuleNotFoundError("Install htr-tables[research] to use benchmark") from exc
 
 from htr_tables import bootstrap, catalogue, metrics
 from htr_tables.contracts import Boundary, GroundTruth, Prediction, Table

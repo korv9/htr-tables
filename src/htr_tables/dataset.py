@@ -27,7 +27,12 @@ from http.client import HTTPResponse
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from PIL import Image
+try:
+    from PIL import Image
+except ModuleNotFoundError as exc:
+    if exc.name != "PIL":
+        raise
+    raise ModuleNotFoundError("Install htr-tables[research] to use dataset") from exc
 
 from htr_tables.page2013 import read_page
 

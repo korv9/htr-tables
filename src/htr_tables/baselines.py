@@ -405,6 +405,15 @@ def predict(
     """Image in, tables out. A page without a usable table gives an explicit failure."""
     start = time.perf_counter()
     image = read_grey(path)
+    return predict_grey(image, page_id, params, start=start)
+
+
+def predict_grey(
+    image: np.ndarray, page_id: str, params: M0Params | M0PlusParams, *, start: float | None = None
+) -> tuple[Prediction, Diagnosis]:
+    """Run the same detector on a decoded greyscale page. Path-based timings include decoding."""
+    if start is None:
+        start = time.perf_counter()
     masks = find_masks(shrink(image), (image.shape[1], image.shape[0]), params.image)
     if isinstance(params, M0Params):
         method, tables, diagnosis = "M0", m0(masks, params), Diagnosis()

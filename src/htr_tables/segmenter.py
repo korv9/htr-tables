@@ -17,9 +17,15 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import torch
-import torch.nn.functional as nnf
-from torch import Tensor, nn
+
+try:
+    import torch
+    import torch.nn.functional as nnf
+    from torch import Tensor, nn
+except ModuleNotFoundError as exc:
+    if exc.name != "torch":
+        raise
+    raise ModuleNotFoundError("Install htr-tables[neural] to use segmenter") from exc
 
 from htr_tables.separators import CHANNELS, LINE, TALL, WEIGHTS, WIDE, found_lines
 

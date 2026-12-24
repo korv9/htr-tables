@@ -28,13 +28,15 @@ CONTAINER = {
 }
 image = (
     modal.Image.debian_slim("3.12")
-    .uv_sync(extra_options="--no-dev --extra reports")
+    .uv_sync(extra_options="--no-dev --extra research --extra reports")
     .env(CONTAINER)
     .add_local_python_source("htr_tables")
 )
 neural_image = (  # apart, since PyTorch is some gigabytes that only the GPU needs
     modal.Image.debian_slim("3.12")
-    .uv_sync(extra_options="--no-dev --extra reports --extra neural --extra reading")
+    .uv_sync(
+        extra_options="--no-dev --extra research --extra reports --extra neural --extra reading"
+    )
     .env({**CONTAINER, "OMP_NUM_THREADS": "2", "HTR_MODELS": "/models",
           "CUBLAS_WORKSPACE_CONFIG": ":4096:8"})
     .add_local_python_source("htr_tables")
