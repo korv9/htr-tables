@@ -49,7 +49,7 @@ Kostnad: 0 USD. Ingen GPU, inget Modal.
 
 **11. Kan gemensamma felorsaker identifieras?** De finns, men vi hittar dem dåligt. De 20 mest avvikande sidorna ger 130 rättade poster netto, slumpen 70 och facit 403. Att rätta en sidas kolumner lönar sig för datum bara om det kostar högst 4–7 rutors arbete. Det kan också förstöra: 611 poster lagas och 170 går sönder om alla sidor rättas.
 
-**12. Hur påverkar HTR-fel yrkesklassning?** Obesvarat. Eget facit saknas, SwedPop ingår i OccCANINE:s träning, och det andra forskningsprogrammet gör studien i Sprint 1.5.19.
+**12. Hur påverkar HTR-fel yrkesklassning?** Lite, så länge läsaren är bra. Svaret kommer från det andra forskningsprogrammet (post 0047, commit `0b87c83`), inte från oss. På 1 432 svenska strejker, kodade av forskare, ger OccCANINE rätt HISCO-kod för 79.7 % av de korrekta texterna. Med 10 % simulerade teckenfel förloras 3.3 procentenheter, med 20 % 15.7. Av 302 verkligt lästa yrken får 98.3 % samma kod som den korrekta texten; det mäter stabilitet, inte riktighet. Farligast är rena men felaktiga ord, som `rector` läst som *actor*. Ingen har prövat om vår granskningsordning hittar dem.
 
 **13. Vilka resultat är statistiskt pålitliga?** Att regeln och vår metod slår ren konfidens i det finska materialet; att vår metod slår konfidens för tysta fel vid 20 %; att riktad granskning mot en fråga hjälper vid 5 %. Osäkert: allt som bygger på de 42 svenska felen, geometrins eget bidrag och nyttan av sidrättning.
 

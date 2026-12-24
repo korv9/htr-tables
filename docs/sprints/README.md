@@ -47,4 +47,4 @@ A parallel programme on its own branch, `research/impact-aware-review`.
 
 | Sprint | Title | Status | Delivery target | Confidence | Summary |
 |---|---|---|---|---|---|
-| [IR-0 to IR-10](impact/1.0-impact-aware-review.md) | Impact-Aware Human Review | `IMPLEMENTED` | `local` | `VERIFIED` | A one-line rule (no usable value first) equals the oracle up to 20% checked. Meaning and geometry add a little for silent errors. Corrected totals beat repair where errors are common. Occupations not done |
+| [IR-0 to IR-10](impact/1.0-impact-aware-review.md) | Impact-Aware Human Review | `IMPLEMENTED` | `local` | `VERIFIED` | A one-line rule (no usable value first) equals the oracle up to 20% checked. Meaning and geometry add a little for silent errors. Corrected totals beat repair where errors are common. Occupations cited from 1.5.19 |

@@ -45,7 +45,7 @@ Predictions are out-of-fold: the line network of each Finnish page (M6b) never s
 | Wrong year or month, wrong row or column | Yes |
 | Order of checking, budgets, effect on counts and means of these records | Yes |
 | Columns of a whole page put right | Yes, with cells that were really cut and read again |
-| Wrong occupation or birthplace | **No truth of our own.** See [results](results.md#occupations) |
+| Wrong occupation or birthplace | Not with our material. For occupations the parallel programme used strikes coded by researchers: [results](results.md#occupations) |
 | Records that the chain invents | No: only cells linked to an annotated record were read |
 | Rows put right by a person | Not measured |
 | Time | No: never measured |

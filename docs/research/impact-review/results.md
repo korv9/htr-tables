@@ -109,7 +109,16 @@ Where automatic reading loses many records, correcting is **five times** nearer 
 
 ## Occupations
 
-**Not answered.** There is no occupation truth of our own, SwedPop is part of the training data of OccCANINE, and the parallel programme (its Sprint 1.5.19) runs that study under a frozen protocol. Its answers were not ready. To repeat it here would double the work and the number of looks.
+**Answered by the parallel programme, not by us.** Its record 0047 (Sprint 1.5.19, commit `0b87c83` on `research/dates-programme`, file `benchmark/occupations-v1.json`) is cited here and was not run again. It is `exploratory` and was finished after our own results.
+
+| Question | Its answer |
+|---|---|
+| Right code from correct text, 1,432 Swedish strikes coded by researchers | 79.7% [70.1, 86.9] in five digits |
+| Lost at 5, 10 and 20% wrong letters (simulated) | 1.5, 3.3 and 15.7 points |
+| Same code from real readings as from correct text, 302 occupations | 98.3% [96.6, 99.7]. **Stability, not correctness** |
+| Mending with a list | +1.7 with the true title on it, **−26.2** without |
+
+It agrees with what we see for dates: few wrong letters need not harm the value. The errors to fear are clean, wrong words (`rector` read as *actor*), which the confidence of the coder does not show. Only 13 real titles were misread, strikers are workers only, and rare against common titles and the distribution of codes are not reported there. **Not tested by anyone:** whether checking by meaning finds these errors.
 
 ## Pictures
 
