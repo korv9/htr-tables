@@ -29,3 +29,14 @@ jobs:
           enable-cache: true
       - run: uv sync --locked
       - run: uv run --no-sync python scripts/verify.py full
+      - name: Test the installed wheel without research or development packages
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/htr-core
+        run: |
+          uv sync --locked --no-dev --no-install-project
+          python="$UV_PROJECT_ENVIRONMENT/bin/python"
+          uv pip install --python "$python" --no-deps tmp/checks/dist/*.whl
+          "$python" -I scripts/check_wheel.py
+          "$python" examples/quickstart.py --output "$RUNNER_TEMP/ledger"
+          "$python" examples/guided_dates.py
+          "$python" examples/external_results.py

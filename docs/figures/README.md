@@ -4,6 +4,7 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 
 | File | Made by | Shows |
 |---|---|---|
+| `ledger_preview.png` | Edge screenshot of `examples/quickstart.py` output | Stockholms stadsarkiv, Rotemansarkivet, ledger 07393 folio 7 via Stockholmskällan post 8502, CC BY. Cropped and labelled with predicted geometry and machine readings. |
 | `table_shapes.png` | `python -m htr_tables.experiments.quality` | Counts of rows and columns per table, training split |
 | `cell_types.png` | `python -m htr_tables.experiments.quality` | Share of cell types, training and development splits |
 | `baseline_comparison.png` | `python -m htr_tables.experiments.baseline_report` | M0 and M0+: F1, table count and column counts right, training split |
@@ -133,6 +134,7 @@ The [fetched datasets](../datasets/acquisitions.md) have two pages of their own,
 
 | Subject | Public | Local gallery |
 |---|---|---|
+| `ledger_preview.png` | Edge screenshot of `examples/quickstart.py` output | Stockholms stadsarkiv, Rotemansarkivet, ledger 07393 folio 7 via Stockholmskällan post 8502, CC BY. Cropped and labelled with predicted geometry and machine readings. |
 | Datasets | `datasets_years.png`, [registry](../datasets/registry.md) | Table |
 | Finnish against Swedish layouts | Table in [domain transfer](../research/domain-transfer.md), `ledger_anatomy.jpg` | Both, real |
 | Years in ARDIS | `ardis_years.png` | Pictures |

@@ -1,0 +1,16 @@
+steps:
+  - step: TextRecognition
+    settings:
+      model: TrOCR
+      model_settings:
+        model: Riksarkivet/swedish-lion-trocr-large-handwritten-char
+        device: cpu
+        model_kwargs:
+          revision: 211e6b9c155ff7744e5d189901543a6a78a34938
+        processor_kwargs:
+          revision: 211e6b9c155ff7744e5d189901543a6a78a34938
+      generation_settings:
+        batch_size: 8
+        num_beams: 1
+        max_new_tokens: 32
+        interpolate_pos_encoding: true
