@@ -210,6 +210,16 @@ def test_the_real_allowlist_holds_no_test_page() -> None:
     assert len(stems & split.keys()) > 1400
 
 
+def test_the_swedish_cells_sent_come_from_no_kept_volume() -> None:
+    root = Path(__file__).parents[1]
+    role = read(root / "benchmark/dates-volumes-v1.json")
+    listed = (root / "benchmark/cloud/dare-cells.csv").read_text(encoding="utf-8")
+    sent = {v for v in role if f"{v}_" in listed or f"{v}-" in listed}
+    assert {role[v] for v in sent} == {"development", "evaluation"}
+    assert sum(r == "reserve" for r in role.values()) == 31
+    assert jobs.TASKS["read-open-cells"].needs == {"dare-cells"}
+
+
 # --- money and rights ----------------------------------------------------------------------------
 
 
@@ -279,6 +289,13 @@ def test_experiments_of_the_sprint_share_six_dollars(tmp_path: Path) -> None:
     with pytest.raises(Refused, match="owner's approval"):
         cloud_cost.book("mild-modal-gpu-b", 1, 1.6, NONE, tmp_path)
     cloud_cost.book("mild-modal-gpu-b", 0.7, 1.4, NONE, tmp_path)
+
+
+def test_reading_dates_shares_two_dollars(tmp_path: Path) -> None:
+    confirm(tmp_path)
+    cloud_cost.book("dates-smoke-modal-gpu-a", 0.2, 0.5, NONE, tmp_path)
+    with pytest.raises(Refused, match="owner's approval"):
+        cloud_cost.book("dates-formal-modal-gpu-b", 0.8, 1.6, NONE, tmp_path)
 
 
 def test_the_reserve_of_the_credit_is_kept(tmp_path: Path) -> None:

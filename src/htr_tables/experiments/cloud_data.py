@@ -45,17 +45,22 @@ ALLOWED = {
     "finnish-annotations": Path("benchmark/cloud/finnish-annotations.csv"),
     "finnish-images": ROOT / "manifests/finnish-images.csv",
     "finnish-images-pilot": ROOT / "manifests/finnish-images-pilot.csv",
+    "dare-cells": Path("benchmark/cloud/dare-cells.csv"),
 }
 SOURCE = {
     "finnish-annotations": ROOT / "annotations",
     "finnish-images": ROOT / "images",
     "finnish-images-pilot": ROOT / "images",
+    "dare-cells": Path("data/dare-cells"),
 }
 PILOT = 20  # training pages, spread evenly
 ATTRIBUTION = f"""Page annotations of Finnish migration records, by TurkuNLP and Finland's Family
 History Association. https://github.com/TurkuNLP/htr-annotations, commit {COMMIT}.
 Licence: CC BY, as stated in the README of that repository. Files are unchanged.
 The test set is left out because it is sealed in this project. Images are not included.
+"""
+DARE = """Single cells of the DARE database by Dahl, Johansen, Sørensen, Wittrock and Westermann,
+https://doi.org/10.5281/zenodo.17589563. Licence: CC BY 4.0. Files are unchanged.
 """
 RESTRICTED = """Images of Finnish migration records, property of Finland's Family History
 Association (Suomen Sukuhistoriallinen Yhdistys ry), https://doi.org/10.5281/zenodo.15836012.
@@ -118,7 +123,8 @@ def allowlist(dataset: str) -> list[dict[str, str]]:
     images = dataset.startswith("finnish-images")
     if images and file_hash(ALLOWED[dataset]) != read(SUMMARY)[dataset]["sha256 of the list"]:
         raise Refused(f"the list of {dataset} is not the one that was approved")
-    rows, kinds = _rows(dataset), (".jpg",) if images else (".xml", ".md")
+    rows = _rows(dataset)
+    kinds = (".xml", ".md") if dataset == "finnish-annotations" else (".jpg",)
     for row in rows:
         path = PurePosixPath(row["path"])
         sealed = path.parts[0] == SPLITS["test"]
@@ -194,7 +200,7 @@ def upload(dataset: str, store: Store) -> dict[str, Any]:
         wanted[name] = base / row["path"]
     store.put([(path, name) for name, path in wanted.items()])
     label = dataset_version(rows)
-    note = ATTRIBUTION if dataset == "finnish-annotations" else RESTRICTED
+    note = {"finnish-annotations": ATTRIBUTION, "dare-cells": DARE}.get(dataset, RESTRICTED)
     store.put(
         [
             (note.encode(), f"manifests/{dataset}/ATTRIBUTION.md"),

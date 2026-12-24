@@ -1,6 +1,6 @@
 # Fetched Datasets
 
-Seven outside sources, fetched by program on 2026-12-24 without any login. Rights and roles: [registry](registry.md). What else exists: [inventory](../research/dataset-inventory.md). **No model was run or trained on any of them.**
+Seven outside sources, fetched by program on 2026-12-24 without any login. Rights and roles: [registry](registry.md). What else exists: [inventory](../research/dataset-inventory.md). **No model was trained on any of them;** the published readers have read DARE only ([0035](../experiments/0035-dates-across-datasets.md)).
 
 ```sh
 uv sync --extra reading --extra registers                 # huggingface_hub and duckdb
@@ -35,7 +35,7 @@ Set by the owner on 2026-12-24. It replaces the earlier limits of 100 MB, 300 MB
 | `georg-older-maps`, `georg-younger-maps` | 46,461 names, texts of maps | 66 MB | Read by researchers, no pictures | – | Licence allows |
 | `swener-1800` | 847 texts with entities | 5 MB | Annotated text, no pictures | – | Licence allows |
 
-*Licence allows* is not an approval. Nothing has been sent to Modal.
+*Licence allows* is not an approval. Only DARE cells have been sent to Modal, 2,034 of them, in Sprint 1.5.10.
 
 Every file with a pinned checksum matched it. All 15,130 pictures of lines, cells and pages in the first, third, fifth and sixth row could be decoded, and no dataset among them holds the same picture twice. Of the court records, 40 pages with 2,374 lines were cut and looked through by program.
 
@@ -116,7 +116,9 @@ The cells come from extracts of parish books that Statistics Sweden gathered: de
 - The number in the folder name (`TypeA_birth-dates-7`) is the place of the person on the page. 20,453 pages have cells in both training and test: **the makers' split does not test unseen pages.**
 - The pages themselves lie at Riksarkivet and are marked as public domain, but the image server answers 401 at the address its own manifest gives. No way around it was tried. With access, this would be over 56,000 Swedish form pages with known dates per row.
 
-Only 32 MB of the 39 GB were fetched, as byte ranges from inside the archive. The checksum of the whole cannot be tested on pieces; each file inside is tested by its own.
+For Sprint 1.5.10 another 25 MB came as 100 pieces at even steps (`dare-spread`): 744 cells with dates from 41 more volumes. 31 volumes are kept unread.
+
+In all 57 MB of the 39 GB were fetched, as byte ranges from inside the archive. The checksum of the whole cannot be tested on pieces; each file inside is tested by its own.
 
 ## SHIBR: birth records and their index
 

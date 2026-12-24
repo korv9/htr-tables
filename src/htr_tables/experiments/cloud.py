@@ -102,6 +102,13 @@ READING: dict[str, dict[str, Any]] = {
     "formal": {"timeout": 120, "deadline": 510, "memory": 12288},
 }
 
+# Dates of two datasets, Sprint 1.5.10. `date_study` says what is read.
+DATES_RUNS: dict[str, dict[str, Any]] = {
+    "smoke": {"timeout": 240, "deadline": 60, "memory": 12288},
+    "develop": {"timeout": 240, "deadline": 420, "memory": 12288},
+    "formal": {"timeout": 240, "deadline": 420, "memory": 12288},
+}
+
 
 # --- experiments ---------------------------------------------------------------------------------
 
@@ -146,6 +153,11 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
         from htr_tables.experiments.neural import plan_of
 
         plan = Plan(name, backend, (plan_of(name, backend == "modal-gpu"),), **NEURAL[name])
+    elif name.startswith("dates-"):
+        from htr_tables.experiments.date_study import plan_of as plan_dates
+
+        limits = DATES_RUNS[name.split("-")[1]]
+        plan = Plan(name, backend, (plan_dates(name),), workers=1, cores=2.0, **limits)
     elif name.startswith("read-"):
         from htr_tables.experiments.reading_study import plan_of as plan_reading
 
@@ -157,7 +169,7 @@ def experiment(name: str, backend: str, workers: int | None = None, gpu: str | N
         others = "smoke, pages, routers, faults, training, images, m3"
         raise SystemExit(f"experiments: {others}, {', '.join(NEURAL)}")
     if backend == "modal-gpu":
-        if not name.startswith("read-") and name not in (
+        if not name.startswith(("read-", "dates-")) and name not in (
             "smoke",
             "training",
             "overfit",

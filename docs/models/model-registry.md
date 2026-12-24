@@ -71,6 +71,16 @@ Published models, **not trained by us**. Dates only: 4,063 cells of evaluation f
 | [ctc](cards/read-ctc.md) | PP-OCRv6 medium, a small CTC model | 25.1% [19.3, 30.0] | 20.4% | 28.4% | 21.9% [16.6, 26.5] | 0.0025 | Not chosen |
 <!-- end -->
 
+Whole dates of two datasets, with the cuts frozen for each ([0035](../experiments/0035-dates-across-datasets.md)):
+
+<!-- generated: dates -->
+| Reader | Swedish dates right (DARE) | Characters / digits wrong | Finnish dates right (folds 2 and 3, `oracle` cells) | Characters / digits wrong | $ per 1,000 Swedish cells, L4, loading left out |
+|---|---|---|---|---|---:|
+| [fin](cards/read-fin.md) | 78.0% [71.8, 83.1] | 7.5% / 7.2% | 61.0% [54.5, 66.1] | 15.1% / 13.8% | 0.0082 |
+| [lion](cards/read-lion.md) | 72.6% [66.5, 78.0] | 8.7% / 8.6% | 40.4% [33.3, 47.5] | 22.6% / 19.0% | 0.0068 |
+| [ctc](cards/read-ctc.md) | 56.5% [50.9, 61.5] | 12.5% / 10.6% | 20.5% [15.0, 25.3] | 30.8% / 28.2% | 0.0018 |
+<!-- end -->
+
 Whether the makers trained on these pages is unknown.
 
 ## Made for one source

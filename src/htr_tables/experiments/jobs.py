@@ -280,6 +280,12 @@ def read_speed(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     return reading.read_speed(args, seed)
 
 
+def read_drawn(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    from htr_tables.experiments import reading
+
+    return reading.read_drawn(args, seed)
+
+
 @dataclass(frozen=True)
 class Task:
     run: Callable[[Mapping[str, Any], int], dict[str, Any]]
@@ -298,6 +304,8 @@ TASKS = {
     "prepare-tables": Task(prepare_tables, frozenset({"finnish-annotations", "finnish-images"})),
     "segment-rows": Task(segment_rows, frozenset({"finnish-annotations", "finnish-images"})),
     "read-cells": Task(read_cells, frozenset({"finnish-images"})),
+    "read-open-cells": Task(read_cells, frozenset({"dare-cells"})),
+    "read-drawn": Task(read_drawn, frozenset()),
     "read-speed": Task(read_speed, frozenset({"finnish-images"})),
     "router": Task(router, frozenset({"finnish-features"})),
     "study": Task(study, frozenset({"finnish-annotations", "finnish-images"})),

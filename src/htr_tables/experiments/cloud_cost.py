@@ -22,6 +22,8 @@ EXPERIMENT_LIMIT = 2.00  # for one experiment without a new approval
 SPRINT_LIMIT, SPRINT = 6.00, ("folds", "mild")
 # Sprint 1.5.7: everything that reads handwriting shares the $2 that the owner set on 2026-12-24.
 READ_LIMIT, READ = 2.00, ("read",)
+# Sprint 1.5.10: likewise for everything named `dates-`. Set by the owner on 2026-12-24.
+DATES_LIMIT, DATES = 2.00, ("dates",)
 # The controller wrote its last state itself, so the end of the run is known. Approved by the owner
 # on 2026-12-24; before, only a finished run freed what it had not used.
 ENDED = ("finished", "failed", "out of time")
@@ -145,6 +147,8 @@ def limit_of(what: str) -> tuple[float, tuple[str, ...]]:
         return SPRINT_LIMIT, tuple(f"{n}-" for n in SPRINT)
     if what.split("-")[0] in READ:
         return READ_LIMIT, tuple(f"{n}-" for n in READ)
+    if what.split("-")[0] in DATES:
+        return DATES_LIMIT, tuple(f"{n}-" for n in DATES)
     # A changed program gives a new id, so the id alone would let a retry start a new $2.
     return EXPERIMENT_LIMIT, (re.sub(r"-modal-(cpu|gpu)-[0-9a-f]{8}$", "-modal-", what),)
 

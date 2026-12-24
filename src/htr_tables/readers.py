@@ -209,7 +209,7 @@ def collapse(best: np.ndarray, chance: np.ndarray, letters: Sequence[str]) -> Re
     return Read(text, float(np.exp(np.log(np.maximum(sure, 1e-9)).mean())), float(sure.min()))
 
 
-@lru_cache(1)
+@lru_cache(3)  # all three fit on one GPU
 def load(name: str, variant: str = "") -> TrOCR | CTC:
     """Variants: `repeats` (no ban on repeated tokens) and `beams` of the transformers, and for
     `ctc` the least width in pixels."""

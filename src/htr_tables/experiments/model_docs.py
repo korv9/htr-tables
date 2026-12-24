@@ -269,6 +269,28 @@ def table_of_readers(folder: str = "cards/") -> str:
     return "\n".join(lines)
 
 
+def table_of_dates(folder: str = "cards/") -> str:
+    """Readers on whole dates of two datasets, side by side and never averaged."""
+    found = json.loads(Path("benchmark/dates-1.5.10.json").read_text("utf-8"))
+
+    def share(v: list[float]) -> str:
+        return f"{100 * v[0]:.1f}% [{100 * v[1]:.1f}, {100 * v[2]:.1f}]"
+
+    lines = ["| Reader | Swedish dates right (DARE) | Characters / digits wrong | "
+             "Finnish dates right (folds 2 and 3, `oracle` cells) | Characters / digits wrong | "
+             "$ per 1,000 Swedish cells, L4, loading left out |",
+             "|---|---|---|---|---|---:|"]  # fmt: skip
+    for name, (card, _, _) in TEXT.items():
+        cells = [f"[{name}]({folder}{card}.md)"]
+        for part in ("swedish", "finnish"):
+            one = found[part][name]
+            wrong = (one["character error rate"], one["digit error rate"])
+            cells += [share(one["date"]), " / ".join(f"{100 * v:.1f}%" for v in wrong)]
+        cells.append(f"{found['cost'][name]['dollars per 1,000 cells, loading left out']:.4f}")
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def pilot(name: str) -> dict[str, Any]:
     result: dict[str, Any] = read("1.5.2")["means on fold 3"][name]
     return result
@@ -299,7 +321,8 @@ def parts() -> dict[Path, dict[str, str]]:
     result = {
         DOCS / "model-registry.md": {"registry": registry(), "rows": table_of_rows(),
                                      "rows-pilot": table_of_row_pilot(),
-                                     "readers": table_of_readers()},
+                                     "readers": table_of_readers(),
+                                     "dates": table_of_dates()},
         DOCS / "model-comparison.md": {"methods": table_of_methods(), "errors": table_of_errors(),
                                        "costs": table_of_costs()},
     }  # fmt: skip
@@ -309,7 +332,8 @@ def parts() -> dict[Path, dict[str, str]]:
         result[DOCS / "cards" / f"{card}.md"] = {"results": table_of_rows(card)}
     result[DOCS / "cards" / "rows-r4.md"] = {"results": table_of_row_pilot("rows-r4")}
     for card, _, _ in TEXT.values():
-        result[DOCS / "cards" / f"{card}.md"] = {"results": table_of_readers("")}
+        result[DOCS / "cards" / f"{card}.md"] = {
+            "results": table_of_readers(""), "dates": table_of_dates("")}  # fmt: skip
     result[DOCS / "cards" / "cell-trust.md"] = {"results": table_of_trust()}
     result[DOCS / "cards" / "ledger-v3.md"] = {"results": table_of_ledger()}
     return result

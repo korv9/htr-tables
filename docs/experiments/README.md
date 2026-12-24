@@ -50,6 +50,8 @@ One record per experiment, including negative and inconclusive ones. How to defi
 | [0032: cutting cells](0032-cutting-cells.md) | Done, `development`. White outside the polygon and no margin, as HTRflow does, is as good as anything for large readers. Margins from 20% harm |
 | [0033: reading dates](0033-reading-dates.md) | Done, `exploratory`. `fin` reads 64.1% of the dates right on annotated cells and delivers 51.8% through the automatic chain. The reader causes 55% of the losses, and columns cost more than rows |
 | [0034: confidence and review](0034-confidence-and-review.md) | Done, `exploratory`. **Two rules failed:** hardly any record can skip review at 95% right, and a vote of three is worse than the best reader |
+| [0035: dates across datasets](0035-dates-across-datasets.md) | Done, `exploratory`. Rules in [extension 1.5.10](extension-1.5.10.md). `fin` reads 78.0% of Swedish dates in DARE right, `lion` 72.6%, `ctc` 56.5%. Room for training about 15 points at most; no safe way to skip review |
+| [Fine-tuning a reader on dates](fine-tuning-design.md) | Proposal after 0035, with rules for gain, forgetting and annotation. Nothing trained |
 | [Adapting a reader to dates](date-adaptation-design.md) | Proposal with an annotation study. Nothing trained |
 | [A digit classifier against general readers](specialised-reader-design.md) | Feasibility. Nothing run |
 | [Swedish validation, protocol v1](swedish-validation-protocol-v1.md) | Written in Sprint 1.5.8, **not frozen, nothing run**. Replaces the [first design](swedish-validation-design.md) |
@@ -102,6 +104,7 @@ Records 0001 to 0009 are left as written. Reproduction does not make them confir
 | 2026-12-24 | Extension 1.5.5 | **Post-hoc measures added after the results:** crops with a margin (0026) and trust at an overlap of 0.50 (0028). Marked as such; the frozen rules are judged without them |
 | 2026-12-24 | Extension 1.5.6 | **Code changed after the freeze, not the method:** the maps of R4 are read a few at a time, since both networks at once took more memory than the computer had; a missing import. Added after the result was seen: what right places or right counts would give, shared mistakes and crops with a margin. Marked `post-hoc`; no rule uses them ([0029](0029-neural-rows.md#record)) |
 | 2026-12-24 | Extension 1.5.7 | **Code changed after the first hash, no rule:** a repair in `reading_results.py` before any score, and the export for HTRflow in `reading_study.py`. The results of `fin` were seen before the other two had read; recipes were frozen. Development used 467 of 1,920 cells to save money. Tables that are wholly off, R4 judged by reading, years, sure errors and the second try with `lion` are `post-hoc` ([0033](0033-reading-dates.md#record)) |
+| 2026-12-24 | Extension 1.5.10 | **Code changed after the freeze, no rule:** two files were rearranged to undo a circle of imports. The code of rules 2, 4, 6 and 7, frozen in words, was written after the main scores had been seen ([0035](0035-dates-across-datasets.md#record)) |
 
 ## Scorings of the development split
 

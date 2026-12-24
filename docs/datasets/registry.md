@@ -307,27 +307,27 @@ Research questions: [objectives](../research/project-objectives.md). Is everythi
 
 | | |
 |---|---|
-| Role | Development: dates in Swedish printed tables |
+| Role | Development and exploratory evaluation: dates in Swedish printed tables |
 | Language | Swedish |
 | Period | 1918 to 1920 |
 | Documents | Death registers in tables, cells with dates |
-| Source | zenodo.org/records/17589563, eight pieces of 4 MB; labels from zenodo.org/records/19134652 |
+| Source | zenodo.org/records/17589563, eight pieces of 4 MB and 100 of 250 kB (key `dare-spread`); labels from zenodo.org/records/19134652 |
 | Version | record 17589563, 2025-11-12 |
 | Acquired | `python -m htr_tables.acquire fetch dare-swedish`, 2026-12-24, no login, checksums checked |
 | Citation | Dahl, Johansen, Sørensen, Wittrock, Westermann: DARE Database, doi.org/10.5281/zenodo.17589563 |
 | Licence | CC BY 4.0 |
-| May be processed | The licence allows private cloud processing. Nothing has been sent, and no list is approved |
+| May be processed | Private Modal, by a list with the hash of each file (`benchmark/cloud/dare-cells.csv`): 2,034 cells sent on 2026-12-24 |
 | May be published | Yes, with credit and a note of changes |
 | Formats | Pieces of a ZIP with JPEG; CSV |
-| Size | 2,444 training cells of 26 volumes here; 1,145,569 Swedish training cells exist; 32 MB |
+| Size | 2,444 training cells of 26 volumes, and 744 cells with dates of 41 more; 1,145,569 Swedish training cells exist; 57 MB |
 | Annotations | Day, month and year of birth, or day and month of death; ditto mark; empty |
-| Reliability of the truth | Labels of the makers. How they were made and checked was not read. 27 of 28 looked at fit; one picture is blank |
-| Known biases | Deaths of 1918 to 1920 only; Eight places in the archive, not a random draw; Half of the cells are empty |
+| Reliability of the truth | Labels of the makers, given as dates and not as written. Of 48 cells the best reader got wrong, eight had a label that did not fit what was seen and eight lacked part of the date |
+| Known biases | Deaths of 1918 to 1920 only; Development comes from eight places in the archive; evaluation is the first person on each page; Half of the development cells are empty; evaluation holds dates only |
 | Dependent sources | Volume, from the file name. The makers' test part shares volumes and pages with training |
-| Splits that exist | The makers' training and test parts share 20,453 pages: not to be used. Split by volume |
+| Splits that exist | The makers' training and test parts share 20,453 pages: not to be used. By volume here: 26 development, 41 evaluation, 31 in reserve (`benchmark/dates-volumes-v1.json`) |
 | Seen by a published reader? | Published readers: unknown |
 | Used for | date recognition; ditto marks; empty cells; change of dataset |
-| Models | None |
+| Models | fin, lion and ctc, as published |
 | Suitable for | RQ3; RQ2, as development |
 | Not suitable for | Independent evaluation by the makers' split; Whole tables: pages are not included |
 | Checksums | 8 in `benchmark/datasets.json` |

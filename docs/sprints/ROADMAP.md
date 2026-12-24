@@ -20,7 +20,8 @@ Only the owner marks work `APPROVED`. The order was accepted with Sprint 1.0; ea
 | 1.5.7 | Reading dates with published readers; what the grid costs in text | Eight rules frozen before scoring | Done: 64% read on annotated cells, 52% delivered. **Two rules failed** (skipping review, vote) ([0033](../experiments/0033-reading-dates.md)) |
 | 1.5.8 | Swedish register, knowledge transfer and roadmap | Knowledge recovered and checked; linking tested on invented data; Swedish protocol written, not run | Done. The first item of the [plan below](#toward-the-swedish-demonstration) |
 | 1.5.9 | Simpler architecture, dataset integration, verification and resources | `quick` below 10 s, `full` below 60 s, results unchanged | Done, approved ([record](tables/1.5.9-simpler-architecture.md)) |
-| – | Steps 1 to 8 [below](#order-from-2026-12-24) | Each needs its own protocol and approval | `PROPOSED` |
+| 1.5.10 | Dates across datasets, published readers, no training | Protocol frozen first; a number per reader and dataset | Done, gate met: `fin` best on both, 78.0% Swedish and 61.0% Finnish ([0035](../experiments/0035-dates-across-datasets.md)) |
+| – | Steps 2 to 8 [below](#order-from-2026-12-24) | Each needs its own protocol and approval | `PROPOSED` |
 | – | Segmentation with references (M7, [design](../experiments/m7-design.md)) | If 1.5.4 leaves errors on known forms that references could correct | Deferred by the owner |
 | 1.6 | Generalisation and statistical evaluation: the frozen final test | One of the four interpretations, reported | `PROPOSED`. **Essential** |
 | 1.7 | HTRflow integration | A pipeline runs on a page that may be shown | `PROPOSED`. Extension, thin |
@@ -42,8 +43,8 @@ The owner's order, from the brief for Sprint 1.5.9. **It goes before the plans b
 
 | | Step | Data | Called before | First gate | Cost |
 |---|---|---|---|---|---|
-| 1 | **Read dates across datasets**, with the published readers as they are | Finnish folds, `dare-swedish` split by volume. ARDIS as a local reference for years | New | A frozen protocol; a number per reader and dataset, never averaged over datasets | $0 here; about 5,000 cells |
-| 2 | Fine-tune `fin` on historical dates | Finnish training folds, then DARE training volumes | 1.5.9 | +5 points on annotated cells, interval above 0 ([design](../experiments/date-adaptation-design.md)) | $1.60, booked $3.20 |
+| 1, **done** (1.5.10) | **Read dates across datasets**, with the published readers as they are | Finnish folds, `dare-swedish` split by volume. ARDIS as a local reference for years | New | A frozen protocol; a number per reader and dataset, never averaged over datasets | $0 here; about 5,000 cells |
+| 2 | Fine-tune `fin` on historical dates | Finnish training folds, then DARE training volumes | 1.5.9 | +5 points on annotated cells, interval above 0 ([design](../experiments/fine-tuning-design.md)) | $2.50, booked $5.00 |
 | 3 | What does it forget? Ordinary handwriting before and after step 2 | `ra-ood-lines`, 19 volumes, evaluation only, on this computer | New | Change in character errors per volume; limit frozen before training | $0 |
 | 4 | External validation on Swedish archive material | Ledger 07393, folios annotated by people | 1.5.10, 1.5.11 | [Swedish protocol](../experiments/swedish-validation-protocol-v1.md) approved | $0; a day of annotation |
 | 5 | HTRflow from document to structured records | A page that may be shown | 1.7 | The [optional test](../htrflow-cells.md#the-optional-test), with a real reader | $0 |
@@ -66,7 +67,7 @@ DARE's Swedish part holds dates in cells of tables from 1918 to 1920. Its cells 
 | Too few | 26 volumes give wide intervals. A power estimate comes first; more pieces can be fetched within the limits if it asks for them |
 | Contamination | Whether `fin`, `lion` or `ctc` was trained on these pages is unknown. Compare readers with it said, and trust the *change* from step 2 more than the level |
 | What it cannot show | Tables and rows, since the pages answer 401. Births divided over three columns, as in the ledger |
-| Rights | CC BY 4.0. Private cloud is allowed by the licence; the owner has approved no upload |
+| Rights | CC BY 4.0. Private cloud is allowed by the licence; 2,034 cells were sent in 1.5.10 with the owner's approval |
 
 **A result on DARE is no result on Rotemansarkivet.** It says whether a gain on Finnish dates survives a change of country and decade.
 

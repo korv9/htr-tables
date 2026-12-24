@@ -66,7 +66,7 @@ def test_what_is_fetched_is_registered_and_the_two_lists_agree():
     known = registry.load()
     for name, pin in acquire.load().items():
         if name not in known:
-            assert name in ("georg-younger-maps", "dare-sample")  # parts of another entry
+            assert name in ("georg-younger-maps", "dare-sample", "dare-spread")  # parts of others
             continue
         assert known[name]["cloud"] == pin["cloud"]
         assert known[name]["images_public"] == pin["images_public"]

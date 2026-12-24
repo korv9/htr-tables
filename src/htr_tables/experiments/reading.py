@@ -25,14 +25,17 @@ from htr_tables.files import read
 
 RUNS = Path("runs/cloud")
 FIT = {"stretch": 0.0, "half": 0.5, "pad": 1.0}  # white added, as a share of all that fits
+TASK = {IMAGES: "read-cells"}  # other data is open and needs no machine in Europe
 BATCH = {"lion": 64, "fin": 64, "ctc": 32}
 Polygon = Sequence[float]  # eight coordinates in the image, clockwise from top left
 Place = tuple[int, Polygon]  # page and polygon
 
 
-def _pictures(images: str, recipe: Recipe, page: tuple[int, list[Polygon]]) -> list[Any]:
-    row = listed(IMAGES, images)[page[0]]
-    data = np.frombuffer(worker.data_file(IMAGES, images, row["path"]), np.uint8)
+def _pictures(
+    images: str, recipe: Recipe, page: tuple[int, list[Polygon]], dataset: str = IMAGES
+) -> list[Any]:
+    row = listed(dataset, images)[page[0]]
+    data = np.frombuffer(worker.data_file(dataset, images, row["path"]), np.uint8)
     image = cv2.imdecode(data, cv2.IMREAD_COLOR)
     if image is None:
         raise ValueError(f"row {page[0]}: not a readable image")
@@ -72,7 +75,8 @@ def read_cells(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     pages = [(int(k), list(p)) for k, p in args["pages"]]
     # Threads open and cut the next pages while the network reads.
     with ThreadPoolExecutor(int(os.environ.get("OMP_NUM_THREADS", "2"))) as pool:
-        for made in pool.map(partial(_pictures, args["images"], recipe), pages):
+        dataset = args.get("dataset", IMAGES)
+        for made in pool.map(partial(_pictures, args["images"], recipe, dataset=dataset), pages):
             for m in made:
                 if m is not None:
                     waiting.append((len(found), pad(m, model.aspect * FIT[recipe.fit])))
@@ -120,6 +124,26 @@ def read_speed(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
     return {**report, "gpu": worker.gpu_name()}
 
 
+def read_drawn(args: Mapping[str, Any], seed: int) -> dict[str, Any]:
+    """Every reader on dates drawn by code: do the machine, the weights and the program work?"""
+    from htr_tables import readers
+
+    made = []
+    for text in args["texts"]:
+        picture = np.full((96, 420, 3), 245, np.uint8)
+        cv2.putText(picture, text, (15, 65), cv2.FONT_HERSHEY_SCRIPT_COMPLEX, 1.8, (30, 30, 60), 3)
+        made.append(picture)
+    report: dict[str, Any] = {}
+    for name, variant in args["readers"]:
+        start = time.perf_counter()
+        model = readers.load(name, variant)
+        loaded = time.perf_counter()
+        texts = [r.text for r in model.read([pad(m, model.aspect) for m in made])]
+        report[name] = {"load s": round(loaded - start, 2), "texts": texts,
+                        "read s": round(time.perf_counter() - loaded, 2)}  # fmt: skip
+    return {**report, "GPU MiB": _gpu_memory()}
+
+
 # --- on this computer ----------------------------------------------------------------------------
 
 
@@ -127,13 +151,15 @@ def name_of(reader: str, variant: str, recipe: Mapping[str, Any], place: Place) 
     return json.dumps([reader, variant, dict(sorted(recipe.items())), place[0], list(place[1])])
 
 
-def known(runs: Path = RUNS) -> dict[str, list[Any] | None]:
-    """Every cell that has been read, by reader, recipe and place."""
+def known(runs: Path = RUNS, dataset: str = IMAGES) -> dict[str, list[Any] | None]:
+    """Every cell of a dataset that has been read, by reader, recipe and place."""
     found: dict[str, list[Any] | None] = {}
-    for file in runs.glob("read-*/jobs/*.json"):
+    for file in (f for start in ("read", "dates") for f in runs.glob(f"{start}-*/jobs/*.json")):
         row = read(file)
         args = row["job"]["args"]
-        if row["job"]["task"] != "read-cells":
+        if row["job"]["task"] != TASK.get(dataset, "read-open-cells"):
+            continue
+        if args.get("dataset", IMAGES) != dataset:
             continue
         places = [(k, p) for k, polygons in args["pages"] for p in polygons]
         for place, answer in zip(places, row["value"]["cells"], strict=True):
@@ -159,12 +185,13 @@ def split(places: Sequence[Place], most: int) -> Iterator[list[list[Any]]]:
 
 def jobs_for(
     reader: str, wanted: Sequence[tuple[str, Recipe, Sequence[Place]]], most: int = 1500,
-    done: Mapping[str, Any] | None = None,
+    done: Mapping[str, Any] | None = None, dataset: str = IMAGES,
 ) -> tuple[worker.Job, ...]:  # fmt: skip
     """Jobs for (variant, recipe, places), without the cells that have been read before."""
 
-    images = cloud_data.dataset_version(cloud_data.allowlist(IMAGES))
-    seen, made = set(known() if done is None else done), []
+    images = cloud_data.dataset_version(cloud_data.allowlist(dataset))
+    seen, made = set(known(dataset=dataset) if done is None else done), []
+    other = {} if dataset == IMAGES else {"dataset": dataset}
     for variant, recipe, places in wanted:
         fresh = []
         for place in places:
@@ -172,7 +199,8 @@ def jobs_for(
             if name not in seen:
                 seen.add(name)
                 fresh.append(place)
-        made += [worker.Job("read-cells", {"images": images, "reader": reader, "variant": variant,
-                                         "recipe": asdict(recipe), "pages": part})
+        made += [worker.Job(TASK.get(dataset, "read-open-cells"), {
+                    **other, "images": images, "reader": reader, "variant": variant,
+                    "recipe": asdict(recipe), "pages": part})
                  for part in split(fresh, most)]  # fmt: skip
     return tuple(made)

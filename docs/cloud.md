@@ -33,6 +33,7 @@ Set by the owner on 2026-12-23. The numbers are constants at the top of `cloud.p
 | One experiment, resumed runs included | $2; more needs approval |
 | Sprint 1.5.3: `folds` and `mild` together | $6, approved for that sprint only |
 | Sprint 1.5.7: everything named `read-` together, weights included | $2 |
+| Sprint 1.5.10: everything named `dates-` together | $2 |
 | Part of the credit never used | $5 |
 | Safety factor on estimates | 2 |
 
@@ -62,6 +63,8 @@ All start with `uv run python -m htr_tables.experiments.cloud`.
 | Send the approved pretrained weights | `weights` |
 | Let Modal fetch an approved reader, checked by hash | `weights fin`, `weights lion`, `weights ctc` |
 | Read cells | `start read-formal-fin --on modal-gpu --gpu L4 --detach` |
+| Send the 2,034 permitted cells of DARE | `upload dare-cells` |
+| Read them | `start dates-formal --on modal-gpu --gpu L4 --detach` |
 | Estimate cost | `plan pages --on modal-cpu --workers 4` |
 | Run here | `start pages --workers 2` |
 | Run in the cloud and wait | `start pages --on modal-cpu` |
@@ -125,6 +128,10 @@ Allowed in private since 2026-12-23 ([ADR 0016](adr/0016-images-in-private-cloud
 For training M6 the **A10 is the cheapest per page** of T4, L4 and A10, and the fastest ([measured](experiments/0017-m6-pilot.md#speed-and-cost)). A training writes a line per epoch to the log, and its last validation to `progress/`, which `status` shows.
 
 **Tried without success, Sprint 1.5.4:** a job that read maps again on the GPU in full precision. Packing the maps took longer than reading them, and the second try ran out of 12 GiB of memory. Metered $0.50. Its code is not kept; a new try should write maps in small parts ([0024](experiments/0024-gpu-and-cpu.md#what-was-not-done-and-what-it-cost)).
+
+## Open images
+
+Cells of DARE (CC BY 4.0) go by `benchmark/cloud/dare-cells.csv`, with the hash of each file. Volumes kept in reserve are not on the list, and a test checks it. The cells are open, but the volume stays private like the others.
 
 ## Rules that keep it safe
 

@@ -79,6 +79,12 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `read_cost.png` | `python -m htr_tables.experiments.reading_figures` | Price against accuracy, evaluation folds 2 and 3 |
 | `read_overlap.png` | `python -m htr_tables.experiments.reading_figures` | Overlap of the cell against accuracy, evaluation folds 2 and 3 |
 | `read_whole.png` | `python -m htr_tables.experiments.reading_figures` | From page to record, with what each step gives, evaluation folds 2 and 3 |
+| `dates_datasets.png` | `python -m htr_tables.experiments.date_views figures` | Three readers on Swedish (DARE) and Finnish dates, and by what is written |
+| `dates_kinds.png` | `python -m htr_tables.experiments.date_views figures` | Kinds of wrong dates, both datasets |
+| `dates_confusion.png` | `python -m htr_tables.experiments.date_views figures` | Digits written against digits read by `fin`, both datasets |
+| `dates_trust.png` | `python -m htr_tables.experiments.date_views figures` | Confidence against dates right, both datasets |
+| `dates_examples.png` | `python -m htr_tables.experiments.date_views figures` | Real cells of DARE with input, label and three answers. CC BY 4.0, credit in the picture |
+| `dates_two_kinds.png` | `python -m htr_tables.experiments.date_views figures` | Two real cells of DARE, CC BY 4.0, credit in the picture, beside a drawn Finnish date |
 | `models_evolution.png` | `python -m htr_tables.experiments.model_docs write` | M0 to M6b-P4, five folds of the training split |
 | `models_f1_structure.png` | `python -m htr_tables.experiments.model_docs write` | F1 against whole pages |
 | `models_cost.png` | `python -m htr_tables.experiments.model_docs write` | Whole pages against estimated cost of use |
@@ -88,6 +94,10 @@ Every image here is listed with its source. `scripts/check_public.py` refuses un
 | `ardis_years.png` | `python -m htr_tables.experiments.ledger_figures` | Years read right by three networks of the earlier project, on ARDIS |
 | `datasets_years.png` | `python -m htr_tables.experiments.ledger_figures` | Years covered by the datasets |
 | `m7_design.png` | `python -m htr_tables.experiments.neural_report` | Diagram of the proposed M7 |
+
+## Credit for DARE
+
+Dahl, Johansen, Sørensen, Wittrock and Westermann, DARE Database, [doi.org/10.5281/zenodo.17589563](https://doi.org/10.5281/zenodo.17589563), CC BY 4.0. Changes: scaled, cut as the readers see them, labels and answers added.
 
 ## Credit for the ledger
 

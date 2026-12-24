@@ -29,7 +29,7 @@
 - **Ablations:** 1,536 pixels wide as published: +1 point within the noise, four times slower (development).
 - **Failure analysis:** Loses digits: 4,082 of 18,590, day ones most often. A reader that goes from left to right cannot hold a day written above its month; that is an explanation, not a test.
 - **Known limitations:** Stacked fractions. Confidence is 0.46 too high on average.
-- **Generalization evidence:** One collection, dates only. From volume to volume the share differs widely.
+- **Generalization evidence:** Two collections, dates only; [table](#swedish-and-finnish-dates) below. From volume to volume the share differs widely.
 - **Training and inference cost:** Reading: about $0.0025 per 1,000 cells on an L4; 196 cells per second. On this processor 0.7 s per cell.
 - **Hardware requirements:** None needed. A GPU makes it fast.
 - **Reproducibility:** Revision and hashes pinned in `readers.py`. Run once.
@@ -37,3 +37,17 @@
 - **Experiment and commit references:** [0032](../../experiments/0032-cutting-cells.md), [0033](../../experiments/0033-reading-dates.md), [0034](../../experiments/0034-confidence-and-review.md). Sprint 1.5.7.
 - **Model-selection decision:** **Not chosen.** Rejected as a voter too.
 - **Lessons learned:** Cheap and quick does not help when the form of the writing does not fit. Splitting day and month before reading was not tried.
+
+## Swedish and Finnish dates
+
+Sprint 1.5.10, frozen cut (lower three quarters of DARE cells), `exploratory` ([0035](../../experiments/0035-dates-across-datasets.md)). Last on Swedish dates too. One in eight dates fails only by a letter or two in the month word.
+
+<!-- generated: dates -->
+| Reader | Swedish dates right (DARE) | Characters / digits wrong | Finnish dates right (folds 2 and 3, `oracle` cells) | Characters / digits wrong | $ per 1,000 Swedish cells, L4, loading left out |
+|---|---|---|---|---|---:|
+| [fin](read-fin.md) | 78.0% [71.8, 83.1] | 7.5% / 7.2% | 61.0% [54.5, 66.1] | 15.1% / 13.8% | 0.0082 |
+| [lion](read-lion.md) | 72.6% [66.5, 78.0] | 8.7% / 8.6% | 40.4% [33.3, 47.5] | 22.6% / 19.0% | 0.0068 |
+| [ctc](read-ctc.md) | 56.5% [50.9, 61.5] | 12.5% / 10.6% | 20.5% [15.0, 25.3] | 30.8% / 28.2% | 0.0018 |
+<!-- end -->
+
+![Examples](../../figures/dates_examples.png)

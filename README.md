@@ -14,7 +14,7 @@ The methods are developed and measured on Finnish migration records. The Swedish
 
 **Result so far.** A small network draws all columns right on 62% of printed and 40% of hand-drawn pages. 52% of the dates end up read correctly *and* with the right person and column. People must still check every record.
 
-**Next question.** Do readers of dates hold up across collections, from Finnish registers to Swedish ones ([order](docs/sprints/ROADMAP.md#order-from-2026-12-24))?
+**Next question.** Does teaching the best reader a few thousand dates help, on Finnish and Swedish pages alike, and what does it forget ([design](docs/experiments/fine-tuning-design.md))?
 
 [Try it](#try-it-without-data) · [Findings](#findings-so-far) · [Limits](#limits) · [Architecture](docs/architecture.md) · [Models](docs/models/README.md) · [Datasets](docs/datasets/registry.md) · [Experiments](docs/experiments/README.md) · [Sprints](docs/sprints/README.md)
 
@@ -36,7 +36,7 @@ Retrieval helps on printed forms and harms hand-drawn tables. A network trained 
 
 **Cells.** Given true rows, 82% of the cells on printed pages and 76% on hand-drawn ones are right, and 61% on pages where some column is wrong. With rows found automatically, 45% and 37% end up with the right person and variable. That is not enough for use without review, and rows are the weak part ([0026](docs/experiments/0026-automatic-rows.md)). A network for rows helped little in a pilot on one fold: 47% and 41%, against 46% and 35% on the same pages ([0029](docs/experiments/0029-neural-rows.md)).
 
-**Text.** Three published readers were tried on 4,063 dates. The best, from the National Archives of Finland, gets every digit right in 64% of the annotated cells. Through the automatic chain 52% are right *and* belong to the right person and variable. The reader is now the largest cause of loss ([0033](docs/experiments/0033-reading-dates.md)), and hardly any record can skip review ([0034](docs/experiments/0034-confidence-and-review.md)).
+**Text.** Three published readers were tried on 4,063 dates. The best, from the National Archives of Finland, gets every digit right in 64% of the annotated cells. Through the automatic chain 52% are right *and* belong to the right person and variable. The reader is now the largest cause of loss ([0033](docs/experiments/0033-reading-dates.md)), and hardly any record can skip review ([0034](docs/experiments/0034-confidence-and-review.md)). On Swedish dates of another collection the same reader is also the best, 78% against 73% for Swedish Lion ([0035](docs/experiments/0035-dates-across-datasets.md)).
 
 ![From page to cells](docs/figures/cells_steps_invented.png)
 
@@ -152,7 +152,7 @@ The Swedish ledger, SwedPop and ARDIS are fetched by hand under their own terms:
 
 ## Roadmap
 
-1. Reading dates across datasets, with published readers.
+1. Reading dates across datasets, with published readers. Done.
 2. Adapting one of them to historical dates, and what it then forgets.
 3. Swedish archive pages, annotated and read by people.
 4. From document to structured records through HTRflow, and the Stockholm ledger as the demonstration.
