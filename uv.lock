@@ -792,8 +792,6 @@ source = { editable = "." }
 dependencies = [
     { name = "numpy" },
     { name = "opencv-python-headless" },
-    { name = "pillow" },
-    { name = "scikit-learn" },
 ]
 
 [package.optional-dependencies]
@@ -818,15 +816,21 @@ registers = [
 reports = [
     { name = "matplotlib" },
 ]
+research = [
+    { name = "pillow" },
+    { name = "scikit-learn" },
+]
 
 [package.dev-dependencies]
 dev = [
     { name = "duckdb" },
     { name = "matplotlib" },
     { name = "mypy" },
+    { name = "pillow" },
     { name = "pypdf" },
     { name = "pytest" },
     { name = "ruff" },
+    { name = "scikit-learn" },
 ]
 
 [package.metadata]
@@ -838,25 +842,27 @@ requires-dist = [
     { name = "onnxruntime", marker = "sys_platform != 'linux' and extra == 'reading'", specifier = ">=1.22" },
     { name = "onnxruntime-gpu", extras = ["cuda"], marker = "sys_platform == 'linux' and extra == 'reading'", specifier = ">=1.22" },
     { name = "opencv-python-headless", specifier = ">=4.10" },
-    { name = "pillow", specifier = ">=11" },
+    { name = "pillow", marker = "extra == 'research'", specifier = ">=11" },
     { name = "pypdf", marker = "extra == 'registers'", specifier = ">=6" },
     { name = "pyyaml", marker = "extra == 'reading'", specifier = ">=6" },
     { name = "safetensors", marker = "extra == 'neural'", specifier = ">=0.8.0" },
-    { name = "scikit-learn", specifier = ">=1.10" },
+    { name = "scikit-learn", marker = "extra == 'research'", specifier = ">=1.10" },
     { name = "torch", marker = "extra == 'neural'", specifier = ">=2.6" },
     { name = "torchvision", marker = "extra == 'neural'", specifier = ">=0.21" },
     { name = "transformers", marker = "extra == 'reading'", specifier = ">=5" },
 ]
-provides-extras = ["cloud", "neural", "reading", "registers", "reports"]
+provides-extras = ["cloud", "neural", "reading", "registers", "reports", "research"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "duckdb", specifier = ">=1.4" },
     { name = "matplotlib", specifier = ">=3.10" },
     { name = "mypy", specifier = ">=1.13" },
+    { name = "pillow", specifier = ">=11" },
     { name = "pypdf", specifier = ">=6" },
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.8" },
+    { name = "scikit-learn", specifier = ">=1.10" },
 ]
 
 [[package]]

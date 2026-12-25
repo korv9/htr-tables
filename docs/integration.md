@@ -5,11 +5,13 @@ From public code, read at fixed commits in Sprint 0.1. **Nobody at Riksarkivet h
 | Tool, commit | What it does | Fits with us | Does not fit |
 |---|---|---|---|
 | HTRflow `ad686f5` | Steps from layout to text, on one page at a time | Step `TableCells`; readers run on our cells; JSON keeps the place ([tried](htrflow-cells.md)) | PAGE and ALTO lose row and column. Steps must be registered from Python |
-| htrflow-batch `8903519` | HTRflow over many volumes on a cluster | Takes HTRflow's JSON export | Unknown steps are refused, so our step needs an image that contains it. Pictures are capped at 2,500 pixels, fewer than a ledger folio has |
-| Workbench `36ce76c` | Annotation, queues, review | Its queue, sampling and review do what we should not rebuild. A model can be offered over its protocol | No table, row or cell. Send cells as items with their place as attributes |
+| htrflow-batch `8903519` | HTRflow over many volumes on a cluster | Takes HTRflow's JSON export | Unknown steps are refused, so our step needs an image that contains it. The default maximum image width is 2,500 pixels. Check the configured width against the geometry |
+| Workbench `36ce76c` | Annotation, queues, review | Its queue, sampling and review do what we should not rebuild. A model can be offered over its protocol | A mapping to polygon and text proposals remains untested |
 | Rask `57f1dbf` | Data platform on Lance | Flat field records suit a table | Its README says that it is not ready |
-| Swedish Lion | Reader of lines | Runs on cells, 49% of dates right | Trained on running text |
+| Swedish Lion | Reader of lines | Runs on cells ([Finnish digit comparison](experiments/0033-reading-dates.md)) | Trained on running text |
 | SwedPop | Harmonised registers | Linked by id, here only | Terms forbid passing on |
+
+The table records a historical comparison. For current adapter usage and limitations see [HTRflow cells](htrflow-cells.md). Workbench and batch deployment are untested. The [public API](api.md) exports cell records independently of the research field schema.
 
 ## What we hand over
 
@@ -17,7 +19,7 @@ From public code, read at fixed commits in Sprint 0.1. **Nobody at Riksarkivet h
 |---|---|---|
 | HTRflow and after | `CellPage` through `cell_export.attach` | Place, exact outline, confidence, structure model |
 | Archives and viewers | PAGE 2019 with tables | Place, text, reader. Not the document id |
-| Databases | One JSON line per field ([record](register-linkage.md#a-record)) | Everything |
+| Databases | One JSON line per field ([record](register-linkage.md#a-record)) | Field provenance, readings and review status |
 | Annotation | One picture per cell with its id | To be made. Answers come back as `HumanReview` |
 
 ## Runs of many pages

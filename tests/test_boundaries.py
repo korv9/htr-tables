@@ -5,6 +5,7 @@ import ast
 import subprocess
 import sys
 from functools import cache
+from importlib.util import resolve_name
 from pathlib import Path
 
 import pytest
@@ -23,12 +24,18 @@ def imports(name: str) -> frozenset[str]:
     for node in ast.walk(ast.parse(FILES[name].read_text(encoding="utf-8"))):
         named = [a.name for a in node.names] if isinstance(node, ast.Import) else []
         if isinstance(node, ast.ImportFrom):
-            named = [f"{node.module}.{a.name}" for a in node.names]
+            package = "htr_tables" + (".experiments" if "/" in name else "")
+            base = resolve_name("." * node.level + (node.module or ""), package)
+            named = [f"{base}.{a.name}" for a in node.names]
         for full in named:
             parts = full.split(".")
             if parts[0] != "htr_tables":
                 found.add(parts[0])
             else:
+                if len(parts) > 1 and (
+                    parts[1] == "experiments" or f"experiments/{parts[1]}" in FILES
+                ):
+                    found.add("experiments")
                 found |= {"/".join(parts[1:k]) for k in (2, 3, 4)} & FILES.keys()
     return frozenset(found - {name})
 
@@ -43,7 +50,7 @@ def reached(name: str) -> set[str]:
 
 
 def test_the_library_never_imports_a_study() -> None:
-    for name in LIBRARY:
+    for name in [*LIBRARY, "__init__"]:
         assert not [m for m in imports(name) if m.startswith("experiments")], name
 
 

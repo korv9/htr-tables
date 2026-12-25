@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>htr-tables · Source inspection</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173634;background:#f4f4ef;font:15px/1.45 system-ui,sans-serif}
+header,main,footer{max-width:1540px;margin:auto;padding:16px 3vw}header,nav,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}b.brand{font: bold 24px Georgia}a{color:#006357}
+main{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(325px,1fr);gap:20px;padding-top:0}
+article,aside{background:white;border:1px solid #d5dad5;min-width:0;border-radius:8px;overflow:hidden}
+.tools{padding:12px 16px}button,select{background:white;border:1px solid #b1c2bd;border-radius:5px;font:inherit;color:inherit;padding:5px 9px;cursor:pointer}
+button:hover,button:focus,select:focus{background:#e2f0e9}input{accent-color:#076a68}
+#scan{width:100%;display:block;background:#252d2a;height:clamp(360px,61vh,780px)}
+#scan polygon,#scan path{vector-effect:non-scaling-stroke;fill:none;pointer-events:none}
+#scan .cell{fill:transparent;pointer-events:all;cursor:pointer}
+#scan .cell:hover{fill:#fff6}#scan .selected{fill:#ffdb4880;stroke:#842447;stroke-width:3}
+#scan .active{fill:#fff3;stroke:white;stroke-width:1.6}
+aside{padding:18px}h1{font:normal 26px Georgia;margin:0 0 6px}p{margin:8px 0}
+small,footer,figcaption{color:#46615c;font-size:13px}figcaption{padding:12px 16px}
+#crop{display:block;width:100%;height:92px;background:#eeeae0;margin:12px 0}
+#note{background:#fff1d8;color:#703c03;padding:10px;border-left:3px solid #b06907}
+#note:empty,#cases:empty{display:none}#cases{display:flex;gap:8px;margin:12px 0}
+summary{cursor:pointer;color:#006357;padding:9px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;background:#edf3f0;padding:12px}
+#detail{overflow-wrap:anywhere}#raw{font-family:Georgia;font-size:20px}#flags{color:#713453}
+@media(max-width:850px){main{grid-template-columns:1fr}#scan{height:48vh}aside{padding:14px}}
+</style>
+<header><b class="brand">htr-tables &nbsp; / &nbsp; Source inspection</b>
+<nav aria-label="Export files"><a href="cells.jsonl" download>Cells JSONL</a><a href="rows.jsonl" download>Rows JSONL</a><a href="table.page.xml" download>PAGE XML</a><a href="cells.png">Overlay</a></nav></header>
+<main><article>
+<div class="tools"><button id="zoom">Full scan</button>
+<label><input id="tables" type="checkbox" checked>Table</label>
+<label><input id="rows" type="checkbox" checked>Rows</label>
+<label><input id="cols" type="checkbox" checked>Columns</label>
+<label><input id="cells" type="checkbox">Cells</label></div>
+<svg id="scan" xmlns="http://www.w3.org/2000/svg" aria-label="Scanned page. Select a cell or use the row and column controls.">
+<image id="source"/><g id="lines"></g><g id="targets"></g></svg>
+<figcaption id="caption"></figcaption>
+</article>
+<aside>
+<h1 id="title"></h1><small id="status"></small>
+<div id="cases"></div>
+<nav><label>Row <select id="row"></select></label><label>Column <select id="column"></select></label></nav>
+<svg id="crop" xmlns="http://www.w3.org/2000/svg" aria-label="Selected source crop"><defs><clipPath id="window"><rect id="bounds"/></clipPath></defs><image id="sample" clip-path="url(#window)"/></svg>
+<small id="position"></small> <button id="mode" hidden>Show cell</button>
+<div id="detail" aria-live="polite">
+<p id="raw"></p><p id="normalized"></p><small id="reader"></small><p id="flags"></p><p id="note"></p>
+</div>
+<details><summary>Cell data</summary><pre id="celljson"></pre></details>
+<details><summary>Row data</summary><pre id="rowjson"></pre></details>
+</aside></main><footer id="credit"></footer>
+<script>
+"use strict";
+const data=__PAGE_DATA__;
+const $=id=>document.getElementById(id), put=(id,t)=>$(id).textContent=t;
+const archive=Boolean(data.credit), ns="http://www.w3.org/2000/svg";
+for(const id of ["source","sample"]){
+ const image=$(id);image.setAttribute("href",data.image);
+ image.setAttribute("width",data.width);image.setAttribute("height",data.height);
+}
+put("title",archive?"Ledger 07393 · Folio 7":data.page);
+put("credit",data.credit||"Local document • No recognition performed");
+put("status",archive?"Live form-specific grid · Precomputed readings · Unverified":"Live line detection · Geometry only");
+put("caption",data.tables.length+" table(s) · "+data.rows.length+" rows · "+data.cells.length+" cells. Select a cell to inspect the scan. Display numbers start at 1. Export indices start at 0.");
+const key=r=>r.table_index+":"+r.row_index;
+const groups=new Map();
+for(const c of data.cells){if(!groups.has(key(c)))groups.set(key(c),[]);groups.get(key(c)).push(c)}
+const records=new Map(data.rows.map(r=>[key(r),r]));
+for(const [k,v] of groups){
+ const c=v[0];$("row").add(new Option((data.tables.length>1?"T"+(c.table_index+1)+" / ":"")+(c.row_index+1),k));
+}
+let full=!archive, selected, strip=true;
+function shape(group,points,stroke,cls=""){
+ const el=document.createElementNS(ns,"polygon");
+ el.setAttribute("points",points.join(" "));el.setAttribute("class",cls);el.setAttribute("stroke",stroke);
+ $(group).append(el);return el;
+}
+function draw(){
+ $("lines").replaceChildren();$("targets").replaceChildren();
+ if($("tables").checked)for(const t of data.tables){
+  const outline=shape("lines",t,"#713453");outline.style.strokeWidth=3;
+ }
+ for(const c of data.cells){
+  const p=c.polygon;
+  for(const [id,d,color] of [["rows","M"+p.slice(0,4)+"M"+p.slice(4,8),"#004e76"],
+                             ["cols","M"+p.slice(0,2)+"L"+p.slice(6,8)+"M"+p.slice(2,6),"#12604e"]]){
+   if($(id).checked){
+    const path=document.createElementNS(ns,"path");path.setAttribute("d",d);path.setAttribute("stroke",color);
+    path.setAttribute("stroke-opacity",".75");$("lines").append(path);
+   }
+  }
+  const el=shape("targets",p,$("cells").checked?"#ffeac4":"none","cell");
+  el.onclick=()=>choose(key(c),c.col_index);
+  cNodes.set(c,el);
+ }
+}
+const cNodes=new Map();
+function choose(k,col){
+ $("row").value=k;
+ const group=groups.get(k);
+ $("column").replaceChildren(...group.map(c=>new Option(c.col_index+1,c.col_index)));
+ selected=group.find(c=>c.col_index===col)||group[0];$("column").value=selected.col_index;
+ for(const [c,el] of cNodes){
+  el.classList.toggle("active",key(c)===k && c!==selected);
+  el.classList.toggle("selected",c===selected);
+ }
+ const c=selected,r=records.get(k);
+ const [x,y,u,v]=c.box;
+ const w=Math.min(data.width,Math.max(1040,(u-x)*1.5)),h=Math.min(data.height,Math.max(610,(v-y)*4));
+ const left=archive?0:Math.min(data.width-w,Math.max(0,(x+u-w)/2));
+ const top=Math.min(data.height-h,Math.max(0,(y+v-h)/2));
+ $("scan").setAttribute("viewBox",full?[0,0,data.width,data.height].join(" "):[left,top,w,h].join(" "));
+ $("zoom").textContent=full?"Focus row":"Full scan";
+ const b=r.fields.birth, isBirth=archive&&b.cell_ids.includes(c.cell_id);
+ const area=isBirth?b.box:archive&&c.col_index===0?r.name_box:null;
+ $("mode").hidden=!area;$("mode").textContent=strip?"Show cell":"Show reader strip";
+ const [a,d,e,f]=area&&strip?area:c.box;
+ const box={x:a,y:d,width:e-a,height:f-d};
+ for(const [attr,value] of Object.entries(box))$("bounds").setAttribute(attr,value);
+ $("crop").setAttribute("viewBox",Object.values(box).join(" "));
+ put("position",(area&&strip?"Reader strip":"Cell crop")+" · "+c.cell_id+" · Geometry score "+(c.geometry_confidence??"unknown"));
+ const name=c.readings[0];
+ put("raw",isBirth?"Birth strip (4–6) · "+(b.raw||"No reading"):name?name.text||"Empty model output":"No reading for this cell");
+ put("normalized",isBirth?"Normalized · "+(b.normalized||"Unavailable"):"");
+ put("reader",isBirth?b.model+" · Reader score "+(b.confidence??"unknown"):name?name.source+" · Reader score "+(name.confidence??"unknown"):"");
+ put("flags","Cell flags · "+(c.flags.join(", ")||"none")+(r.flags?.length?" / Row · "+r.flags.join(", "):""));
+ put("note",isBirth&&b.assistant_comparison?"AI assistant read “"+b.assistant_comparison+"”. Check the source. This is not a human reference.":archive&&c.col_index===0?name?.text?"The first column combines names and occupations. Confirm the word boundaries.":"Empty prediction. Check the image before treating the field as blank.":"");
+ put("celljson",JSON.stringify(c,null,2));put("rowjson",JSON.stringify(r,null,2));
+}
+if(archive)for(const [n,label] of [[8,"8 · Agreement"],[24,"24 · Dispute"],[27,"27 · Empty text"]]){
+ const btn=document.createElement("button");btn.textContent=label;btn.onclick=()=>{full=false;choose("0:"+(n-1),n===27?0:5)};$("cases").append(btn);
+}
+$("row").onchange=()=>choose($("row").value,selected.col_index);
+$("column").onchange=()=>choose($("row").value,Number($("column").value));
+$("mode").onclick=()=>{strip=!strip;choose(key(selected),selected.col_index)};
+$("zoom").onclick=()=>{full=!full;choose(key(selected),selected.col_index)};
+for(const id of ["tables","rows","cols","cells"])$(id).onchange=()=>{draw();choose(key(selected),selected.col_index)};
+draw();choose(archive?"0:23":key(data.cells[0]),archive?5:0);
+</script></html>

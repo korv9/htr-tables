@@ -5,6 +5,7 @@ Run it with the Python of an HTRflow installation, from this folder:
 No image, text or model is real. See docs/htrflow-cells.md.
 """
 
+import argparse
 import json
 import tempfile
 from importlib.metadata import version
@@ -19,7 +20,8 @@ from htrflow.pipeline import steps
 from htrflow.pipeline.pipeline import Pipeline
 from htrflow.serialization.serialization import AltoXML, Json, PageXML
 
-from htr_tables.cell_export import collect, page_xml, records, register
+from htr_tables import api
+from htr_tables.api import cell_records, collect_readings, page_xml
 from htr_tables.cells import CellPage, Grid, Provenance, RowLine, build, from_json, to_json
 from htr_tables.contracts import Boundary, Table
 
@@ -55,15 +57,16 @@ class Pretended(BaseModel):
         return [[Text(f"word{first + k}", 0.875)] for k in range(len(images))]
 
 
-def main() -> None:
-    register(steps)
+def main(output: Path | None = None) -> None:
+    api.register()
+    api.register(steps)  # safe to call again in a notebook
     image, page = invented()
     with tempfile.TemporaryDirectory() as folder:
         place = Path(folder)
         cv2.imwrite(str(place / "page1.png"), image)
         (place / "page1.json").write_text(to_json(page), "utf-8")
         config = f"steps:\n- step: TableCells\n  settings:\n    cells: {place.as_posix()}\n"
-        config += "    least_confidence: 0.5\n"
+        config += "    least_confidence: 0.5\n    document_id: book\n"
         (place / "pipeline.yaml").write_text(config, "utf-8")
         pipeline = Pipeline.from_config(str(place / "pipeline.yaml"))
         reader = Pretended()
@@ -79,10 +82,23 @@ def main() -> None:
             origin = np.array([table.polygon.xmin, table.polygon.ymin])
             moved = np.array([tuple(p) for p in cell.polygon]) + origin
             worst = max(worst, float(np.abs(exact - moved).max()))
-    full = collect(page, document, "pretended@1")
+    full = collect_readings(page, document, "pretended@1")
     found["our PAGE 2019"] = page_xml(full)
-    found["our JSON rows"] = "\n".join(json.dumps(r) for r in records(full, "trial"))
+    found["our JSON rows"] = "\n".join(json.dumps(r) for r in cell_records(full, "trial"))
 
+    if output is not None:
+        if output.exists() and any(output.iterdir()):
+            raise ValueError("choose a new or empty output directory")
+        output.mkdir(parents=True, exist_ok=True)
+        for key, filename in (
+            ("HTRflow JSON", "htrflow.json"),
+            ("HTRflow PAGE", "htrflow.page.xml"),
+            ("HTRflow ALTO", "htrflow.alto.xml"),
+            ("our PAGE 2019", "table.page.xml"),
+            ("our JSON rows", "cells.jsonl"),
+        ):
+            (output / filename).write_text(str(found[key]), encoding="utf-8")
+        (output / "page1.json").write_text(to_json(full), encoding="utf-8")
     cell = next(c for c in full.cells if c.readings)
     corner = cell.polygon[1][0]
     sought = {
@@ -119,4 +135,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    main(parser.parse_args().output)

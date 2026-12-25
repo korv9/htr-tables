@@ -262,9 +262,7 @@ def rows(out: Path) -> None:
 
 def as_cells(found: Sequence[Grid], size: tuple[int, int]) -> tuple[Cells, tuple]:
     cells, refused = build(found, size)
-    shape = np.array([c.polygon for c in cells], float).reshape(-1, 4, 2)
-    place = np.array([(c.table, c.row, c.col) for c in cells], int).reshape(-1, 3)
-    return Cells(shape, place, np.zeros(len(cells), bool)), refused
+    return Cells.from_cells(cells), refused
 
 
 def with_true_rows(tables: Sequence[Table], truth: Sequence[Table]) -> list[Grid]:

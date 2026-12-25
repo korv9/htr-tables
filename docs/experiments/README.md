@@ -1,6 +1,8 @@
 # Experiments
 
-One record per experiment, including negative and inconclusive ones. How to define, freeze and label them: `.claude/skills/experiment/SKILL.md`.
+For results by research question, see the [report](../research/report.md). For comparisons by model, see the [registry](../models/README.md). The chronological record below preserves rejected methods and protocol deviations.
+
+**Reading note, 2026-12-24.** In 0041 and 0048, “by eye” and “right” against the ledger readings denote agreement with an AI assistant. In 0045 “unread” refers to prior project evaluation. Pretraining exposure remains uncertain. See the [audit](../research/review.md).
 
 | Document | Status |
 |---|---|

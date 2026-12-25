@@ -8,6 +8,10 @@ restricted/
 *.pt
 *.pth
 *.ckpt
+*.pkl
+*.joblib
+*.parquet
+*.arrow
 *.onnx
 *.safetensors
 

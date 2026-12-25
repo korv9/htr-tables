@@ -271,6 +271,8 @@ def check(root: Path) -> tuple[list[str], dict[str, int]]:
     # 7. Line endings and links across all workflow docs.
     doc_files = [
         root / "README.md",
+        root / "CONTRIBUTING.md",
+        root / "examples/README.md",
         continuity,
         *sorted((root / "docs").rglob("*.md")),
     ]

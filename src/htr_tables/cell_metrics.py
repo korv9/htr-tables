@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 
+from htr_tables.cells import ExtractedCell
 from htr_tables.contracts import Table
 from htr_tables.geometry import Quad, intersection
 from htr_tables.metrics import pair_tables
@@ -27,6 +28,13 @@ class Cells:
     shape: np.ndarray
     place: np.ndarray
     ignored: np.ndarray  # n booleans; only for annotated cells
+
+    @classmethod
+    def from_cells(cls, cells: Sequence[ExtractedCell]) -> "Cells":
+        """Convert page cells without excluding any reference positions."""
+        shape = np.array([c.polygon for c in cells], float).reshape(-1, 4, 2)
+        place = np.array([(c.table, c.row, c.col) for c in cells], int).reshape(-1, 3)
+        return cls(shape, place, np.zeros(len(cells), bool))
 
     def __len__(self) -> int:
         return len(self.shape)

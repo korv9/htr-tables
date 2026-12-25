@@ -12,42 +12,31 @@ from pathlib import Path
 
 import cv2
 
-from htr_tables.baselines import M0PlusParams, predict
-from htr_tables.cell_export import page_xml, records
-from htr_tables.cells import CellPage, Provenance, build
+from htr_tables.api import cell_records, detect_cells, page_xml
 from htr_tables.drawn import synthetic
-from htr_tables.metrics import score_page
-from htr_tables.rows import RowParams, find_rows, grid, read_rows, worth
 
 
 def main(folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     image, truth = synthetic()
-    cv2.imwrite(str(folder / "page.png"), image)
+    if not cv2.imwrite(str(folder / "page.png"), image):
+        raise OSError(f"Cannot write example image to {folder}")
 
-    found, _ = predict(folder / "page.png", "synthetic", M0PlusParams())
-    grids = []
-    for table in found.tables:
-        evidence, rule = read_rows(image, table), RowParams("R1")
-        value = worth(evidence, rule)
-        grids.append(grid(table, evidence, find_rows(evidence, rule, value), value))
-    cells, refused = build(grids, (found.width, found.height))
-    page = CellPage("synthetic", "invented", found.width, found.height, "predicted",
-                    Provenance("M0+ and R1", "example"), tuple(grids), cells, refused)  # fmt: skip
+    page = detect_cells(folder / "page.png", document_id="invented", page_id="synthetic")
+    cells, grids = page.cells, page.grids
 
     drawn = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
     for cell in cells:
         points = [(round(x), round(y)) for x, y in cell.polygon]
         for a, b in zip(points, points[1:] + points[:1], strict=True):
             cv2.line(drawn, a, b, (200, 90, 20), 2)
-    cv2.imwrite(str(folder / "cells.png"), drawn)
-    lines = [json.dumps(r, ensure_ascii=False) for r in records(page, "example")]
+    if not cv2.imwrite(str(folder / "cells.png"), drawn):
+        raise OSError(f"Cannot write cell overlay to {folder}")
+    lines = [json.dumps(r, ensure_ascii=False) for r in cell_records(page, "example")]
     (folder / "cells.jsonl").write_text("\n".join(lines) + "\n", "utf-8")
     (folder / "cells.page.xml").write_text(page_xml(page), "utf-8")
 
-    score = score_page(truth, found)
-    print(f"Tables: {len(found.tables)} found, {len(truth.tables)} drawn")
-    print(f"Column boundaries: F1 {score.f1():.2f}")
+    print(f"Tables: {len(grids)} found, {len(truth.tables)} drawn")
     print(f"Cells: {len(cells)}, by table " + ", ".join(f"{g.rows} x {g.columns}" for g in grids))
     print(f"See {folder.as_posix()}/: page.png, cells.png, cells.jsonl, cells.page.xml")
 

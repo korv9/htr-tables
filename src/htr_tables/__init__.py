@@ -27,7 +27,11 @@ class _Moved(importlib.abc.MetaPathFinder, importlib.abc.InspectLoader):
     def find_spec(
         self, fullname: str, path: object, target: object = None
     ) -> importlib.machinery.ModuleSpec | None:
-        if fullname.count(".") != 1 or not _study(fullname).is_file():
+        if (
+            not fullname.startswith("htr_tables.")
+            or fullname.count(".") != 1
+            or not _study(fullname).is_file()
+        ):
             return None
         return importlib.machinery.ModuleSpec(fullname, self, origin=str(_study(fullname)))
 
@@ -45,4 +49,5 @@ class _Moved(importlib.abc.MetaPathFinder, importlib.abc.InspectLoader):
         return compile(self.get_source(fullname), str(_study(fullname)), "exec")
 
 
-sys.meta_path.append(_Moved())
+if _STUDIES.is_dir():
+    sys.meta_path.append(_Moved())

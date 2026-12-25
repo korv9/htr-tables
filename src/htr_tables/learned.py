@@ -9,10 +9,16 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
-from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
+
+try:
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+except ModuleNotFoundError as exc:
+    if exc.name != "sklearn":
+        raise
+    raise ModuleNotFoundError("Install htr-tables[research] to use learned") from exc
 
 from htr_tables.fusion import Graph
 from htr_tables.layouts import Layout
