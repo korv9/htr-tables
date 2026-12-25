@@ -55,12 +55,15 @@ class Evidence:
 
 
 def read_grey(path: Path) -> np.ndarray:
-    data = np.fromfile(path, np.uint8)
+    return decode_grey(np.fromfile(path, np.uint8), path.name)
+
+
+def decode_grey(data: np.ndarray, name: str) -> np.ndarray:
     if not data.size:
-        raise ValueError(f"{path.name}: empty image file")
+        raise ValueError(f"{name}: empty image file")
     image = cv2.imdecode(data, cv2.IMREAD_GRAYSCALE)
     if image is None:
-        raise ValueError(f"{path.name}: not a readable image")
+        raise ValueError(f"{name}: not a readable image")
     return image
 
 

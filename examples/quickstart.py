@@ -2,13 +2,16 @@
 
 import argparse
 import csv
+import hashlib
 import time
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
 from _output import save
 
-from htr_tables import api, ledger
+import htr_tables as ht
+from htr_tables import ledger
 
 DATA = Path(__file__).resolve().parents[1] / "results" / "rotemansarkivet"
 PAGE = "07393-f007"
@@ -23,7 +26,7 @@ def published(file: str) -> list[dict[str, str]]:
         return list(csv.DictReader(stream))
 
 
-def check_grid(page: api.CellPage) -> None:
+def check_grid(page: ht.CellPage) -> None:
     expected = {
         (int(r["row"]) - 1, int(r["column"]) - 1): tuple(
             (int(r[f"x{i}"]), int(r[f"y{i}"])) for i in range(1, 5)
@@ -36,7 +39,7 @@ def check_grid(page: api.CellPage) -> None:
         raise ValueError("Live grid differs from the published coordinates. No readings joined.")
 
 
-def join(page: api.CellPage) -> tuple[api.CellPage, list[dict[str, Any]]]:
+def join(page: ht.CellPage) -> tuple[ht.CellPage, list[dict[str, Any]]]:
     check_grid(page)
     lookup = {r["record_id"]: r for r in published("records.csv") if r["folio"] == "7"}
     comparison = {r["record_id"]: r["by_eye"] for r in published("birth-dates-by-reader.csv")}
@@ -45,14 +48,14 @@ def join(page: api.CellPage) -> tuple[api.CellPage, list[dict[str, Any]]]:
         if c.col == 0:
             saved = lookup[f"{PAGE}-r{c.row + 1:02}"]
             name = saved["name_text_raw"]
-            readings[page.cell_id(c)] = api.Reading(
+            readings[page.cell_id(c)] = ht.Reading(
                 "" if name == "(empty)" else name,
                 "predicted",
                 saved["name_model"],
                 float(saved["name_confidence"]),
             )
-    page = api.with_readings(page, readings)
-    rows = list(api.row_records(page, {0: "name_and_occupation"}))
+    page = ht.with_readings(page, readings)
+    rows = list(ht.row_records(page, {0: "name_and_occupation"}))
     for row in rows:
         key = f"{PAGE}-r{row['row_index'] + 1:02}"
         saved = lookup[key]
@@ -88,6 +91,12 @@ def main(output: Path) -> None:
     print("Live CPU segmentation: ledger-v3, first seven columns only. Form-specific rules.")
     image = ledger.decode(source.read_bytes())
     page = ledger.read_page(image, PAGE, "SE_SSA_0032-H07393")
+    page = replace(
+        page,
+        image_filename=source.name,
+        image_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+        run_id="example",
+    )
     page, rows = join(page)
     names = sum(bool(c.readings and c.readings[0].text) for c in page.cells)
     dates = sum(bool(r["fields"]["birth"]["normalized"]) for r in rows)

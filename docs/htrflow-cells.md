@@ -4,7 +4,7 @@ How cells from this project can be handed to [HTRflow](https://github.com/AI-Rik
 
 ## Adapter
 
-Use [htr_tables.api](api.md) for new integrations. The implementation is in `cell_export.py`. The external step imports previously detected cells. A detector can run separately or you can provide your own geometry. Use one image per document tree, at the same resolution as the polygons.
+Use [the package interface](api.md) for new integrations. The implementation is in `cell_export.py`. The external step imports previously detected cells. A detector can run separately or you can provide your own geometry. Use one image per document tree, at the same resolution as the polygons.
 
 | Function | Does |
 |---|---|
@@ -46,7 +46,7 @@ An invented page with 15 cells, of which 5 were sure enough to be read. Pipeline
 <!-- checked by tests/test_htrflow.py -->
 | | HTRflow JSON | HTRflow PAGE | HTRflow ALTO | our PAGE 2019 | our JSON rows |
 |---|---|---|---|---|---|
-| document | Yes | **No** | **No** | **No** | Yes |
+| document | Yes | **No** | **No** | Yes | Yes |
 | page | Yes | Yes | Yes | Yes | Yes |
 | table | Yes | **No** | **No** | Yes | Yes |
 | row | Yes | **No** | **No** | Yes | Yes |
@@ -59,7 +59,7 @@ An invented page with 15 cells, of which 5 were sure enough to be read. Pipeline
 | reader | **No** | **No** | Yes | Yes | Yes |
 | origin of the geometry | Yes | **No** | **No** | Yes | Yes |
 
-Row and column spans follow the row and column numbers. Corners are whole pixels everywhere except in `page_polygon` and our JSON. Both PAGE files are valid against PAGE 2019; ALTO was not checked. No format keeps the history of the coordinates; the `CellPage` does.
+Row and column spans follow the row and column numbers. Corners are whole pixels everywhere except in `page_polygon` and our JSON. Both PAGE files are valid against PAGE 2019; ALTO was not checked. The current PAGE custom field and JSON rows carry coordinate steps. Keep the full `CellPage` for reconstruction. The historical runs below describe their original formats.
 
 ### The optional test
 
@@ -94,7 +94,7 @@ The TrOCR reader options are `lion`, `fin` and `tab` with local weights. Only Li
 | `any` | Union of the preceding three |
 | `year month day` | Ledger dates with a named month, 1790–1885 |
 
-Decoding restricts generated text. Separately, `api.normalize_date` accepts a known layout and keeps raw text. Missing years remain XXXX and short years retain XX. Question marks and impossible complete dates such as 29 February 1900 yield no normalized value. Parsing is permissive and does not resolve ditto marks from surrounding rows. A valid date can still belong to another person.
+Decoding restricts generated text. Separately, `api.normalize_date` accepts a known layout and keeps raw text. Missing years remain XXXX and short years retain XX. Question marks and impossible complete dates such as 29 February 1900 yield no normalized value. Parsing uses exact aliases and does not resolve ditto marks from surrounding rows. A valid date can still belong to another person.
 
 ## Reading real cells
 
@@ -143,7 +143,7 @@ The first needs the ledger ([where](datasets/registry.md)), the second the weigh
 
 ## Precision and identifiers
 
-`attach` checks image dimensions. The caller must verify image identity when dimensions match. Integer polygons are relative to the parent region. The `page_polygon` annotation rounds to hundredths of a pixel. Preserve the input `CellPage` to retain the original floating-point coordinates. In the format comparison above, “exact polygon” checks the fixture coordinates only.
+`attach` checks dimensions and, for local HTRflow documents with a stored file digest, the source bytes. Verify image identity yourself for legacy pages without a digest. Integer polygons are relative to the parent region. The `page_polygon` annotation rounds to hundredths of a pixel. Preserve the input `CellPage` to retain the original floating-point coordinates. In the format comparison above, “exact polygon” checks the fixture coordinates only.
 
 ## Traps
 

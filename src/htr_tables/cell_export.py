@@ -5,62 +5,32 @@ What each format keeps and loses: docs/htrflow-cells.md.
 """
 
 import dataclasses
-import json
 import math
-import re
-import xml.etree.ElementTree as ET
-from collections.abc import Callable, Iterator, Mapping, Sequence
-from datetime import UTC, datetime
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from htr_tables.cells import CellPage, ExtractedCell, Reading, from_json
-from htr_tables.dates import possible
+from htr_tables.cells import NAMESPACE as NAMESPACE
+from htr_tables.cells import CellPage, Reading, _whole, from_json
+from htr_tables.cells import notes as notes
+from htr_tables.cells import page_xml as page_xml
+from htr_tables.cells import records as records
+from htr_tables.date_norm import normalize_date
+from htr_tables.files import file_hash
 
-NAMESPACE = "http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15"
-CUSTOM = ("geometry_confidence", "flags", "geometry_origin", "structure_model")
 STEP, GUIDED = "tablecells", "guideddates"  # HTRflow looks steps up in lower case
-_XML_ILLEGAL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
 
 
-def _xml_text(value: str) -> str:
-    """Strip characters disallowed by XML 1.0 while keeping tab, LF and CR."""
-    return _XML_ILLEGAL.sub("", value)
-
-
-def _whole(page: CellPage, points: Any) -> list[tuple[int, int]]:  # noqa: ANN401
-    """Whole pixels inside the image, as HTRflow and PAGE want them."""
-    return [(min(page.width, max(0, round(x))), min(page.height, max(0, round(y))))
-            for x, y in points]  # fmt: skip
-
-
-def _state(cell: ExtractedCell) -> str:
-    """`empty` only if something read the cell and found nothing. Geometry cannot know."""
-    if not cell.readings:
-        return "unknown"
-    return "text" if any(r.text for r in cell.readings) else "empty"
-
-
-def notes(page: CellPage, cell: ExtractedCell) -> dict[str, Any]:
-    """What a region must carry so that its cell can be found again."""
-    return {
-        "cell_id": page.cell_id(cell),
-        "page_id": page.page_id,
-        "box": list(cell.box),
-        "document_id": page.document_id,
-        "table_index": cell.table,
-        "row_index": cell.row,
-        "col_index": cell.col,
-        "row_span": cell.row_span,
-        "col_span": cell.col_span,
-        "cell_state": _state(cell),
-        "geometry_confidence": cell.confidence,
-        "flags": list(cell.flags),
-        "page_polygon": [round(v, 2) for point in cell.polygon for v in point],
-        "geometry_origin": page.origin,
-        "structure_model": f"{page.provenance.method} {page.provenance.version}".strip(),
-        "experiment": page.provenance.experiment,
-    }
+def _check_image(page: CellPage, document: Any) -> None:  # noqa: ANN401
+    """Use a file digest when the pinned HTRflow document exposes its local source."""
+    if not page.image_sha256:
+        return
+    digest = getattr(document, "image_sha256", None)
+    source = getattr(document, "_image_path", None)
+    if source is not None:
+        digest = file_hash(Path(source))
+    if digest is not None and digest != page.image_sha256:
+        raise ValueError("HTRflow image_sha256 mismatch")
 
 
 def attach(page: CellPage, document: Any, region: Callable[..., Any] | None = None,  # noqa: ANN401
@@ -89,6 +59,7 @@ def attach(page: CellPage, document: Any, region: Callable[..., Any] | None = No
         raise ValueError("no cells to attach, refusing to read the whole page")
     if (document.polygon.width, document.polygon.height) != (page.width, page.height):
         raise ValueError("cells and document were made from images of different size")
+    _check_image(page, document)
     shapes_by_id = {page.cell_id(c): _whole(page, c.polygon) for c in page.cells}
     for name, shape in shapes_by_id.items():
         if len({x for x, _ in shape}) < 2 or len({y for _, y in shape}) < 2:
@@ -110,71 +81,6 @@ def attach(page: CellPage, document: Any, region: Callable[..., Any] | None = No
     return count
 
 
-def page_xml(page: CellPage) -> str:
-    """PAGE 2019 with a TableRegion per table and a TextRegion with a TableCellRole per cell.
-
-    Confidence, flags, model and origin go into `custom`, which other programs may ignore.
-    """
-
-    def coords(parent: ET.Element, points: list[tuple[int, int]]) -> None:
-        ET.SubElement(parent, "Coords", points=" ".join(f"{x},{y}" for x, y in points))
-
-    root = ET.Element("PcGts", xmlns=NAMESPACE)
-    about = ET.SubElement(root, "Metadata")
-    ET.SubElement(about, "Creator").text = _xml_text(f"htr-tables {page.provenance.method}")
-    now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S")
-    ET.SubElement(about, "Created").text = now
-    ET.SubElement(about, "LastChange").text = now
-    sheet = ET.SubElement(root, "Page", imageFilename=_xml_text(page.page_id),
-                          imageWidth=str(page.width), imageHeight=str(page.height))  # fmt: skip
-    for table in sorted({c.table for c in page.cells}):
-        cells = [c for c in page.cells if c.table == table]
-        flat = _whole(page, [p for c in cells for p in c.polygon])
-        xs, ys = zip(*flat, strict=True)
-        rows, columns = (max(getattr(c, a) + getattr(c, b) for c in cells)
-                         for a, b in (("row", "row_span"), ("col", "col_span")))  # fmt: skip
-        outer = ET.SubElement(sheet, "TableRegion", id=f"t{table}", rows=str(rows),
-                              columns=str(columns))  # fmt: skip
-        coords(outer, [(min(xs), min(ys)), (max(xs), min(ys)), (max(xs), max(ys)),
-                       (min(xs), max(ys))])  # fmt: skip
-        for c in cells:
-            extra = {k: v for k, v in notes(page, c).items() if k in CUSTOM}
-            inner = ET.SubElement(outer, "TextRegion", id=f"t{table}r{c.row}c{c.col}",
-                                  custom=_xml_text(json.dumps(extra)))  # fmt: skip
-            coords(inner, _whole(page, c.polygon))
-            role = ET.SubElement(inner, "Roles")
-            place = {"rowIndex": c.row, "columnIndex": c.col, "rowSpan": c.row_span,
-                     "colSpan": c.col_span}  # fmt: skip
-            ET.SubElement(role, "TableCellRole", {k: str(v) for k, v in place.items()},
-                          header="false")  # fmt: skip
-            for n, r in enumerate(c.readings):
-                text = ET.SubElement(inner, "TextEquiv", index=str(n))
-                if r.confidence is not None:
-                    text.set("conf", str(r.confidence))
-                text.set("comments", _xml_text(r.source))
-                ET.SubElement(text, "Unicode").text = _xml_text(r.text)
-    return ET.tostring(root, encoding="unicode", xml_declaration=True)
-
-
-def records(
-    page: CellPage, run_id: str, image_sha256: str = "", *, include_registered: bool = True
-) -> Iterator[dict[str, Any]]:
-    """One flat row per cell, for JSON lines or a columnar store. None means unknown."""
-    for cell in page.cells:
-        row = {
-            "run_id": run_id,
-            "page_id": page.page_id,
-            "document_id": page.document_id,
-            "image_sha256": image_sha256 or None,
-            **{k: v for k, v in notes(page, cell).items() if k != "page_polygon"},
-            "polygon": [v for point in cell.polygon for v in point],
-            "readings": [dataclasses.asdict(r) for r in cell.readings],
-        }
-        if include_registered:
-            row["registered"] = [dataclasses.asdict(r) for r in cell.registered]
-        yield row
-
-
 def collect(page: CellPage, document: Any, source: str,  # noqa: ANN401
             least: float = 0.0) -> CellPage:  # fmt: skip
     """The page with what HTRflow read, found again by `cell_id`. Texts are not changed.
@@ -194,9 +100,22 @@ def collect_readings(
     *,
     check_dates: bool = False,
     alternatives: bool = False,
+    date_layout: str | None = None,
+    model_id: str | None = None,
+    model_version: str | None = None,
+    decoding_method: str | None = None,
+    run_id: str | None = None,
 ) -> CellPage:
     """Append the first prediction per cell. Date validation is opt-in for general tables."""
+    _check_image(page, document)
     found: dict[str, tuple[Reading, ...]] = {}
+    expected = {page.cell_id(c): c for c in page.cells}
+    offsets = {
+        id(child): (parent.polygon.xmin, parent.polygon.ymin)
+        for parent in getattr(document, "regions", ())
+        if hasattr(parent.polygon, "xmin")
+        for child in parent.regions
+    }
     for region in document.traverse():
         if "cell_id" not in getattr(region, "annotations", {}):
             continue
@@ -209,6 +128,27 @@ def collect_readings(
             raise ValueError(f"cell {name} belongs to another document")
         if region.annotations.get("page_id", page.page_id) != page.page_id:
             raise ValueError(f"cell {name} belongs to another page")
+        for field in ("geometry_id", "image_sha256"):
+            if region.annotations.get(field, getattr(page, field)) != getattr(page, field):
+                raise ValueError(f"cell {name} has a different {field}")
+        if name in expected:
+            if id(region) in offsets:
+                x, y = offsets[id(region)]
+                actual = [(u + x, v + y) for u, v in region.polygon]
+                if actual != _whole(page, expected[name].polygon):
+                    raise ValueError(f"cell {name} has a different polygon")
+            values = notes(page, expected[name])
+            for field in (
+                "page_polygon",
+                "box",
+                "table_index",
+                "row_index",
+                "col_index",
+                "row_span",
+                "col_span",
+            ):
+                if region.annotations.get(field, values[field]) != values[field]:
+                    raise ValueError(f"cell {name} has a different {field}")
         if region.transcription:
             texts = region.transcription if alternatives else region.transcription[:1]
             found[name] = tuple(
@@ -217,12 +157,16 @@ def collect_readings(
                     "predicted",
                     source,
                     None if t.confidence is None else float(t.confidence),
+                    model_id=model_id,
+                    model_version=model_version,
+                    decoding_method=decoding_method,
+                    run_id=run_id,
                 )
                 for t in texts
             )
         else:
             found[name] = ()
-    return with_readings(page, found, least=least, check_dates=check_dates)
+    return with_readings(page, found, least=least, check_dates=check_dates, date_layout=date_layout)
 
 
 def with_readings(
@@ -231,10 +175,13 @@ def with_readings(
     *,
     least: float = 0.0,
     check_dates: bool = False,
+    date_layout: str | None = None,
 ) -> CellPage:
     """Append a page's readings by cell ID. Only the first new candidate drives flags."""
     if not 0 <= least <= 1:
         raise ValueError("least must lie between 0 and 1")
+    if date_layout is not None:
+        normalize_date("", date_layout)
     unknown = set(results) - {page.cell_id(c) for c in page.cells}
     if unknown:
         raise ValueError(f"{len(unknown)} results refer to cells that this page does not have")
@@ -243,18 +190,28 @@ def with_readings(
         value = results.get(page.cell_id(c), ())
         readings = (value,) if isinstance(value, Reading) else tuple(value)
         for reading in readings:
-            if not isinstance(reading, Reading) or not isinstance(reading.text, str):
-                raise ValueError("expected Reading objects with string text")
-            if not reading.source.strip() or reading.kind not in ("predicted", "annotated"):
-                raise ValueError("supply a reading source and a predicted or annotated kind")
-            if reading.confidence is not None and not 0 <= reading.confidence <= 1:
-                raise ValueError("reading confidence must lie between 0 and 1")
+            if not isinstance(reading, Reading):
+                raise ValueError("expected Reading objects")
+            reading.validate()
+        if check_dates or date_layout:
+            normalized = []
+            for item in readings:
+                parsed = normalize_date(item.text, date_layout or "")
+                normalized.append(
+                    dataclasses.replace(
+                        item,
+                        normalized_date=parsed.normalized_date or None,
+                        date_status=parsed.status,
+                        date_layout=parsed.layout,
+                    )
+                )
+            readings = tuple(normalized)
         if readings:
             r = readings[0]
             flags = set(c.flags)
             if r.confidence is not None and r.confidence < least:
                 flags.add("doubtful_text")
-            if check_dates and possible(r.text) is not True:
+            if (check_dates or date_layout) and not r.normalized_date:
                 flags.add("no_date")
             c = dataclasses.replace(
                 c, readings=(*c.readings, *readings), flags=tuple(sorted(flags))
@@ -303,8 +260,9 @@ def register(steps: Any = None) -> None:  # noqa: ANN401
         def run(self, document: Any) -> Any:  # noqa: ANN401
             text = (self.cells / f"{document.image_name}.json").read_text("utf-8")
             page = from_json(text)
-            if page.page_id != document.image_name:
-                raise ValueError(f"page_id {page.page_id!r} does not match {document.image_name!r}")
+            stem = Path(page.image_filename).stem if page.image_filename else page.page_id
+            if stem != document.image_name:
+                raise ValueError(f"expected image stem {stem!r}, got {document.image_name!r}")
             if self.document_id is not None and page.document_id != self.document_id:
                 raise ValueError("cell page belongs to another document")
             attach(page, document, Region, Polygon)

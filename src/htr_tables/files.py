@@ -3,6 +3,8 @@
 import hashlib
 import json
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -22,10 +24,46 @@ def write_whole(path: Path, data: object) -> None:
 
 
 def write_bytes_whole(path: Path, data: bytes) -> None:
+    with atomic(path, "overwrite") as part:
+        assert part
+        part.write_bytes(data)
+
+
+@contextmanager
+def atomic(path: Path, mode: str) -> Iterator[Path | None]:
+    """Publish only complete files. Hard-link creation fails if another writer got there first."""
+    if mode not in ("error", "ignore", "overwrite", "append"):
+        raise ValueError(f"unknown write mode: {mode}")
+    if path.exists():
+        if mode == "ignore":
+            yield None
+            return
+        if mode == "error":
+            raise FileExistsError(path)
+        if not path.is_file():
+            raise ValueError(f"expected a file: {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
-    part = path.with_name(f"{path.name}.{uuid.uuid4().hex}.part")
-    part.write_bytes(data)
-    part.replace(path)
+    part = path.with_name(f".{uuid.uuid4().hex}.tmp")
+    try:
+        yield part
+        if mode in ("error", "ignore"):
+            try:
+                path.hardlink_to(part)
+            except FileExistsError:
+                if mode == "error":
+                    raise
+        else:
+            part.replace(path)
+    finally:
+        part.unlink(missing_ok=True)
+
+
+def unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject duplicate JSON object keys before a rewrite can discard their values."""
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("duplicate JSON field")
+    return fields
 
 
 def read(path: Path) -> Any:  # noqa: ANN401

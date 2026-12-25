@@ -9,6 +9,7 @@ Only the reader is simulated. The optional environment is named by `HTRFLOW_PYTH
 
 import json
 import os
+import re
 import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -145,5 +146,36 @@ with (
         capture_output=True,
         encoding="utf-8",
         env=os.environ | {"PYTHONPATH": "src", "PYTHONUTF8": "1", "HF_HUB_OFFLINE": "1"},
+    )
+    assert done.returncode == 0, done.stderr[-3000:]
+
+
+def test_readme_pipeline(tmp_path):
+    import cv2
+
+    from htr_tables.drawn import synthetic
+
+    path = tmp_path / "runs/example/page.png"
+    path.parent.mkdir(parents=True)
+    assert cv2.imwrite(str(path), synthetic()[0])
+    docs = (ROOT / "README.md").read_text("utf8")
+    (block,) = [s for s in re.findall(r"```python\n(.*?)```", docs, re.S) if "from htrflow." in s]
+    checks = """
+assert all(len(c.readings)==1 for c in result.cells)
+assert result.cells[0].readings[0].model_version=="1"
+from htrflow.serialization.serialization import PageXML
+first=result.cells[0]
+two=ht.with_readings(result,{result.cell_id(first): ht.Reading("Å","predicted","test",0.0)})
+PageXML().validate(ht.page_xml(two))
+"""
+    done = subprocess.run(
+        [os.environ["HTRFLOW_PYTHON"], "-X", "utf8", "-c", block + checks],
+        cwd=tmp_path,
+        check=False,
+        text=True,
+        capture_output=True,
+        encoding="utf-8",
+        env=os.environ
+        | {"PYTHONPATH": os.pathsep.join([str(ROOT / "src"), str(ROOT)]), "HF_HUB_OFFLINE": "1"},
     )
     assert done.returncode == 0, done.stderr[-3000:]

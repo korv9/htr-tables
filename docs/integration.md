@@ -11,20 +11,20 @@ From public code, read at fixed commits in Sprint 0.1. **Nobody at Riksarkivet h
 | Swedish Lion | Reader of lines | Runs on cells ([Finnish digit comparison](experiments/0033-reading-dates.md)) | Trained on running text |
 | SwedPop | Harmonised registers | Linked by id, here only | Terms forbid passing on |
 
-The table records a historical comparison. For current adapter usage and limitations see [HTRflow cells](htrflow-cells.md). Workbench and batch deployment are untested. The [public API](api.md) exports cell records independently of the research field schema.
+The table records a historical comparison. For current implementation details see [HTRflow cells](htrflow-cells.md) and [Arrow, Lance and Rask](exchange.md#public-interoperability-evidence). Workbench and batch deployment are untested. The [public API](api.md) exports cell records independently of the research field schema.
 
 ## What we hand over
 
 | For | Format | Keeps |
 |---|---|---|
 | HTRflow and after | `CellPage` through `cell_export.attach` | Place, exact outline, confidence, structure model |
-| Archives and viewers | PAGE 2019 with tables | Place, text, reader. Not the document id |
+| Archives and viewers | PAGE 2019 with tables | Place, text, reader and document ID in custom metadata |
 | Databases | One JSON line per field ([record](register-linkage.md#a-record)) | Field provenance, readings and review status |
 | Annotation | One picture per cell with its id | To be made. Answers come back as `HumanReview` |
 
 ## Runs of many pages
 
-`jobs.py` splits work into parts that can be resumed and compared, here or on Modal. It is ours and not a copy of htrflow-batch. For a batch in their setting, detection should run first as a job of its own, and HTRflow then read the finished cells.
+For local detection use [`ht.process_batch`](exchange.md#resuming-a-volume). Research code in `jobs.py` splits work into parts that can be resumed and compared, here or on Modal. It is ours and not a copy of htrflow-batch. For a batch in their setting, detection should run first as a job of its own, and HTRflow then read the finished cells.
 
 ## What could be useful upstream
 

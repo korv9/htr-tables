@@ -17,7 +17,7 @@ def main() -> None:
     assert not Path(htr_tables.__file__).resolve().is_relative_to(root / "src")
     assert find_spec("htr_tables.experiments") is None
     assert not any(type(f).__module__ == "htr_tables" for f in sys.meta_path)
-    for name in ("torch", "htrflow", "sklearn", "PIL", "matplotlib", "scipy"):
+    for name in ("pyarrow", "torch", "htrflow", "sklearn", "PIL", "matplotlib", "scipy"):
         assert find_spec(name) is None, name
     for item in distribution("htr-tables").files or ():
         if item.parts[0].endswith(".dist-info"):
@@ -31,6 +31,15 @@ def main() -> None:
         from htr_tables import api
 
         page = api.detect_cells(Path("page.png"), document_id="consumer", page_id="page")
+        assert htr_tables.detect_cells(source="page.png").image_sha256
+        page.write.csv("wheel.csv")
+        assert Path("wheel.csv").is_file()
+        try:
+            page.to_arrow()
+        except ModuleNotFoundError as error:
+            assert "pip install pyarrow" in str(error)
+        else:
+            raise AssertionError("Unexpected Arrow installation")
         assert api.from_json(api.to_json(page)) == page
         assert len(list(api.row_records(page))) == 46
         assert len(list(api.cell_records(page, "consumer"))) == 276

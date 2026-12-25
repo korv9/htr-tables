@@ -4,8 +4,9 @@
 
 1. [Run the archival quickstart](../README.md#quickstart) or choose a [focused example](../examples/README.md).
 2. [Install the library and use the Python API](api.md) to detect cells, supply geometry and export results.
-3. [Connect HTRflow](htrflow-cells.md) and check what survives each format.
-4. [Trace two actual records](person-records.md) or open [the interactive viewer](ledger.html) in a browser from a local checkout. [Integration notes](integration.md) distinguish working code from possible extensions.
+3. [Check schemas, write modes and batch recovery](exchange.md).
+4. [Connect HTRflow](htrflow-cells.md) and check what survives each format.
+5. [Trace two actual records](person-records.md) or open [the interactive viewer](ledger.html) in a browser from a local checkout. [Integration notes](integration.md) distinguish working code from possible extensions.
 
 ## Inspect the evidence
 

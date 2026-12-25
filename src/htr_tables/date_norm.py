@@ -9,8 +9,10 @@ normalised results can be reported apart.
 `day month year`  Finnish migration records: `28/8 74`
 """
 
+import re
 from collections.abc import Iterator
 from dataclasses import dataclass
+from datetime import date
 
 from htr_tables.dates import DITTO, Date, date_of, edits, parts
 
@@ -29,6 +31,8 @@ MONTHS = {
     "11": ("nov", "november"),
     "12": ("dec", "december"),
 }
+LEDGER_MONTHS = {"9": ("septr",), "10": ("oktb", "okto"), "11": ("novb", "novemb"),
+                 "12": ("decb", "decemb")}  # fmt: skip
 CENTURIES = ("17", "18", "19")
 
 
@@ -170,9 +174,7 @@ def texts_of(layout: str) -> list[str]:
         years = ("", f" {DITTO}", *(f" {y}" for y in (*short, *whole)))
         return [f"{d}/{m}{y}{dot}" for d, m in days() for y in years for dot in ("", ".")]
     if layout == "year month day":  # ward ledgers: `1849 Maj 5`, in three printed columns
-        extra = {"9": ("septr",), "10": ("oktb", "okto"), "11": ("novb", "novemb"),
-                 "12": ("decb", "decemb")}  # fmt: skip
-        words = {m: [w.capitalize() for w in (*names, *extra.get(m, ()))]
+        words = {m: [w.capitalize() for w in (*names, *LEDGER_MONTHS.get(m, ()))]
                  for m, names in MONTHS.items()}  # fmt: skip
         return [f"{y} {w}{dot} {d}" for y in range(1790, 1886) for d, m in days()
                 for w in words[str(m)] for dot in ("", ".")]  # fmt: skip
@@ -192,6 +194,73 @@ class Record:
     year: str  # as written: `46`, `1846` or a ditto mark
     year_source: str  # written, ditto mark or missing
     normalized_date: str  # EDTF: `XX46-03-31` if no century is written, `XXXX-06-02` without year
+
+    @property
+    def status(self) -> str:
+        if self.normalized_date:
+            return "valid" if len(self.year) == 4 else "incomplete"
+        if (
+            (self.month.isdigit() and not 1 <= int(self.month) <= 12)
+            or (self.day.isdigit() and not 1 <= int(self.day) <= 31)
+            or self.year == "0000"
+        ):
+            return "invalid"
+        if self.day and self.month and self.month.isdigit() and self.day.isdigit():
+            return "invalid"
+        return "incomplete" if self.day or self.month or self.year else "unresolved"
+
+
+def normalize_date(text: str, layout: str = "") -> Record:
+    """Conservative public parser. Study scoring below keeps its frozen heuristics."""
+    if layout and layout not in (*LAYOUTS, "year month day"):
+        raise ValueError(f"unknown date layout: {layout}")
+    tokens = re.split(r"[ ./\t\n-]+", text.strip().rstrip("."))
+    if not layout:
+        if len(tokens[0]) == 4 and tokens[0].isdigit():
+            layout = (
+                "year day month"
+                if len(tokens) == 3 and (re.search(r"\s[0-9]{1,2}/", text) or tokens[-1].isalpha())
+                else "year month day"
+            )
+        elif tokens[0].isalpha():
+            layout = "month day"
+        elif re.match(r"^\s*\d{2}\s+\d{1,2}/", text):
+            layout = "year day month"
+        else:
+            layout = "day month year"
+    unknown = Record(text, layout, "", "", "", "missing", "")
+    if not text.strip() or re.search(r"[?\[\]~]|[-/]\s*[-/]", text):
+        return unknown
+    order = layout.split()
+    if len(tokens) > len(order):
+        return unknown
+    values = dict(zip(order, tokens, strict=False))
+    year = values.get("year", "")
+    day = values.get("day", "")
+    month = values.get("month", "")
+    if not re.fullmatch(r'([0-9]{2}|[0-9]{4}|")?', year) or not re.fullmatch("[0-9]{0,2}", day):
+        return unknown
+    if month and not re.fullmatch("[0-9]{1,2}", month):
+        month = month_of(month) or next(
+            (m for m, names in LEDGER_MONTHS.items() if month.casefold() in names), ""
+        )
+        if not month:
+            return unknown
+    source = "ditto mark" if year == DITTO else "written" if year else "missing"
+    made = ""
+    if day and month:
+        try:
+            date(
+                int(year) if len(year) == 4 else 2000 + int(year) if year.isdigit() else 2000,
+                int(month),
+                int(day),
+            )
+        except ValueError:
+            pass  # Keep the written components of an impossible date.
+        else:
+            digits = year if year.isdigit() else ""
+            made = f"{digits.rjust(4, 'X')}-{int(month):02d}-{int(day):02d}"
+    return Record(text, layout, day, month, year, source, made)
 
 
 def record(text: str, layout: str = "") -> Record:

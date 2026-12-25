@@ -16,6 +16,12 @@ import sys
 from pathlib import Path
 from types import CodeType, ModuleType
 
+from htr_tables.api import *  # noqa: F403
+from htr_tables.api import __all__ as _api_names
+from htr_tables.batch import BatchReport, PageResult, process_batch
+
+__all__ = [*_api_names, "BatchReport", "PageResult", "process_batch"]
+
 _STUDIES = Path(__file__).parent / "experiments"
 
 

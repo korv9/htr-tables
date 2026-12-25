@@ -9,14 +9,14 @@ from typing import Any
 import cv2
 import numpy as np
 
-from htr_tables import api
+import htr_tables as ht
 
 
 def save(
     folder: Path,
     source: Path,
     image: np.ndarray,
-    page: api.CellPage,
+    page: ht.CellPage,
     rows: list[dict[str, Any]],
     *,
     credit: str = "",
@@ -40,11 +40,11 @@ def save(
             raise ValueError("output belongs to another input. Choose a new directory")
     folder.mkdir(parents=True, exist_ok=True)
     marker.write_text(identity, encoding="utf-8")
-    cells = list(api.cell_records(page, "example", digest))
-    api.write_jsonl(cells, folder / "cells.jsonl")
-    api.write_jsonl(rows, folder / "rows.jsonl")
-    (folder / f"{page.page_id}.json").write_text(api.to_json(page), encoding="utf-8")
-    (folder / "table.page.xml").write_text(api.page_xml(page), encoding="utf-8")
+    cells = list(ht.cell_records(page, "example", digest))
+    ht.write_jsonl(cells, folder / "cells.jsonl")
+    ht.write_jsonl(rows, folder / "rows.jsonl")
+    page.write.json(folder / f"{page.page_id}.json", mode="overwrite")
+    page.write.page_xml(folder / "table.page.xml", mode="overwrite")
     overlay = image.copy()
     for cell in page.cells:
         points = np.rint(cell.polygon).astype(np.int32)

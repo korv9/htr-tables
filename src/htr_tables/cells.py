@@ -6,18 +6,29 @@ What was predicted, what was annotated and what a register says are different fi
 """
 
 import dataclasses
+import hashlib
 import json
 import math
-from collections.abc import Sequence
+import re
+import xml.etree.ElementTree as ET
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
-from typing import Any, Literal, get_args
+from datetime import UTC, datetime
+from functools import cached_property
+from typing import TYPE_CHECKING, Any, Literal, get_args
 
 import cv2
 import numpy as np
 
 from htr_tables.contracts import Boundary, Table
+from htr_tables.files import unique_fields
 from htr_tables.geometry import Point, Quad, Transform, check_quad, from_quad
 from htr_tables.geometry import crop as crop_frame
+from htr_tables.page2013 import Cell
+from htr_tables.writer import PageWriter
+
+if TYPE_CHECKING:
+    import pyarrow as pa
 
 SCHEMA = "htr-tables/cells/1"
 Origin = Literal["predicted", "oracle", "annotated"]  # oracle: any true coordinate was used
@@ -70,6 +81,8 @@ class Grid:
             (self.line_confidence, self.lines, "row line"),
             (self.boundary_confidence, self.table.boundaries, "boundary"),
         ):
+            if any(not 0 <= value <= 1 for value in found):
+                raise ValueError(f"{name} confidence must lie between 0 and 1")
             if found and len(found) != len(lines):
                 raise ValueError(f"need one confidence for each {name}")
 
@@ -90,6 +103,44 @@ class Reading:
     kind: Literal["predicted", "annotated"]
     source: str
     confidence: float | None = None
+    model_id: str | None = None
+    model_version: str | None = None
+    decoding_method: str | None = None
+    run_id: str | None = None
+    normalized_date: str | None = None
+    date_status: str | None = None
+    date_layout: str | None = None
+
+    def validate(self) -> None:
+        if (
+            not isinstance(self.text, str)
+            or not isinstance(self.source, str)
+            or not self.source.strip()
+            or self.kind not in ("predicted", "annotated")
+        ):
+            raise ValueError("expected string text, source and predicted or annotated kind")
+        if self.confidence is not None and (
+            type(self.confidence) not in (int, float) or not 0 <= self.confidence <= 1
+        ):
+            raise ValueError("reading confidence must lie between 0 and 1")
+        if self.date_status is not None and self.date_status not in (
+            "valid",
+            "incomplete",
+            "unresolved",
+            "invalid",
+        ):
+            raise ValueError("invalid date status")
+        for value in (
+            self.model_id,
+            self.model_version,
+            self.decoding_method,
+            self.run_id,
+            self.normalized_date,
+            self.date_status,
+            self.date_layout,
+        ):
+            if value is not None and (not isinstance(value, str) or not value.strip()):
+                raise ValueError("expected non-empty reading metadata")
 
 
 @dataclass(frozen=True)
@@ -116,12 +167,20 @@ class ExtractedCell:
 
     def __post_init__(self) -> None:
         check_quad(self.polygon)
+        object.__setattr__(self, "polygon", _quad(self.polygon))
+        if any(
+            type(i) is not int
+            for i in (self.table, self.row, self.col, self.row_span, self.col_span)
+        ):
+            raise ValueError("indices and spans must be integers")
         if min(self.table, self.row, self.col) < 0 or min(self.row_span, self.col_span) < 1:
             raise ValueError("indices start at 0 and spans at 1")
         unknown = set(self.flags) - set(get_args(Flag))
         if unknown:
             raise ValueError(f"unknown flags: {sorted(unknown)}")
-        if self.confidence is not None and not 0 <= self.confidence <= 1:
+        if self.confidence is not None and (
+            type(self.confidence) not in (int, float) or not 0 <= self.confidence <= 1
+        ):
             raise ValueError("confidence must lie between 0 and 1")
 
     @property
@@ -153,16 +212,106 @@ class CellPage:
     cells: tuple[ExtractedCell, ...] = ()
     refused: tuple[tuple[int, int, int], ...] = ()
     schema: str = SCHEMA
+    image_filename: str | None = None
+    image_sha256: str | None = None
+    run_id: str | None = None
 
     def __post_init__(self) -> None:
+        # Defensively copy sequences used in the cached geometry fingerprint.
+        object.__setattr__(self, "cells", tuple(self.cells))
+        object.__setattr__(self, "grids", tuple(self.grids))
+        object.__setattr__(self, "refused", tuple(tuple(p) for p in self.refused))
+        for name in ("document_id", "page_id", "image_filename", "run_id"):
+            value = getattr(self, name)
+            if value is None and name in ("run_id", "image_filename"):
+                continue
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"{name} must be a non-empty string")
+        if self.image_sha256 is not None and (
+            not isinstance(self.image_sha256, str)
+            or not re.fullmatch("[0-9a-f]{64}", self.image_sha256)
+        ):
+            raise ValueError("invalid image_sha256")
+        if (
+            type(self.width) is not int
+            or type(self.height) is not int
+            or self.schema != SCHEMA
+            or min(self.width, self.height) < 1
+        ):
+            raise ValueError("invalid schema or image size")
         if self.origin not in get_args(Origin):
             raise ValueError(f"unknown origin: {self.origin!r}")
-        places = [(c.table, c.row, c.col) for c in self.cells]
-        if len(set(places)) != len(places):
+        if len(self._places) != len(self.cells):
             raise ValueError("two cells have the same place")
 
+    @cached_property
+    def geometry_id(self) -> str:
+        def points(values: Sequence[Point]) -> list[tuple[float, float]]:
+            return [(float(x), float(y)) for x, y in values]
+
+        grids = [
+            (
+                points(g.table.outline),
+                [points((b.top, b.bottom)) for b in g.table.internal],
+                [points((line.left, line.right)) for line in g.lines],
+            )
+            for g in self.grids
+        ]
+        cells = sorted(
+            (c.table, c.row, c.col, c.row_span, c.col_span, points(c.polygon)) for c in self.cells
+        )
+        raw = json.dumps(
+            [self.width, self.height, grids, cells, sorted(self.refused)], allow_nan=False
+        )
+        return hashlib.sha256(raw.encode()).hexdigest()
+
+    @cached_property
+    def _scope(self) -> str:
+        raw = json.dumps([self.document_id, self.page_id, self.image_sha256, self.geometry_id])
+        return hashlib.sha256(raw.encode()).hexdigest()
+
+    @cached_property
+    def _places(self) -> dict[tuple[int, int, int], ExtractedCell]:
+        return {(c.table, c.row, c.col): c for c in self.cells}
+
     def cell_id(self, cell: ExtractedCell) -> str:
-        return f"{self.page_id}/t{cell.table}/r{cell.row}/c{cell.col}"
+        original = self._places.get((cell.table, cell.row, cell.col))
+        if original is None or (cell.polygon, cell.row_span, cell.col_span) != (
+            original.polygon,
+            original.row_span,
+            original.col_span,
+        ):
+            raise ValueError("cell geometry does not belong to this page")
+        return f"{self._scope}/t{cell.table}/r{cell.row}/c{cell.col}"
+
+    @property
+    def write(self) -> PageWriter:
+        """Write a snapshot or projection. Existing targets raise FileExistsError by default."""
+        return PageWriter(
+            lambda: to_json(self),
+            lambda: records(self, self.run_id, include_registered=False),
+            lambda name: page_xml(self, image_filename=name),
+            tuple((i, j) for i, g in enumerate(self.grids) for j in range(g.rows)),
+            self._identity(),
+        )
+
+    def _identity(self) -> dict[str, Any]:
+        return dict(
+            document_id=self.document_id,
+            page_id=self.page_id,
+            image_filename=self.image_filename,
+            image_width=self.width,
+            image_height=self.height,
+            image_sha256=self.image_sha256,
+            geometry_id=self.geometry_id,
+            run_id=self.run_id,
+            geometry_origin=self.origin,
+            provenance=dataclasses.asdict(self.provenance),
+        )
+
+    def to_arrow(self, level: str = "cell") -> "pa.Table":
+        """Return the cell, row or reading projection with a stable schema. Requires PyArrow."""
+        return self.write.to_arrow(level)
 
 
 def corners(boundaries: Sequence[Boundary], lines: Sequence[RowLine]) -> np.ndarray:
@@ -227,8 +376,11 @@ def build(
                     flags.append("narrow_column")
                 known = bool(grid.boundary_confidence or grid.line_confidence)
                 try:
-                    cells.append(ExtractedCell(t, r, c, quad, confidence=sure if known else None,
-                                               flags=tuple(flags)))  # fmt: skip
+                    cells.append(
+                        ExtractedCell(
+                            t, r, c, quad, confidence=sure if known else None, flags=tuple(flags)
+                        )
+                    )
                 except ValueError:
                     refused.append((t, r, c))
     return tuple(cells), tuple(refused)
@@ -267,13 +419,25 @@ def straighten(image: np.ndarray, cell: ExtractedCell, height: int = 64) -> Crop
     # OpenCV puts pixel centres at whole numbers; ours are at + 0.5.
     half = np.array([[1, 0, 0.5], [0, 1, 0.5], [0, 0, 1]])
     matrix = np.linalg.inv(half) @ np.array(frame.matrix) @ half
-    done = cv2.warpPerspective(image, matrix, size, flags=cv2.INTER_AREA if tall > height
-                               else cv2.INTER_LINEAR, borderValue=(255, 255, 255))  # fmt: skip
+    done = cv2.warpPerspective(
+        image,
+        matrix,
+        size,
+        flags=cv2.INTER_AREA if tall > height else cv2.INTER_LINEAR,
+        borderValue=(255, 255, 255),
+    )
     return Crop(done, frame)
 
 
 def to_json(page: CellPage) -> str:
-    return json.dumps(dataclasses.asdict(page), ensure_ascii=False, allow_nan=False)
+    for c in page.cells:
+        for reading in c.readings:
+            reading.validate()
+    return json.dumps(
+        dict(dataclasses.asdict(page), geometry_id=page.geometry_id),
+        ensure_ascii=False,
+        allow_nan=False,
+    )
 
 
 def _point(value: Sequence[float]) -> Point:
@@ -289,40 +453,212 @@ def _quad(value: Sequence[Sequence[float]]) -> Quad:
 def from_json(text: str) -> CellPage:
     """Reads what `to_json` wrote. Raises ValueError when the record breaks the contract."""
     try:
-        data: dict[str, Any] = json.loads(text)
+        data: dict[str, Any] = json.loads(text, object_pairs_hook=unique_fields)
         if data["schema"] != SCHEMA:
             raise ValueError(f"unknown schema {data['schema']!r}")
         grids = tuple(
             Grid(
                 Table(
                     _quad(g["table"]["outline"]),
-                    tuple(Boundary(_point(b["top"]), _point(b["bottom"]))
-                          for b in g["table"]["internal"]),
+                    tuple(
+                        Boundary(_point(b["top"]), _point(b["bottom"]))
+                        for b in g["table"]["internal"]
+                    ),
+                    tuple(
+                        Cell(**{**a, "polygon": list(map(_point, a["polygon"]))})
+                        for a in g["table"].get("cells", ())
+                    ),
                 ),
                 tuple(RowLine(_point(v["left"]), _point(v["right"])) for v in g["lines"]),
                 tuple(g["line_confidence"]),
                 tuple(g["boundary_confidence"]),
             )
             for g in data["grids"]
-        )  # fmt: skip
+        )
         cells = tuple(
-            ExtractedCell(**{
-                **c,
-                "polygon": _quad(c["polygon"]),
-                "flags": tuple(c["flags"]),
-                "readings": tuple(Reading(**r) for r in c["readings"]),
-                "registered": tuple(RegisteredValue(**r) for r in c["registered"]),
-            })
+            ExtractedCell(
+                **{
+                    **c,
+                    "polygon": _quad(c["polygon"]),
+                    "flags": tuple(c["flags"]),
+                    "readings": tuple(Reading(**r) for r in c["readings"]),
+                    "registered": tuple(RegisteredValue(**r) for r in c["registered"]),
+                }
+            )
             for c in data["cells"]
-        )  # fmt: skip
+        )
         source = data["provenance"]
-        return CellPage(**{
-            **data,
-            "grids": grids,
-            "cells": cells,
-            "refused": tuple((t, r, c) for t, r, c in data["refused"]),
-            "provenance": Provenance(**{**source, "steps": tuple(source["steps"]),
-                                        "references": tuple(source["references"])}),
-        })  # fmt: skip
+        expected = data.pop("geometry_id", None)
+        page = CellPage(
+            **{
+                **data,
+                "grids": grids,
+                "cells": cells,
+                "refused": tuple((t, r, c) for t, r, c in data["refused"]),
+                "provenance": Provenance(
+                    **{
+                        **source,
+                        "steps": tuple(source["steps"]),
+                        "references": tuple(source["references"]),
+                    }
+                ),
+            }
+        )
+        if expected is not None and expected != page.geometry_id:
+            raise ValueError("geometry_id mismatch")
+        for c in cells:
+            for r in c.readings:
+                r.validate()
+        return page
     except (KeyError, TypeError, AttributeError) as error:
         raise ValueError(f"malformed cell page: {type(error).__name__}: {error}") from error
+
+
+def _state(cell: ExtractedCell) -> str:
+    """`empty` only if something read the cell and found nothing. Geometry cannot know."""
+    if not cell.readings:
+        return "unknown"
+    return "text" if any(r.text for r in cell.readings) else "empty"
+
+
+def notes(page: CellPage, cell: ExtractedCell) -> dict[str, Any]:
+    """What a region must carry so that its cell can be found again."""
+    return {
+        "geometry_id": page.geometry_id,
+        "image_sha256": page.image_sha256,
+        "cell_id": page.cell_id(cell),
+        "page_id": page.page_id,
+        "box": list(cell.box),
+        "document_id": page.document_id,
+        "table_index": cell.table,
+        "row_index": cell.row,
+        "col_index": cell.col,
+        "row_span": cell.row_span,
+        "col_span": cell.col_span,
+        "cell_state": _state(cell),
+        "geometry_confidence": cell.confidence,
+        "flags": list(cell.flags),
+        "page_polygon": [round(v, 2) for point in cell.polygon for v in point],
+        "geometry_origin": page.origin,
+        "structure_model": f"{page.provenance.method} {page.provenance.version}".strip(),
+        "experiment": page.provenance.experiment,
+    }
+
+
+def records(
+    page: CellPage, run_id: str | None, image_sha256: str = "", *, include_registered: bool = True
+) -> Iterator[dict[str, Any]]:
+    """One flat row per cell, for JSON lines or a columnar store. None means unknown."""
+    if image_sha256 and page.image_sha256 and image_sha256 != page.image_sha256:
+        raise ValueError("image_sha256 mismatch")
+    for cell in page.cells:
+        for reading in cell.readings:
+            reading.validate()
+        row = {
+            **page._identity(),
+            "run_id": run_id,
+            **{k: v for k, v in notes(page, cell).items() if k != "page_polygon"},
+            "image_sha256": image_sha256 or page.image_sha256,
+            "polygon": [v for point in cell.polygon for v in point],
+            "readings": [dataclasses.asdict(r) for r in cell.readings],
+        }
+        if include_registered:
+            # Preserve the original, page-local identifier in the legacy register export.
+            row["cell_id"] = f"{page.page_id}/t{cell.table}/r{cell.row}/c{cell.col}"
+            row["registered"] = [dataclasses.asdict(r) for r in cell.registered]
+        yield row
+
+
+NAMESPACE = "http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15"
+CUSTOM = ("geometry_confidence", "flags", "geometry_origin", "structure_model")
+_XML_ILLEGAL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def _xml_text(value: str) -> str:
+    """Strip characters disallowed by XML 1.0 while keeping tab, LF and CR."""
+    return _XML_ILLEGAL.sub("", value)
+
+
+def _whole(page: CellPage, points: Any) -> list[tuple[int, int]]:  # noqa: ANN401
+    """Whole pixels inside the image, as HTRflow and PAGE want them."""
+    return [
+        (min(page.width, max(0, round(x))), min(page.height, max(0, round(y)))) for x, y in points
+    ]
+
+
+def page_xml(page: CellPage, *, image_filename: str | None = None) -> str:
+    """PAGE 2019 with a TableRegion per table and a TextRegion with a TableCellRole per cell.
+
+    Confidence, flags, model and origin go into `custom`, which other programs may ignore.
+    """
+
+    def coords(parent: ET.Element, points: list[tuple[int, int]]) -> None:
+        if len(set(points)) < 3:
+            raise ValueError("polygon collapses after clipping and rounding")
+        ET.SubElement(parent, "Coords", points=" ".join(f"{x},{y}" for x, y in points))
+
+    root = ET.Element("PcGts", xmlns=NAMESPACE)
+    about = ET.SubElement(root, "Metadata")
+    ET.SubElement(about, "Creator").text = _xml_text(f"htr-tables {page.provenance.method}")
+    now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S")
+    ET.SubElement(about, "Created").text = now
+    ET.SubElement(about, "LastChange").text = now
+    sheet = ET.SubElement(
+        root,
+        "Page",
+        imageFilename=_xml_text(image_filename or page.image_filename or page.page_id),
+        imageWidth=str(page.width),
+        imageHeight=str(page.height),
+    )
+    for table in sorted({c.table for c in page.cells}):
+        cells = [c for c in page.cells if c.table == table]
+        flat = _whole(page, [p for c in cells for p in c.polygon])
+        xs, ys = zip(*flat, strict=True)
+        rows, columns = (
+            max(getattr(c, a) + getattr(c, b) for c in cells)
+            for a, b in (("row", "row_span"), ("col", "col_span"))
+        )
+        if table < len(page.grids):
+            rows = max(rows, page.grids[table].rows)
+            columns = max(columns, page.grids[table].columns)
+        outer = ET.SubElement(
+            sheet, "TableRegion", id=f"t{table}", rows=str(rows), columns=str(columns)
+        )
+        coords(
+            outer, [(min(xs), min(ys)), (max(xs), min(ys)), (max(xs), max(ys)), (min(xs), max(ys))]
+        )
+        for c in cells:
+            extra = {k: v for k, v in notes(page, c).items() if k in CUSTOM}
+            extra.update(
+                page._identity(),
+                cell_id=page.cell_id(c),
+                readings=[
+                    {k: v for k, v in dataclasses.asdict(r).items() if k != "text"}
+                    for r in c.readings
+                ],
+            )
+            inner = ET.SubElement(
+                outer,
+                "TextRegion",
+                id=f"t{table}r{c.row}c{c.col}",
+                custom=_xml_text(json.dumps(extra)),
+            )
+            coords(inner, _whole(page, c.polygon))
+            role = ET.SubElement(inner, "Roles")
+            place = {
+                "rowIndex": c.row,
+                "columnIndex": c.col,
+                "rowSpan": c.row_span,
+                "colSpan": c.col_span,
+            }
+            ET.SubElement(
+                role, "TableCellRole", {k: str(v) for k, v in place.items()}, header="false"
+            )
+            for n, r in enumerate(c.readings):
+                r.validate()
+                text = ET.SubElement(inner, "TextEquiv", index=str(n))
+                if r.confidence is not None:
+                    text.set("conf", str(r.confidence))
+                text.set("comments", _xml_text(r.source))
+                ET.SubElement(text, "Unicode").text = _xml_text(r.text)
+    return ET.tostring(root, encoding="unicode", xml_declaration=True)

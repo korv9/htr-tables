@@ -41,6 +41,9 @@ research = [
     "pillow>=11",
     "scikit-learn>=1.10",
 ]
+arrow = [
+    "pyarrow>=18",
+]
 
 [dependency-groups]
 dev = [
@@ -85,7 +88,7 @@ disallow_untyped_defs = true
 warn_unused_ignores = true
 
 [[tool.mypy.overrides]]
-module = ["sklearn.*", "modal.*", "torch.*", "torchvision.*", "safetensors.*", "htrflow.*",
+module = ["pyarrow.*", "sklearn.*", "modal.*", "torch.*", "torchvision.*", "safetensors.*", "htrflow.*",
           "transformers.*", "onnxruntime.*", "yaml.*", "huggingface_hub.*", "histocc.*", "pandas.*"]
 ignore_missing_imports = true
 

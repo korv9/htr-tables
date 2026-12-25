@@ -91,7 +91,8 @@ flowchart LR
   E["htr_tables.experiments<br>studies, reports, oracles, jobs"] --> L["htr_tables<br>methods, records, metrics, export"]
   E -.->|only cloud_data, modal_app| M[Modal]
   L -.->|only segmenter, readers| T[PyTorch, transformers]
-  L -.->|only cell_export.register| H[HTRflow]
+  L -.->|cell_export.attach and register| H[HTRflow]
+  L -.->|writer| A[PyArrow]
 ```
 
 Arrows point at what is imported; dotted ones are optional. The library never imports a study ([ADR 0025](adr/0025-library-and-studies.md)), and `tests/test_boundaries.py` checks it.
@@ -100,7 +101,9 @@ Arrows point at what is imported; dotted ones are optional. The library never im
 
 | Module | Holds |
 |---|---|
-| `contracts`, `geometry`, `cells`, `fields` | Typed records; frames and transforms; cells; [field records](register-linkage.md) with reading, register value and review apart |
+| `__init__`, `api`, `batch` | [Public operations](api.md), CPU detection and restartable volume processing |
+| `writer`, `cell_export` | [Typed projections and file modes](exchange.md), optional Arrow, prediction attachment and HTRflow registration |
+| `contracts`, `geometry`, `cells`, `fields` | Typed records; frames and transforms; cells, JSON and PAGE 2019; [field records](register-linkage.md) with reading, register value and review apart |
 | `rulings`, `baselines` | Masks and line evidence; M0 and M0+. May import only `contracts` from this package |
 | `layouts`, `joint_retrieval`, `consensus` | Page description; index, search, matching and transfer of M1; votes of M2 |
 | `routing`, `fusion`, `learned` | Inputs and models of M3; candidates and best path of M4; models of M5 |
@@ -109,7 +112,6 @@ Arrows point at what is imported; dotted ones are optional. The library never im
 | `rows`, `row_maps`, `forms` | R0 to R3; R4 without PyTorch; expected number of columns by votes |
 | `crops`, `readers`, `dates`, `date_norm` | Ways of cutting a cell; pinned readers, also guided to write dates only; comparison of dates; from text to day, month and year |
 | `cell_layout` | Printed rules, writing and faults in the picture of one cell |
-| `cell_export` | JSON rows, PAGE 2019 and an optional [HTRflow step](htrflow-cells.md) |
 | `truth`, `cell_truth`, `metrics`, `cell_metrics`, `bootstrap` | Annotated boundaries and cells; [scores](cell-evaluation.md); grouped, paired intervals |
 | `splits`, `benchmark` | Source groups, folds, pools, cohorts; manifest, study and freeze |
 | `registry`, `acquire`, `dataset`, `catalogue`, `page2013`, `outside` | [Datasets](datasets/registry.md): rights and place; pinned downloads; readers of their files. No model knows them |
@@ -130,8 +132,8 @@ Arrows point at what is imported; dotted ones are optional. The library never im
 
 ## HTRflow
 
-One step, `TableCells`, made by `cell_export.register`, which alone imports HTRflow. Rows and columns survive only in the JSON export; PAGE and ALTO drop them. Checked at `ad686f5` by an [optional test](htrflow-cells.md#the-optional-test). How Riksarkivet builds its own tools: [comparison](research/engineering-comparison.md).
+Use `ht.attach` directly or register `TableCells` and `GuidedDates` with `ht.register()`. HTRflow JSON retains cell annotations. Use our PAGE writer for row and column roles. Checked at `ad686f5` by an [optional test](htrflow-cells.md#the-optional-test). How Riksarkivet builds its own tools: [comparison](research/engineering-comparison.md).
 
 ## Lance and Rask
 
-Not needed. About 1,250 references fit in memory and exact search takes about 0.1 s per page. A vector with `page_id` and `feature_version` can later become a Lance column without change. Rask's own README says it is not ready for use.
+The original retrieval index fits in memory. About 1,250 references take about 0.1 s per page for exact search. Structured outputs use [Arrow schemas](exchange.md) suitable for Lance. Catalog registration and storage policy belong to the consuming application.

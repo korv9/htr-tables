@@ -7,7 +7,7 @@ from pathlib import Path
 import cv2
 from _output import save
 
-from htr_tables import api
+import htr_tables as ht
 
 
 def main(source: Path, folder: Path) -> None:
@@ -15,13 +15,13 @@ def main(source: Path, folder: Path) -> None:
     if not source.is_file():
         raise FileNotFoundError(f"input file not found: {source}")
     print(f"Input: {source} · Live CPU line detection · No recognition (0 readings)")
-    image = api.read_grey(source)
-    page = api.detect_cells(image, document_id=source.name, page_id=source.stem)
+    image = ht.read_grey(source)
+    page = ht.detect_cells(source, document_id=source.name, page_id=source.stem)
     if not page.cells:
         raise ValueError("No usable table cells detected. Check contrast and visible ruling lines.")
     if page.refused or any("no_rows_found" in cell.flags for cell in page.cells):
         print("Warning: incomplete grid or uncertain rows. Inspect the overlay.")
-    save(folder, source, cv2.cvtColor(image, cv2.COLOR_GRAY2BGR), page, list(api.row_records(page)))
+    save(folder, source, cv2.cvtColor(image, cv2.COLOR_GRAY2BGR), page, list(ht.row_records(page)))
     print(f"Geometry only. Verify against the scan. Elapsed: {time.perf_counter() - start:.2f} s")
 
 

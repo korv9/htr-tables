@@ -1,11 +1,9 @@
 """Supported entry points for ruled pages and cell exchange. No model or study is loaded."""
 
+import hashlib
 import json
-import re
-import uuid
 from collections.abc import Iterable, Iterator, Mapping
-from dataclasses import asdict, replace
-from datetime import date
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -31,9 +29,10 @@ from htr_tables.cells import (
     from_json,
     to_json,
 )
-from htr_tables.date_norm import LAYOUTS, Record, record
+from htr_tables.date_norm import LAYOUTS, normalize_date
+from htr_tables.files import atomic
 from htr_tables.rows import RowParams, find_rows, grid, read_rows, worth
-from htr_tables.rulings import read_grey
+from htr_tables.rulings import decode_grey, read_grey
 
 __all__ = [
     "CellPage",
@@ -57,14 +56,36 @@ __all__ = [
 ]
 
 
-def detect_cells(path: Path | str | np.ndarray, *, document_id: str, page_id: str) -> CellPage:
+_COLUMNS = M0PlusParams()
+_ROWS = RowParams("R1")
+
+
+def _path_key(file: Path) -> str:
+    return hashlib.sha256(file.resolve().as_posix().encode()).hexdigest()[:24]
+
+
+def detect_cells(
+    source: Path | str | np.ndarray | None = None,
+    *,
+    document_id: str | None = None,
+    page_id: str | None = None,
+    run_id: str | None = None,
+    path: Path | str | np.ndarray | None = None,
+) -> CellPage:
     """Find ruled tables using M0+ columns and R1 rows. No recognition or learned weights.
 
     Coordinates refer to the decoded image. If no table is found, the page has no grids.
     Inspect refused positions and flags before using the cells.
     """
-    if not document_id.strip() or not page_id.strip():
+    if (source is None) == (path is None):
+        raise TypeError("supply exactly one source (or legacy path)")
+    path = source if source is not None else path
+    assert path is not None
+    if any(
+        v is not None and (not isinstance(v, str) or not v.strip()) for v in (page_id, document_id)
+    ):
         raise ValueError("document_id and page_id must both be non-empty")
+    filename = None
     if isinstance(path, np.ndarray):
         if path.dtype != np.uint8 or not path.size:
             raise ValueError("expected a non-empty uint8 image")
@@ -74,10 +95,21 @@ def detect_cells(path: Path | str | np.ndarray, *, document_id: str, page_id: st
             image = cv2.cvtColor(path, cv2.COLOR_BGR2GRAY)
         else:
             raise ValueError("expected greyscale (H, W) or BGR (H, W, 3)")
+        hasher = hashlib.sha256(str(path.shape).encode())
+        hasher.update(np.ascontiguousarray(path))
+        digest = hasher.hexdigest()
+        identity = digest
     else:
-        image = read_grey(Path(path))
-    found, _ = predict_grey(image, page_id, M0PlusParams())
-    rule = RowParams("R1")
+        file = Path(path)
+        filename = file.name
+        identity = _path_key(file)
+        data = file.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        image = decode_grey(np.frombuffer(data, np.uint8), filename)
+    document_id = document_id or f"doc-{identity[:24]}"
+    page_id = page_id or f"page-{identity[:24]}"
+    found, _ = predict_grey(image, page_id, _COLUMNS)
+    rule = _ROWS
     grids = []
     for table in found.tables:
         evidence = read_rows(image, table)
@@ -94,38 +126,24 @@ def detect_cells(path: Path | str | np.ndarray, *, document_id: str, page_id: st
         tuple(grids),
         cells,
         refused,
+        image_filename=filename,
+        image_sha256=digest,
+        run_id=run_id,
     )
 
 
-def cell_records(page: CellPage, run_id: str, image_sha256: str = "") -> Iterator[dict[str, Any]]:
+def cell_records(
+    page: CellPage, run_id: str | None = None, image_sha256: str = ""
+) -> Iterator[dict[str, Any]]:
     """Yield predictions and source geometry without linked register values.
 
     Raw text and identifiers may still be sensitive. This is not an anonymisation step.
     """
-    for row in records(page, run_id, image_sha256, include_registered=False):
-        yield {**row, "provenance": asdict(page.provenance)}
-
-
-def normalize_date(text: str, layout: str) -> Record:
-    """Parse a known layout without adding a century. Preserve the original reading."""
-    if layout not in (*LAYOUTS, "year month day"):
-        raise ValueError(f"unknown date layout: {layout}")
-    numeric = re.fullmatch(r"\s*([0-9]{2}|[0-9]{4})[ ./-]+([0-9]{1,2})[ ./-]+([0-9]{1,2})\s*", text)
-    if layout == "year month day" and numeric:
-        year, month, day = numeric.groups()
-        parsed = replace(
-            record(f"{year} {day}/{month}", "year day month"), raw_text=text, layout=layout
-        )
-    else:
-        parsed = record(text, layout)
-    if "?" in text:
-        return replace(parsed, normalized_date="")
-    if parsed.normalized_date and len(parsed.year) == 4:
-        try:
-            date.fromisoformat(parsed.normalized_date)
-        except ValueError:
-            return replace(parsed, normalized_date="")
-    return parsed
+    if run_id is not None and (not isinstance(run_id, str) or not run_id.strip()):
+        raise ValueError("run_id must be a non-empty string")
+    yield from records(
+        page, run_id if run_id is not None else page.run_id, image_sha256, include_registered=False
+    )
 
 
 def row_records(
@@ -163,10 +181,14 @@ def row_records(
             c = by_col[col]
             readings = []
             for item in c.readings:
+                item.validate()
                 reading = asdict(item)
                 if name in layouts:
-                    reading["normalized_date"] = (
-                        normalize_date(item.text, layouts[name]).normalized_date or None
+                    parsed = normalize_date(item.text, layouts[name])
+                    reading.update(
+                        normalized_date=parsed.normalized_date or None,
+                        date_status=parsed.status,
+                        date_layout=parsed.layout,
                     )
                 readings.append(reading)
             fields[name] = {
@@ -175,8 +197,7 @@ def row_records(
                 "flags": list(c.flags),
             }
         yield {
-            "document_id": page.document_id,
-            "page_id": page.page_id,
+            **page._identity(),
             "table_index": table,
             "row_index": row,
             "fields": fields,
@@ -187,12 +208,10 @@ def row_records(
 def write_jsonl(rows: Iterable[Mapping[str, Any]], path: str | Path) -> None:
     """Stream JSON records atomically to a caller-selected file in an existing directory."""
     target = Path(path)
-    part = target.with_name(f"{target.name}.{uuid.uuid4().hex}.part")
-    try:
+    if not target.parent.is_dir():
+        raise FileNotFoundError(target.parent)
+    with atomic(target, "overwrite") as part:
+        assert part
         with part.open("w", encoding="utf-8", newline="\n") as out:
             for row in rows:
                 print(json.dumps(row, ensure_ascii=False, allow_nan=False), file=out)
-        part.replace(target)
-    except BaseException:
-        part.unlink(missing_ok=True)
-        raise

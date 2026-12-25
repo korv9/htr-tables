@@ -420,7 +420,13 @@ def test_the_cloud_controller_repairs_and_stops(tmp_path: Path, monkeypatch) -> 
         local = staticmethod(real.local)
 
     monkeypatch.setattr(modal_app, "work", Cpu())
-    assert control(p.id) == "finished"
+    # Modal warns on local calls with mounts. The test substitutes all volumes above.
+    local_warning = (
+        "The (control|work) function is executing locally "
+        "and will not have access to the mounted Volume data"
+    )
+    with pytest.warns(UserWarning, match=local_warning):
+        assert control(p.id) == "finished"
     assert limits["max_containers"] == 3 and limits["cpu"] == (1.0, 1.0)
     result = read(tmp_path / p.id / "jobs" / f"{number(1).key}.json")
     assert result["backend"] == "modal-cpu"
@@ -428,7 +434,8 @@ def test_the_cloud_controller_repairs_and_stops(tmp_path: Path, monkeypatch) -> 
     stopped = replace(p, name="stopped")
     jobs.save_plan(tmp_path / stopped.id, stopped, {})
     (tmp_path / stopped.id / "cancelled").touch()
-    assert control(stopped.id) == "failed"
+    with pytest.warns(UserWarning, match=local_warning):
+        assert control(stopped.id) == "failed"
     assert jobs.progress(tmp_path / stopped.id)["done"] == 0
 
     with pytest.raises(PermissionError, match="Europe only"):

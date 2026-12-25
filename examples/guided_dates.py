@@ -5,7 +5,7 @@ import json
 from dataclasses import asdict, replace
 from pathlib import Path
 
-from htr_tables import api
+import htr_tables as ht
 
 
 def recognize(folder: Path) -> None:
@@ -14,7 +14,7 @@ def recognize(folder: Path) -> None:
     from htrflow.pipeline.pipeline import Pipeline
 
     source = Path(__file__).resolve().parents[1] / "results/rotemansarkivet/images/07393-f007.jpg"
-    page = api.from_json((folder / "07393-f007.json").read_text("utf-8"))
+    page = ht.from_json((folder / "07393-f007.json").read_text("utf-8"))
     rows = (json.loads(line) for line in (folder / "rows.jsonl").read_text("utf-8").splitlines())
     row = next(r for r in rows if r["record_id"] == "07393-f007-r24")
     birth = row["fields"]["birth"]
@@ -31,16 +31,16 @@ def recognize(folder: Path) -> None:
         confidence=min(c.confidence or 0 for c in cells),
     )
     handover = replace(page, grids=(), cells=(strip,))
-    api.register()
+    ht.register()
     guided = steps.get_step_class("GuidedDates")(
         reader="lion", layout="year month day", batch_size=1
     )
     pipeline = Pipeline([guided])
     document = Document(str(source))
-    api.attach(handover, document)
-    result = api.collect_readings(handover, pipeline.run(document), "lion@211e6b9c guided")
+    ht.attach(handover, document)
+    result = ht.collect_readings(handover, pipeline.run(document), "lion@211e6b9c guided")
     print("Live inference on stored strip geometry. Unverified.")
-    for item in api.row_records(result, {3: "birth"}, date_layouts={"birth": "year month day"}):
+    for item in ht.row_records(result, {3: "birth"}, date_layouts={"birth": "year month day"}):
         print(json.dumps(item, ensure_ascii=False, indent=2))
 
 
@@ -51,7 +51,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     print("Normalization only · illustrative strings")
     for value in ("28/8 74", "28/8", "2?/8 74", "31/2 1840"):
-        print(json.dumps(asdict(api.normalize_date(value, "day month year"))))
+        print(json.dumps(asdict(ht.normalize_date(value, "day month year"))))
     if args.recognize:
         try:
             recognize(args.folder)
