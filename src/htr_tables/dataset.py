@@ -154,7 +154,7 @@ def download(url: str, target: Path, size: int, md5: str) -> None:
 def get_annotations(root: Path) -> None:
     target = root / "annotations"
     marker = target / ".commit"
-    if marker.exists() and marker.read_text() == COMMIT:
+    if marker.exists() and marker.read_text(encoding="utf-8") == COMMIT:
         return
     require_space(root, 200_000_000)
     log(f"annotations at {COMMIT[:7]}")
@@ -168,7 +168,7 @@ def get_annotations(root: Path) -> None:
                 path = safe_target(target, name)
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(source.read())
-    marker.write_text(COMMIT)
+    marker.write_text(COMMIT, encoding="utf-8")
 
 
 def annotation_files(root: Path, split: str) -> dict[str, Path]:
@@ -296,12 +296,14 @@ def sample(root: Path, count: int) -> None:
     log(json.dumps(report))
     if not acceptable(report) or len(members) != len(stems):
         raise SystemExit("Sample failed; the full download stays blocked.")
-    (root / "sample.json").write_text(json.dumps(sorted(stems), indent=1))
+    (root / "sample.json").write_text(json.dumps(sorted(stems), indent=1), encoding="utf-8")
 
 
 def full(root: Path) -> None:
     marker = root / "sample.json"
-    if not marker.exists() or not acceptable(verify(root, set(json.loads(marker.read_text())))):
+    if not marker.exists() or not acceptable(
+        verify(root, set(json.loads(marker.read_text(encoding="utf-8"))))
+    ):
         raise SystemExit("Run `sample` first.")
     if not (root / "images.json").exists():
         archive_path = root / "images.zip"
@@ -317,7 +319,7 @@ def full(root: Path) -> None:
             require_space(root, sum(m.file_size for m in members))
             extract(archive, members, root)
             (root / "images.json").write_text(
-                json.dumps({"md5": IMAGES_MD5, "images": len(members)})
+                json.dumps({"md5": IMAGES_MD5, "images": len(members)}), encoding="utf-8"
             )
         archive_path.unlink()  # every entry passed its CRC; do not keep two copies
     finish(root)
@@ -325,7 +327,7 @@ def full(root: Path) -> None:
 
 def finish(root: Path) -> None:
     report = verify(root)
-    (root / "verify.json").write_text(json.dumps(report, indent=1))
+    (root / "verify.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     log(json.dumps({k: v if isinstance(v, dict) else len(v) for k, v in report.items()}))
     if not acceptable(report):
         raise SystemExit(f"Verification found problems; see {root / 'verify.json'}")

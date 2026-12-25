@@ -192,15 +192,23 @@ print(api.normalize_date("28/8 74", "day month year").normalized_date)  # XX74-0
 
 Without a mapping the field keys are column numbers as strings. A mapped missing cell is null. An unread cell has an empty list of readings. An empty transcription is a reading with empty text. Spans belong to the starting row and column. The row status stays unverified. Join to cell records by document and cell ID. Keep independent corrections with their source and review history. Pass `alternatives=True` to collect all returned candidates. Only the first drives quality flags.
 
-After the [archival example](../examples/README.md), count flags without flattening nested predictions into CSV.
+Count cell flags from `api.row_records` output without flattening nested predictions into CSV (the [archival example](../examples/README.md) additionally attaches row-level `"flags"` from its precomputed CSV).
 
 ```python
 import json
 from collections import Counter
 from pathlib import Path
 
-with Path("runs/quickstart/rows.jsonl").open(encoding="utf-8") as lines:
-    print(Counter(flag for line in lines for flag in json.loads(line)["flags"]))
+with Path("runs/example/rows.jsonl").open(encoding="utf-8") as lines:
+    print(
+        Counter(
+            flag
+            for line in lines
+            for field in json.loads(line)["fields"].values()
+            if field
+            for flag in field["flags"]
+        )
+    )
 ```
 
 ## Troubleshooting

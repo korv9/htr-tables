@@ -273,7 +273,7 @@ def straighten(image: np.ndarray, cell: ExtractedCell, height: int = 64) -> Crop
 
 
 def to_json(page: CellPage) -> str:
-    return json.dumps(dataclasses.asdict(page), ensure_ascii=False)
+    return json.dumps(dataclasses.asdict(page), ensure_ascii=False, allow_nan=False)
 
 
 def _point(value: Sequence[float]) -> Point:

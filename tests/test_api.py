@@ -190,3 +190,46 @@ def test_external_readers_and_detector_comparison():
     match = match_cells(Cells.from_cells([cell]), Cells.from_cells([shifted]))
     assert match.iou.tolist() == [1.0] and not match.placed[0]
     assert len(Cells.from_cells([])) == 0
+
+
+def test_page_xml_escaping_and_control_characters():
+    reading = api.Reading('Åsa & <"Örebro">\tline1\nline2\x00\x0b\x1f', "predicted", 'r<&"\x0b>')
+    cell = api.ExtractedCell(0, 0, 0, ((0, 0), (10, 0), (10, 10), (0, 10)), readings=(reading,))
+    page = api.CellPage(
+        'p<&"\x0b', "book", 20, 20, "predicted", api.Provenance('m<&"\x0b'), cells=(cell,)
+    )
+    root = ET.fromstring(api.page_xml(page))
+    page_el = root.find("./{*}Page")
+    assert page_el is not None and page_el.attrib["imageFilename"] == 'p<&"'
+    equiv = root.find(".//{*}TextEquiv")
+    assert equiv is not None and equiv.attrib["comments"] == 'r<&">'
+    unicode_el = equiv.find("./{*}Unicode")
+    assert unicode_el is not None and unicode_el.text == 'Åsa & <"Örebro">\tline1\nline2'
+
+
+def test_write_jsonl_is_atomic_on_nan(tmp_path):
+    target = tmp_path / "rows.jsonl"
+    with pytest.raises(ValueError):
+        api.write_jsonl(iter([{"ok": 1}, {"bad": float("nan")}]), target)
+    assert not target.exists()
+    assert list(tmp_path.iterdir()) == []
+
+    api.write_jsonl([{"ok": "initial"}], target)
+    original = target.read_text(encoding="utf-8")
+    with pytest.raises(ValueError):
+        api.write_jsonl(iter([{"ok": 2}, {"bad": float("nan")}]), target)
+    assert target.read_text(encoding="utf-8") == original
+    assert [p.name for p in tmp_path.iterdir()] == ["rows.jsonl"]
+
+
+def test_to_json_rejects_nan():
+    cell = api.ExtractedCell(
+        0,
+        0,
+        0,
+        ((0, 0), (10, 0), (10, 10), (0, 10)),
+        readings=(api.Reading("x", "predicted", "reader", float("nan")),),
+    )
+    page = api.CellPage("p", "book", 20, 20, "predicted", api.Provenance("m"), cells=(cell,))
+    with pytest.raises(ValueError):
+        api.to_json(page)

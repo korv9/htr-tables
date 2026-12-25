@@ -2,6 +2,7 @@
 
 import json
 import re
+import uuid
 from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import asdict, replace
 from datetime import date
@@ -184,7 +185,14 @@ def row_records(
 
 
 def write_jsonl(rows: Iterable[Mapping[str, Any]], path: str | Path) -> None:
-    """Stream JSON records to a caller-selected file in an existing directory."""
-    with Path(path).open("w", encoding="utf-8", newline="\n") as out:
-        for row in rows:
-            print(json.dumps(row, ensure_ascii=False, allow_nan=False), file=out)
+    """Stream JSON records atomically to a caller-selected file in an existing directory."""
+    target = Path(path)
+    part = target.with_name(f"{target.name}.{uuid.uuid4().hex}.part")
+    try:
+        with part.open("w", encoding="utf-8", newline="\n") as out:
+            for row in rows:
+                print(json.dumps(row, ensure_ascii=False, allow_nan=False), file=out)
+        part.replace(target)
+    except BaseException:
+        part.unlink(missing_ok=True)
+        raise

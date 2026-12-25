@@ -7,6 +7,7 @@ What each format keeps and loses: docs/htrflow-cells.md.
 import dataclasses
 import json
 import math
+import re
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from datetime import UTC, datetime
@@ -19,6 +20,12 @@ from htr_tables.dates import possible
 NAMESPACE = "http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15"
 CUSTOM = ("geometry_confidence", "flags", "geometry_origin", "structure_model")
 STEP, GUIDED = "tablecells", "guideddates"  # HTRflow looks steps up in lower case
+_XML_ILLEGAL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def _xml_text(value: str) -> str:
+    """Strip characters disallowed by XML 1.0 while keeping tab, LF and CR."""
+    return _XML_ILLEGAL.sub("", value)
 
 
 def _whole(page: CellPage, points: Any) -> list[tuple[int, int]]:  # noqa: ANN401
@@ -114,11 +121,11 @@ def page_xml(page: CellPage) -> str:
 
     root = ET.Element("PcGts", xmlns=NAMESPACE)
     about = ET.SubElement(root, "Metadata")
-    ET.SubElement(about, "Creator").text = f"htr-tables {page.provenance.method}"
+    ET.SubElement(about, "Creator").text = _xml_text(f"htr-tables {page.provenance.method}")
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S")
     ET.SubElement(about, "Created").text = now
     ET.SubElement(about, "LastChange").text = now
-    sheet = ET.SubElement(root, "Page", imageFilename=page.page_id,
+    sheet = ET.SubElement(root, "Page", imageFilename=_xml_text(page.page_id),
                           imageWidth=str(page.width), imageHeight=str(page.height))  # fmt: skip
     for table in sorted({c.table for c in page.cells}):
         cells = [c for c in page.cells if c.table == table]
@@ -133,7 +140,7 @@ def page_xml(page: CellPage) -> str:
         for c in cells:
             extra = {k: v for k, v in notes(page, c).items() if k in CUSTOM}
             inner = ET.SubElement(outer, "TextRegion", id=f"t{table}r{c.row}c{c.col}",
-                                  custom=json.dumps(extra))  # fmt: skip
+                                  custom=_xml_text(json.dumps(extra)))  # fmt: skip
             coords(inner, _whole(page, c.polygon))
             role = ET.SubElement(inner, "Roles")
             place = {"rowIndex": c.row, "columnIndex": c.col, "rowSpan": c.row_span,
@@ -144,8 +151,8 @@ def page_xml(page: CellPage) -> str:
                 text = ET.SubElement(inner, "TextEquiv", index=str(n))
                 if r.confidence is not None:
                     text.set("conf", str(r.confidence))
-                text.set("comments", r.source)
-                ET.SubElement(text, "Unicode").text = r.text
+                text.set("comments", _xml_text(r.source))
+                ET.SubElement(text, "Unicode").text = _xml_text(r.text)
     return ET.tostring(root, encoding="unicode", xml_declaration=True)
 
 
