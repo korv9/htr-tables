@@ -31,13 +31,13 @@ def recognize(folder: Path) -> None:
         confidence=min(c.confidence or 0 for c in cells),
     )
     handover = replace(page, grids=(), cells=(strip,))
-    ht.register()
+    ht.register_htrflow()
     guided = steps.get_step_class("GuidedDates")(
         reader="lion", layout="year month day", batch_size=1
     )
     pipeline = Pipeline([guided])
     document = Document(str(source))
-    ht.attach(handover, document)
+    ht.attach_cells(handover, document)
     result = ht.collect_readings(handover, pipeline.run(document), "lion@211e6b9c guided")
     print("Live inference on stored strip geometry. Unverified.")
     for item in ht.row_records(result, {3: "birth"}, date_layouts={"birth": "year month day"}):

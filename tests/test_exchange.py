@@ -298,7 +298,7 @@ def test_wrong_file_and_shifted_region(page, tmp_path):
         _image_path=file, polygon=SimpleNamespace(width=page.width, height=page.height)
     )
     with pytest.raises(ValueError, match="image_sha256"):
-        ht.attach(page, doc, object, list)
+        ht.attach_cells(page, doc, object, list)
     region = SimpleNamespace(
         annotations={"cell_id": page.cell_id(page.cells[0])},
         polygon=page.cells[0].polygon,

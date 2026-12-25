@@ -76,7 +76,7 @@ def test_collapsed_cell_cannot_disappear():
     page = api.CellPage("p", "book", 20, 20, "predicted", api.Provenance("fixture"), cells=(cell,))
     document = SimpleNamespace(polygon=SimpleNamespace(width=20, height=20))
     with pytest.raises(ValueError, match="clipping"):
-        api.attach(page, document, object, list)
+        api.attach_cells(page, document, object, list)
 
 
 @pytest.mark.parametrize("kind", ["grey", "bgr", "file"])
@@ -91,7 +91,7 @@ def test_input_types(tmp_path, kind):
     page = api.detect_cells(source, document_id="A", page_id="page")
     assert len(page.cells) == 276
     assert len(list(api.row_records(page))) == 46
-    assert api.cut(image, page.cells[0]).image.size
+    assert api.crop_cell(image, page.cells[0]).image.size
 
 
 @pytest.mark.parametrize(
@@ -233,3 +233,24 @@ def test_to_json_rejects_nan():
     page = api.CellPage("p", "book", 20, 20, "predicted", api.Provenance("m"), cells=(cell,))
     with pytest.raises(ValueError):
         api.to_json(page)
+
+
+def test_public_namespace_is_clean():
+    import htr_tables
+
+    assert dir(htr_tables) == sorted(htr_tables.__all__)
+    for leaked in (
+        "CodeType",
+        "ModuleType",
+        "Path",
+        "importlib",
+        "sys",
+        "cut",
+        "attach",
+        "register",
+    ):
+        assert leaked not in dir(htr_tables)
+        assert not hasattr(htr_tables, leaked)
+    for name in ("crop_cell", "attach_cells", "register_htrflow"):
+        assert name in htr_tables.__all__
+        assert callable(getattr(htr_tables, name))

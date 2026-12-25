@@ -71,7 +71,7 @@ def recognize(pixels):
 
 
 cell = page.cells[0]
-crop = ht.cut(ht.read_grey(Path(source)), cell)
+crop = ht.crop_cell(ht.read_grey(Path(source)), cell)
 text, score = recognize(crop.image)
 reading = ht.Reading(
     text,
@@ -217,7 +217,7 @@ from scripts.htrflow_example import Pretended
 source = "runs/example/page.png"
 geometry = ht.detect_cells(source)
 document = Document(source)
-ht.attach(geometry, document)
+ht.attach_cells(geometry, document)
 pipeline = Pipeline([steps.TextRecognition(Pretended(), batch_size=8)])
 result = ht.collect_readings(
     geometry,
@@ -230,7 +230,7 @@ result = ht.collect_readings(
 print(len(result.cells))
 ```
 
-For saved geometry call `ht.register()` before loading YAML with `TableCells`. Choose either this step or direct attachment. See the [integration guide](docs/htrflow-cells.md) and [pipeline example](examples/htrflow_pipeline.py).
+For saved geometry call `ht.register_htrflow()` before loading YAML with `TableCells`. Choose either this step or direct attachment. See the [integration guide](docs/htrflow-cells.md) and [pipeline example](examples/htrflow_pipeline.py).
 
 ## Research and limitations
 

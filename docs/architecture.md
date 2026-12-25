@@ -132,7 +132,7 @@ Arrows point at what is imported; dotted ones are optional. The library never im
 
 ## HTRflow
 
-Use `ht.attach` directly or register `TableCells` and `GuidedDates` with `ht.register()`. HTRflow JSON retains cell annotations. Use our PAGE writer for row and column roles. Checked at `ad686f5` by an [optional test](htrflow-cells.md#the-optional-test). How Riksarkivet builds its own tools: [comparison](research/engineering-comparison.md).
+Use `ht.attach_cells` directly or register `TableCells` and `GuidedDates` with `ht.register_htrflow()`. HTRflow JSON retains cell annotations. Use our PAGE writer for row and column roles. Checked at `ad686f5` by an [optional test](htrflow-cells.md#the-optional-test). How Riksarkivet builds its own tools: [comparison](research/engineering-comparison.md).
 
 ## Lance and Rask
 

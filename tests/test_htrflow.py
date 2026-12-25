@@ -122,11 +122,11 @@ for _ in range(2):
     out = recognize(path, sample, pipeline, "fixture")
     assert [len(c.readings) for c in out.cells] == [1,1,1]
 assert reader.read == 6 and not sample.cells[0].readings
-api.register()
+api.register_htrflow()
 document = Document(str(path))
 a,b,c = sample.cells
 sample = replace(sample, cells=(replace(a, flags=("little_ink",)), b,c))
-api.attach(sample, document)
+api.attach_cells(sample, document)
 document.leaves()[1].is_active = False
 with (
     patch.object(readers, "folder_of", return_value=path.parent),

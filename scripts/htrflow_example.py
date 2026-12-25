@@ -58,8 +58,8 @@ class Pretended(BaseModel):
 
 
 def main(output: Path | None = None) -> None:
-    api.register()
-    api.register(steps)  # safe to call again in a notebook
+    api.register_htrflow()
+    api.register_htrflow(steps)  # safe to call again in a notebook
     image, page = invented()
     with tempfile.TemporaryDirectory() as folder:
         place = Path(folder)

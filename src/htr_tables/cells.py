@@ -46,6 +46,7 @@ Flag = Literal[
     "struck_through",  # a long stroke through the row. The entry is still a record
     "little_ink",  # looks empty; only a reader can say that it is
     "no_date",  # in a column of dates: the text is no possible day and month
+    "redacted",  # cell content or region was masked for PII protection
 ]
 
 

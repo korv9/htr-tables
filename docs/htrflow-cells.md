@@ -8,8 +8,8 @@ Use [the package interface](api.md) for new integrations. The implementation is 
 
 | Function | Does |
 |---|---|
-| `attach(page, document)` | Adds one region per table and one child region per cell. Explicit Region and Polygon arguments remain supported |
-| `register()` | Adds the steps `TableCells` and `GuidedDates` to HTRflow's list of steps |
+| `attach_cells(page, document)` | Adds one region per table and one child region per cell. Explicit Region and Polygon arguments remain supported |
+| `register_htrflow()` | Adds the steps `TableCells` and `GuidedDates` to HTRflow's list of steps |
 | `page_xml(page)` | PAGE 2019 with `TableRegion` and `TableCellRole`, made here |
 | `collect_readings(page, document, source)` | Returns a new page with predictions matched by cell ID |
 | `cell_records(page, run_id)` | Yields one row per cell without linked register values |
@@ -37,7 +37,7 @@ steps:
     dest: outputs/json
 ```
 
-HTRflow builds its list of steps on import. A small program must therefore call `api.register()` before the pipeline is read. `TextRecognition` has been run on real cells, see below.
+HTRflow builds its list of steps on import. A small program must therefore call `ht.register_htrflow()` before the pipeline is read. `TextRecognition` has been run on real cells, see below.
 
 ## What survives
 
@@ -143,14 +143,14 @@ The first needs the ledger ([where](datasets/registry.md)), the second the weigh
 
 ## Precision and identifiers
 
-`attach` checks dimensions and, for local HTRflow documents with a stored file digest, the source bytes. Verify image identity yourself for legacy pages without a digest. Integer polygons are relative to the parent region. The `page_polygon` annotation rounds to hundredths of a pixel. Preserve the input `CellPage` to retain the original floating-point coordinates. In the format comparison above, “exact polygon” checks the fixture coordinates only.
+`attach_cells` checks dimensions and, for local HTRflow documents with a stored file digest, the source bytes. Verify image identity yourself for legacy pages without a digest. Integer polygons are relative to the parent region. The `page_polygon` annotation rounds to hundredths of a pixel. Preserve the input `CellPage` to retain the original floating-point coordinates. In the format comparison above, “exact polygon” checks the fixture coordinates only.
 
 ## Traps
 
 - HTRflow looks up a model by its name on Hugging Face and fails on a folder. The script lays the files out as the hub's cache does and sets `HF_HUB_OFFLINE`.
 - `fin` was not run in HTRflow. It needs its picture size set, which was not tried.
 
-- A child polygon counts from the box of its parent. `attach` does this and rounds to whole pixels; the largest difference on the invented page was 0.49.
+- A child polygon counts from the box of its parent. `attach_cells` does this and rounds to whole pixels; the largest difference on the invented page was 0.49.
 - HTRflow masks everything outside a polygon before cutting. Writing that crosses a row line is then lost, and in this material writing often hangs below the line ([0026](experiments/0026-automatic-rows.md)). **A margin does not help:** on dates, HTRflow's way of cutting was as good as any, and wide margins harmed ([0032](experiments/0032-cutting-cells.md)).
 - Doubtful cells are made inactive. They stay in JSON, but JSON does not say that they were inactive. The confidence does.
 - Geometry cannot tell an empty cell from a full one. `cell_state` is `unknown` until something has read the cell.

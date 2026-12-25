@@ -43,7 +43,7 @@ def main() -> None:
         assert api.from_json(api.to_json(page)) == page
         assert len(list(api.row_records(page))) == 46
         assert len(list(api.cell_records(page, "consumer"))) == 276
-        assert api.cut(api.read_grey(Path("page.png")), page.cells[0]).image.size
+        assert api.crop_cell(api.read_grey(Path("page.png")), page.cells[0]).image.size
         assert "TableCellRole" in api.page_xml(page)
         from htr_tables.cell_metrics import Cells
 
@@ -52,7 +52,7 @@ def main() -> None:
         read = api.with_readings(page, {first: api.Reading("A", "predicted", "fixture")})
         assert read.cells[0].readings[0].text == "A" and not page.cells[0].readings
         try:
-            api.register()
+            api.register_htrflow()
         except ModuleNotFoundError as error:
             assert "Install HTRflow" in str(error)
         else:

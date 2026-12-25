@@ -12,7 +12,7 @@ Use `import htr_tables as ht`. The [original module](../src/htr_tables/api.py) a
 |---|---|---|
 | `ht.read_grey(path)` | pathlib Path to an OpenCV-readable scan | Grayscale NumPy array. Invalid images raise an error |
 | `ht.detect_cells(source, *, document_id=None, page_id=None, run_id=None)` | Path, string or uint8 grayscale/BGR array and optional non-empty IDs | CellPage with zero or more grids. Inspect `grid.rows`, `grid.columns`, `grid.lines` and `grid.table.boundaries` for structure |
-| `ht.cut(image, cell, margin=0.0)` | Array, ExtractedCell, optional margin in cell heights | Crop with a copy of the bounding rectangle in `.image` and coordinate transform in `.frame`. Clipped to the image, no polygon mask |
+| `ht.crop_cell(image, cell, margin=0.0)` | Array, ExtractedCell, optional margin in cell heights | Crop with a copy of the bounding rectangle in `.image` and coordinate transform in `.frame`. Clipped to the image, no polygon mask |
 
 ### External geometry and predictions
 
@@ -31,8 +31,8 @@ Install the [optional environment](htrflow-cells.md#the-optional-test). The foll
 
 | Call | Required inputs and options | Result |
 |---|---|---|
-| `ht.register(steps=None)` | Defaults to HTRflow's process-wide step registry | None. Registers TableCells and GuidedDates before YAML loading |
-| `ht.attach(page, document, region=None, polygon=None)` | Non-empty page and fresh Document of the same dimensions. Supply both classes or neither | Mutates the document and returns the cell count as an int. Check image identity first |
+| `ht.register_htrflow(steps=None)` | Defaults to HTRflow's process-wide step registry | None. Registers TableCells and GuidedDates before YAML loading |
+| `ht.attach_cells(page, document, region=None, polygon=None)` | Non-empty page and fresh Document of the same dimensions. Supply both classes or neither | Mutates the document and returns the cell count as an int. Check image identity first |
 | `ht.collect_readings(page, document, source, least=0.0, *, check_dates=False, alternatives=False, date_layout=None, model_id=None, model_version=None, decoding_method=None, run_id=None)` | Original page, processed document and reader label | New CellPage. Set alternatives to keep additional candidates. Untagged regions are ignored |
 | `TableCells(cells, least_confidence=0.0, document_id=None)` | Directory of saved pages, optional geometry threshold and expected book ID | Pipeline step attaching table and cell regions. Low scores deactivate cells |
 | `GuidedDates(reader, layout, batch_size=8)` | Local TrOCR weights, known layout and positive batch size | Pipeline step writing transcriptions to eligible regions. See [supported layouts and blank handling](htrflow-cells.md#guided-dates) |
@@ -50,6 +50,8 @@ For a runnable example use [the simulated reader](../scripts/htrflow_example.py)
 | `ht.row_records(page, columns=None, *, date_layouts=None)` | Optional integer-to-name mapping and field-to-layout mapping | Iterator of unverified row dictionaries. No automatic semantic inference |
 | `ht.write_jsonl(rows, path)` | Iterable of mappings, Path or string in an existing directory | None. Writes UTF-8 JSON Lines |
 | `ht.page_xml(page, *, image_filename=None)` | CellPage | PAGE 2019 XML string with integer coordinates. Override imageFilename with image_filename. Defaults to the source basename or page ID |
+| `ht.redact_cells(page, *, columns=None, swedish_pnr=False, patterns=None, detector=None, replacement="[MASKERAD]")` | CellPage and opt-in redaction rules | New CellPage with `"redacted"` flags and sanitised readings/register values. Never mutates input |
+| `ht.mask_image(image, page, *, padding=4, color=0)` | Grayscale or 3-channel array and CellPage | Copy of `image` with every `"redacted"` cell polygon expanded by `padding` pixels and filled with `color` |
 
 ### Writers and batch processing
 
@@ -84,7 +86,7 @@ print([(grid.rows, grid.columns) for grid in page.grids])  # [(23, 6), (23, 6)]
 if page.cells:
     cell = page.cells[0]
     print(page.cell_id(cell), cell.polygon, cell.flags)
-    crop = ht.cut(ht.read_grey(path), cell)
+    crop = ht.crop_cell(ht.read_grey(path), cell)
     print(crop.image.shape)
 
 ht.write_jsonl(ht.cell_records(page, run_id="trial"), folder / "predictions.jsonl")
@@ -141,7 +143,7 @@ Pass a single reading or an ordered sequence per ID. Unknown IDs raise an error.
 | Component | Responsibility |
 |---|---|
 | Core data structures and exports | Carry geometry, readings and provenance independently of model choice |
-| Classical CPU algorithms | `detect_cells` uses line evidence. `cut` extracts a crop for an external reader |
+| Classical CPU algorithms | `detect_cells` uses line evidence. `crop_cell` extracts a crop for an external reader |
 | Form-specific rules | `ledger.read_page` uses the Stockholm form layout |
 | External models | Supply predictions directly or use HTRflow. Swedish Lion is one optional pretrained reader |
 | Experimental models | [Research implementations and model cards](models/README.md) document alternatives and weight availability. No trained project model is required for these interfaces |
@@ -173,7 +175,7 @@ Inspect `match.iou` and `match.placed` separately. Perfect overlap can still ass
 
 ## Recognition and output
 
-- [HTRflow](htrflow-cells.md) can import a page with `attach` or the registered `TableCells` step. Call `ht.collect_readings(page, document, source="reader@revision")` on the processed document. It appends the first prediction per matching cell to a new page. Missing predictions leave the original cell unchanged. Duplicate IDs and conflicting document identifiers raise errors.
+- [HTRflow](htrflow-cells.md) can import a page with `attach_cells` or the registered `TableCells` step. Call `ht.collect_readings(page, document, source="reader@revision")` on the processed document. It appends the first prediction per matching cell to a new page. Missing predictions leave the original cell unchanged. Duplicate IDs and conflicting document identifiers raise errors.
 - `least` flags low text confidence. Use `check_dates=True` only for compatible date fields. The legacy `cell_export.collect` retains its date check. Scores are model outputs and need validation before automatic acceptance.
 - `cell_records` yields dictionaries with identifiers, original polygon coordinates, geometry confidence, flags and readings. Pass `image_sha256` if known. This export omits joined register values. Text and identifiers may still be sensitive.
 - `to_json` and `from_json` preserve the full internal page, including any register values. Keep restricted pages local. The legacy `cell_export.records` also includes those values.
@@ -223,4 +225,4 @@ with Path("runs/example/rows.jsonl").open(encoding="utf-8") as lines:
 
 ## Troubleshooting
 
-An unreadable image raises an error. For missing cells, inspect `page.refused` and the input resolution. A polygon with no width or height after clipping and rounding cannot be attached. A missing HTRflow step usually means `ht.register()` has not run in that process. For research imports install [the appropriate extras](engineering.md#tools) from a checkout.
+An unreadable image raises an error. For missing cells, inspect `page.refused` and the input resolution. A polygon with no width or height after clipping and rounding cannot be attached. A missing HTRflow step usually means `ht.register_htrflow()` has not run in that process. For research imports install [the appropriate extras](engineering.md#tools) from a checkout.

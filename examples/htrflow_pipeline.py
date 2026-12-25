@@ -18,7 +18,7 @@ def recognize(path: Path, page: ht.CellPage, pipeline: "Pipeline", source: str) 
     if not page.image_sha256 and path.stem != page.page_id:
         raise ValueError(f"{path.stem} does not match page_id {page.page_id}")
     document = Document(str(path))
-    ht.attach(page, document)
+    ht.attach_cells(page, document)
     result = pipeline.run(document)
     return ht.collect_readings(page, result, source, alternatives=True)
 
@@ -41,7 +41,7 @@ def main(args: argparse.Namespace) -> None:
         raise ValueError("no table cells to read")
     if args.output.exists() and any(args.output.iterdir()):
         raise ValueError("select an empty output directory for this reader")
-    ht.register()
+    ht.register_htrflow()
     pipeline = Pipeline.from_config(str(args.pipeline))
     result = recognize(args.input, page, pipeline, args.source)
     count = sum(len(c.readings) for c in result.cells) - sum(len(c.readings) for c in page.cells)

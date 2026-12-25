@@ -12,12 +12,16 @@ import numpy as np
 
 from htr_tables.baselines import M0PlusParams, predict_grey
 from htr_tables.cell_export import (
-    attach,
+    attach as attach_cells,
+)
+from htr_tables.cell_export import (
     collect_readings,
     page_xml,
     records,
-    register,
     with_readings,
+)
+from htr_tables.cell_export import (
+    register as register_htrflow,
 )
 from htr_tables.cells import (
     CellPage,
@@ -25,12 +29,15 @@ from htr_tables.cells import (
     Provenance,
     Reading,
     build,
-    cut,
     from_json,
     to_json,
 )
+from htr_tables.cells import (
+    cut as crop_cell,
+)
 from htr_tables.date_norm import LAYOUTS, normalize_date
 from htr_tables.files import atomic
+from htr_tables.redact import mask_image, redact_cells
 from htr_tables.rows import RowParams, find_rows, grid, read_rows, worth
 from htr_tables.rulings import decode_grey, read_grey
 
@@ -39,16 +46,18 @@ __all__ = [
     "ExtractedCell",
     "Provenance",
     "Reading",
-    "attach",
+    "attach_cells",
     "cell_records",
     "collect_readings",
-    "cut",
+    "crop_cell",
     "detect_cells",
     "from_json",
+    "mask_image",
     "normalize_date",
     "page_xml",
     "read_grey",
-    "register",
+    "redact_cells",
+    "register_htrflow",
     "row_records",
     "to_json",
     "with_readings",
