@@ -64,7 +64,15 @@ tmp/htr/bin/python examples/htrflow_pipeline.py --input register.png --document 
 
 This detects lines, attaches cells, runs HTRflow TextRecognition and writes `page.json`, `cells.jsonl`, `rows.jsonl` and `table.page.xml`. For fixed geometry add `--geometry runs/lion/page.json` and select a fresh output directory. Prior readings are retained. Pass `--sha256` with the original digest to detect changed bytes. For legacy pages without a digest, the page ID must match the input stem. Use a separate geometry-only page for independent comparisons. Select a reader suitable for the language and line count. Keep the source label consistent with the actual configuration.
 
-See the [Python API](../docs/api.md) for in-memory processing and [format comparison](../docs/htrflow-cells.md#what-survives) for the model-free HTRflow example.
+See the [Python API](../docs/api.md) for in-memory processing, [Personal Data Detection and Redaction](../docs/redaction.md) for privacy controls and [format comparison](../docs/htrflow-cells.md#what-survives) for the model-free HTRflow example.
+
+## Redact a synthetic register
+
+```sh
+uv run --locked --no-dev python examples/redaction_demo.py
+```
+
+Creates an invented ruled table with synthetic personal numbers (including OCR errors), emails, phone numbers, merged cells and unread cells. Separates private inputs (`runs/redaction-demo/private/`) from redacted, metadata-sanitised sharing outputs (`runs/redaction-demo/shared/`), writes a PII-free `redaction_report.json` and compares `standard` against `conservative` detection.
 
 ## Export and inspect a saved page
 

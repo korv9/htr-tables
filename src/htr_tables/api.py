@@ -37,7 +37,17 @@ from htr_tables.cells import (
 )
 from htr_tables.date_norm import LAYOUTS, normalize_date
 from htr_tables.files import atomic
-from htr_tables.redact import mask_image, redact_cells
+from htr_tables.redact import (
+    RedactionPolicy,
+    RedactionReport,
+    RedactionResult,
+    ReviewItem,
+    mask_image,
+    redact,
+    redact_cells,
+    sanitize_for_sharing,
+    write_masked_image,
+)
 from htr_tables.rows import RowParams, find_rows, grid, read_rows, worth
 from htr_tables.rulings import decode_grey, read_grey
 
@@ -46,6 +56,10 @@ __all__ = [
     "ExtractedCell",
     "Provenance",
     "Reading",
+    "RedactionPolicy",
+    "RedactionReport",
+    "RedactionResult",
+    "ReviewItem",
     "attach_cells",
     "cell_records",
     "collect_readings",
@@ -56,12 +70,15 @@ __all__ = [
     "normalize_date",
     "page_xml",
     "read_grey",
+    "redact",
     "redact_cells",
     "register_htrflow",
     "row_records",
+    "sanitize_for_sharing",
     "to_json",
     "with_readings",
     "write_jsonl",
+    "write_masked_image",
 ]
 
 
