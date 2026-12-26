@@ -102,7 +102,7 @@ Arrows point at what is imported; dotted ones are optional. The library never im
 | Module | Holds |
 |---|---|
 | `__init__`, `api`, `batch` | [Public operations](api.md), CPU detection and restartable volume processing |
-| `writer`, `cell_export` | [Typed projections and file modes](exchange.md), optional Arrow, prediction attachment and HTRflow registration |
+| `writer`, `cell_export`, `redact` | [Typed projections and file modes](exchange.md), optional Arrow, prediction attachment, HTRflow registration and [personal data redaction](redaction.md) |
 | `contracts`, `geometry`, `cells`, `fields` | Typed records; frames and transforms; cells, JSON and PAGE 2019; [field records](register-linkage.md) with reading, register value and review apart |
 | `rulings`, `baselines` | Masks and line evidence; M0 and M0+. May import only `contracts` from this package |
 | `layouts`, `joint_retrieval`, `consensus` | Page description; index, search, matching and transfer of M1; votes of M2 |

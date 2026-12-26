@@ -67,3 +67,40 @@ def test_custom_output_stays_with_its_source(tmp_path):
     rejected = run_example(tmp_path, "custom_document.py", "--input", "other.png")
     assert rejected.returncode == 2 and "another input" in rejected.stderr
     assert (tmp_path / "out/cells.jsonl").read_bytes() == original
+
+
+def test_redaction_demo(tmp_path):
+    result = run_example(tmp_path, "redaction_demo.py")
+    assert result.returncode == 0, result.stderr
+    shared = tmp_path / "out/shared"
+    for name in (
+        "redacted.png",
+        "redacted_page.json",
+        "redacted_cells.jsonl",
+        "redacted_cells.csv",
+        "redacted.page.xml",
+        "redaction_report.json",
+    ):
+        assert (shared / name).is_file()
+    report = json.loads((shared / "redaction_report.json").read_text("utf-8"))
+    assert report["cells_redacted"] > 0 and report["suspected_detections"] > 0
+    for text_file in (
+        "redacted_page.json",
+        "redacted_cells.jsonl",
+        "redacted_cells.csv",
+        "redacted.page.xml",
+        "redaction_report.json",
+    ):
+        content = (shared / text_file).read_text("utf-8")
+        synthetic_email = "@".join(("anna.test", "example.se"))
+        for secret in (
+            "811218-9876",
+            "81I218-9876",
+            synthetic_email,
+            "070-123 45 67",
+            "701063-2392",
+            "synthetic-folio-01",
+            "synthetic-volume-01",
+            "local-demo",
+        ):
+            assert secret not in content

@@ -232,6 +232,12 @@ print(len(result.cells))
 
 For saved geometry call `ht.register_htrflow()` before loading YAML with `TableCells`. Choose either this step or direct attachment. See the [integration guide](docs/htrflow-cells.md) and [pipeline example](examples/htrflow_pipeline.py).
 
+## Redaction
+
+Opt-in helpers `ht.RedactionPolicy`, `ht.redact`, `ht.redact_cells`, `ht.mask_image`, `ht.write_masked_image` and `ht.sanitize_for_sharing` provide deterministic personal data detection and redaction for structured records and scan pixels without mutating inputs or adding mandatory dependencies. Column selection redacts any cell whose span `[col, col + col_span)` intersects a selected column—including merged, empty and unread cells—sanitising all alternative readings, date normalisations, linked register values and annotated grid text while producing a PII-free `RedactionReport`. Masking structured text does not mask image pixels, and masking an image does not remove structured text.
+
+Automated redaction is a technical safeguard and does **not** guarantee anonymisation or GDPR compliance. Handwriting crossing cell boundaries, missed or refused cells, layout shifts, OCR errors and indirect identifiers require calibrated padding and human review. Run `uv run --locked --no-dev python examples/redaction_demo.py` for a synthetic end-to-end demonstration, and see the [Personal Data Detection and Redaction guide](docs/redaction.md).
+
 ## Research and limitations
 
 When a date is legible, can we still assign it to the wrong person? The research compares supplied cells with automatic segmentation.

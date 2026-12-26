@@ -51,6 +51,9 @@ def main() -> None:
         first = page.cell_id(page.cells[0])
         read = api.with_readings(page, {first: api.Reading("A", "predicted", "fixture")})
         assert read.cells[0].readings[0].text == "A" and not page.cells[0].readings
+        redacted = htr_tables.redact(read, policy=htr_tables.RedactionPolicy(columns=[0]))
+        assert redacted.report.cells_redacted > 0
+        assert htr_tables.sanitize_for_sharing(redacted.page).image_filename is None
         try:
             api.register_htrflow()
         except ModuleNotFoundError as error:

@@ -50,8 +50,12 @@ For a runnable example use [the simulated reader](../scripts/htrflow_example.py)
 | `ht.row_records(page, columns=None, *, date_layouts=None)` | Optional integer-to-name mapping and field-to-layout mapping | Iterator of unverified row dictionaries. No automatic semantic inference |
 | `ht.write_jsonl(rows, path)` | Iterable of mappings, Path or string in an existing directory | None. Writes UTF-8 JSON Lines |
 | `ht.page_xml(page, *, image_filename=None)` | CellPage | PAGE 2019 XML string with integer coordinates. Override imageFilename with image_filename. Defaults to the source basename or page ID |
-| `ht.redact_cells(page, *, columns=None, swedish_pnr=False, patterns=None, detector=None, replacement="[MASKERAD]")` | CellPage and opt-in redaction rules | New CellPage with `"redacted"` flags and sanitised readings/register values. Never mutates input |
-| `ht.mask_image(image, page, *, padding=4, color=0)` | Grayscale or 3-channel array and CellPage | Copy of `image` with every `"redacted"` cell polygon expanded by `padding` pixels and filled with `color` |
+| `ht.RedactionPolicy(...)` | Optional `columns`, `table_columns`, `swedish_pnr`, `email`, `phone`, `iban`, `postal_code`, `date_of_birth`, `patterns`, `mode`, `action_on_suspected`, `replacement`, `mask_padding`, `mask_expand_factor`, `mask_color`, `policy_version` | Immutable, JSON-serialisable policy with deterministic `.fingerprint()`. See [redaction guide](redaction.md) |
+| `ht.redact(page, *, policy, detector=None, image=None, source_path=None, verify_image_identity=False)` | CellPage, RedactionPolicy and optional detector/image | `RedactionResult` with redacted `page`, safe aggregate `report` (`RedactionReport`), internal `review_items` (`ReviewItem` tuple) and optional `masked_image` |
+| `ht.redact_cells(page, *, columns=None, swedish_pnr=False, email=False, phone=False, iban=False, postal_code=False, date_of_birth=False, patterns=None, detector=None, mode="standard", replacement="[MASKERAD]")` | CellPage and opt-in redaction rules | Convenience wrapper returning a new CellPage; redacts every cell whose column span `[col, col + col_span)` intersects `columns` and sanitises all readings, normalised dates, linked register values and annotated grid text |
+| `ht.mask_image(image, page, *, padding=4, color=0, expand_factor=0.0, source_path=None, verify_identity=False)` | Grayscale or 3-channel array matching `page.width`/`page.height` and CellPage | Copy of `image` with the complete polygon of every `"redacted"` cell expanded and filled with opaque `color` |
+| `ht.write_masked_image(image, path, *, mode="error")` | Masked NumPy image and destination PNG/JPEG/TIFF path | None. Atomically writes encoded pixels without copying source EXIF or thumbnails |
+| `ht.sanitize_for_sharing(page, *, document_id=None, page_id=None, run_id=None, keep_image_sha256=False, keep_provenance_method=True)` | CellPage and optional synthetic IDs | Sharing-oriented CellPage applying a metadata allowlist while preserving consistent `geometry_id` and `cell_id` relationships |
 
 ### Writers and batch processing
 
@@ -61,7 +65,7 @@ For a runnable example use [the simulated reader](../scripts/htrflow_example.py)
 | `page.write.page_xml(path, *, mode="error", image_filename=None)` | One PAGE 2019 file |
 | `page.write.csv(path, *, mode="error", level="cell")` | CSV records. The same arguments apply to `page.write.jsonl` and `page.write.parquet` |
 | `page.to_arrow(level="cell")` | PyArrow Table, requires the arrow extra |
-| `ht.process_batch(sources, path, *, document_id, run_id, resume=True)` | BatchReport with ordered PageResult entries and successful, failed and skipped counts |
+| `ht.process_batch(sources, path, *, document_id, run_id, resume=True, redaction=None, detector=None)` | BatchReport with ordered PageResult entries, counts and optional aggregate RedactionReport |
 
 Writers return None. Use `cell`, `row` or `reading` for level. See [schema, modes and resume](exchange.md). The older `ht.write_jsonl` replaces its target.
 
@@ -222,6 +226,12 @@ with Path("runs/example/rows.jsonl").open(encoding="utf-8") as lines:
         )
     )
 ```
+
+## Redaction and limitations
+
+`ht.redact` and `ht.redact_cells` provide opt-in, deterministic personal data detection and redaction without mutating input pages. When `columns` or `table_columns` is supplied, every cell whose column span `[col, col + col_span)` intersects a selected column—including merged, empty and unread cells—is redacted in full. Content detectors (`swedish_pnr`, `email`, `phone`, `iban`, `postal_code`, `date_of_birth`, `patterns`, `detector`) support `mode="standard"` (validated matches) and `mode="conservative"` (bounded OCR/HTR error tolerance with separate suspected-match review reporting). `ht.mask_image` enforces matching image dimensions, supports cryptographic `image_sha256` verification via `source_path` or `verify_identity=True`, and fills redacted polygons with opaque pixels; `ht.write_masked_image` writes EXIF-free images atomically. Use `ht.sanitize_for_sharing` to strip filenames, archival IDs, source hashes, annotator names and provenance references via an explicit allowlist before external sharing.
+
+Masking structured text does not mask image pixels, and masking an image does not remove structured text. Automated redaction is a technical safeguard and does **not** guarantee anonymisation or GDPR compliance—handwriting crossing boundaries (`cut_writing`), refused or missed cells (`page.refused`), OCR errors and indirect identifiers require review. See the full [Personal Data Detection and Redaction guide](redaction.md).
 
 ## Troubleshooting
 
