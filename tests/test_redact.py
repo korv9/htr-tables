@@ -850,24 +850,38 @@ def test_batch_redaction_exception_fails_closed(tmp_path, monkeypatch):
     assert failed.redaction_report is not None and len(failed.redaction_report.failures) == 1
 
 
-def test_partial_span_never_leaks_unmatched_sibling_or_normalized_secret():
-    # Sibling reading misses a PNR due to OCR typo while still matching phone: must redact whole.
-    cell_sibling = ExtractedCell(
+def test_partial_span_never_leaks_unmatched_sibling_or_normalized_secret(tmp_path):
+    # 1. Equal detection counts at different positions across alternative readings.
+    cell_shifted = ExtractedCell(
         table=0,
         row=0,
         col=0,
-        polygon=((10.0, 10.0), (150.0, 10.0), (150.0, 40.0), (10.0, 40.0)),
+        polygon=((10.0, 10.0), (150.0, 10.0), (150.0, 30.0), (10.0, 30.0)),
         readings=(
-            Reading("811218-9876 tel 070-123 45 67", "predicted", "m@1", confidence=0.9),
-            Reading("811218-9875 tel 070-123 45 67", "predicted", "m@2", confidence=0.5),
+            Reading("ID-1234 ID-567B", "predicted", "m@1", confidence=0.9),
+            Reading("ID-123A ID-5678", "predicted", "m@2", confidence=0.6),
         ),
     )
-    # Cell-level normalized_date trigger alongside a phone span in text: must redact whole text.
-    cell_norm = ExtractedCell(
+    # 2. Multiple corrupted alternatives, different lengths, multiple values of same category.
+    cell_corrupted = ExtractedCell(
         table=0,
         row=1,
         col=0,
-        polygon=((10.0, 50.0), (150.0, 50.0), (150.0, 80.0), (10.0, 80.0)),
+        polygon=((10.0, 35.0), (150.0, 35.0), (150.0, 55.0), (10.0, 55.0)),
+        readings=(
+            Reading("Ref ID-2222 and ID-3333", "predicted", "m@1", confidence=0.88),
+            Reading("ID-222Z", "predicted", "m@2", confidence=0.51),
+            Reading(
+                "Prefix ID-2222 suffix ID-333X trailing note", "predicted", "m@3", confidence=0.4
+            ),
+        ),
+    )
+    # 3. Cell-level normalized_date and registered triggers alongside a span in text.
+    cell_norm_reg = ExtractedCell(
+        table=0,
+        row=2,
+        col=0,
+        polygon=((10.0, 60.0), (150.0, 60.0), (150.0, 80.0), (10.0, 80.0)),
         readings=(
             Reading(
                 "1850-05-12 tel 070-123 45 67",
@@ -877,22 +891,108 @@ def test_partial_span_never_leaks_unmatched_sibling_or_normalized_secret():
                 date_status="valid",
             ),
         ),
+        registered=(RegisteredValue("ID-9999", "reg", "rec-9999"),),
+    )
+    # 4. Unrelated cell that must remain completely untouched.
+    cell_unrelated = ExtractedCell(
+        table=0,
+        row=3,
+        col=0,
+        polygon=((10.0, 85.0), (150.0, 85.0), (150.0, 105.0), (10.0, 105.0)),
+        readings=(
+            Reading("Snickare, folio 7", "predicted", "m@1", confidence=0.95),
+            Reading("Snickare, fol 7", "predicted", "m@2", confidence=0.70),
+        ),
     )
     page = CellPage(
         page_id="p-leak-check",
         document_id="doc-leak-check",
         width=200,
-        height=100,
+        height=120,
         origin="predicted",
-        provenance=Provenance("test", version="1"),
-        cells=(cell_sibling, cell_norm),
+        provenance=Provenance("test", version="1", experiment="priv-exp"),
+        cells=(cell_shifted, cell_corrupted, cell_norm_reg, cell_unrelated),
+        image_filename="secret-scan.png",
     )
-    policy = ht.RedactionPolicy(swedish_pnr=True, phone=True, date_of_birth=True, mode="standard")
+    policy = ht.RedactionPolicy(
+        patterns={"case": r"ID-\d{4}"},
+        phone=True,
+        date_of_birth=True,
+        mode="standard",
+    )
     res = ht.redact(page, policy=policy)
-    blob = ht.to_json(res.page)
-    assert "811218-9876" not in blob
-    assert "811218-9875" not in blob
-    assert "070-123 45 67" not in blob
-    assert "1850-05-12" not in blob
-    assert res.page.cells[0].readings[1].text == "[MASKERAD]"
-    assert res.page.cells[1].readings[0].text == "[MASKERAD]"
+
+    # Every multi-reading redacted cell and norm/reg-triggered cell is redacted in full.
+    assert [r.text for r in res.page.cells[0].readings] == ["[MASKERAD]", "[MASKERAD]"]
+    assert [r.text for r in res.page.cells[1].readings] == [
+        "[MASKERAD]",
+        "[MASKERAD]",
+        "[MASKERAD]",
+    ]
+    assert [r.text for r in res.page.cells[2].readings] == ["[MASKERAD]"]
+    assert res.page.cells[2].registered == ()
+    assert res.page.cells[2].readings[0].normalized_date is None
+    # Unrelated multi-reading cell is preserved intact.
+    assert res.page.cells[3] == cell_unrelated
+
+    shared = ht.sanitize_for_sharing(res.page, document_id="shared-d", page_id="shared-p")
+    secrets = (
+        "ID-1234",
+        "ID-567B",
+        "ID-123A",
+        "ID-5678",
+        "ID-2222",
+        "ID-3333",
+        "ID-222Z",
+        "ID-333X",
+        "ID-9999",
+        "rec-9999",
+        "1850-05-12",
+        "070-123 45 67",
+        "p-leak-check",
+        "doc-leak-check",
+        "secret-scan.png",
+        "priv-exp",
+    )
+
+    # Verify across all structured export formats: JSON, JSONL, CSV, PAGE XML, Arrow & Parquet.
+    json_path = tmp_path / "shared.json"
+    jsonl_path = tmp_path / "shared.jsonl"
+    csv_path = tmp_path / "shared.csv"
+    xml_path = tmp_path / "shared.page.xml"
+    shared.write.json(json_path)
+    shared.write.jsonl(jsonl_path)
+    shared.write.csv(csv_path)
+    shared.write.page_xml(xml_path)
+
+    for path in (json_path, jsonl_path, csv_path, xml_path):
+        content = path.read_text("utf-8")
+        for secret in secrets:
+            assert secret not in content, f"{secret!r} leaked into {path.name}"
+        assert "Snickare, folio 7" in content
+
+    # Deserialise JSON and JSONL to confirm structural integrity.
+    restored = ht.from_json(json_path.read_text("utf-8"))
+    assert restored == shared
+    jsonl_rows = [json.loads(line) for line in jsonl_path.read_text("utf-8").splitlines()]
+    assert len(jsonl_rows) == 4
+    assert all(r["text"] == "[MASKERAD]" for r in jsonl_rows[0]["readings"])
+    assert jsonl_rows[3]["readings"][0]["text"] == "Snickare, folio 7"
+
+    import importlib.util
+
+    if importlib.util.find_spec("pyarrow") is not None:
+        import pyarrow.parquet as pq
+
+        arrow_tbl = shared.to_arrow("reading")
+        arrow_blob = json.dumps(arrow_tbl.to_pylist(), ensure_ascii=False)
+        for secret in secrets:
+            assert secret not in arrow_blob
+        assert "Snickare, folio 7" in arrow_blob
+
+        pq_path = tmp_path / "shared.parquet"
+        shared.write.parquet(pq_path, level="cell")
+        pq_blob = json.dumps(pq.read_table(pq_path).to_pylist(), ensure_ascii=False)
+        for secret in secrets:
+            assert secret not in pq_blob
+        assert "Snickare, folio 7" in pq_blob

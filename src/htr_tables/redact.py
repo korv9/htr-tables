@@ -815,39 +815,24 @@ def redact(
             if "outside_image" in cell.flags:
                 review_reasons.append("outside_image_on_redacted_cell")
 
-            # Conservative whole-cell sanitisation: only apply partial span replacement to a
-            # reading when no non-reading trigger (normalised date / registered value) fired and
-            # that reading matched at least as many detections per category as every sibling
-            # reading. Otherwise replace the full reading so OCR-corrupted or cross-field secrets
-            # cannot survive in another candidate.
+            # Conservative whole-cell sanitisation: when a cell has multiple readings or a
+            # non-reading trigger (normalised date / registered value) fired, replace every
+            # reading in full so OCR-corrupted alternatives or shifted spans cannot survive.
+            # Single-reading cells triggered directly on their text retain span-level masking.
             def _is_active(d: _Detection) -> bool:
                 return not d.suspected or policy.action_on_suspected == "redact_and_review"
 
             non_reading_triggered = any(_is_active(d) for d in norm_dets) or any(
                 _is_active(d) for d in reg_dets
             )
-            active_per_reading = [[d for d in dets if _is_active(d)] for dets in reading_dets]
-            counts_per_reading = [
-                Counter(d.category for d in active) for active in active_per_reading
-            ]
-            max_counts: Counter[str] = Counter()
-            for counts in counts_per_reading:
-                for cat, n in counts.items():
-                    if n > max_counts[cat]:
-                        max_counts[cat] = n
+            single_reading_span_safe = len(cell.readings) == 1 and not non_reading_triggered
 
             sanitized = []
-            for r, active, counts in zip(
-                cell.readings, active_per_reading, counts_per_reading, strict=True
-            ):
-                can_partial = (
-                    bool(active)
-                    and not non_reading_triggered
-                    and all(counts[cat] >= max_n for cat, max_n in max_counts.items())
-                )
+            for r, dets in zip(cell.readings, reading_dets, strict=True):
+                active_spans = [(d.start, d.end) for d in dets if _is_active(d)]
                 new_text = (
-                    _apply_spans(r.text, [(d.start, d.end) for d in active], policy.replacement)
-                    if can_partial
+                    _apply_spans(r.text, active_spans, policy.replacement)
+                    if single_reading_span_safe and active_spans
                     else policy.replacement
                 )
                 sanitized.append(_sanitize_reading(r, new_text))
