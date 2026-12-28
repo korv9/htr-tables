@@ -4,6 +4,10 @@
 
 A Python library for extracting and processing tabular information from historical documents. Use it independently or integrate it into an existing [HTRflow](https://github.com/AI-Riksarkivet/htrflow) pipeline.
 
+```bash
+pip install git+https://github.com/korv9/htr-tables.git
+```
+
 - [**Detect**](#detect) tables, rows, columns and cells.
 - [**Transcribe**](#transcribe) handwriting with HTRflow or custom models.
 - [**Structure**](#structure) extracted text into individual records.
@@ -239,6 +243,18 @@ The application uses form-specific detection rules. Independent human transcript
 Requires Python 3.12 or later.
 
 The core library depends on NumPy and headless OpenCV.
+
+### Install from GitHub
+
+```bash
+pip install git+https://github.com/korv9/htr-tables.git
+```
+
+With Arrow and Parquet support:
+
+```bash
+pip install "htr-tables[arrow] @ git+https://github.com/korv9/htr-tables.git"
+```
 
 ### From source
 
